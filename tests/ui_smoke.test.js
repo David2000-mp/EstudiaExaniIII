@@ -100,7 +100,7 @@ test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   const { app, render } = await boot();
   await render('#/aula');
   const txt = textOf(app);
-  assert.ok(txt.includes('por materia') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
+  assert.ok(txt.includes('Etapa 1') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
   await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
   assert.ok(textOf(app).includes('Divisibilidad, MCD y mcm'));
   assert.ok(textOf(app).includes('Fuente:'), 'la lección debe citar su fuente');
@@ -146,4 +146,26 @@ test('library_text_is_reflowed_so_pdf_line_breaks_do_not_look_broken', async () 
   const NL = String.fromCharCode(10);
   const r = A(`reflow(['Los antónimos son conceptos que expresan', 'ideas opuestas o contrastantes.', '', 'Segundo párrafo.', '- viñeta uno', '- viñeta dos'].join(String.fromCharCode(10)))`);
   assert.equal(r, 'Los antónimos son conceptos que expresan ideas opuestas o contrastantes.' + NL + NL + 'Segundo párrafo.' + NL + '- viñeta uno' + NL + '- viñeta dos');
+});
+
+test('aula_is_a_thematic_study_path_with_stages_numbering_next_step_and_lesson_navigation', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/aula');
+  const txt = textOf(app);
+  assert.ok(/Etapa 1/.test(txt) && /Tu siguiente paso/.test(txt));
+  // orden temático de Matemáticas: números → álgebra → geometría → trigonometría → datos → cálculo
+  const orden = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo'];
+  const pos = orden.map((t) => findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/matematico/' + encodeURIComponent(t)))[0]);
+  assert.ok(pos.every(Boolean), 'faltan temas de matemáticas en la ruta');
+  const todos = findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/matematico/'));
+  assert.deepEqual(todos.map((n) => decodeURIComponent(n.attrs.href.split('/').pop())).filter((t) => orden.includes(t)), orden);
+  // Metodología y Lectura conservan su secuencia lógica
+  const seq = (area) => findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/' + area + '/')).map((n) => decodeURIComponent(n.attrs.href.split('/').pop()));
+  assert.deepEqual(seq('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
+  assert.deepEqual(seq('metodologia').slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
+  // cada lección enlaza al tema siguiente de su ruta
+  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
+  const sig = findAll(app, (n) => n.tag === 'a' && /Siguiente tema/.test(textOf(n)))[0];
+  assert.ok(sig && /Álgebra/.test(textOf(sig)), 'la lección de Aritmética debe llevar a Álgebra');
 });

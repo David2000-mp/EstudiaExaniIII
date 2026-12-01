@@ -1,39 +1,85 @@
 // Aula de estudio: Aprender -> Comprender -> Practicar -> Comprobar -> Reforzar.
 const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ✔' };
 
-function filaTema(area, t, n) {
+// Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
+const ORDEN_AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
+const ORDEN_ESTUDIO = {
+  metodologia: [['Fundamentos de la investigación', ['Paradigmas de la investigación', 'Construcción del conocimiento científico']],
+    ['El proceso de investigación', ['Planteamiento del problema', 'Método', 'Resultados']]],
+  lectora: [['Localizar', ['Identificación de información']], ['Comprender', ['Interpretación']], ['Valorar', ['Evaluación de la forma y el contenido']]],
+  redaccion: [['Escribir con sentido', ['Comunicativa']], ['Escribir correctamente', ['Gramatical y semántica', 'Ortográfica']]],
+  matematico: [['Números', ['Aritmética']], ['Álgebra', ['Álgebra']], ['Geometría y trigonometría', ['Geometría', 'Trigonometría', 'Geometría analítica y funciones']],
+    ['Datos y probabilidad', ['Conjuntos y conteo', 'Probabilidad y estadística']], ['Ampliación', ['Cálculo']]],
+  ingles: [['Gramática en contexto', ['Redacción de reportes y ensayos']], ['Lectura', ['Leer en busca de información y argumento', 'Leer para orientarse']],
+    ['Escritura', ['Escritura creativa']]],
+  extra: [['Vocabulario', ['Vocabulario']]],
+};
+
+// Temas de un área que existen de verdad: con lección o con preguntas suficientes (las categorías de proceso vacías se omiten).
+function temasDisponibles(area) {
+  const oficiales = A.temario.filter((a) => a.area === area).flatMap((a) => a.subareas.flatMap((s) => s.temas));
+  const conLeccion = Object.keys(A.lecciones).filter((k) => k.startsWith(area + '|')).map((k) => k.split('|')[1]);
+  return [...new Set([...oficiales, ...conLeccion])].filter((t) => A.lecciones[area + '|' + t]
+    || A.bank.filter((q) => q.area === area && q.tema === t).length >= 5);
+}
+
+// -> [[nombre de etapa, [temas]], ...] en orden de estudio
+function rutaArea(area) {
+  const hay = new Set(temasDisponibles(area));
+  const usados = new Set();
+  const etapas = (ORDEN_ESTUDIO[area] || []).map(([nombre, temas]) => {
+    const ts = temas.filter((t) => hay.has(t));
+    ts.forEach((t) => usados.add(t));
+    return [nombre, ts];
+  }).filter(([, ts]) => ts.length);
+  const resto = [...hay].filter((t) => !usados.has(t));
+  if (resto.length) etapas.push(['Otros temas', resto]);
+  return etapas;
+}
+const rutaPlana = (area) => rutaArea(area).flatMap(([, ts]) => ts);
+function siguienteTema(area, tema) {
+  const r = rutaPlana(area);
+  const i = r.indexOf(tema);
+  return i >= 0 && i + 1 < r.length ? r[i + 1] : null;
+}
+function siguientePaso() {
+  for (const a of ORDEN_AREAS) for (const t of rutaPlana(a)) {
+    if (topicMastery(A.state, A.bank, a, t).estado !== 'dominado') return [a, t];
+  }
+  return null;
+}
+
+function filaTema(area, t, n, num) {
   const m = topicMastery(A.state, A.bank, area, t);
-  const hay = A.lecciones[area + '|' + t];
   return h('a', { class: 'temarow', href: `#/aula/${area}/${encodeURIComponent(t)}` },
-    h('span', { class: 'nm' }, t), hay ? h('span', { class: 'ct' }, '📘') : null,
+    h('span', { class: 'num' + (m.estado === 'dominado' ? ' ok' : '') }, m.estado === 'dominado' ? '✓' : String(num)),
+    h('span', { class: 'nm' }, t), A.lecciones[area + '|' + t] ? h('span', { class: 'ct' }, '📘') : null,
     h('span', { class: 'ct' }, `${n} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]));
 }
 
 function viewAula() {
-  // Un tema puede repetirse en varias subáreas del temario (p. ej. los 3 ámbitos de Comprensión lectora): se muestra una sola vez.
-  const cajas = A.temario.map((a) => {
-    const temas = [...new Set(a.subareas.flatMap((s) => s.temas))];
-    const dominados = temas.filter((t) => topicMastery(A.state, A.bank, a.area, t).estado === 'dominado').length;
-    return h('section', { class: 'areabox area-' + a.area },
-      h('header', {}, h('span', { class: 'em' }, AREA_ICON[a.area]), h('div', {}, h('h2', {}, AREA_NOMBRE[a.area]),
-        h('small', {}, `${dominados} de ${temas.length} temas dominados · ${a.reactivos} reactivos en el examen`))),
-      h('p', { class: 'sub' }, a.subareas.map((s) => `${s.subarea}: ${s.reactivos}`).join(' · ')),
-      temas.map((t) => filaTema(a.area, t, A.bank.filter((q) => q.area === a.area && q.tema === t).length)));
-  });
-  // Lecciones de tus PDFs que no corresponden a un tema oficial (p. ej. Aritmética, Álgebra).
-  const oficiales = new Set(A.temario.flatMap((a) => a.subareas.flatMap((s) => s.temas.map((t) => a.area + '|' + t))));
-  const porMateria = {};
-  Object.keys(A.lecciones).filter((k) => !oficiales.has(k)).forEach((k) => { const [a, t] = k.split('|'); (porMateria[a] ||= []).push(t); });
-  const materias = Object.entries(porMateria).map(([a, temas]) => h('section', { class: 'areabox area-' + a },
-    h('header', {}, h('span', { class: 'em' }, AREA_ICON[a]), h('div', {}, h('h2', {}, `${AREA_NOMBRE[a]}: por materia`),
-      h('small', {}, 'De tus PDFs'))),
-    h('p', { class: 'sub' }, a === 'matematico'
-      ? 'Los temas oficiales de esta área son categorías de proceso; aquí estudias por materia y las preguntas se registran por materia.'
-      : 'Lecciones de tus PDFs que no corresponden a un tema oficial del examen.'),
-    temas.map((t) => filaTema(a, t, A.bank.filter((q) => q.area === a && q.tema === t).length))));
+  const paso = siguientePaso();
+  const banner = paso ? h('a', { class: 'siguiente', href: `#/aula/${paso[0]}/${encodeURIComponent(paso[1])}` },
+    h('span', { class: 'em' }, '🧭'), h('div', {}, h('b', {}, 'Tu siguiente paso'), h('div', {}, `${paso[1]} · ${AREA_NOMBRE[paso[0]]}`)),
+    h('span', { class: 'btn' }, 'Estudiar este tema')) : h('div', { class: 'siguiente' }, h('span', { class: 'em' }, '🎉'), h('b', {}, 'Dominaste todos los temas con lección. ¡Sigue con los simulacros!'));
+  const cajas = ORDEN_AREAS.map((area) => {
+    const etapas = rutaArea(area);
+    if (!etapas.length) return null;
+    const planos = rutaPlana(area);
+    const dominados = planos.filter((t) => topicMastery(A.state, A.bank, area, t).estado === 'dominado').length;
+    const of = A.temario.find((a) => a.area === area);
+    let n = 0;
+    return h('section', { class: 'areabox area-' + area },
+      h('header', {}, h('span', { class: 'em' }, AREA_ICON[area]), h('div', {}, h('h2', {}, AREA_NOMBRE[area]),
+        h('small', {}, `${dominados} de ${planos.length} temas dominados` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
+      ),
+      of ? h('p', { class: 'sub' }, of.subareas.map((s) => `${s.subarea}: ${s.reactivos}`).join(' · ')) : null,
+      etapas.map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),
+        temas.map((t) => filaTema(area, t, A.bank.filter((q) => q.area === area && q.tema === t).length, ++n)))));
+  }).filter(Boolean);
   page('#/aula', h('h1', {}, 'Aula de estudio'),
-    h('p', { class: 'muted' }, 'Elige un tema. Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
-    h('div', { class: 'aulagrid' }, cajas, materias));
+    h('p', { class: 'muted' }, 'Sigue la ruta de cada área en orden. Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
+    banner, h('div', { class: 'aulagrid' }, cajas));
 }
 
 function viewLeccion(area, tema, paso = 'aprender') {
@@ -80,7 +126,10 @@ function viewLeccion(area, tema, paso = 'aprender') {
     h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
       h('div', {}, h('h1', {}, tema), h('div', { class: 'muted' }, AREA_NOMBRE[area], ' · ',
         h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), ` · ${m.respondidas} respondidas`))),
-    tabs, ...cuerpo);
+    tabs, ...cuerpo, (() => {
+      const sig = siguienteTema(area, tema);
+      return sig ? h('div', { class: 'row', style: 'margin-top:18px' }, h('a', { class: 'btn', href: `#/aula/${area}/${encodeURIComponent(sig)}` }, `Siguiente tema: ${sig} →`)) : null;
+    })());
 }
 
 // Exportar a Anki
