@@ -1,0 +1,134 @@
+[
+ {
+  "area": "metodologia",
+  "nombre": "Metodología de la investigación",
+  "reactivos": 30,
+  "subareas": [
+   {
+    "subarea": "Fundamentos de la investigación",
+    "reactivos": 10,
+    "temas": [
+     "Paradigmas de la investigación",
+     "Construcción del conocimiento científico"
+    ]
+   },
+   {
+    "subarea": "Proceso de la investigación",
+    "reactivos": 20,
+    "temas": [
+     "Planteamiento del problema",
+     "Método",
+     "Resultados"
+    ]
+   }
+  ]
+ },
+ {
+  "area": "lectora",
+  "nombre": "Comprensión lectora",
+  "reactivos": 30,
+  "subareas": [
+   {
+    "subarea": "Ámbito de estudio",
+    "reactivos": 12,
+    "temas": [
+     "Identificación de información",
+     "Interpretación",
+     "Evaluación de la forma y el contenido"
+    ]
+   },
+   {
+    "subarea": "Ámbito literario",
+    "reactivos": 12,
+    "temas": [
+     "Identificación de información",
+     "Interpretación",
+     "Evaluación de la forma y el contenido"
+    ]
+   },
+   {
+    "subarea": "Ámbito de participación social",
+    "reactivos": 6,
+    "temas": [
+     "Identificación de información",
+     "Interpretación",
+     "Evaluación de la forma y el contenido"
+    ]
+   }
+  ]
+ },
+ {
+  "area": "redaccion",
+  "nombre": "Redacción indirecta",
+  "reactivos": 30,
+  "subareas": [
+   {
+    "subarea": "Estudio",
+    "reactivos": 15,
+    "temas": [
+     "Comunicativa",
+     "Gramatical y semántica",
+     "Ortográfica"
+    ]
+   },
+   {
+    "subarea": "Participación social",
+    "reactivos": 15,
+    "temas": [
+     "Comunicativa",
+     "Gramatical y semántica",
+     "Ortográfica"
+    ]
+   }
+  ]
+ },
+ {
+  "area": "matematico",
+  "nombre": "Pensamiento matemático",
+  "reactivos": 30,
+  "subareas": [
+   {
+    "subarea": "Comprensión de lo matemático",
+    "reactivos": 14,
+    "temas": [
+     "Conexiones",
+     "Estimación",
+     "Sentido numérico"
+    ]
+   },
+   {
+    "subarea": "Matematización",
+    "reactivos": 16,
+    "temas": [
+     "Desarrollo de usos",
+     "Lenguaje matemático",
+     "Resignificaciones"
+    ]
+   }
+  ]
+ },
+ {
+  "area": "ingles",
+  "nombre": "Inglés como lengua extranjera (B2)",
+  "reactivos": 30,
+  "diagnostico": true,
+  "subareas": [
+   {
+    "subarea": "Comprensión lectora",
+    "reactivos": 15,
+    "temas": [
+     "Leer para orientarse",
+     "Leer en busca de información y argumento"
+    ]
+   },
+   {
+    "subarea": "Redacción indirecta",
+    "reactivos": 15,
+    "temas": [
+     "Escritura creativa",
+     "Redacción de reportes y ensayos"
+    ]
+   }
+  ]
+ }
+]

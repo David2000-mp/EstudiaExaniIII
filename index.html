@@ -2,6 +2,45 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CENEVAL LAB</title><style>body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#f6f7fb;color:#1c2333}
 </style></head>
-<body><div id="app"></div><script>window.__DATA__={};window.__IMAGES__={};
+<body><div id="app"></div><script>window.__DATA__={"preguntas":[],"temario":[{"area":"metodologia","nombre":"Metodología de la investigación","reactivos":30,"subareas":[{"subarea":"Fundamentos de la investigación","reactivos":10,"temas":["Paradigmas de la investigación","Construcción del conocimiento científico"]},{"subarea":"Proceso de la investigación","reactivos":20,"temas":["Planteamiento del problema","Método","Resultados"]}]},{"area":"lectora","nombre":"Comprensión lectora","reactivos":30,"subareas":[{"subarea":"Ámbito de estudio","reactivos":12,"temas":["Identificación de información","Interpretación","Evaluación de la forma y el contenido"]},{"subarea":"Ámbito literario","reactivos":12,"temas":["Identificación de información","Interpretación","Evaluación de la forma y el contenido"]},{"subarea":"Ámbito de participación social","reactivos":6,"temas":["Identificación de información","Interpretación","Evaluación de la forma y el contenido"]}]},{"area":"redaccion","nombre":"Redacción indirecta","reactivos":30,"subareas":[{"subarea":"Estudio","reactivos":15,"temas":["Comunicativa","Gramatical y semántica","Ortográfica"]},{"subarea":"Participación social","reactivos":15,"temas":["Comunicativa","Gramatical y semántica","Ortográfica"]}]},{"area":"matematico","nombre":"Pensamiento matemático","reactivos":30,"subareas":[{"subarea":"Comprensión de lo matemático","reactivos":14,"temas":["Conexiones","Estimación","Sentido numérico"]},{"subarea":"Matematización","reactivos":16,"temas":["Desarrollo de usos","Lenguaje matemático","Resignificaciones"]}]},{"area":"ingles","nombre":"Inglés como lengua extranjera (B2)","reactivos":30,"diagnostico":true,"subareas":[{"subarea":"Comprensión lectora","reactivos":15,"temas":["Leer para orientarse","Leer en busca de información y argumento"]},{"subarea":"Redacción indirecta","reactivos":15,"temas":["Escritura creativa","Redacción de reportes y ensayos"]}]}]};window.__IMAGES__={};
+const AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
+const AREAS_PUNTUAN = ['metodologia', 'lectora', 'redaccion', 'matematico'];
+const ORIGENES = ['oficial', 'adaptada', 'generada'];
+const DIFICULTADES = ['basica', 'intermedia', 'avanzada'];
+const LETRAS = ['A', 'B', 'C', 'D', 'E'];
+
+// Devuelve la lista de errores (vacía si la pregunta es válida).
+function validateQuestion(q, { imageExists } = {}) {
+  const e = [];
+  const id = q && q.id ? q.id : '(sin id)';
+  const err = (m) => e.push(`${id}: ${m}`);
+  if (!q || typeof q !== 'object') return ['pregunta no es objeto'];
+  for (const k of ['id', 'subarea', 'tema', 'enunciado', 'explicacion', 'fuente']) {
+    if (typeof q[k] !== 'string' || !q[k].trim()) err(`falta ${k}`);
+  }
+  if (!AREAS.includes(q.area)) err(`area desconocida: ${q.area}`);
+  if (!ORIGENES.includes(q.origen)) err(`origen inválido: ${q.origen}`);
+  if (!DIFICULTADES.includes(q.dificultad)) err(`dificultad inválida: ${q.dificultad}`);
+  const ops = q.opciones && typeof q.opciones === 'object' ? q.opciones : {};
+  const letras = Object.keys(ops);
+  if (letras.length < 2 || letras.some((l) => !LETRAS.includes(l))) err('opciones inválidas');
+  const textos = letras.map((l) => String(ops[l]).trim());
+  if (new Set(textos).size !== textos.length) err('opciones duplicadas');
+  if (!letras.includes(q.clave)) err(`clave ${q.clave} no está entre las opciones`);
+  if (q.imagen && imageExists && !imageExists(q.imagen)) err(`imagen no existe: ${q.imagen}`);
+  return e;
+}
+function validateBank(bank, opts = {}) {
+  const e = [];
+  const seen = new Set();
+  for (const q of bank) {
+    if (q && seen.has(q.id)) e.push(`${q.id}: id repetido`);
+    if (q) seen.add(q.id);
+    e.push(...validateQuestion(q, opts));
+  }
+  return e;
+}
+
+;
 document.getElementById('app').textContent = 'CENEVAL LAB';
 </script></body></html>

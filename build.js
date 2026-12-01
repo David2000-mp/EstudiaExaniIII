@@ -40,7 +40,7 @@ async function main() {
   const schemaPath = path.join(root, 'src/schema.js');
   if (fs.existsSync(schemaPath) && json.preguntas) {
     const { validateBank } = await import(pathToFileURL(schemaPath).href);
-    const errs = validateBank(json.preguntas, root);
+    const errs = validateBank(json.preguntas, { imageExists: (p) => fs.existsSync(path.join(root, p)) });
     if (errs.length) { console.error('Banco inválido:\n' + errs.join('\n')); process.exit(1); }
   }
   const images = {};
