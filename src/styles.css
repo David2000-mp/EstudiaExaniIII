@@ -20,7 +20,7 @@ select,input[type=number],input[type=date],input:not([type]){padding:7px;border:
 .q{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
 .meta{font-size:.85rem;color:#556;margin-bottom:8px}
 .badge{padding:2px 8px;border-radius:10px;font-size:.78rem;color:#fff;background:#888}
-.badge.oficial{background:#1b7f4b}.badge.adaptada{background:#a86100}.badge.generada{background:#6b3fa0}
+.badge.oficial{background:#1b7f4b}.badge.adaptada{background:#a86100}.badge.material{background:#1d6fa5}.badge.generada{background:#6b3fa0}
 .enun{font-size:1.1rem;white-space:pre-wrap}
 .ops{display:grid;gap:8px}
 .op{text-align:left;padding:10px 12px;border:1px solid #bbc;border-radius:8px;background:#fafbff;cursor:pointer;font:inherit}

@@ -5187,5 +5187,1085 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-01",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "¿Cuál es la característica esencial que distingue al conocimiento científico del conocimiento ordinario o empírico?",
+  "opciones": {
+   "A": "Está basado exclusivamente en la experiencia personal directa del investigador",
+   "B": "Es sistemático, verificable, replicable y se apoya en evidencia sometida a escrutinio público",
+   "C": "Se obtiene únicamente mediante instrumentos de laboratorio de alta precisión"
+  },
+  "clave": "B",
+  "explicacion": "El conocimiento científico se distingue por ser sistemático (organizado), verificable (puede comprobarse), replicable (otros pueden reproducirlo) y público (sometido a revisión por pares). No requiere necesariamente laboratorio ni excluye la experiencia.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 1, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-02",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "En el contexto del EXANI-III, el paradigma positivista en investigación asume que:",
+  "opciones": {
+   "A": "La realidad social es construida subjetivamente y solo puede comprenderse desde el interior de los grupos",
+   "B": "No existe una sola verdad y toda interpretación es igualmente válida",
+   "C": "La realidad existe de manera objetiva e independiente del observador y puede medirse con precisión"
+  },
+  "clave": "C",
+  "explicacion": "El positivismo (Comte, Popper) supone una realidad objetiva y externa al observador, medible con métodos cuantitativos. La opción A corresponde al constructivismo/interpretativismo y la B al relativismo epistemológico.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 2, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-03",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "El método hipotético-deductivo de Popper propone que una teoría científica es válida si:",
+  "opciones": {
+   "A": "Es falsable; es decir, puede ser refutada en principio por la evidencia empírica",
+   "B": "Tiene el mayor número posible de confirmaciones empíricas acumuladas",
+   "C": "Fue propuesta por un investigador con amplia trayectoria reconocida internacionalmente"
+  },
+  "clave": "A",
+  "explicacion": "Para Popper, la falsabilidad (no la verificación) es el criterio de demarcación científica. Una teoría que no puede ser refutada en ninguna circunstancia no es científica, sino metafísica.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 3, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-04",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "¿Cuál de las siguientes afirmaciones describe correctamente la diferencia entre inducción y deducción en investigación?",
+  "opciones": {
+   "A": "La inducción parte de principios generales para llegar a conclusiones particulares; la deducción infiere lo general de casos particulares",
+   "B": "La inducción infiere principios generales a partir de casos particulares observados; la deducción parte de premisas generales para derivar conclusiones específicas",
+   "C": "Ambos procedimientos son equivalentes y se usan indistintamente en cualquier tipo de investigación"
+  },
+  "clave": "B",
+  "explicacion": "Inducción: de lo particular a lo general (base del enfoque cualitativo/grounded theory). Deducción: de lo general a lo particular (base del enfoque hipotético-deductivo cuantitativo). La opción A invierte los conceptos.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 4, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-05",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "El concepto de 'validez interna' en un estudio experimental se refiere a:",
+  "opciones": {
+   "A": "La posibilidad de generalizar los resultados a otras poblaciones o contextos diferentes",
+   "B": "La consistencia de las mediciones repetidas del mismo instrumento en el tiempo",
+   "C": "El grado en que la variación observada en la variable dependiente se atribuye causalmente a la variable independiente"
+  },
+  "clave": "C",
+  "explicacion": "Validez interna: control de variables extrañas para asegurar que los cambios en Y se deben a X. La opción A define validez externa; la B define confiabilidad (consistencia).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 5, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-06",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "¿Cuál de los siguientes enunciados corresponde a una hipótesis nula (H0) en investigación cuantitativa?",
+  "opciones": {
+   "A": "No existe diferencia estadísticamente significativa entre el grupo control y el experimental en la variable de rendimiento",
+   "B": "El programa de intervención mejorará significativamente el rendimiento académico del grupo experimental",
+   "C": "A mayor nivel socioeconómico, mayor es el acceso a servicios de salud de calidad"
+  },
+  "clave": "A",
+  "explicacion": "La H0 siempre plantea ausencia de efecto o diferencia. La opción B es hipótesis alterna direccional; la C es hipótesis de investigación correlacional.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 6, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-07",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "La diferencia fundamental entre una variable independiente y una dependiente en un diseño experimental es:",
+  "opciones": {
+   "A": "La variable independiente es la que se mide como resultado; la dependiente es la que el investigador controla",
+   "B": "La variable independiente es la que el investigador manipula o controla; la dependiente es la que se mide como efecto",
+   "C": "Ambas variables se manipulan simultáneamente para observar la interacción entre ellas"
+  },
+  "clave": "B",
+  "explicacion": "VI (causa/manipulada) → VD (efecto/medida). En un ensayo de tratamiento: VI = tipo de tratamiento; VD = resultado clínico. La opción A invierte los conceptos.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 7, pág. 2 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-08",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 1",
+  "enunciado": "En epistemología de la investigación, ¿qué es una variable confusora (o variable extraña)?",
+  "opciones": {
+   "A": "Una variable que el investigador incluye deliberadamente como segundo factor independiente",
+   "B": "Una variable que mide el mismo constructo que la variable dependiente pero con otro instrumento",
+   "C": "Una variable que no se controla y que puede afectar la variable dependiente, amenazando la validez interna"
+  },
+  "clave": "C",
+  "explicacion": "La variable confusora (confounding variable) crea una asociación espuria entre VI y VD. Su control es esencial en diseños experimentales y cuasiexperimentales para garantizar validez interna.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 8, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-09",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "Un estudio que mide la prevalencia de una enfermedad en una población en un momento específico es:",
+  "opciones": {
+   "A": "Estudio transversal (de corte)",
+   "B": "Estudio de cohorte prospectiva",
+   "C": "Estudio de casos y controles"
+  },
+  "clave": "A",
+  "explicacion": "El estudio transversal mide frecuencia (prevalencia) en un solo punto temporal. La cohorte sigue sujetos en el tiempo (incidencia); casos y controles parte del efecto para buscar la exposición.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 9, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-10",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "¿Cuál es la principal ventaja de un ensayo clínico aleatorizado (ECA) sobre un estudio observacional?",
+  "opciones": {
+   "A": "Permite estudiar enfermedades raras con muestras más pequeñas y menor costo",
+   "B": "La aleatorización distribuye variables confusoras conocidas y desconocidas, fortaleciendo la inferencia causal",
+   "C": "Puede realizarse de manera retrospectiva con datos ya existentes sin intervención del investigador"
+  },
+  "clave": "B",
+  "explicacion": "La aleatorización es la principal fortaleza del ECA: distribuye las variables extrañas por igual entre grupos, permitiendo atribuir causalmente las diferencias observadas a la intervención.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 10, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-11",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "En un diseño de investigación cuasiexperimental, ¿qué característica lo distingue del experimental puro?",
+  "opciones": {
+   "A": "No incluye variable dependiente ni se realizan mediciones post-intervención",
+   "B": "Se basa exclusivamente en datos cualitativos obtenidos mediante entrevistas",
+   "C": "Existe manipulación de la variable independiente pero NO aleatorización de los participantes"
+  },
+  "clave": "C",
+  "explicacion": "Cuasiexperimental: hay intervención (manipulación de VI) pero los grupos no se asignan al azar. Ejemplo: grupo natural de una escuela como control vs. otra como experimental.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 11, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-12",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "El diseño de investigación de 'casos y controles' parte de:",
+  "opciones": {
+   "A": "Un grupo con el efecto/enfermedad (casos) y un grupo sin él (controles) para identificar diferencias en la exposición previa",
+   "B": "Una muestra de personas expuestas a un factor de riesgo y se les sigue hasta que desarrollan la enfermedad",
+   "C": "Una intervención experimental con asignación aleatoria y seguimiento prospectivo"
+  },
+  "clave": "A",
+  "explicacion": "Casos y controles es retrospectivo: se selecciona por el efecto y se busca la exposición. Medida de asociación: Odds Ratio (OR). La opción B describe una cohorte prospectiva.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 12, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-13",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "¿Qué tipo de investigación busca describir, comprender e interpretar los fenómenos sociales desde la perspectiva de los participantes?",
+  "opciones": {
+   "A": "Investigación cuantitativa correlacional",
+   "B": "Investigación cualitativa",
+   "C": "Investigación experimental de campo"
+  },
+  "clave": "B",
+  "explicacion": "La investigación cualitativa (Denzin, Lincoln) se centra en el significado, la subjetividad y el contexto. Usa métodos como entrevistas, grupos focales y etnografía; no busca generalización estadística sino comprensión profunda.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 13, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-14",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "Un investigador estudia el fenómeno de la deserción escolar viviendo durante seis meses en la comunidad, participando en sus actividades cotidianas y registrando observaciones. Este método se denomina:",
+  "opciones": {
+   "A": "Investigación-acción participativa",
+   "B": "Fenomenología",
+   "C": "Etnografía"
+  },
+  "clave": "C",
+  "explicacion": "La etnografía implica inmersión prolongada en el campo para describir la cultura y comportamiento de un grupo. La fenomenología estudia la experiencia vivida sin inmersión prolongada; la IAP tiene un fin transformador.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 14, pág. 3 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-15",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "La investigación de tipo 'no experimental' se caracteriza porque el investigador:",
+  "opciones": {
+   "A": "Observa los fenómenos tal como ocurren en su contexto natural, sin intervención ni manipulación",
+   "B": "Manipula la variable independiente y mide su efecto sobre la dependiente",
+   "C": "Asigna aleatoriamente a los participantes a grupos de tratamiento o control"
+  },
+  "clave": "A",
+  "explicacion": "En diseños no experimentales (descriptivos, correlacionales, ex post facto) no hay manipulación de variables; se estudia la realidad tal cual existe. No permite inferencia causal directa.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 15, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-16",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "El diseño de cohorte prospectiva es especialmente adecuado para:",
+  "opciones": {
+   "A": "Estimar la prevalencia de un trastorno en una muestra clínica seleccionada",
+   "B": "Medir la incidencia de una enfermedad y establecer relaciones temporales entre exposición y efecto",
+   "C": "Explorar en profundidad la experiencia subjetiva de personas con una condición crónica"
+  },
+  "clave": "B",
+  "explicacion": "La cohorte prospectiva parte de expuestos/no expuestos y los sigue en el tiempo, midiendo incidencia y calculando Riesgo Relativo (RR). Es costosa pero permite establecer la temporalidad exposición → efecto.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 16, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-17",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "¿Cuál es la principal limitación del estudio transversal frente a los diseños longitudinales?",
+  "opciones": {
+   "A": "No permite calcular la prevalencia de una condición en la población",
+   "B": "Requiere muestras excesivamente grandes, lo que lo hace inviable en la práctica",
+   "C": "No establece la secuencia temporal entre la exposición y el efecto, dificultando la inferencia causal"
+  },
+  "clave": "C",
+  "explicacion": "El transversal mide exposición y efecto simultáneamente, por lo que no puede determinar cuál ocurrió primero (problema de causalidad reversa). Esto limita la inferencia causal.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 17, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-18",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 2",
+  "enunciado": "En investigación educativa, un estudio que analiza el desempeño académico de los mismos estudiantes durante cuatro años de carrera es:",
+  "opciones": {
+   "A": "Longitudinal de panel",
+   "B": "Transversal comparativo",
+   "C": "Experimental de grupos paralelos"
+  },
+  "clave": "A",
+  "explicacion": "El diseño longitudinal de panel sigue a los mismos sujetos a lo largo del tiempo (medidas repetidas). Permite analizar cambios intraindividuales, a diferencia del transversal que compara grupos diferentes en un momento.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 18, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-19",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "¿Cuál es el orden correcto de los componentes del planteamiento del problema en una investigación cuantitativa?",
+  "opciones": {
+   "A": "Objetivos → justificación → preguntas de investigación → hipótesis",
+   "B": "Preguntas de investigación → objetivos → justificación → hipótesis",
+   "C": "Hipótesis → preguntas → objetivos → justificación"
+  },
+  "clave": "B",
+  "explicacion": "Hernández Sampieri propone: pregunta de investigación (delimitación del problema) → objetivos (qué se quiere lograr) → justificación (por qué y para qué) → hipótesis (respuesta tentativa). Las preguntas guían todo lo demás.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 19, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-20",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "Una hipótesis de investigación bien formulada debe ser:",
+  "opciones": {
+   "A": "Amplia, general y sin definición operacional para no limitar los hallazgos",
+   "B": "Formulada únicamente en estudios cualitativos para orientar la recolección de datos",
+   "C": "Específica, relacional entre variables, verificable empíricamente y redactada en términos claros"
+  },
+  "clave": "C",
+  "explicacion": "Una hipótesis válida relaciona variables (VI-VD), es operacionalizable (puede medirse), es falsable (puede refutarse) y es clara. Las hipótesis son propias de investigación cuantitativa; la cualitativa usa supuestos o categorías emergentes.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 20, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-21",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "La diferencia entre un objetivo general y un objetivo específico en un protocolo de investigación es:",
+  "opciones": {
+   "A": "El objetivo general es el resultado final del estudio; los específicos son las etapas o pasos para alcanzarlo",
+   "B": "El objetivo general describe la muestra; los específicos describen los instrumentos de medición",
+   "C": "No existe diferencia real; ambos términos son sinónimos en metodología de la investigación"
+  },
+  "clave": "A",
+  "explicacion": "El objetivo general expresa el propósito global del estudio (qué se pretende lograr en total). Los objetivos específicos desglosan el general en metas alcanzables y medibles que en conjunto lo satisfacen.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 21, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-22",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "¿Cuál de las siguientes es una pregunta de investigación correctamente formulada para un estudio correlacional?",
+  "opciones": {
+   "A": "¿Qué experiencias tienen los docentes respecto a la inclusión educativa en escuelas primarias?",
+   "B": "¿Existe relación entre el nivel de estrés laboral y el rendimiento académico en estudiantes universitarios?",
+   "C": "¿Cuál es la prevalencia de depresión en adultos mayores de 65 años en zonas rurales de México?"
+  },
+  "clave": "B",
+  "explicacion": "La pregunta correlacional busca la relación entre dos variables medibles (estrés laboral y rendimiento). La opción A es cualitativa/exploratoria; la C es descriptiva de prevalencia.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 22, pág. 4 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-23",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "En investigación, una variable debe ser 'operacionalizada' porque:",
+  "opciones": {
+   "A": "Los comités de ética exigen que todas las variables sean definidas en términos matemáticos",
+   "B": "Solo las variables cualitativas requieren definición operacional",
+   "C": "Los conceptos abstractos necesitan traducirse en indicadores concretos y medibles"
+  },
+  "clave": "C",
+  "explicacion": "La definición operacional convierte un constructo abstracto (ej. 'calidad de vida') en un conjunto de operaciones o indicadores que permiten medirlo (ej. puntuación en el SF-36). Sin ello, la medición es imposible.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 23, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-24",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Bloque 3",
+  "enunciado": "La justificación de una investigación responde principalmente a las preguntas:",
+  "opciones": {
+   "A": "¿Por qué es importante el estudio? y ¿a quién beneficiará o qué problema resolverá?",
+   "B": "¿Cómo se analizarán los datos? y ¿qué instrumentos se utilizarán?",
+   "C": "¿Quiénes participarán? y ¿cuál será el tamaño de la muestra?"
+  },
+  "clave": "A",
+  "explicacion": "La justificación argumenta la relevancia teórica (llena un vacío), práctica (tiene aplicabilidad), social (beneficia a personas o comunidades) y metodológica (aporta instrumentos o procedimientos nuevos).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 24, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-25",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "El muestreo probabilístico se caracteriza porque:",
+  "opciones": {
+   "A": "El investigador selecciona los casos de acuerdo con su conveniencia o accesibilidad",
+   "B": "Todos los elementos de la población tienen una probabilidad conocida y no nula de ser seleccionados",
+   "C": "La selección se basa en las características teóricas relevantes para el fenómeno estudiado"
+  },
+  "clave": "B",
+  "explicacion": "En el muestreo probabilístico (aleatorio simple, estratificado, sistemático, por conglomerados) se conoce la probabilidad de inclusión, lo que permite hacer inferencia estadística válida a la población. La opción A es conveniencia; la C es intencional/teórico (cualitativo).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 25, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-26",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "El muestreo estratificado se utiliza cuando:",
+  "opciones": {
+   "A": "Se desea seleccionar la muestra de manera completamente aleatoria sin ninguna restricción",
+   "B": "La muestra se obtiene de grupos naturales ya formados, como aulas o clínicas",
+   "C": "La población presenta subgrupos o estratos relevantes y se quiere garantizar la representación de cada uno"
+  },
+  "clave": "C",
+  "explicacion": "El muestreo estratificado divide la población en subgrupos homogéneos (estratos: sexo, grado, región) y selecciona una muestra de cada uno, mejorando la representatividad. La opción B es muestreo por conglomerados.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 26, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-27",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "¿Cuál de las siguientes afirmaciones sobre el muestreo 'bola de nieve' es correcta?",
+  "opciones": {
+   "A": "Es un muestreo no probabilístico donde los participantes reclutan a otros de su red social; útil en poblaciones ocultas o de difícil acceso",
+   "B": "Es un tipo de muestreo probabilístico adecuado para poblaciones de gran tamaño",
+   "C": "Garantiza la representatividad estadística de la muestra al seleccionar casos en cadena"
+  },
+  "clave": "A",
+  "explicacion": "Bola de nieve (snowball): no probabilístico, usado en poblaciones marginadas, migrantes, consumidores de drogas, etc. No permite generalización estadística pero es la única forma viable de acceder a esas poblaciones.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 27, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-28",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "En investigación cualitativa, el criterio para determinar el tamaño de la muestra es principalmente:",
+  "opciones": {
+   "A": "El cálculo estadístico del tamaño de muestra con base en el error alfa y la potencia del estudio",
+   "B": "La saturación teórica: se continúa muestreando hasta que los nuevos datos no aportan categorías nuevas",
+   "C": "El 10% de la población total de interés para el estudio"
+  },
+  "clave": "B",
+  "explicacion": "La saturación teórica (Glaser y Strauss) es el criterio cualitativo: cuando las nuevas entrevistas u observaciones ya no generan categorías o conceptos nuevos, la muestra es suficiente. No depende de un número fijo.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 28, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-29",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "¿Qué error se comete cuando se rechaza una hipótesis nula que en realidad era verdadera?",
+  "opciones": {
+   "A": "Error tipo II (beta)",
+   "B": "Error de medición sistemático",
+   "C": "Error tipo I (alfa)"
+  },
+  "clave": "C",
+  "explicacion": "Error tipo I (alfa): falso positivo — rechazar H0 siendo verdadera. Error tipo II (beta): falso negativo — no rechazar H0 siendo falsa. El nivel alfa (generalmente 0.05) controla el error tipo I.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 29, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-30",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 4",
+  "enunciado": "En un estudio con n=400 y nivel de confianza del 95%, ¿qué elemento del muestreo determina la precisión de las estimaciones?",
+  "opciones": {
+   "A": "El margen de error (e), que define qué tan cerca está el estadístico muestral del parámetro poblacional",
+   "B": "El tipo de instrumento utilizado para recolectar los datos",
+   "C": "El paradigma epistemológico adoptado por el investigador"
+  },
+  "clave": "A",
+  "explicacion": "La precisión de una estimación depende del margen de error (e) y del nivel de confianza. La fórmula básica de tamaño de muestra es n = Z²pq/e². A mayor n, menor margen de error para el mismo nivel de confianza.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 30, pág. 5 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-31",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "La validez de contenido de un instrumento de medición se asegura mediante:",
+  "opciones": {
+   "A": "El cálculo del coeficiente alfa de Cronbach con los datos de una prueba piloto",
+   "B": "La revisión del instrumento por un panel de jueces expertos que evalúan la representatividad de los ítems",
+   "C": "La comparación de los puntajes del instrumento con los de una prueba ya validada (criterio externo)"
+  },
+  "clave": "B",
+  "explicacion": "Validez de contenido: grado en que el instrumento mide todos los aspectos relevantes del constructo. Se evalúa con juicio de expertos (índice de Lawshe o V de Aiken). La C define validez de criterio; la A define confiabilidad.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 31, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-32",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "El coeficiente alfa de Cronbach mide:",
+  "opciones": {
+   "A": "La validez de criterio concurrente de un cuestionario",
+   "B": "El nivel de acuerdo entre dos observadores independientes",
+   "C": "La consistencia interna de los ítems de un instrumento (si miden el mismo constructo)"
+  },
+  "clave": "C",
+  "explicacion": "Alfa de Cronbach (0-1): mide qué tan correlacionados están los ítems entre sí. Alfa ≥ 0.70 se considera aceptable. No mide validez ni acuerdo interobservador (ese es el Kappa de Cohen).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 32, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-33",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "¿Cuál de las siguientes escalas de medición permite calcular la media aritmética y realizar pruebas paramétricas?",
+  "opciones": {
+   "A": "Escala de razón o de intervalo",
+   "B": "Escala nominal",
+   "C": "Escala ordinal"
+  },
+  "clave": "A",
+  "explicacion": "Las escalas de intervalo y razón tienen propiedades de orden e intervalos iguales, lo que permite calcular medias y aplicar estadística paramétrica. La nominal solo clasifica; la ordinal ordena pero sin intervalos iguales (usa medianas y pruebas no paramétricas).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 33, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-34",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "Un cuestionario tipo Likert mide las respuestas en escala:",
+  "opciones": {
+   "A": "Nominal dicotómica (sí/no)",
+   "B": "Ordinal (grado de acuerdo o frecuencia en categorías ordenadas)",
+   "C": "De razón con cero absoluto"
+  },
+  "clave": "B",
+  "explicacion": "La escala Likert (ej. 1=totalmente en desacuerdo, 5=totalmente de acuerdo) es ordinal: establece un orden entre opciones pero los intervalos entre categorías no son necesariamente iguales.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 34, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-35",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "La triangulación metodológica en investigación consiste en:",
+  "opciones": {
+   "A": "Aplicar el mismo instrumento a tres grupos diferentes de participantes para comparar resultados",
+   "B": "Dividir la muestra en tercios para realizar análisis estadísticos por separado",
+   "C": "Combinar dos o más métodos, fuentes, investigadores o teorías para obtener una visión más completa y robusta del fenómeno"
+  },
+  "clave": "C",
+  "explicacion": "La triangulación (Denzin) fortalece la validez al usar múltiples perspectivas. Tipos: de datos (fuentes), metodológica (cuanti + cuali), de investigadores (varios observadores), teórica (varias teorías).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 35, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-36",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "¿Cuál es la diferencia principal entre una entrevista estructurada y una semiestructurada?",
+  "opciones": {
+   "A": "La entrevista estructurada sigue un guion fijo con preguntas predefinidas; la semiestructurada combina preguntas base con flexibilidad para explorar temas emergentes",
+   "B": "La entrevista estructurada usa preguntas abiertas; la semiestructurada usa preguntas cerradas con categorías fijas",
+   "C": "La entrevista semiestructurada solo se aplica en estudios cuantitativos de campo"
+  },
+  "clave": "A",
+  "explicacion": "Entrevista estructurada: guion rígido, permite comparación entre participantes (más cercana a lo cuantitativo). Semiestructurada: preguntas guía pero el entrevistador puede profundizar; la más usada en investigación cualitativa.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 36, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-37",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "La observación participante como técnica de recolección de datos cualitativa implica que el investigador:",
+  "opciones": {
+   "A": "Observa a los participantes desde una posición exterior sin interactuar con ellos para no contaminar los datos",
+   "B": "Se integra en el grupo o contexto estudiado, participando en sus actividades para comprender el fenómeno desde dentro",
+   "C": "Aplica una lista de verificación estructurada con categorías predefinidas exhaustivas"
+  },
+  "clave": "B",
+  "explicacion": "La observación participante (Malinowski, Geertz) implica inmersión: el investigador forma parte del contexto, lo que reduce la reactividad y permite captar significados que no son accesibles desde afuera.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 37, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-38",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 5",
+  "enunciado": "¿Cuál es la principal diferencia entre confiabilidad y validez de un instrumento de medición?",
+  "opciones": {
+   "A": "La confiabilidad mide si el instrumento es adecuado para la población; la validez mide su costo-efectividad",
+   "B": "Ambos conceptos son sinónimos y se calculan con el mismo coeficiente estadístico",
+   "C": "La confiabilidad se refiere a la consistencia o reproducibilidad de las mediciones; la validez se refiere a si el instrumento mide lo que pretende medir"
+  },
+  "clave": "C",
+  "explicacion": "Un instrumento puede ser confiable (resultados estables) pero no válido (no mide el constructo correcto). La validez es la condición más importante: un instrumento válido suele ser confiable, pero no a la inversa.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 38, pág. 6 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-39",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "¿Cuál es la medida de tendencia central más adecuada cuando la distribución de los datos es asimétrica (sesgada)?",
+  "opciones": {
+   "A": "La mediana",
+   "B": "La media aritmética",
+   "C": "La moda"
+  },
+  "clave": "A",
+  "explicacion": "La mediana (percentil 50) no se ve afectada por valores extremos (outliers), por lo que es la medida preferida en distribuciones asimétricas (ej. ingresos, tiempos de hospitalización). La media se distorsiona con valores atípicos.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 39, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-40",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "La desviación estándar en estadística descriptiva representa:",
+  "opciones": {
+   "A": "La diferencia entre el valor máximo y el mínimo del conjunto de datos (rango)",
+   "B": "El promedio de las distancias de cada dato respecto a la media, expresado en las mismas unidades de la variable",
+   "C": "La proporción de la varianza explicada por el modelo de regresión"
+  },
+  "clave": "B",
+  "explicacion": "La DE es la raíz cuadrada de la varianza: mide la dispersión promedio de los datos alrededor de la media. Una DE pequeña indica datos muy concentrados; una grande indica mayor variabilidad.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 40, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-41",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "¿Cuándo se utiliza la prueba Chi-cuadrada (X²) en investigación?",
+  "opciones": {
+   "A": "Para comparar las medias de dos grupos independientes con distribución normal",
+   "B": "Para analizar la correlación entre dos variables continuas con distribución normal",
+   "C": "Para evaluar la asociación entre dos variables categóricas (nominales u ordinales)"
+  },
+  "clave": "C",
+  "explicacion": "Chi-cuadrada (Pearson): prueba no paramétrica para tablas de contingencia. Evalúa si la distribución observada difiere significativamente de la esperada bajo independencia. La opción A corresponde a t de Student; la B a correlación de Pearson.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 41, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-42",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "La prueba t de Student para muestras independientes se aplica para:",
+  "opciones": {
+   "A": "Comparar las medias de dos grupos distintos en una variable continua con distribución aproximadamente normal",
+   "B": "Comparar las medias de una misma muestra antes y después de una intervención",
+   "C": "Analizar diferencias entre tres o más grupos independientes en una variable continua"
+  },
+  "clave": "A",
+  "explicacion": "t de Student para muestras independientes: compara medias de dos grupos distintos (no relacionados). La opción B es t para muestras relacionadas (pareada); la C es ANOVA de un factor.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 42, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-43",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "El valor p en una prueba de hipótesis estadística representa:",
+  "opciones": {
+   "A": "La probabilidad de que la hipótesis nula sea verdadera dado el resultado observado",
+   "B": "La probabilidad de obtener un resultado igual o más extremo que el observado, asumiendo que H0 es verdadera",
+   "C": "El tamaño del efecto de la intervención sobre la variable dependiente"
+  },
+  "clave": "B",
+  "explicacion": "p-value: probabilidad de obtener los datos observados (o más extremos) si H0 fuera cierta. Si p < alfa (0.05), se rechaza H0. No es la probabilidad de que H0 sea verdadera (error frecuente).",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 43, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-44",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "¿Qué mide el coeficiente de correlación de Pearson (r)?",
+  "opciones": {
+   "A": "La diferencia estandarizada entre las medias de dos grupos independientes",
+   "B": "La proporción de casos correctamente clasificados por un modelo de regresión logística",
+   "C": "La fuerza y dirección de la relación lineal entre dos variables continuas con distribución normal"
+  },
+  "clave": "C",
+  "explicacion": "r de Pearson: −1 (correlación negativa perfecta) a +1 (positiva perfecta). r=0 indica ausencia de relación lineal. Supone normalidad, linealidad y homocedasticidad.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 44, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-45",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "El coeficiente de determinación R² en regresión lineal simple indica:",
+  "opciones": {
+   "A": "La proporción de la varianza de la variable dependiente que es explicada por la variable independiente",
+   "B": "La pendiente de la recta de regresión que relaciona X con Y",
+   "C": "El nivel de significancia estadística del modelo de regresión"
+  },
+  "clave": "A",
+  "explicacion": "R² (0 a 1): si R²=0.65, el 65% de la varianza de Y es explicada por X. El 35% restante es varianza no explicada por el modelo. No indica causalidad.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 45, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-46",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 6",
+  "enunciado": "¿Cuál es la diferencia entre estadística descriptiva e inferencial?",
+  "opciones": {
+   "A": "La descriptiva analiza datos cualitativos; la inferencial analiza solo datos cuantitativos",
+   "B": "La descriptiva resume y organiza los datos de la muestra; la inferencial generaliza los hallazgos muestrales a la población mediante pruebas estadísticas",
+   "C": "Ambas son equivalentes; la diferencia es solo terminológica según la disciplina del investigador"
+  },
+  "clave": "B",
+  "explicacion": "Estadística descriptiva: media, mediana, frecuencias, gráficas — describe la muestra. Estadística inferencial: pruebas t, ANOVA, correlación, regresión — permite hacer inferencias a la población a partir de la muestra.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 46, pág. 7 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-47",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 7",
+  "enunciado": "El análisis de contenido en investigación cualitativa consiste en:",
+  "opciones": {
+   "A": "Calcular la frecuencia de palabras en un texto mediante software estadístico cuantitativo",
+   "B": "Aplicar una escala Likert para cuantificar las respuestas de las entrevistas semiestructuradas",
+   "C": "Identificar, codificar e interpretar categorías y temas significativos presentes en los datos textuales o audiovisuales"
+  },
+  "clave": "C",
+  "explicacion": "El análisis de contenido cualitativo (Bardin, Krippendorff) es un proceso de codificación inductiva o deductiva de textos para identificar patrones, categorías y significados. No busca frecuencias sino sentido.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 47, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-48",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 7",
+  "enunciado": "La Teoría Fundamentada (Grounded Theory) de Glaser y Strauss propone que la teoría debe:",
+  "opciones": {
+   "A": "Emerger de manera inductiva de los datos obtenidos en el campo, mediante codificación sistemática",
+   "B": "Derivarse de marcos teóricos existentes que se contrastan con los datos empíricos",
+   "C": "Formularse antes de la recolección de datos para guiar la observación"
+  },
+  "clave": "A",
+  "explicacion": "Grounded Theory: la teoría surge de los datos (bottom-up). El proceso incluye muestreo teórico, codificación abierta, axial y selectiva, hasta llegar a la saturación teórica.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 48, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-49",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 7",
+  "enunciado": "¿Cuál de los siguientes criterios de calidad es específico de la investigación cualitativa?",
+  "opciones": {
+   "A": "Validez externa y tamaño del efecto estadístico",
+   "B": "Credibilidad, transferibilidad, dependabilidad y confirmabilidad (Lincoln y Guba)",
+   "C": "Alfa de Cronbach ≥ 0.80 y nivel de significancia p < 0.05"
+  },
+  "clave": "B",
+  "explicacion": "Los criterios de rigor cualitativo (Lincoln y Guba) son: credibilidad (veracidad), transferibilidad (aplicabilidad a otros contextos), dependabilidad (consistencia) y confirmabilidad (neutralidad). Sustituyen a validez y confiabilidad del enfoque cuantitativo.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 49, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-50",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 7",
+  "enunciado": "En el análisis de datos cualitativos, la 'saturación teórica' implica:",
+  "opciones": {
+   "A": "Que el investigador ha revisado toda la literatura existente sobre el tema antes de comenzar el análisis",
+   "B": "Que se han codificado el 100% de las unidades de análisis del corpus de datos",
+   "C": "Que los nuevos datos ya no aportan categorías ni información nueva al análisis, indicando suficiencia de la muestra"
+  },
+  "clave": "C",
+  "explicacion": "La saturación (Glaser y Strauss) es el criterio de suficiencia en investigación cualitativa. Se logra cuando hay redundancia informativa: los nuevos casos no modifican las categorías ya construidas.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 50, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-51",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 8",
+  "enunciado": "El principio de 'autonomía' en ética de la investigación con seres humanos establece que:",
+  "opciones": {
+   "A": "Los participantes deben otorgar un consentimiento informado, libre y voluntario antes de participar en el estudio",
+   "B": "El investigador tiene autoridad para decidir la participación de los sujetos si el beneficio social es alto",
+   "C": "Los beneficios de la investigación siempre justifican cualquier riesgo para los participantes"
+  },
+  "clave": "A",
+  "explicacion": "Autonomía (Informe Belmont): los sujetos tienen derecho a decidir libremente su participación. El consentimiento informado es el instrumento que concreta este principio. Sin consentimiento no hay investigación ética con humanos.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 51, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-52",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 8",
+  "enunciado": "¿Qué establece la Declaración de Helsinki respecto a la investigación médica con seres humanos?",
+  "opciones": {
+   "A": "Que la investigación experimental puede realizarse sin consentimiento si el beneficio colectivo es evidente",
+   "B": "Que el bienestar del individuo debe prevalecer sobre los intereses de la ciencia y de la sociedad",
+   "C": "Que solo los investigadores con grado doctoral están autorizados para realizar estudios con humanos"
+  },
+  "clave": "B",
+  "explicacion": "La Declaración de Helsinki (AMM, 1964 y revisiones) establece principios éticos fundamentales: primacía del bienestar individual, consentimiento informado, balance riesgo-beneficio y revisión por comité de ética independiente.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 52, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-53",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 8",
+  "enunciado": "El plagio en investigación académica se define como:",
+  "opciones": {
+   "A": "Citar a un autor con paráfrasis sin usar comillas cuando la idea es propia del investigador",
+   "B": "Publicar los resultados de un estudio en más de una revista científica con el conocimiento del editor",
+   "C": "Presentar como propias ideas, datos, textos o resultados de otros autores sin dar el crédito correspondiente"
+  },
+  "clave": "C",
+  "explicacion": "El plagio es una falta grave de integridad académica. Incluye copiar textualmente sin citar, parafrasear sin atribución, usar datos ajenos como propios o auto-plagio (publicación duplicada sin declaración). La B describe 'publicación duplicada'.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 53, pág. 8 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-54",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Bloque 8",
+  "enunciado": "Un comité de ética en investigación (CEI) tiene como función principal:",
+  "opciones": {
+   "A": "Evaluar los aspectos éticos del protocolo de investigación, protegiendo los derechos y bienestar de los participantes",
+   "B": "Revisar la metodología estadística del protocolo para garantizar la validez interna del estudio",
+   "C": "Financiar y gestionar los recursos económicos de los proyectos de investigación institucionales"
+  },
+  "clave": "A",
+  "explicacion": "Los CEI (IRB en EE.UU., CONBIOETICA en México) evalúan: consentimiento informado, riesgo-beneficio, confidencialidad, justicia en la selección de participantes y apego a normas éticas nacionales e internacionales.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 54, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-55",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 9",
+  "enunciado": "¿Cuál es la diferencia entre un marco teórico y un estado del arte (revisión de literatura)?",
+  "opciones": {
+   "A": "El estado del arte solo incluye fuentes nacionales; el marco teórico incluye fuentes internacionales",
+   "B": "El estado del arte sistematiza lo que se ha investigado recientemente sobre el tema; el marco teórico expone las teorías y conceptos que fundamentan el estudio",
+   "C": "Ambos son lo mismo con nombres diferentes según la institución académica"
+  },
+  "clave": "B",
+  "explicacion": "Estado del arte: revisión crítica y actualizada de investigaciones previas (qué se sabe, qué falta saber). Marco teórico: las teorías, conceptos y modelos que explican el fenómeno y orientan la investigación.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 55, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-56",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 9",
+  "enunciado": "En una revisión sistemática de literatura, la característica que la distingue de una revisión narrativa es:",
+  "opciones": {
+   "A": "La revisión sistemática analiza solo artículos de acceso abierto publicados en los últimos 5 años",
+   "B": "La revisión narrativa requiere registro previo en PROSPERO y extracción de datos con formatos estandarizados",
+   "C": "La revisión sistemática utiliza criterios explícitos, reproducibles y exhaustivos para identificar, seleccionar y sintetizar estudios"
+  },
+  "clave": "C",
+  "explicacion": "Revisión sistemática (Cochrane): protocolo explícito, búsqueda exhaustiva, criterios de inclusión/exclusión, evaluación de calidad y síntesis estructurada. La narrativa es menos rigurosa y más susceptible a sesgos del autor.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 56, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-57",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 9",
+  "enunciado": "El formato APA (7ª edición) para citar un artículo científico en la lista de referencias requiere incluir:",
+  "opciones": {
+   "A": "Autor(es), año, título del artículo, nombre de la revista en cursiva, volumen(número), páginas y DOI cuando esté disponible",
+   "B": "Solo el apellido del primer autor y el año de publicación",
+   "C": "El título del artículo entre comillas, el nombre de la revista en mayúsculas y el ISBN del número de la revista"
+  },
+  "clave": "A",
+  "explicacion": "Formato APA 7: Apellido, N. (año). Título del artículo. Nombre de la Revista, volumen(número), pp-pp. https://doi.org/xxxxx. El DOI es obligatorio cuando existe; el ISSN no se incluye; el título del artículo va sin cursiva.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 57, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-58",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Bloque 9",
+  "enunciado": "¿Qué es un metaanálisis y cuál es su principal aportación a la investigación?",
+  "opciones": {
+   "A": "Es una revisión narrativa que resume cualitativamente los hallazgos de múltiples estudios sobre un tema",
+   "B": "Es una técnica estadística que combina cuantitativamente los resultados de varios estudios independientes para estimar el tamaño del efecto global",
+   "C": "Es un tipo de estudio experimental donde se analizan simultáneamente múltiples intervenciones en un solo grupo"
+  },
+  "clave": "B",
+  "explicacion": "El metaanálisis (Glass, 1976) calcula el tamaño del efecto ponderado (d de Cohen, OR, RR) combinando resultados de varios ECA. Ofrece mayor poder estadístico y precisión que cualquier estudio individual. Es el nivel más alto de evidencia en jerarquías como Oxford CEBM.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 58, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-59",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Bloque 10",
+  "enunciado": "Un investigador reporta: 'Se encontró una correlación r=0.72 (p<0.001) entre las horas de estudio y el promedio escolar.' ¿Qué conclusión es metodológicamente correcta?",
+  "opciones": {
+   "A": "Las horas de estudio causan directamente el aumento del promedio escolar en los estudiantes",
+   "B": "El resultado no es significativo porque r=0.72 no alcanza el valor mínimo de 0.80 exigido en ciencias sociales",
+   "C": "Existe una correlación positiva moderada-alta y estadísticamente significativa, pero no se puede afirmar causalidad solo con este resultado"
+  },
+  "clave": "C",
+  "explicacion": "Correlación NO implica causalidad. r=0.72 indica relación lineal positiva moderada-alta; p<0.001 indica significancia estadística. Para establecer causalidad se requiere diseño experimental con control de variables confusoras.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 59, pág. 9 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mi60-60",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Bloque 10",
+  "enunciado": "En el reporte de un estudio con diseño mixto (cuantitativo + cualitativo), ¿cuál es la estrategia de integración más adecuada?",
+  "opciones": {
+   "A": "Integrar ambos tipos de datos en la discusión, usando los hallazgos cualitativos para explicar, contextualizar o profundizar los resultados cuantitativos (o viceversa)",
+   "B": "Presentar los resultados cualitativos primero y los cuantitativos al final, sin integrarlos en la discusión",
+   "C": "Elegir solo los resultados de una de las dos fases y descartar la otra para no generar contradicciones CLAVE DE RESPUESTAS # R # R # R # R # R 1 B 13 B 25 B 37 B 49 B 2 B 14 B 26 B 38 B 50 B 3 B 15 B 27 B 39 B 51 B 4 B 16 B 28 B 40 B 52 B 5 B 17 B 29 B 41 B 53 B 6 B 18 B 30 B 42 B 54 B 7 B 19 B 31 B 43 B 55 B 8 B 20 B 32 B 44 B 56 B 9 B 21 A 33 B 45 B 57 B 10 B 22 B 34 B 46 B 58 B 11 B 23 A 35 B 47 B 59 B 12 B 24 B 36 B 48 B 60 B"
+  },
+  "clave": "A",
+  "explicacion": "El diseño mixto (Creswell, Tashakkori) logra su potencial cuando los datos se integran en la discusión: el componente cuali puede explicar un resultado cuanti inesperado, y el cuanti puede confirmar o generalizar un hallazgo cuali. La integración es la esencia del enfoque mixto.",
+  "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 60, pág. 10 (banco de práctica no oficial)",
+  "origen": "material",
+  "dificultad": "intermedia"
  }
 ]

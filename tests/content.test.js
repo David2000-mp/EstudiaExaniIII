@@ -20,8 +20,9 @@ test('every_metodologia_tema_has_at_least_6_questions', () => {
   temas.forEach((t) => assert.ok(met.filter((q) => q.tema === t).length >= 6, t));
 });
 test('metodologia_keys_are_balanced', () => {
-  const n = (l) => met.filter((q) => q.clave === l).length;
-  ['A', 'B', 'C', 'D'].forEach((l) => assert.ok(n(l) / met.length < 0.35, `letra ${l}: ${n(l)}/${met.length}`));
+  const gen = met.filter((q) => q.origen === 'generada'); // las claves de bancos ajenos no las controlo
+  const n = (l) => gen.filter((q) => q.clave === l).length;
+  ['A', 'B', 'C', 'D'].forEach((l) => assert.ok(n(l) / gen.length < 0.35, `letra ${l}: ${n(l)}/${gen.length}`));
 });
 test('tarjetas_at_least_15_per_tema_and_cloze_well_formed', () => {
   const cards = rd('data/tarjetas.json');

@@ -4,7 +4,7 @@ const AREA_NOMBRE = {
   metodologia: 'Metodología de la investigación', lectora: 'Comprensión lectora', redaccion: 'Redacción indirecta',
   matematico: 'Pensamiento matemático', ingles: 'Inglés (diagnóstico)', extra: 'Práctica extra (PAEP)',
 };
-const ORIGEN_ETIQUETA = { oficial: 'Oficial Ceneval', adaptada: 'Adaptada (PAEP)', generada: 'Generada · no oficial' };
+const ORIGEN_ETIQUETA = { oficial: 'Oficial Ceneval', adaptada: 'Adaptada (PAEP)', material: 'De tus materiales · no oficial', generada: 'Generada · no oficial' };
 const NO_OFICIAL = 'Esto no es una calificación oficial de Ceneval: solo cuenta tus aciertos por área.';
 
 function h(tag, attrs, ...kids) {

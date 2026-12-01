@@ -1,6 +1,6 @@
 export const AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
 export const AREAS_PUNTUAN = ['metodologia', 'lectora', 'redaccion', 'matematico'];
-export const ORIGENES = ['oficial', 'adaptada', 'generada'];
+export const ORIGENES = ['oficial', 'adaptada', 'material', 'generada'];
 export const DIFICULTADES = ['basica', 'intermedia', 'avanzada'];
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 
