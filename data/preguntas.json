@@ -15571,5 +15571,2589 @@
   "origen": "material",
   "dificultad": "intermedia",
   "leccion": "Cuestionarios, entrevistas, observación y escalas"
+ },
+ {
+  "id": "mae-01-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula 24 ÷ 3 × 2 + 5.",
+  "opciones": {
+   "A": "21",
+   "B": "9",
+   "C": "26",
+   "D": "16"
+  },
+  "clave": "A",
+  "explicacion": "24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 1 «Jerarquía de operaciones y números enteros» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "mae-01-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula 5 - 2(4 - 7)².",
+  "opciones": {
+   "A": "27",
+   "B": "-13",
+   "C": "13",
+   "D": "-18"
+  },
+  "clave": "B",
+  "explicacion": "4-7=-3; (-3)²=9; 2×9=18; 5-18=-13.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 1 «Jerarquía de operaciones y números enteros» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "mae-02-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula 5/6 - 1/4.",
+  "opciones": {
+   "A": "1/2",
+   "B": "4/12",
+   "C": "11/12",
+   "D": "7/12"
+  },
+  "clave": "D",
+  "explicacion": "MCDen=12; 10/12 - 3/12 = 7/12.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 2 «Fracciones: simplificar, sumar, restar, multiplicar y dividir» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "mae-02-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula (4/7)(14/3).",
+  "opciones": {
+   "A": "8/3",
+   "B": "3/8",
+   "C": "2/3",
+   "D": "8/21"
+  },
+  "clave": "A",
+  "explicacion": "56/21; dividir entre 7 da 8/3.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 2 «Fracciones: simplificar, sumar, restar, multiplicar y dividir» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "mae-02-3",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula 3/8 ÷ 9/16.",
+  "opciones": {
+   "A": "3/2",
+   "B": "2/3",
+   "C": "27/128",
+   "D": "1/2"
+  },
+  "clave": "B",
+  "explicacion": "3/8 × 16/9 = 48/72 = 2/3.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 2 «Fracciones: simplificar, sumar, restar, multiplicar y dividir» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "mae-03-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?",
+  "opciones": {
+   "A": "$112",
+   "B": "$126",
+   "C": "$140",
+   "D": "$168"
+  },
+  "clave": "C",
+  "explicacion": "84/3=28 por kg; 28×5=140.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 3 «Razones, tasas y proporcionalidad» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "mae-03-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?",
+  "opciones": {
+   "A": "9 horas",
+   "B": "8 horas",
+   "C": "3 horas",
+   "D": "4 horas"
+  },
+  "clave": "D",
+  "explicacion": "8×6=12×t; t=4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 3 «Razones, tasas y proporcionalidad» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "mae-04-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un precio de $800 recibe un descuento de 15%. ¿Precio final?",
+  "opciones": {
+   "A": "$120",
+   "B": "$680",
+   "C": "$785",
+   "D": "$700"
+  },
+  "clave": "B",
+  "explicacion": "800×0.85=680.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 4 «Porcentajes y variaciones sucesivas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Porcentajes y variaciones sucesivas"
+ },
+ {
+  "id": "mae-04-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?",
+  "opciones": {
+   "A": "20%",
+   "B": "60%",
+   "C": "25%",
+   "D": "30%"
+  },
+  "clave": "C",
+  "explicacion": "(300-240)/240×100=25%.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 4 «Porcentajes y variaciones sucesivas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Porcentajes y variaciones sucesivas"
+ },
+ {
+  "id": "mae-04-3",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?",
+  "opciones": {
+   "A": "1.15; aumento de 15%",
+   "B": "1.05; aumento de 5%",
+   "C": "1.50; aumento de 50%",
+   "D": "1.155; aumento de 15.5%"
+  },
+  "clave": "D",
+  "explicacion": "1.10×1.05=1.155.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 4 «Porcentajes y variaciones sucesivas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Porcentajes y variaciones sucesivas"
+ },
+ {
+  "id": "mae-05-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Calcula MCD(24, 36).",
+  "opciones": {
+   "A": "12",
+   "B": "6",
+   "C": "24",
+   "D": "72"
+  },
+  "clave": "A",
+  "explicacion": "24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 5 «Divisibilidad, números primos, MCD y MCM» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "mae-05-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?",
+  "opciones": {
+   "A": "28 minutos",
+   "B": "56 minutos",
+   "C": "112 minutos",
+   "D": "22 minutos"
+  },
+  "clave": "B",
+  "explicacion": "MCM(8,14)=2³·7=56.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 5 «Divisibilidad, números primos, MCD y MCM» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "mae-06-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Simplifica y⁴·y⁻².",
+  "opciones": {
+   "A": "y⁶",
+   "B": "y⁻²",
+   "C": "y⁸",
+   "D": "y²"
+  },
+  "clave": "D",
+  "explicacion": "4+(-2)=2.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 6 «Potencias y leyes de exponentes» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Potencias y leyes de exponentes"
+ },
+ {
+  "id": "mae-06-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Simplifica (3x²)³.",
+  "opciones": {
+   "A": "27x⁶",
+   "B": "9x⁶",
+   "C": "27x⁵",
+   "D": "3x⁶"
+  },
+  "clave": "A",
+  "explicacion": "3³x^(2·3)=27x⁶.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 6 «Potencias y leyes de exponentes» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Potencias y leyes de exponentes"
+ },
+ {
+  "id": "mae-06-3",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Simplifica 5⁰ + 2³.",
+  "opciones": {
+   "A": "13",
+   "B": "9",
+   "C": "8",
+   "D": "10"
+  },
+  "clave": "B",
+  "explicacion": "5⁰=1 y 2³=8; suma 9.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 6 «Potencias y leyes de exponentes» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Potencias y leyes de exponentes"
+ },
+ {
+  "id": "mae-07-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Simplifica √200.",
+  "opciones": {
+   "A": "2√10",
+   "B": "10√20",
+   "C": "10√2",
+   "D": "100√2"
+  },
+  "clave": "C",
+  "explicacion": "√(100·2)=10√2.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 7 «Radicales y exponentes fraccionarios» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Radicales y exponentes fraccionarios"
+ },
+ {
+  "id": "mae-07-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Calcula 27^(2/3).",
+  "opciones": {
+   "A": "18",
+   "B": "3",
+   "C": "6",
+   "D": "9"
+  },
+  "clave": "D",
+  "explicacion": "(∛27)²=3²=9.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 7 «Radicales y exponentes fraccionarios» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Radicales y exponentes fraccionarios"
+ },
+ {
+  "id": "mae-08-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Reduce 7a - 3a + 2 - 9.",
+  "opciones": {
+   "A": "4a + 7",
+   "B": "4a - 7",
+   "C": "10a - 7",
+   "D": "4a - 11"
+  },
+  "clave": "B",
+  "explicacion": "7a-3a=4a; 2-9=-7.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 8 «Expresiones algebraicas y propiedad distributiva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
+ },
+ {
+  "id": "mae-08-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Desarrolla 4(2x-3)-x.",
+  "opciones": {
+   "A": "7x - 3",
+   "B": "9x - 12",
+   "C": "7x - 12",
+   "D": "8x - 3"
+  },
+  "clave": "C",
+  "explicacion": "8x-12-x=7x-12.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 8 «Expresiones algebraicas y propiedad distributiva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
+ },
+ {
+  "id": "mae-09-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Desarrolla (2x-3)².",
+  "opciones": {
+   "A": "4x²-12x+9",
+   "B": "4x²-9",
+   "C": "4x²+9",
+   "D": "2x²-12x+9"
+  },
+  "clave": "A",
+  "explicacion": "(2x)²-2(2x)(3)+3².",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 9 «Productos notables y factorización» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "mae-09-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Factoriza x²-49.",
+  "opciones": {
+   "A": "(x-7)²",
+   "B": "(x-7)(x+7)",
+   "C": "(x+7)²",
+   "D": "(x-49)(x+1)"
+  },
+  "clave": "B",
+  "explicacion": "Diferencia de cuadrados.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 9 «Productos notables y factorización» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "mae-10-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve 5x-7=18.",
+  "opciones": {
+   "A": "x=11/5",
+   "B": "x=-5",
+   "C": "x=25",
+   "D": "x=5"
+  },
+  "clave": "D",
+  "explicacion": "5x=25; x=5.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 10 «Ecuaciones lineales de una incógnita» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "mae-10-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve 4(x+2)=2x+18.",
+  "opciones": {
+   "A": "x=5",
+   "B": "x=13",
+   "C": "x=10",
+   "D": "x=3"
+  },
+  "clave": "A",
+  "explicacion": "4x+8=2x+18; 2x=10; x=5.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 10 «Ecuaciones lineales de una incógnita» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "mae-11-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve x+y=9 y x-y=1.",
+  "opciones": {
+   "A": "x=4, y=5",
+   "B": "x=6, y=3",
+   "C": "x=5, y=4",
+   "D": "x=8, y=1"
+  },
+  "clave": "C",
+  "explicacion": "Suma: 2x=10; x=5; luego y=4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 11 «Sistemas de ecuaciones lineales 2×2» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "mae-11-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve y=x+2 y 2x+y=11.",
+  "opciones": {
+   "A": "x=5, y=3",
+   "B": "x=3, y=1",
+   "C": "x=4, y=6",
+   "D": "x=3, y=5"
+  },
+  "clave": "D",
+  "explicacion": "2x+x+2=11; 3x=9; x=3 y y=5.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 11 «Sistemas de ecuaciones lineales 2×2» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "mae-12-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Encuentra los siguientes dos términos: 4, 7, 10, 13, ...",
+  "opciones": {
+   "A": "15, 17",
+   "B": "16, 19",
+   "C": "16, 20",
+   "D": "17, 21"
+  },
+  "clave": "B",
+  "explicacion": "Se suma 3 cada vez.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 12 «Sucesiones numéricas y término general» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sucesiones numéricas y término general"
+ },
+ {
+  "id": "mae-12-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Encuentra el siguiente término: 1, 4, 9, 16, ...",
+  "opciones": {
+   "A": "20",
+   "B": "24",
+   "C": "25",
+   "D": "36"
+  },
+  "clave": "C",
+  "explicacion": "Son cuadrados: 1², 2², 3², 4², 5².",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 12 «Sucesiones numéricas y término general» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sucesiones numéricas y término general"
+ },
+ {
+  "id": "mae-13-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Calcula la pendiente entre (2,1) y (5,10).",
+  "opciones": {
+   "A": "3",
+   "B": "1/3",
+   "C": "9",
+   "D": "-3"
+  },
+  "clave": "A",
+  "explicacion": "(10-1)/(5-2)=9/3=3.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 13 «Plano cartesiano, pendiente y distancia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "mae-13-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Calcula la distancia entre (0,0) y (6,8).",
+  "opciones": {
+   "A": "14",
+   "B": "10",
+   "C": "7",
+   "D": "100"
+  },
+  "clave": "B",
+  "explicacion": "√(36+64)=10.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 13 «Plano cartesiano, pendiente y distancia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "mae-14-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un ángulo es 38°. ¿Cuál es su complementario?",
+  "opciones": {
+   "A": "142°",
+   "B": "62°",
+   "C": "48°",
+   "D": "52°"
+  },
+  "clave": "D",
+  "explicacion": "90°-38°=52°.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 14 «Ángulos, rectas paralelas y polígonos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ángulos, rectas paralelas y polígonos"
+ },
+ {
+  "id": "mae-14-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "¿Cuánto suman los ángulos interiores de un pentágono?",
+  "opciones": {
+   "A": "540°",
+   "B": "360°",
+   "C": "720°",
+   "D": "900°"
+  },
+  "clave": "A",
+  "explicacion": "(5-2)×180°=540°.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 14 «Ángulos, rectas paralelas y polígonos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ángulos, rectas paralelas y polígonos"
+ },
+ {
+  "id": "mae-14-3",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?",
+  "opciones": {
+   "A": "124°",
+   "B": "56°",
+   "C": "66°",
+   "D": "34°"
+  },
+  "clave": "B",
+  "explicacion": "Los colaterales internos son suplementarios: 180°−124°=56°.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 14 «Ángulos, rectas paralelas y polígonos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ángulos, rectas paralelas y polígonos"
+ },
+ {
+  "id": "mae-15-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Catetos 6 y 8. Encuentra la hipotenusa.",
+  "opciones": {
+   "A": "14",
+   "B": "12",
+   "C": "10",
+   "D": "100"
+  },
+  "clave": "C",
+  "explicacion": "√(36+64)=10.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 15 «Teorema de Pitágoras y triángulos rectángulos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "mae-15-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Hipotenusa 10 y cateto 8. Encuentra el otro cateto.",
+  "opciones": {
+   "A": "2",
+   "B": "12",
+   "C": "36",
+   "D": "6"
+  },
+  "clave": "D",
+  "explicacion": "√(100-64)=6.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 15 «Teorema de Pitágoras y triángulos rectángulos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "mae-16-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Área de un paralelogramo con base 9 y altura 4.",
+  "opciones": {
+   "A": "13 unidades²",
+   "B": "36 unidades²",
+   "C": "18 unidades²",
+   "D": "72 unidades²"
+  },
+  "clave": "B",
+  "explicacion": "A=bh=9×4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 16 «Perímetros y áreas de figuras planas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Perímetros y áreas de figuras planas"
+ },
+ {
+  "id": "mae-16-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Área de trapecio con bases 6 y 10 y altura 5.",
+  "opciones": {
+   "A": "80 unidades²",
+   "B": "30 unidades²",
+   "C": "40 unidades²",
+   "D": "60 unidades²"
+  },
+  "clave": "C",
+  "explicacion": "A=((6+10)/2)×5=40.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 16 «Perímetros y áreas de figuras planas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Perímetros y áreas de figuras planas"
+ },
+ {
+  "id": "mae-17-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Diámetro 10 cm. Calcula la circunferencia.",
+  "opciones": {
+   "A": "10π cm",
+   "B": "5π cm",
+   "C": "25π cm",
+   "D": "20π cm"
+  },
+  "clave": "A",
+  "explicacion": "Radio 5; C=2πr=10π.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 17 «Circunferencia, círculo y sector circular» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Circunferencia, círculo y sector circular"
+ },
+ {
+  "id": "mae-17-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Radio 2. Calcula el área.",
+  "opciones": {
+   "A": "2π unidades²",
+   "B": "4π unidades²",
+   "C": "8π unidades²",
+   "D": "4 unidades²"
+  },
+  "clave": "B",
+  "explicacion": "πr²=π·4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 17 «Circunferencia, círculo y sector circular» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Circunferencia, círculo y sector circular"
+ },
+ {
+  "id": "mae-18-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Volumen de cubo de lado 4.",
+  "opciones": {
+   "A": "16 unidades³",
+   "B": "12 unidades³",
+   "C": "96 unidades³",
+   "D": "64 unidades³"
+  },
+  "clave": "D",
+  "explicacion": "V=4³=64.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 18 «Volumen y área superficial de sólidos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "mae-18-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Volumen de cilindro r=3, h=2.",
+  "opciones": {
+   "A": "18π unidades³",
+   "B": "12π unidades³",
+   "C": "6π unidades³",
+   "D": "36π unidades³"
+  },
+  "clave": "A",
+  "explicacion": "V=π·9·2=18π.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 18 «Volumen y área superficial de sólidos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "mae-19-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En un triángulo 3-4-5, si el lado opuesto mide 4, ¿cuál es el seno?",
+  "opciones": {
+   "A": "3/5",
+   "B": "4/3",
+   "C": "4/5",
+   "D": "5/4"
+  },
+  "clave": "C",
+  "explicacion": "Seno=opuesto/hipotenusa.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 19 «Seno, coseno, tangente y ángulos notables» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "mae-19-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "Si opuesto=6 y adyacente=8, ¿cuál es la tangente?",
+  "opciones": {
+   "A": "4/3",
+   "B": "3/5",
+   "C": "4/5",
+   "D": "3/4"
+  },
+  "clave": "D",
+  "explicacion": "tan=6/8=3/4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 19 «Seno, coseno, tangente y ángulos notables» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "mae-20-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "En un grupo de 30, 20 juegan fútbol, 12 básquet y 5 ambos. ¿Cuántos juegan al menos uno?",
+  "opciones": {
+   "A": "32",
+   "B": "27",
+   "C": "37",
+   "D": "25"
+  },
+  "clave": "B",
+  "explicacion": "20+12-5=27.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 20 «Unión, intersección, complemento y diagramas de Venn» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Unión, intersección, complemento y diagramas de Venn"
+ },
+ {
+  "id": "mae-20-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "En el mismo grupo, ¿cuántos no juegan ninguno?",
+  "opciones": {
+   "A": "2",
+   "B": "5",
+   "C": "3",
+   "D": "7"
+  },
+  "clave": "C",
+  "explicacion": "30-27=3.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 20 «Unión, intersección, complemento y diagramas de Venn» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Unión, intersección, complemento y diagramas de Venn"
+ },
+ {
+  "id": "mae-21-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Calcula media y mediana de 4, 6, 8, 10.",
+  "opciones": {
+   "A": "Media=7; mediana=7",
+   "B": "Media=7; mediana=6",
+   "C": "Media=8; mediana=7",
+   "D": "Media=6; mediana=8"
+  },
+  "clave": "A",
+  "explicacion": "Media=(28/4)=7; mediana=(6+8)/2=7.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 21 «Media, mediana, moda y rango» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "mae-21-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Moda de 2, 2, 3, 5, 5, 5, 8.",
+  "opciones": {
+   "A": "2",
+   "B": "5",
+   "C": "3",
+   "D": "8"
+  },
+  "clave": "B",
+  "explicacion": "Es el valor con mayor frecuencia.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 21 «Media, mediana, moda y rango» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "mae-22-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué conjunto tiene mayor dispersión: 4,5,6 o 1,5,9?",
+  "opciones": {
+   "A": "4,5,6",
+   "B": "Ambos tienen la misma dispersión",
+   "C": "No se puede determinar",
+   "D": "1,5,9"
+  },
+  "clave": "D",
+  "explicacion": "Ambos tienen media 5, pero el segundo se aleja más de la media.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 22 «Varianza y desviación estándar» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "mae-22-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué denominador usa la varianza muestral?",
+  "opciones": {
+   "A": "n-1",
+   "B": "n",
+   "C": "n+1",
+   "D": "n-2"
+  },
+  "clave": "A",
+  "explicacion": "La corrección muestral utiliza n-1 grados de libertad.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 22 «Varianza y desviación estándar» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "mae-23-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Probabilidad de no obtener 6 en un dado justo.",
+  "opciones": {
+   "A": "1/6",
+   "B": "1/2",
+   "C": "5/6",
+   "D": "4/6"
+  },
+  "clave": "C",
+  "explicacion": "Complemento: 1-1/6=5/6.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 23 «Probabilidad clásica, complemento y unión» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad clásica, complemento y unión"
+ },
+ {
+  "id": "mae-23-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "En una baraja de 52 cartas, probabilidad de sacar un as.",
+  "opciones": {
+   "A": "1/4",
+   "B": "1/52",
+   "C": "1/26",
+   "D": "1/13"
+  },
+  "clave": "D",
+  "explicacion": "4/52=1/13.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 23 «Probabilidad clásica, complemento y unión» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad clásica, complemento y unión"
+ },
+ {
+  "id": "mae-24-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).",
+  "opciones": {
+   "A": "0.15",
+   "B": "0.5",
+   "C": "0.45",
+   "D": "0.2"
+  },
+  "clave": "B",
+  "explicacion": "0.15/0.30=0.5.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 24 «Probabilidad condicional e independencia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad condicional e independencia"
+ },
+ {
+  "id": "mae-24-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).",
+  "opciones": {
+   "A": "0.6",
+   "B": "0.2",
+   "C": "0.08",
+   "D": "0.8"
+  },
+  "clave": "C",
+  "explicacion": "0.2×0.4=0.08.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 24 «Probabilidad condicional e independencia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad condicional e independencia"
+ },
+ {
+  "id": "mae-25-1",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Completa: 1, 3, 6, 10, 15, ...",
+  "opciones": {
+   "A": "21",
+   "B": "20",
+   "C": "22",
+   "D": "25"
+  },
+  "clave": "A",
+  "explicacion": "Se suman 2,3,4,5 y después 6.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 25 «Series numéricas, alfanuméricas y de figuras» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Series numéricas, alfanuméricas y de figuras"
+ },
+ {
+  "id": "mae-25-2",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Completa: A, C, F, J, O, ...",
+  "opciones": {
+   "A": "T",
+   "B": "U",
+   "C": "V",
+   "D": "W"
+  },
+  "clave": "B",
+  "explicacion": "Saltos de 2,3,4,5 letras; sigue salto de 6.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 25 «Series numéricas, alfanuméricas y de figuras» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Series numéricas, alfanuméricas y de figuras"
+ },
+ {
+  "id": "mae-26-1",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Vocabulario",
+  "enunciado": "Antónimo de “efímero”.",
+  "opciones": {
+   "A": "Fugaz",
+   "B": "Breve",
+   "C": "Pasajero",
+   "D": "Duradero"
+  },
+  "clave": "D",
+  "explicacion": "Efímero significa de muy corta duración.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 26 «Sinónimos, antónimos y matices léxicos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sinónimos, antónimos y matices léxicos"
+ },
+ {
+  "id": "mae-26-2",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Vocabulario",
+  "enunciado": "Sinónimo de “elocuente”.",
+  "opciones": {
+   "A": "Expresivo",
+   "B": "Callado",
+   "C": "Torpe",
+   "D": "Confuso"
+  },
+  "clave": "A",
+  "explicacion": "Elocuente es quien se expresa con claridad y eficacia.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 26 «Sinónimos, antónimos y matices léxicos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Sinónimos, antónimos y matices léxicos"
+ },
+ {
+  "id": "mae-27-1",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Identificación de información",
+  "enunciado": "Un texto presenta tres causas de la deserción y luego propone medidas. ¿Qué estructura predomina?",
+  "opciones": {
+   "A": "Comparación y contraste",
+   "B": "Orden cronológico",
+   "C": "Causa-problema y propuesta de solución",
+   "D": "Definición y ejemplificación"
+  },
+  "clave": "C",
+  "explicacion": "Primero explica factores causales y después plantea acciones.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 27 «Idea principal, tema y estructura del texto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Idea principal, tema y estructura del texto"
+ },
+ {
+  "id": "mae-27-2",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Identificación de información",
+  "enunciado": "¿Qué opción es más sólida como idea principal: repetir un ejemplo o sintetizar todos los párrafos?",
+  "opciones": {
+   "A": "Repetir un ejemplo",
+   "B": "Citar solo el título",
+   "C": "Copiar la última oración",
+   "D": "Sintetizar todos los párrafos"
+  },
+  "clave": "D",
+  "explicacion": "La idea central integra el desarrollo global.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 27 «Idea principal, tema y estructura del texto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Idea principal, tema y estructura del texto"
+ },
+ {
+  "id": "mae-28-1",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Interpretación",
+  "enunciado": "Si el autor afirma que el acceso aumentó, pero también que persisten brechas, ¿es correcto inferir que la desigualdad desapareció?",
+  "opciones": {
+   "A": "Sí",
+   "B": "No",
+   "C": "Solo si hay cifras",
+   "D": "Depende del lector"
+  },
+  "clave": "B",
+  "explicacion": "El texto afirma explícitamente que persisten brechas.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 28 «Información explícita, inferencias y conclusiones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Información explícita, inferencias y conclusiones"
+ },
+ {
+  "id": "mae-28-2",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Interpretación",
+  "enunciado": "Si un argumento ofrece una cifra y después una interpretación, ¿qué parte es evidencia explícita?",
+  "opciones": {
+   "A": "La interpretación",
+   "B": "La opinión del lector",
+   "C": "La cifra reportada",
+   "D": "El título"
+  },
+  "clave": "C",
+  "explicacion": "La interpretación es la conclusión que se construye a partir de ese dato.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 28 «Información explícita, inferencias y conclusiones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Información explícita, inferencias y conclusiones"
+ },
+ {
+  "id": "mae-29-1",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Interpretación",
+  "enunciado": "¿Qué propósito predomina en un texto que compara dos teorías y explica sus diferencias sin defender una?",
+  "opciones": {
+   "A": "Informar y comparar",
+   "B": "Persuadir al lector",
+   "C": "Narrar una experiencia",
+   "D": "Expresar emociones"
+  },
+  "clave": "A",
+  "explicacion": "El texto organiza información contrastiva.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 29 «Propósito, intención y postura del autor» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Propósito, intención y postura del autor"
+ },
+ {
+  "id": "mae-29-2",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Interpretación",
+  "enunciado": "¿Qué revela la frase “la propuesta resulta insuficiente”?",
+  "opciones": {
+   "A": "Una postura neutral",
+   "B": "Una postura crítica",
+   "C": "Un elogio",
+   "D": "Una definición"
+  },
+  "clave": "B",
+  "explicacion": "El adjetivo evaluativo expresa una valoración.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 29 «Propósito, intención y postura del autor» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Propósito, intención y postura del autor"
+ },
+ {
+  "id": "mae-30-1",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Evaluación de la forma y el contenido",
+  "enunciado": "Un texto afirma que dos variables se relacionan, pero no demuestra cuál causa a cuál. ¿Qué conclusión es prudente?",
+  "opciones": {
+   "A": "X causa Y",
+   "B": "Y causa X",
+   "C": "No existe relación alguna",
+   "D": "Existe asociación, no causalidad demostrada"
+  },
+  "clave": "D",
+  "explicacion": "La correlación no basta para establecer una relación causal.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 30 «Argumentación, evidencia y falacias básicas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Argumentación, evidencia y falacias básicas"
+ },
+ {
+  "id": "mae-30-2",
+  "area": "lectora",
+  "subarea": "Ámbito de estudio",
+  "tema": "Evaluación de la forma y el contenido",
+  "enunciado": "“Todos lo creen, así que es verdadero” es un argumento válido?",
+  "opciones": {
+   "A": "No",
+   "B": "Sí",
+   "C": "Solo si es una cifra",
+   "D": "Depende de la fuente"
+  },
+  "clave": "A",
+  "explicacion": "Apela a la popularidad en vez de aportar evidencia.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 30 «Argumentación, evidencia y falacias básicas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Argumentación, evidencia y falacias básicas"
+ },
+ {
+  "id": "mae-31-1",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Corrige: “El grupo de investigadoras presentaron el informe”.",
+  "opciones": {
+   "A": "El grupo de investigadoras presentaron el informe.",
+   "B": "Las grupo de investigadoras presentó el informe.",
+   "C": "El grupo de investigadoras presentó el informe.",
+   "D": "El grupo de investigadoras presentó los informe."
+  },
+  "clave": "C",
+  "explicacion": "El núcleo “grupo” es singular.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 31 «Concordancia, categorías gramaticales y estructura oracional» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "mae-31-2",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?",
+  "opciones": {
+   "A": "resultados",
+   "B": "preliminares",
+   "C": "publicados ayer",
+   "D": "fueron publicados"
+  },
+  "clave": "D",
+  "explicacion": "Es la forma verbal compuesta en voz pasiva.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 31 «Concordancia, categorías gramaticales y estructura oracional» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "mae-32-1",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.",
+  "opciones": {
+   "A": "sin embargo",
+   "B": "por ello",
+   "C": "en cambio",
+   "D": "aunque"
+  },
+  "clave": "B",
+  "explicacion": "La conclusión se presenta como consecuencia del resultado.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 32 «Conectores, cohesión y coherencia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Conectores, cohesión y coherencia"
+ },
+ {
+  "id": "mae-32-2",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.",
+  "opciones": {
+   "A": "por ello",
+   "B": "además",
+   "C": "sin embargo",
+   "D": "por lo tanto"
+  },
+  "clave": "C",
+  "explicacion": "La segunda idea contrasta con la primera.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 32 «Conectores, cohesión y coherencia» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Conectores, cohesión y coherencia"
+ },
+ {
+  "id": "mae-33-1",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "Corrige: “María, y Carlos entregaron los datos”.",
+  "opciones": {
+   "A": "María y Carlos entregaron los datos.",
+   "B": "María, y Carlos, entregaron los datos.",
+   "C": "María y, Carlos entregaron los datos.",
+   "D": "María, y Carlos entregaron los datos."
+  },
+  "clave": "A",
+  "explicacion": "No se separan miembros de sujeto coordinado con coma en este caso.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 33 «Puntuación, acentuación y ortografía» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Puntuación, acentuación y ortografía"
+ },
+ {
+  "id": "mae-33-2",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "Elige: “No entiendo (que/qué) ocurrió”.",
+  "opciones": {
+   "A": "que",
+   "B": "qué",
+   "C": "cuál",
+   "D": "quién"
+  },
+  "clave": "B",
+  "explicacion": "Es interrogativo indirecto y lleva tilde.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 33 «Puntuación, acentuación y ortografía» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Puntuación, acentuación y ortografía"
+ },
+ {
+  "id": "mae-34-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "¿Qué vuelve científico un conocimiento?",
+  "opciones": {
+   "A": "Que lo afirma una autoridad",
+   "B": "Que es popular o aceptado por muchos",
+   "C": "Que se transmite por tradición",
+   "D": "Su sistematicidad, contrastación y apoyo en evidencia"
+  },
+  "clave": "D",
+  "explicacion": "No basta con que una afirmación parezca razonable o se repita.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 34 «Conocimiento, ciencia y método científico» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "mae-34-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "¿Qué diferencia una pregunta investigable de una pregunta de opinión?",
+  "opciones": {
+   "A": "La investigable puede abordarse con evidencia y procedimientos explícitos",
+   "B": "La investigable depende solo de la opinión del investigador",
+   "C": "La de opinión puede comprobarse con datos",
+   "D": "No hay diferencia entre ambas"
+  },
+  "clave": "A",
+  "explicacion": "Debe delimitar un fenómeno que pueda observarse, documentarse o analizarse.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 34 «Conocimiento, ciencia y método científico» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "mae-35-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "¿Qué enfoque prioriza comprender significados desde la perspectiva de los actores?",
+  "opciones": {
+   "A": "Positivista",
+   "B": "Experimental",
+   "C": "Interpretativo",
+   "D": "Cuantitativo"
+  },
+  "clave": "C",
+  "explicacion": "Busca reconstruir sentidos y contextos.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 35 «Positivismo, interpretativismo, dialéctica y racionalismo crítico» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "mae-35-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "¿Qué significa que una hipótesis sea falsable?",
+  "opciones": {
+   "A": "Que es falsa",
+   "B": "Que nunca puede ser refutada",
+   "C": "Que ya fue demostrada",
+   "D": "Que se puede especificar evidencia posible que la contradiga"
+  },
+  "clave": "D",
+  "explicacion": "No significa que ya esté refutada, sino que puede someterse a prueba.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 35 «Positivismo, interpretativismo, dialéctica y racionalismo crítico» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "mae-36-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Qué sección responde “para qué se hará el estudio”?",
+  "opciones": {
+   "A": "Justificación",
+   "B": "Objetivos",
+   "C": "Marco teórico",
+   "D": "Antecedentes"
+  },
+  "clave": "B",
+  "explicacion": "Los objetivos expresan las acciones de investigación.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 36 «Problema, pregunta, objetivos y justificación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Problema, pregunta, objetivos y justificación"
+ },
+ {
+  "id": "mae-36-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Qué sección responde “por qué vale la pena hacerlo”?",
+  "opciones": {
+   "A": "Objetivos",
+   "B": "Metodología",
+   "C": "Justificación",
+   "D": "Hipótesis"
+  },
+  "clave": "C",
+  "explicacion": "Explica pertinencia, aporte e implicaciones.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 36 «Problema, pregunta, objetivos y justificación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Problema, pregunta, objetivos y justificación"
+ },
+ {
+  "id": "mae-37-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "En “a mayor conectividad, mayor frecuencia de uso”, ¿cuáles son las variables?",
+  "opciones": {
+   "A": "Conectividad y frecuencia de uso",
+   "B": "Mayor y menor",
+   "C": "Solo la conectividad",
+   "D": "Hipótesis y objetivo"
+  },
+  "clave": "A",
+  "explicacion": "Ambas pueden tomar distintos valores y se relacionan en la hipótesis.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 37 «Marco teórico, hipótesis, variables e indicadores» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "mae-37-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Qué aporta operacionalizar una variable?",
+  "opciones": {
+   "A": "Cambia su significado teórico",
+   "B": "Establece cómo observarla o medirla",
+   "C": "Demuestra la hipótesis",
+   "D": "Elimina la necesidad de datos"
+  },
+  "clave": "B",
+  "explicacion": "Conecta el concepto teórico con evidencia empírica.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 37 «Marco teórico, hipótesis, variables e indicadores» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "mae-38-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué enfoque conviene para estimar prevalencia?",
+  "opciones": {
+   "A": "Cualitativo",
+   "B": "Etnográfico",
+   "C": "Historia de vida",
+   "D": "Cuantitativo"
+  },
+  "clave": "D",
+  "explicacion": "La prevalencia es una proporción estimable mediante datos.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 38 «Enfoques cuantitativo, cualitativo y mixto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "mae-38-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué enfoque conviene para reconstruir experiencias de participantes?",
+  "opciones": {
+   "A": "Cualitativo",
+   "B": "Cuantitativo",
+   "C": "Experimental",
+   "D": "Estadístico descriptivo"
+  },
+  "clave": "A",
+  "explicacion": "El interés central es comprender significados y procesos.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 38 «Enfoques cuantitativo, cualitativo y mixto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "mae-39-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué alcance busca medir asociación entre dos variables?",
+  "opciones": {
+   "A": "Exploratorio",
+   "B": "Descriptivo",
+   "C": "Correlacional",
+   "D": "Explicativo"
+  },
+  "clave": "C",
+  "explicacion": "La asociación es el objeto directo.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 39 «Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "mae-39-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?",
+  "opciones": {
+   "A": "Correlacional",
+   "B": "Explicativo",
+   "C": "Experimental",
+   "D": "Descriptivo"
+  },
+  "clave": "D",
+  "explicacion": "Busca describir características del grupo.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 39 «Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "mae-40-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?",
+  "opciones": {
+   "A": "Cuasiexperimental",
+   "B": "Experimental aleatorizado",
+   "C": "No experimental transversal",
+   "D": "Estudio de casos"
+  },
+  "clave": "B",
+  "explicacion": "La manipulación y la asignación aleatoria lo caracterizan.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 40 «Diseños experimentales, cuasiexperimentales y no experimentales» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+ },
+ {
+  "id": "mae-40-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?",
+  "opciones": {
+   "A": "Experimental aleatorizado",
+   "B": "Longitudinal de panel",
+   "C": "No experimental transversal",
+   "D": "Cuasiexperimental"
+  },
+  "clave": "C",
+  "explicacion": "No manipula variables y mide en un punto temporal.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 40 «Diseños experimentales, cuasiexperimentales y no experimentales» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+ },
+ {
+  "id": "mae-41-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Mismas personas medidas cada año durante cuatro años: ¿diseño?",
+  "opciones": {
+   "A": "Longitudinal de panel",
+   "B": "Transversal",
+   "C": "Experimental",
+   "D": "Estudio de caso único"
+  },
+  "clave": "A",
+  "explicacion": "Se repiten mediciones sobre las mismas unidades.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 41 «Diseños transversales, longitudinales, cohorte y casos-controles» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles"
+ },
+ {
+  "id": "mae-41-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Prevalencia de hipertensión en una encuesta única: ¿diseño?",
+  "opciones": {
+   "A": "Longitudinal de panel",
+   "B": "Transversal",
+   "C": "Cohorte",
+   "D": "Casos y controles"
+  },
+  "clave": "B",
+  "explicacion": "La medición es un corte temporal.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 41 «Diseños transversales, longitudinales, cohorte y casos-controles» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles"
+ },
+ {
+  "id": "mae-42-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?",
+  "opciones": {
+   "A": "Muestreo estratificado",
+   "B": "Muestreo por cuotas",
+   "C": "Muestreo de bola de nieve",
+   "D": "Muestreo por conglomerados"
+  },
+  "clave": "D",
+  "explicacion": "Las escuelas funcionan como grupos naturales.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 42 «Población, muestra y técnicas de muestreo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y técnicas de muestreo"
+ },
+ {
+  "id": "mae-42-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?",
+  "opciones": {
+   "A": "Estratificado",
+   "B": "Por conglomerados",
+   "C": "Por conveniencia",
+   "D": "Bola de nieve"
+  },
+  "clave": "A",
+  "explicacion": "Se garantiza representación por estrato.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 42 «Población, muestra y técnicas de muestreo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y técnicas de muestreo"
+ },
+ {
+  "id": "mae-43-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué criterio suele orientar el tamaño en una investigación cualitativa?",
+  "opciones": {
+   "A": "Fórmula de proporciones con margen de error",
+   "B": "Un mínimo de 384 casos siempre",
+   "C": "Saturación y suficiencia de información",
+   "D": "El nivel de significancia"
+  },
+  "clave": "C",
+  "explicacion": "Se busca profundidad y cobertura conceptual, no representatividad estadística.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 43 «Tamaño de muestra, error, confianza y saturación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "mae-43-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?",
+  "opciones": {
+   "A": "Aumenta",
+   "B": "Se mantiene igual",
+   "C": "Se vuelve cero",
+   "D": "Disminuye"
+  },
+  "clave": "D",
+  "explicacion": "Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 43 «Tamaño de muestra, error, confianza y saturación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "mae-43-3",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?",
+  "opciones": {
+   "A": "p=0.5 y q=0.5",
+   "B": "p=0.1 y q=0.9",
+   "C": "p=1 y q=0",
+   "D": "p=0.95 y q=0.05"
+  },
+  "clave": "A",
+  "explicacion": "La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 43 «Tamaño de muestra, error, confianza y saturación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "mae-43-4",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?",
+  "opciones": {
+   "A": "Redondear hacia abajo a 152.",
+   "B": "Redondear hacia arriba a 153.",
+   "C": "Dejarlo en 152.2",
+   "D": "Redondear a 150."
+  },
+  "clave": "B",
+  "explicacion": "Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 4 del tema 43 «Tamaño de muestra, error, confianza y saturación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "mae-44-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?",
+  "opciones": {
+   "A": "Cuestionario cerrado",
+   "B": "Entrevista semiestructurada",
+   "C": "Escala Likert",
+   "D": "Prueba estandarizada"
+  },
+  "clave": "B",
+  "explicacion": "Combina guía común con flexibilidad.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 44 «Cuestionarios, entrevistas, observación y escalas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+ },
+ {
+  "id": "mae-44-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué técnica registra conductas en su contexto?",
+  "opciones": {
+   "A": "Cuestionario",
+   "B": "Entrevista estructurada",
+   "C": "Observación",
+   "D": "Análisis documental"
+  },
+  "clave": "C",
+  "explicacion": "El investigador registra eventos, interacciones y condiciones.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 44 «Cuestionarios, entrevistas, observación y escalas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+ },
+ {
+  "id": "mae-45-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué evalúa principalmente alfa de Cronbach?",
+  "opciones": {
+   "A": "Consistencia interna",
+   "B": "Validez de criterio",
+   "C": "Validez de contenido",
+   "D": "Objetividad"
+  },
+  "clave": "A",
+  "explicacion": "Estima cuánto covarían los ítems de una escala.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 45 «Validez, confiabilidad, consistencia interna y triangulación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+ },
+ {
+  "id": "mae-45-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué busca la validez de contenido?",
+  "opciones": {
+   "A": "Que las respuestas sean siempre iguales",
+   "B": "Que los ítems representen adecuadamente el dominio del constructo",
+   "C": "Que el instrumento sea corto",
+   "D": "Que el resultado sea estadísticamente significativo"
+  },
+  "clave": "B",
+  "explicacion": "Se suele apoyar en revisión especializada y definición del dominio.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 45 «Validez, confiabilidad, consistencia interna y triangulación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+ },
+ {
+  "id": "mae-46-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "En una tabla, 30 de 120 personas eligieron opción A. ¿Porcentaje?",
+  "opciones": {
+   "A": "30%",
+   "B": "75%",
+   "C": "4%",
+   "D": "25%"
+  },
+  "clave": "D",
+  "explicacion": "30/120×100=25%.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 46 «Descriptivos, tablas, porcentajes y correlación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "mae-46-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "Una correlación negativa indica que cuando una variable aumenta, la otra tiende a...",
+  "opciones": {
+   "A": "Disminuir",
+   "B": "Aumentar",
+   "C": "Permanecer igual",
+   "D": "Duplicarse"
+  },
+  "clave": "A",
+  "explicacion": "La asociación lineal tiene dirección inversa.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 46 «Descriptivos, tablas, porcentajes y correlación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "mae-46-3",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "Si r=0.7, ¿qué indica el signo y qué indica la magnitud?",
+  "opciones": {
+   "A": "Signo positivo: asociación inversa; magnitud 0.7: asociación débil",
+   "B": "Signo positivo: asociación directa; magnitud 0.7: asociación lineal relativamente fuerte.",
+   "C": "Signo negativo: asociación directa; magnitud 0.7: asociación nula",
+   "D": "El signo indica la fuerza y la magnitud el sentido"
+  },
+  "clave": "B",
+  "explicacion": "El signo describe la dirección y el valor absoluto describe la fuerza lineal, siempre interpretados en contexto.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 3 del tema 46 «Descriptivos, tablas, porcentajes y correlación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "mae-46-4",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Es correcto afirmar que X causa Y porque r=0.9?",
+  "opciones": {
+   "A": "Sí, porque r es muy alto.",
+   "B": "Sí, si la muestra es grande.",
+   "C": "No. Correlación no implica causalidad.",
+   "D": "Solo si r es negativo."
+  },
+  "clave": "C",
+  "explicacion": "Puede existir causalidad inversa, variables de confusión, sesgo o una asociación no causal.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 4 del tema 46 «Descriptivos, tablas, porcentajes y correlación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "mae-47-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Qué es un código en análisis cualitativo?",
+  "opciones": {
+   "A": "Un número de identificación del participante",
+   "B": "Una respuesta correcta del cuestionario",
+   "C": "Una etiqueta analítica asignada a un fragmento relevante",
+   "D": "Un resumen de todo el estudio"
+  },
+  "clave": "C",
+  "explicacion": "Ayuda a ordenar los datos por significado.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 47 «Codificación, categorías, temas y análisis de contenido» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Codificación, categorías, temas y análisis de contenido"
+ },
+ {
+  "id": "mae-47-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Por qué revisar casos negativos o excepciones?",
+  "opciones": {
+   "A": "Para eliminar datos incómodos",
+   "B": "Para aumentar la muestra",
+   "C": "Para calcular la media",
+   "D": "Para refinar categorías y evitar una explicación simplista"
+  },
+  "clave": "D",
+  "explicacion": "Los casos discrepantes pueden revelar condiciones o límites del patrón.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 47 «Codificación, categorías, temas y análisis de contenido» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Codificación, categorías, temas y análisis de contenido"
+ },
+ {
+  "id": "mae-48-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué significa participación voluntaria?",
+  "opciones": {
+   "A": "La persona debe terminar el estudio una vez iniciado",
+   "B": "La persona decide sin coerción y puede retirarse según las condiciones informadas",
+   "C": "El investigador decide quién participa",
+   "D": "Solo participan quienes reciben pago"
+  },
+  "clave": "B",
+  "explicacion": "La participación no debe depender de presiones indebidas.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 48 «Consentimiento, confidencialidad, riesgo y protección de datos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Consentimiento, confidencialidad, riesgo y protección de datos"
+ },
+ {
+  "id": "mae-48-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué principio orienta recolectar solo los datos necesarios?",
+  "opciones": {
+   "A": "Anonimato",
+   "B": "Beneficencia",
+   "C": "Minimización de datos",
+   "D": "Justicia distributiva"
+  },
+  "clave": "C",
+  "explicacion": "Reduce exposición y riesgo para participantes.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 48 «Consentimiento, confidencialidad, riesgo y protección de datos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Consentimiento, confidencialidad, riesgo y protección de datos"
+ },
+ {
+  "id": "mae-49-1",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Qué diferencia resultados de discusión?",
+  "opciones": {
+   "A": "Resultados reportan hallazgos; discusión los interpreta",
+   "B": "Resultados interpretan hallazgos; discusión los reporta",
+   "C": "Son lo mismo con distinto nombre",
+   "D": "Discusión presenta solo tablas"
+  },
+  "clave": "A",
+  "explicacion": "La discusión los relaciona con teoría, literatura y límites.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 49 «Revisión de literatura, citas, referencias y resultados» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Revisión de literatura, citas, referencias y resultados"
+ },
+ {
+  "id": "mae-49-2",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Para qué sirve citar una fuente?",
+  "opciones": {
+   "A": "Para alargar el texto",
+   "B": "Para atribuir ideas y permitir verificación",
+   "C": "Para evitar usar evidencia",
+   "D": "Para demostrar que el autor es experto"
+  },
+  "clave": "B",
+  "explicacion": "La trazabilidad es parte de la integridad académica.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 49 «Revisión de literatura, citas, referencias y resultados» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Revisión de literatura, citas, referencias y resultados"
+ },
+ {
+  "id": "mae-50-1",
+  "area": "ingles",
+  "subarea": "Comprensión lectora",
+  "tema": "Leer en busca de información y argumento",
+  "enunciado": "In academic writing, “therefore” introduces what relation?",
+  "opciones": {
+   "A": "A contrast",
+   "B": "An example",
+   "C": "A condition",
+   "D": "A conclusion or consequence"
+  },
+  "clave": "D",
+  "explicacion": "It signals that the next statement follows from prior evidence.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 50 «Academic reading: main idea, inference and evidence» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Academic reading: main idea, inference and evidence"
+ },
+ {
+  "id": "mae-50-2",
+  "area": "ingles",
+  "subarea": "Comprensión lectora",
+  "tema": "Leer en busca de información y argumento",
+  "enunciado": "What is the safest interpretation of “may indicate”?",
+  "opciones": {
+   "A": "It possibly indicates; certainty is limited",
+   "B": "It proves the claim",
+   "C": "It definitely rules it out",
+   "D": "It is irrelevant"
+  },
+  "clave": "A",
+  "explicacion": "May marks uncertainty.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 50 «Academic reading: main idea, inference and evidence» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Academic reading: main idea, inference and evidence"
+ },
+ {
+  "id": "mae-51-1",
+  "area": "ingles",
+  "subarea": "Redacción indirecta",
+  "tema": "Redacción de reportes y ensayos",
+  "enunciado": "Complete: “The researcher ___ the interviews yesterday.”",
+  "opciones": {
+   "A": "conduct",
+   "B": "conducting",
+   "C": "conducted",
+   "D": "conducts"
+  },
+  "clave": "C",
+  "explicacion": "Yesterday indicates simple past.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 51 «English grammar: tense, agreement and connectors» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "English grammar: tense, agreement and connectors"
+ },
+ {
+  "id": "mae-51-2",
+  "area": "ingles",
+  "subarea": "Redacción indirecta",
+  "tema": "Redacción de reportes y ensayos",
+  "enunciado": "Complete: “The data were limited; ___, the conclusion is tentative.”",
+  "opciones": {
+   "A": "however",
+   "B": "although",
+   "C": "because",
+   "D": "therefore"
+  },
+  "clave": "D",
+  "explicacion": "The second clause is a consequence of the limitation.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 51 «English grammar: tense, agreement and connectors» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "English grammar: tense, agreement and connectors"
+ },
+ {
+  "id": "mae-52-1",
+  "area": "ingles",
+  "subarea": "Comprensión lectora",
+  "tema": "Leer en busca de información y argumento",
+  "enunciado": "In “The findings are consistent with prior research”, consistent means…",
+  "opciones": {
+   "A": "In disagreement with",
+   "B": "In agreement with",
+   "C": "Unrelated to",
+   "D": "Stronger than"
+  },
+  "clave": "B",
+  "explicacion": "The phrase indicates compatibility with earlier findings.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 52 «Academic vocabulary and contextual meaning» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Academic vocabulary and contextual meaning"
+ },
+ {
+  "id": "mae-52-2",
+  "area": "ingles",
+  "subarea": "Comprensión lectora",
+  "tema": "Leer en busca de información y argumento",
+  "enunciado": "In “The authors address a limitation”, address most likely means…",
+  "opciones": {
+   "A": "Ignore",
+   "B": "Send a letter to",
+   "C": "Deal with or discuss",
+   "D": "Hide"
+  },
+  "clave": "C",
+  "explicacion": "In academic context, address means tratar o abordar.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 52 «Academic vocabulary and contextual meaning» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Academic vocabulary and contextual meaning"
+ },
+ {
+  "id": "mae-53-1",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Deriva f(x)=5x³+2x.",
+  "opciones": {
+   "A": "15x²+2",
+   "B": "15x³+2",
+   "C": "5x²+2",
+   "D": "15x²+2x"
+  },
+  "clave": "A",
+  "explicacion": "Aplica la regla de potencia a cada término.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 53 «Derivadas: tasa de cambio y reglas básicas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
+ },
+ {
+  "id": "mae-53-2",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Deriva f(x)=9.",
+  "opciones": {
+   "A": "9",
+   "B": "0",
+   "C": "1",
+   "D": "x"
+  },
+  "clave": "B",
+  "explicacion": "La derivada de una constante es cero.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 53 «Derivadas: tasa de cambio y reglas básicas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
+ },
+ {
+  "id": "mae-54-1",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Calcula ∫4x³ dx.",
+  "opciones": {
+   "A": "12x²+C",
+   "B": "4x⁴+C",
+   "C": "x⁴",
+   "D": "x⁴+C"
+  },
+  "clave": "D",
+  "explicacion": "4·x⁴/4=x⁴.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 54 «Integrales inmediatas y área bajo la curva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Integrales inmediatas y área bajo la curva"
+ },
+ {
+  "id": "mae-54-2",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Calcula ∫₁³ 2 dx.",
+  "opciones": {
+   "A": "4",
+   "B": "2",
+   "C": "6",
+   "D": "8"
+  },
+  "clave": "A",
+  "explicacion": "Una antiderivada es 2x; 2(3)-2(1)=4.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 54 «Integrales inmediatas y área bajo la curva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Integrales inmediatas y área bajo la curva"
+ },
+ {
+  "id": "mae-55-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?",
+  "opciones": {
+   "A": "10 cm",
+   "B": "14 cm",
+   "C": "21 cm",
+   "D": "35 cm"
+  },
+  "clave": "C",
+  "explicacion": "k=15/5=3; 7·3=21 cm.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 55 «Semejanza de triángulos, escalas y proporciones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Semejanza de triángulos, escalas y proporciones"
+ },
+ {
+  "id": "mae-55-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "La razón lineal de dos figuras semejantes es 2:5. ¿Cuál es la razón de sus áreas?",
+  "opciones": {
+   "A": "2:5",
+   "B": "2:25",
+   "C": "4:5",
+   "D": "4:25"
+  },
+  "clave": "D",
+  "explicacion": "Las áreas cambian con el cuadrado del factor: 2²:5²=4:25.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 55 «Semejanza de triángulos, escalas y proporciones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Semejanza de triángulos, escalas y proporciones"
+ },
+ {
+  "id": "mae-56-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuántos arreglos distintos se pueden formar con 4 libros distintos en una fila?",
+  "opciones": {
+   "A": "16",
+   "B": "24",
+   "C": "12",
+   "D": "8"
+  },
+  "clave": "B",
+  "explicacion": "Es permutación de los cuatro: 4!=4·3·2·1=24.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 56 «Principio multiplicativo, factoriales, permutaciones y combinaciones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
+ },
+ {
+  "id": "mae-56-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuántos grupos de 3 personas pueden elegirse entre 6?",
+  "opciones": {
+   "A": "120",
+   "B": "18",
+   "C": "20",
+   "D": "15"
+  },
+  "clave": "C",
+  "explicacion": "C(6,3)=6!/(3!3!)=720/36=20.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 56 «Principio multiplicativo, factoriales, permutaciones y combinaciones» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
+ },
+ {
+  "id": "mae-57-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué representa el tercer cuartil Q3?",
+  "opciones": {
+   "A": "El valor por debajo del cual queda aproximadamente 75% de los datos ordenados.",
+   "B": "El valor por debajo del cual queda aproximadamente 25% de los datos",
+   "C": "El promedio de los datos",
+   "D": "El valor más frecuente"
+  },
+  "clave": "A",
+  "explicacion": "Los cuartiles dividen los datos en cuatro partes; Q3 es el límite del tercer cuarto.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 57 «Cuartiles, percentiles y posición relativa» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Cuartiles, percentiles y posición relativa"
+ },
+ {
+  "id": "mae-57-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Una calificación está en el percentil 25. ¿Qué interpretación es correcta?",
+  "opciones": {
+   "A": "Aproximadamente 75% del grupo obtuvo ese valor o uno menor.",
+   "B": "Aproximadamente 25% del grupo obtuvo ese valor o uno menor.",
+   "C": "Aprobó el 25% de las preguntas.",
+   "D": "Obtuvo 25 puntos."
+  },
+  "clave": "B",
+  "explicacion": "El percentil indica posición relativa respecto del grupo de referencia.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 57 «Cuartiles, percentiles y posición relativa» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Cuartiles, percentiles y posición relativa"
+ },
+ {
+  "id": "mae-58-1",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Médico es a hospital como maestro es a ____.",
+  "opciones": {
+   "A": "Estudiante",
+   "B": "Pizarra",
+   "C": "Libro",
+   "D": "Escuela"
+  },
+  "clave": "D",
+  "explicacion": "Relación profesión-lugar habitual de trabajo.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 58 «Analogías, relaciones lógicas, mensajes y códigos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Analogías, relaciones lógicas, mensajes y códigos"
+ },
+ {
+  "id": "mae-58-2",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Si cada número se duplica y luego se suma 1, ¿en qué se transforma 4?",
+  "opciones": {
+   "A": "9",
+   "B": "8",
+   "C": "10",
+   "D": "12"
+  },
+  "clave": "A",
+  "explicacion": "4·2+1=9.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 58 «Analogías, relaciones lógicas, mensajes y códigos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Analogías, relaciones lógicas, mensajes y códigos"
+ },
+ {
+  "id": "mae-59-1",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Vocabulario",
+  "enunciado": "Completa: “El estudio fue exploratorio, ____ no existían antecedentes suficientes”.",
+  "opciones": {
+   "A": "aunque",
+   "B": "sin embargo",
+   "C": "porque",
+   "D": "por lo tanto"
+  },
+  "clave": "C",
+  "explicacion": "La segunda parte ofrece la causa del carácter exploratorio.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 59 «Completamiento de oraciones y vocabulario en contexto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Completamiento de oraciones y vocabulario en contexto"
+ },
+ {
+  "id": "mae-59-2",
+  "area": "extra",
+  "subarea": "Práctica extra (Maestro)",
+  "tema": "Vocabulario",
+  "enunciado": "Elige el antónimo contextual de “precario” en “un servicio precario”: suficiente / frágil / escaso.",
+  "opciones": {
+   "A": "frágil",
+   "B": "escaso",
+   "C": "deficiente",
+   "D": "suficiente"
+  },
+  "clave": "D",
+  "explicacion": "Precario significa limitado, insuficiente o poco estable; el opuesto contextual es suficiente.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 59 «Completamiento de oraciones y vocabulario en contexto» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Completamiento de oraciones y vocabulario en contexto"
+ },
+ {
+  "id": "mae-60-1",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.",
+  "opciones": {
+   "A": "En virtud de que llovía, se canceló el evento.",
+   "B": "Como llovía, se canceló el evento.",
+   "C": "Debido a la circunstancia de que llovía, se canceló el evento.",
+   "D": "Dado el hecho de que llovía, se canceló el evento."
+  },
+  "clave": "B",
+  "explicacion": "En contexto neutro expresa la causa con menos rodeos, sin perder el sentido.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 60 «Orden lógico, precisión y economía expresiva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Orden lógico, precisión y economía expresiva"
+ },
+ {
+  "id": "mae-60-2",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Ordena: conclusión, evidencia, afirmación.",
+  "opciones": {
+   "A": "Evidencia → afirmación → conclusión.",
+   "B": "Conclusión → evidencia → afirmación.",
+   "C": "Afirmación → evidencia → conclusión.",
+   "D": "Afirmación → conclusión → evidencia."
+  },
+  "clave": "C",
+  "explicacion": "Primero se presenta la idea, luego el respaldo y finalmente lo que se deriva de ambos.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 60 «Orden lógico, precisión y economía expresiva» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Orden lógico, precisión y economía expresiva"
+ },
+ {
+  "id": "mae-61-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve x²−9=0.",
+  "opciones": {
+   "A": "x=−3 o x=3",
+   "B": "x=3",
+   "C": "x=9",
+   "D": "x=−9 o x=9"
+  },
+  "clave": "A",
+  "explicacion": "Diferencia de cuadrados: (x−3)(x+3)=0.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 61 «Ecuaciones cuadráticas y discriminante» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "mae-61-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuántas raíces reales tiene x²+2x+5=0?",
+  "opciones": {
+   "A": "Una raíz real",
+   "B": "Ninguna raíz real",
+   "C": "Dos raíces reales",
+   "D": "Tres raíces reales"
+  },
+  "clave": "B",
+  "explicacion": "Δ=2²−4(1)(5)=−16<0.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 61 «Ecuaciones cuadráticas y discriminante» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "mae-62-1",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve 5−x<2.",
+  "opciones": {
+   "A": "x<3",
+   "B": "x>-3",
+   "C": "x<-3",
+   "D": "x>3"
+  },
+  "clave": "D",
+  "explicacion": "Restar 5 da −x<−3; dividir por −1 invierte el signo: x>3.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 62 «Desigualdades e intervalos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Desigualdades e intervalos"
+ },
+ {
+  "id": "mae-62-2",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Resuelve 2≤x+1<6.",
+  "opciones": {
+   "A": "1≤x<5",
+   "B": "1<x≤5",
+   "C": "0≤x<6",
+   "D": "1≤x≤5"
+  },
+  "clave": "A",
+  "explicacion": "Resta 1 en los tres miembros de la desigualdad compuesta.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 62 «Desigualdades e intervalos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Desigualdades e intervalos"
+ },
+ {
+  "id": "mae-63-1",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Para f(x)=x³, ¿x=0 es máximo o mínimo local?",
+  "opciones": {
+   "A": "Es un máximo local.",
+   "B": "Es un mínimo local.",
+   "C": "No es máximo ni mínimo local.",
+   "D": "Es un máximo absoluto."
+  },
+  "clave": "C",
+  "explicacion": "f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 63 «Máximos, mínimos y puntos críticos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Máximos, mínimos y puntos críticos"
+ },
+ {
+  "id": "mae-63-2",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?",
+  "opciones": {
+   "A": "Solo los puntos críticos interiores.",
+   "B": "Solo los extremos −1 y 2.",
+   "C": "Solo el punto x=0.",
+   "D": "Puntos críticos interiores y los dos extremos −1 y 2."
+  },
+  "clave": "D",
+  "explicacion": "El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 63 «Máximos, mínimos y puntos críticos» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Máximos, mínimos y puntos críticos"
+ },
+ {
+  "id": "mae-64-1",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Calcula el área entre y=3 y y=1 en [2,5].",
+  "opciones": {
+   "A": "2 unidades²",
+   "B": "6 unidades²",
+   "C": "3 unidades²",
+   "D": "9 unidades²"
+  },
+  "clave": "B",
+  "explicacion": "A=∫₂⁵(3−1)dx=2·3=6.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 64 «Área entre curvas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Área entre curvas"
+ },
+ {
+  "id": "mae-64-2",
+  "area": "matematico",
+  "subarea": "Contenido complementario (Maestro)",
+  "tema": "Cálculo",
+  "enunciado": "Si dos curvas se cruzan dentro del intervalo, ¿qué debe hacerse antes de calcular el área?",
+  "opciones": {
+   "A": "Sumar ambas funciones y integrar una sola vez",
+   "B": "Integrar siempre la función de arriba menos la de abajo sin cambios",
+   "C": "Encontrar intersecciones y dividir el intervalo donde cambia cuál curva está arriba.",
+   "D": "Ignorar el cruce porque el área es la misma"
+  },
+  "clave": "C",
+  "explicacion": "El área geométrica siempre integra superior menos inferior en cada tramo.",
+  "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 64 «Área entre curvas» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
+  "origen": "generada",
+  "dificultad": "intermedia",
+  "leccion": "Área entre curvas"
  }
 ]

@@ -60,8 +60,14 @@ async function viewProgreso() {
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
         return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, t), h('td', {}, m.estado), h('td', {}, m.respondidas), h('td', {}, pct(m.precision))); })),
     h('h2', {}, 'Simulacros presentados'),
-    hist.length ? h('ul', {}, hist.map(([, v]) => h('li', {}, new Date(v.fecha).toLocaleString(), ' — ',
-      Object.entries(v.resultado.porArea).map(([a, r]) => `${a}: ${r.aciertos}/${r.total}`).join(' · ')))) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
+    hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
+      const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
+      const area = v.solo || null, ra = area && v.resultado.porArea[area];
+      const pa = ra ? (ra.total ? ra.aciertos / ra.total : 0) : p;
+      return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
+        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, ra ? `${ra.aciertos}/${ra.total}` : `${g.aciertos}/${g.total}`),
+        v.resp ? h('a', { class: 'btn alt', href: '#/simulacro/revision/' + k.slice(5) }, 'Revisar') : h('span', { class: 'muted' }, 'sin revisión'));
+    })) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
     h('h2', {}, 'Respaldo'),
     h('button', { class: 'btn', onclick: async () => {
       const blob = new Blob([await exportBackup(A.store)], { type: 'application/json' });

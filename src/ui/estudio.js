@@ -65,7 +65,7 @@ function filasDeTema(area, t) {
   return filas;
 }
 
-function viewAprender(areaPedida, tema) {
+function viewAprender(areaPedida, tema, leccion) {
   const paso = siguientePaso();
   const area = areaValida(areaPedida, paso && paso[0]);
   const abrir = tema || primerPendiente(area);
@@ -113,7 +113,7 @@ function viewAprender(areaPedida, tema) {
     const cuenta = h('span', { class: 'ct' });
     refrescos.push(() => { cuenta.textContent = `${cuentaLeidos(claves)} de ${claves.length} leídos`; });
     let n = 0, primera = true;
-    const cuerpo = filas.length ? filas.map((f) => { const abierta = primera && t === abrir; primera = false; return fila(t, f, ++n, abierta); })
+    const cuerpo = filas.length ? filas.map((f) => { const abierta = leccion ? (t === tema && f.titulo === leccion) : (primera && t === abrir); primera = false; return fila(t, f, ++n, abierta); })
       : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
     return h('details', { class: 'grupo', open: true },
       h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'ct' }, `${nPreguntas(area, t)} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),

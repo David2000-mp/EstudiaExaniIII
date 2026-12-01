@@ -1,9 +1,10 @@
 const RUTAS = [
-  [/^#\/aula\/aprender(?:\/([^/]+)(?:\/(.+))?)?$/, (m) => viewAprender(m[1], m[2] && decodeURIComponent(m[2]))],
+  [/^#\/aula\/aprender(?:\/([^/]+)(?:\/([^/]+)(?:\/(.+))?)?)?$/, (m) => viewAprender(m[1], m[2] && decodeURIComponent(m[2]), m[3] && decodeURIComponent(m[3]))],
   [/^#\/aula\/practicar(?:\/([^/]+))?$/, (m) => viewPracticarTemas(m[1])],
   [/^#\/aula\/([^/]+)\/(.+)$/, (m) => viewAprender(m[1], decodeURIComponent(m[2]))], // enlaces antiguos a un tema
   [/^#\/aula$/, () => viewPlan()],
   [/^#\/practica$/, () => viewPractica()],
+  [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
   [/^#\/simulacro$/, () => viewSimulacro()],
   [/^#\/errores$/, () => viewErrores()],
   [/^#\/anki$/, () => viewAnki()],

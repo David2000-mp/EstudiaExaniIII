@@ -104,6 +104,8 @@ def main():
     bank = json.load(open(bank_p, encoding='utf-8'))
     cuenta = {}
     for q in bank:
+        if q['id'].startswith('mae-'):
+            continue  # ya traen su lección del Maestro
         i = clasificar(q)
         q.pop('leccion', None)
         if i:

@@ -84,7 +84,8 @@ async function finishExam() {
     if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
   }
   await persist();
-  await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla });
+  await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
+    solo: sess.solo || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
   page('#/simulacro', h('h1', {}, sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
@@ -94,6 +95,42 @@ async function finishExam() {
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
-    h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio'), ' ',
+    h('a', { class: 'btn', href: `#/simulacro/revision/${sess.id}` }, 'Revisar mis respuestas'), ' ',
+    h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio'), ' ',
     h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo examen'));
+}
+
+// Revisión de un simulacro ya presentado: todas las preguntas con tu respuesta, la correcta, la explicación y la lección para repasar.
+const FILTROS_REV = [['todas', 'Todas'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
+
+async function viewRevision(id, filtro = 'todas') {
+  const reg = await A.store.get('sesiones', 'hist-' + id);
+  if (!reg || !reg.resp) {
+    return page('#/simulacro', h('h1', {}, 'Revisión del simulacro'), h('p', { class: 'aviso' }, 'Este simulacro se presentó antes de que se guardaran las respuestas para revisarlas.'),
+      h('a', { class: 'btn', href: '#/progreso' }, 'Volver a Progreso'));
+  }
+  const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo });
+  const pasa = (q) => {
+    const r = reg.resp[q.id];
+    return filtro === 'falladas' ? !!r && r !== q.clave : filtro === 'blanco' ? !r : filtro === 'marcadas' ? !!(reg.marc && reg.marc[q.id]) : true;
+  };
+  const tarjetas = [];
+  for (const sec of exam.secciones) {
+    const qs = sec.preguntas.filter(pasa);
+    if (!qs.length) continue;
+    tarjetas.push(h('h2', {}, AREA_NOMBRE[sec.area]));
+    qs.forEach((q) => {
+      const r = reg.resp[q.id];
+      tarjetas.push(h('div', { class: 'rev ' + (!r ? 'blanco' : r === q.clave ? 'ok' : 'mal') },
+        h('div', { class: 'revhead' }, `Pregunta ${sec.preguntas.indexOf(q) + 1}: `, !r ? 'sin contestar' : r === q.clave ? 'acertada' : 'fallada',
+          reg.marc && reg.marc[q.id] ? ' · marcada para revisar' : ''),
+        questionView(q, { seleccion: r, revelar: true })));
+    });
+  }
+  const g = reg.resultado;
+  page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
+    h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`),
+    h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
+    ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Progreso')));
 }

@@ -45,6 +45,20 @@ function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
+// Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
+function ubicarLeccion(q) {
+  if (q.leccion) {
+    for (const [k, v] of Object.entries(A.lecciones)) {
+      if (k.startsWith(q.area + '|') && (v.profundizacion || []).some((p) => p.titulo === q.leccion)) return { tema: k.slice(q.area.length + 1), titulo: q.leccion, etiqueta: 'Repasa la lección: ' + q.leccion };
+    }
+  }
+  return A.lecciones[q.area + '|' + q.tema] ? { tema: q.tema, titulo: null, etiqueta: 'Repasa el tema: ' + q.tema } : null;
+}
+function enlaceLeccion(q) {
+  const u = ubicarLeccion(q);
+  return u ? h('div', { class: 'repasa' }, h('a', { class: 'btn alt', href: `#/aula/aprender/${q.area}/${encodeURIComponent(u.tema)}` + (u.titulo ? '/' + encodeURIComponent(u.titulo) : '') }, u.etiqueta)) : null;
+}
+
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
 function questionView(q, { seleccion, revelar, onSelect } = {}) {
   const letras = Object.keys(q.opciones).sort();
@@ -64,7 +78,8 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
         h('b', {}, l + ') '), q.opciones[l]);
     })),
     revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
-      q.explicacion, h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
+      /^Sin explicación/.test(q.explicacion || '') ? 'Esta pregunta no trae explicación en su fuente.' : q.explicacion,
+      enlaceLeccion(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
 }
 
 function barra(valor, etiqueta) {

@@ -198,3 +198,37 @@ test('simulacro_can_be_taken_per_section_or_as_a_global_exam', async () => {
   assert.ok(res.includes('no es una calificación oficial'));
   assert.equal(A('A.state.log.length') >= 1, true);
 });
+
+test('feedback_links_to_the_lesson_and_hides_the_missing_explanation_boilerplate', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  A("runPractice([A.bank.find((q) => q.id === 'sim3-035')], { titulo: 'rev' })");
+  await tick();
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  const txt = textOf(app);
+  assert.ok(txt.includes('Repasa la lección: Porcentajes y variaciones sucesivas'), 'enlace a la lección etiquetada');
+  assert.ok(!txt.includes('Sin explicación en el PDF'), 'no mostrar el texto técnico de la importación');
+  const a = findAll(app, (n) => n.tag === 'a' && /Repasa la lección/.test(textOf(n)))[0];
+  await render(a.attrs.href);
+  const abiertas = findAll(app, (n) => n.tag === 'details' && n.className === 'tema' && n.attrs.open !== undefined).map((n) => n.children[0].attrs['data-fino']);
+  assert.deepEqual(abiertas, ['Porcentajes y variaciones sucesivas'], 'el enlace abre justo esa lección');
+});
+
+test('finished_exam_can_be_reviewed_question_by_question_with_filters_and_appears_in_progress', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/simulacro');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Solo esta sección')[0].click(); await tick(); await tick();
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Terminar sección')[0].click(); await tick(); await tick();
+  const rev = findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Revisar mis respuestas')[0];
+  assert.ok(rev, 'el resultado ofrece revisar');
+  await render(rev.attrs.href); await tick();
+  assert.ok(textOf(app).includes('Revisión del simulacro') && textOf(app).includes('Pregunta 1:'));
+  assert.equal(findAll(app, (n) => n.className.startsWith('rev ')).length, 30, 'las 30 preguntas de la sección');
+  assert.ok(findAll(app, (n) => n.className.startsWith('op') && n.attrs.disabled !== undefined).length > 0, 'se ven con la respuesta correcta');
+  await render(rev.attrs.href + '/blanco'); await tick();
+  assert.equal(findAll(app, (n) => n.className.startsWith('rev ')).length, 29, 'filtro: 29 en blanco');
+  await render('#/progreso'); await tick(); await tick();
+  assert.ok(textOf(app).includes('Solo Metodología de la investigación') && findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Revisar').length === 1);
+});

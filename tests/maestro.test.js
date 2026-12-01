@@ -65,3 +65,24 @@ test('questions_are_tagged_by_lesson_and_every_tag_points_to_an_existing_lesson'
   const de = (id) => bank.find((q) => q.id === id).leccion;
   assert.match(de('sim3-035'), /Porcentajes/); assert.match(de('mat-004'), /Sistemas/); assert.match(de('mat-009'), /Seno, coseno/);
 });
+
+test('maestro_exercises_became_multiple_choice_questions_with_the_maestro_answer_and_procedure', () => {
+  const mq = bank.filter((q) => q.id.startsWith('mae-'));
+  assert.equal(mq.length, 136);
+  const titulos = new Set(mae.map((p) => p.titulo));
+  for (const q of mq) {
+    assert.equal(q.origen, 'generada');
+    assert.deepEqual(Object.keys(q.opciones), ['A', 'B', 'C', 'D']);
+    assert.equal(new Set(Object.values(q.opciones)).size, 4, q.id + ': opciones repetidas');
+    assert.ok(q.opciones[q.clave] && q.explicacion.length >= 4 && titulos.has(q.leccion), q.id);
+  }
+  const por = (l) => mq.filter((q) => q.clave === l).length;
+  ['A', 'B', 'C', 'D'].forEach((l) => assert.ok(por(l) >= 25 && por(l) <= 45, `letra ${l}: ${por(l)}`));
+  // respuesta del Maestro tal cual y procedimiento como explicación
+  const q = mq.find((x) => x.id === 'mae-04-1');
+  assert.equal(q.opciones[q.clave], '$680'); assert.match(q.explicacion, /800×0\.85=680/);
+  assert.ok(mq.filter((x) => /Cálculo/.test(x.tema)).every((x) => /complementario/i.test(x.subarea)), 'el cálculo queda fuera de la mezcla del simulacro');
+  // ya hay preguntas en lecciones que antes tenían 0
+  const n = (t) => bank.filter((x) => x.leccion === t).length;
+  for (const t of ['Potencias y leyes de exponentes', 'Productos notables y factorización', 'Varianza y desviación estándar', 'Probabilidad condicional e independencia', 'Desigualdades e intervalos']) assert.ok(n(t) >= 2, t);
+});
