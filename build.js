@@ -26,7 +26,7 @@ export function bundleModules(sources) {
 // Orden de dependencias; los archivos que aún no existen se omiten.
 export const ORDER = ['src/schema.js', 'src/engine.js', 'src/store.js', 'src/backup.js', 'src/srs.js',
   'src/mastery.js', 'src/anki.js', 'src/ui/common.js', 'src/ui/dashboard.js', 'src/ui/practice.js',
-  'src/ui/exam.js', 'src/ui/study.js', 'src/ui/anki.js', 'src/ui/library.js', 'src/main.js'];
+  'src/ui/exam.js', 'src/ui/study.js', 'src/ui/estudio.js', 'src/ui/anki.js', 'src/ui/library.js', 'src/main.js'];
 
 async function main() {
   const root = path.dirname(fileURLToPath(import.meta.url));

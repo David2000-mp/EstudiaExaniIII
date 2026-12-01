@@ -1,0 +1,10 @@
+# El despliegue solo necesita build.js, src/ y data/ para generar index.html.
+documents
+docs
+tests
+tools
+backups
+assets
+node_modules
+.superpowers
+*.md

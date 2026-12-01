@@ -2,7 +2,7 @@
 let EX = null; // { sess, exam, timer }
 
 function buildFromSess(sess) {
-  const bp = OFFICIAL_BLUEPRINT.map((b) => ({ ...b, minutos: sess.minutos[b.area] }));
+  const bp = OFFICIAL_BLUEPRINT.filter((b) => !sess.solo || b.area === sess.solo).map((b) => ({ ...b, minutos: sess.minutos[b.area] }));  // sess.solo: examen de una sola sección
   return buildExam(A.bank, bp, sess.seed);
 }
 
@@ -11,22 +11,25 @@ async function viewSimulacro() {
   if (actual && !actual.fin) return resumeExam(actual);
   const minutos = (await A.store.get('config', 'minutos')) || {};
   const inputs = {};
+  const iniciar = async (solo) => {
+    const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
+    await A.store.put('config', 'minutos', m);
+    const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+    await A.store.put('sesiones', 'actual', sess);
+    resumeExam(sess);
+  };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
-    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija.'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos')),
+    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija. '
+      + 'Puedes presentar el examen global o una sola sección.'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', {}, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', {}, inputs[s.area])); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', {}, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', {}, inputs[s.area]),
+          h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); })),
     Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
       '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
     h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
-    h('button', { class: 'btn', onclick: async () => {
-      const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
-      await A.store.put('config', 'minutos', m);
-      const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
-      await A.store.put('sesiones', 'actual', sess);
-      resumeExam(sess);
-    } }, 'Iniciar simulacro'));
+    h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'));
 }
 
 function resumeExam(sess) {
@@ -84,13 +87,13 @@ async function finishExam() {
   await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla });
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
-  page('#/simulacro', h('h1', {}, 'Resultado del simulacro'),
+  page('#/simulacro', h('h1', {}, sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
     h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
-      h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
+      sess.solo ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
     h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio'), ' ',
-    h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo simulacro'));
+    h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo examen'));
 }

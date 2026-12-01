@@ -1,6 +1,6 @@
-function temasConPreguntas() {
+function temasConPreguntas(conExtra = false) {  // Práctica extra no puntúa: solo entra en la tabla de Progreso
   const set = new Map();
-  A.bank.filter((q) => q.area !== 'extra').forEach((q) => set.set(q.area + '|' + q.tema, [q.area, q.tema]));
+  A.bank.filter((q) => conExtra || q.area !== 'extra').forEach((q) => set.set(q.area + '|' + q.tema, [q.area, q.tema]));
   const pos = (a, t) => { const j = rutaPlana(a).indexOf(t); return ORDEN_AREAS.indexOf(a) * 1000 + (j < 0 ? 999 : j); };
   return [...set.values()].sort((x, y) => pos(...x) - pos(...y)); // mismo orden que la ruta del Aula
 }
@@ -57,7 +57,7 @@ async function viewProgreso() {
     Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),
     h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
-      temasConPreguntas().map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
+      temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
         return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, t), h('td', {}, m.estado), h('td', {}, m.respondidas), h('td', {}, pct(m.precision))); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('ul', {}, hist.map(([, v]) => h('li', {}, new Date(v.fecha).toLocaleString(), ' — ',

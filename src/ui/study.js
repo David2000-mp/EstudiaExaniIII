@@ -1,4 +1,4 @@
-// Aula de estudio: Aprender -> Comprender -> Practicar -> Comprobar -> Reforzar.
+// Ruta de estudio (orden temático) y exportación a Anki. Las pantallas de Estudiar están en estudio.js.
 const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ✔' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
@@ -47,89 +47,6 @@ function siguientePaso() {
     if (topicMastery(A.state, A.bank, a, t).estado !== 'dominado') return [a, t];
   }
   return null;
-}
-
-function filaTema(area, t, n, num) {
-  const m = topicMastery(A.state, A.bank, area, t);
-  return h('a', { class: 'temarow', href: `#/aula/${area}/${encodeURIComponent(t)}` },
-    h('span', { class: 'num' + (m.estado === 'dominado' ? ' ok' : '') }, m.estado === 'dominado' ? '✓' : String(num)),
-    h('span', { class: 'nm' }, t), A.lecciones[area + '|' + t] ? h('span', { class: 'ct' }, '📘') : null,
-    h('span', { class: 'ct' }, `${n} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]));
-}
-
-function viewAula() {
-  const paso = siguientePaso();
-  const banner = paso ? h('a', { class: 'siguiente', href: `#/aula/${paso[0]}/${encodeURIComponent(paso[1])}` },
-    h('span', { class: 'em' }, '🧭'), h('div', {}, h('b', {}, 'Tu siguiente paso'), h('div', {}, `${paso[1]} · ${AREA_NOMBRE[paso[0]]}`)),
-    h('span', { class: 'btn' }, 'Estudiar este tema')) : h('div', { class: 'siguiente' }, h('span', { class: 'em' }, '🎉'), h('b', {}, 'Dominaste todos los temas con lección. ¡Sigue con los simulacros!'));
-  const cajas = ORDEN_AREAS.map((area) => {
-    const etapas = rutaArea(area);
-    if (!etapas.length) return null;
-    const planos = rutaPlana(area);
-    const dominados = planos.filter((t) => topicMastery(A.state, A.bank, area, t).estado === 'dominado').length;
-    const of = A.temario.find((a) => a.area === area);
-    let n = 0;
-    return h('section', { class: 'areabox area-' + area },
-      h('header', {}, h('span', { class: 'em' }, AREA_ICON[area]), h('div', {}, h('h2', {}, AREA_NOMBRE[area]),
-        h('small', {}, `${dominados} de ${planos.length} temas dominados` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
-      ),
-      of ? h('p', { class: 'sub' }, of.subareas.map((s) => `${s.subarea}: ${s.reactivos}`).join(' · ')) : null,
-      etapas.map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),
-        temas.map((t) => filaTema(area, t, A.bank.filter((q) => q.area === area && q.tema === t).length, ++n)))));
-  }).filter(Boolean);
-  page('#/aula', h('h1', {}, 'Aula de estudio'),
-    h('p', { class: 'muted' }, 'Sigue la ruta de cada área en orden. Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
-    banner, h('div', { class: 'aulagrid' }, cajas));
-}
-
-function viewLeccion(area, tema, paso = 'aprender') {
-  const lec = A.lecciones[area + '|' + tema];
-  const m = topicMastery(A.state, A.bank, area, tema);
-  const pool = A.bank.filter((q) => q.area === area && q.tema === tema);
-  const prof = (lec && lec.profundizacion) || [];
-  const pasos = [['aprender', '1 Aprender'], ...(prof.length ? [['profundizar', '＋ Profundizar']] : []),
-    ['comprender', '2 Comprender'], ['practicar', '3 Practicar'], ['comprobar', '4 Comprobar'], ['reforzar', '5 Reforzar']];
-  const tabs = h('div', { class: 'tabs' }, pasos.map(([k, t]) => h('button', { class: 'btn ' + (k === paso ? '' : 'alt'), onclick: () => viewLeccion(area, tema, k) }, t)));
-  const parrafos = (texto) => texto.split('\n\n').map((p) => h('p', { class: 'leccion' }, p));
-  const cuerpo = [];
-  if (paso === 'aprender') {
-    if (lec && lec.secciones.length) lec.secciones.forEach((s) => cuerpo.push(h('div', { class: 'seccion' }, h('h3', {}, s.titulo), ...parrafos(s.texto),
-      s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null)));
-    else if (prof.length) cuerpo.push(h('p', {}, 'Este tema se estudia en la pestaña «Profundizar», con ejemplos paso a paso.'),
-      h('button', { class: 'btn', onclick: () => viewLeccion(area, tema, 'profundizar') }, 'Ir a Profundizar'));
-    else cuerpo.push(h('p', {}, 'Este tema aún no tiene lección escrita. Estudia la teoría en la Biblioteca y practica abajo.'), h('a', { class: 'btn', href: '#/biblioteca' }, 'Abrir Biblioteca'));
-  } else if (paso === 'profundizar') {
-    cuerpo.push(h('p', { class: 'aviso-compl' }, 'Material didáctico complementario, con ejemplos paso a paso. No es material oficial de Ceneval ni son reactivos oficiales; '
-      + 'algunos contenidos amplían el temario y no están garantizados en el EXANI-III vigente.'));
-    prof.forEach((p) => {
-      cuerpo.push(h('h2', {}, p.titulo));
-      p.secciones.forEach((s) => cuerpo.push(h('div', { class: 'seccion' + (/^(Errores|Cuidado)/.test(s.titulo) ? ' alerta' : '') }, h('h3', {}, (/^Errores/.test(s.titulo) ? '⚠️ ' : '') + s.titulo), ...parrafos(s.texto))));
-      cuerpo.push(h('div', { class: 'fuente' }, 'Fuente: ' + p.fuente));
-    });
-  } else if (paso === 'comprender') {
-    const ej = lec ? lec.secciones.flatMap((s) => (s.ejemplos || []).map((e) => [s.titulo, e])) : [];
-    if (ej.length) ej.forEach(([t, e]) => cuerpo.push(h('div', { class: 'ejemplo' }, h('b', {}, t + ': '), e)));
-    else cuerpo.push(h('p', { class: 'muted' }, 'Sin ejemplos escritos para este tema.'));
-  } else if (paso === 'practicar') {
-    cuerpo.push(h('p', {}, `Hay ${pool.length} preguntas de este tema.`),
-      pool.length ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + tema, volver: `#/aula/${area}/${encodeURIComponent(tema)}` }) }, 'Practicar 10') : null);
-  } else if (paso === 'comprobar') {
-    cuerpo.push(h('p', {}, 'Contesta 5 preguntas sin consultar la teoría. Cuenta para el dominio del tema.'),
-      pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Comprobar: ' + tema, volver: `#/aula/${area}/${encodeURIComponent(tema)}` }) }, 'Comenzar comprobación')
-        : h('p', { class: 'aviso' }, `Este tema tiene solo ${pool.length} pregunta(s); se necesitan al menos 5 para poder dominarlo.`));
-  } else {
-    const due = dueQuestions(A.state, Date.now()).filter((id) => pool.some((q) => q.id === id));
-    cuerpo.push(h('p', {}, m.estado === 'dominado' ? 'Tema dominado. Se repasarán solo los errores que vuelvan a vencer.' : 'Aún no dominas este tema: repite Practicar y Comprobar.'),
-      due.length ? h('button', { class: 'btn', onclick: () => runPractice(due.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + tema }) }, `Repasar ${due.length} error(es)`) : h('p', { class: 'muted' }, 'No hay errores vencidos de este tema.'));
-  }
-  page('#/aula', h('a', { class: 'volver', href: '#/aula' }, '← Todos los temas'),
-    h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
-      h('div', {}, h('h1', {}, tema), h('div', { class: 'muted' }, AREA_NOMBRE[area], ' · ',
-        h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), ` · ${m.respondidas} respondidas`))),
-    tabs, ...cuerpo, (() => {
-      const sig = siguienteTema(area, tema);
-      return sig ? h('div', { class: 'row', style: 'margin-top:18px' }, h('a', { class: 'btn', href: `#/aula/${area}/${encodeURIComponent(sig)}` }, `Siguiente tema: ${sig} →`)) : null;
-    })());
 }
 
 // Exportar a Anki

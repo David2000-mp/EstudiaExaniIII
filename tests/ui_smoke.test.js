@@ -51,7 +51,8 @@ test('every_route_renders_with_its_heading', async () => {
   A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
   const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacro EXANI-III'],
     ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'],
-    ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
+    ['#/aula/aprender', 'Aula de estudio'], ['#/aula/aprender/matematico', 'Aritmética'], ['#/aula/practicar', 'Aula de estudio'],
+    ['#/aula/practicar/lectora', 'Interpretación'], ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
   for (const [h, titulo] of rutas) {
     await render(h);
     assert.ok(textOf(app).includes(titulo), `${h} → ${titulo}`);
@@ -88,27 +89,28 @@ test('exam_flow_completes_and_never_shows_an_official_score', async () => {
 
 test('study_check_and_anki_download_do_not_throw', async () => {
   const { app, render } = await boot();
-  await render('#/aula/metodologia/' + encodeURIComponent('Método'));
-  const tabs = findAll(app, (n) => n.tag === 'button' && /Comprobar/.test(textOf(n)));
-  tabs[0].click(); await tick();
-  assert.ok(textOf(app).includes('Comenzar comprobación'));
+  await render('#/aula/practicar/metodologia');
+  const comprobar = findAll(app, (n) => n.tag === 'button' && /^Comprobar/.test(textOf(n)));
+  assert.ok(comprobar.length >= 4, 'cada tema con ≥5 preguntas ofrece comprobación');
+  comprobar[0].click(); await tick();
+  assert.ok(textOf(app).includes('Pregunta 1 de 5'), 'la comprobación presenta 5 preguntas');
   await render('#/anki');
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar .txt')[0].click();
 });
 
 test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   const { app, render } = await boot();
-  await render('#/aula');
+  await render('#/aula/aprender/matematico');
   const txt = textOf(app);
   assert.ok(txt.includes('Etapa 1') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
-  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
-  assert.ok(textOf(app).includes('Divisibilidad, MCD y mcm'));
-  assert.ok(textOf(app).includes('Fuente:'), 'la lección debe citar su fuente');
-  await render('#/aula/redaccion/' + encodeURIComponent('Gramatical y semántica'));
+  assert.ok(txt.includes('Divisibilidad, MCD y mcm'));
+  assert.ok(txt.includes('Fuente:'), 'la lección debe citar su fuente');
+  await render('#/aula/aprender/redaccion');
   assert.ok(textOf(app).includes('Uso del gerundio'));
-  await render('#/aula/matematico/' + encodeURIComponent('Cálculo') );
-  findAll(app, (n) => n.tag === 'button' && /Comprobar/.test(textOf(n)))[0].click(); await tick();
-  assert.ok(textOf(app).includes('Comenzar comprobación'), 'con ≥5 preguntas la comprobación debe estar disponible');
+  await render('#/aula/practicar/matematico');
+  const cal = findAll(app, (n) => n.className.includes('prow') && /Cálculo/.test(textOf(n)))[0];
+  findAll(cal, (n) => n.tag === 'button' && /^Comprobar/.test(textOf(n)))[0].click(); await tick();
+  assert.ok(textOf(app).includes('Pregunta 1 de 5'), 'con ≥5 preguntas la comprobación debe estar disponible');
 });
 
 test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
@@ -126,19 +128,14 @@ test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
 test('lessons_have_a_profundizar_tab_with_the_worked_explanations_and_english_is_covered', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""');
-  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
-  const tab = findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n)))[0];
-  assert.ok(tab, 'debe existir la pestaña Profundizar');
-  tab.click(); await tick();
+  await render('#/aula/aprender/matematico/' + encodeURIComponent('Aritmética'));
   const txt = textOf(app);
-  assert.ok(txt.includes('Fracciones equivalentes y simplificación') && txt.includes('Paso 1. Busca un divisor común'));
+  assert.ok(txt.includes('Fracciones equivalentes y simplificación') && txt.includes('Paso 1. Busca un divisor común'), 'la profundización va dentro del tema, sin pestañas');
   assert.ok(/complementario/i.test(txt) && /no (es|son) (material )?oficial|no oficial/i.test(txt), 'debe indicar que es material complementario no oficial');
-  await render('#/aula/ingles/' + encodeURIComponent('Redacción de reportes y ensayos'));
-  const t2 = findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n)))[0];
-  t2.click(); await tick();
+  assert.equal(findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n))).length, 0, 'ya no hay pestañas por lección');
+  await render('#/aula/aprender/ingles');
   assert.ok(textOf(app).includes('Voz pasiva'), 'el tema de inglés debe mostrar su profundización');
-  await render('#/aula');
-  assert.ok(textOf(app).includes('Inglés') && textOf(app).includes('Redacción de reportes y ensayos'));
+  assert.ok(textOf(app).includes('Redacción de reportes y ensayos'));
 });
 
 test('library_text_is_reflowed_so_pdf_line_breaks_do_not_look_broken', async () => {
@@ -153,19 +150,46 @@ test('aula_is_a_thematic_study_path_with_stages_numbering_next_step_and_lesson_n
   A('A.aviso = ""');
   await render('#/aula');
   const txt = textOf(app);
-  assert.ok(/Etapa 1/.test(txt) && /Tu siguiente paso/.test(txt));
-  // orden temático de Matemáticas: números → álgebra → geometría → trigonometría → datos → cálculo
-  const orden = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo'];
-  const pos = orden.map((t) => findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/matematico/' + encodeURIComponent(t)))[0]);
-  assert.ok(pos.every(Boolean), 'faltan temas de matemáticas en la ruta');
-  const todos = findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/matematico/'));
-  assert.deepEqual(todos.map((n) => decodeURIComponent(n.attrs.href.split('/').pop())).filter((t) => orden.includes(t)), orden);
-  // Metodología y Lectura conservan su secuencia lógica
-  const seq = (area) => findAll(app, (n) => n.tag === 'a' && n.className.includes('temarow') && n.attrs.href.includes('/aula/' + area + '/')).map((n) => decodeURIComponent(n.attrs.href.split('/').pop()));
-  assert.deepEqual(seq('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
-  assert.deepEqual(seq('metodologia').slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
-  // cada lección enlaza al tema siguiente de su ruta
-  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
-  const sig = findAll(app, (n) => n.tag === 'a' && /Siguiente tema/.test(textOf(n)))[0];
-  assert.ok(sig && /Álgebra/.test(textOf(sig)), 'la lección de Aritmética debe llevar a Álgebra');
+  assert.ok(/Tu siguiente paso/.test(txt) && /Aprende/.test(txt) && /Practica/.test(txt) && /Comprueba/.test(txt), 'el plan da 3 pasos concretos');
+  // Estudiar son solo 3 bloques, no una ventana por tema
+  const tabs = findAll(app, (n) => n.tag === 'a' && n.className.includes('btn') && /^#\/aula(\/aprender|\/practicar)?$/.test(n.attrs.href || ''));
+  assert.deepEqual([...new Set(tabs.map((n) => n.attrs.href))], ['#/aula', '#/aula/aprender', '#/aula/practicar']);
+  assert.equal(findAll(app, (n) => n.tag === 'a' && /temarow/.test(n.className)).length, 0, 'ya no hay una ventana por tema');
+  // orden temático dentro de cada área (acordeón por tema)
+  const temas = async (area) => { await render('#/aula/aprender/' + area); return findAll(app, (n) => n.tag === 'details' && n.className.includes('tema')).map((n) => n.children[0].attrs['data-tema']); };
+  assert.deepEqual(await temas('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
+  assert.deepEqual(await temas('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
+  assert.deepEqual((await temas('metodologia')).slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
+  // un enlace antiguo a un tema abre su acordeón
+  await render('#/aula/matematico/' + encodeURIComponent('Cálculo'));
+  const abierto = findAll(app, (n) => n.tag === 'details' && n.className.includes('tema') && n.attrs.open !== undefined);
+  assert.ok(abierto.some((n) => n.children[0].attrs['data-tema'] === 'Cálculo'), 'el tema pedido llega abierto');
+});
+
+test('progress_table_lists_every_topic_including_practica_extra_in_study_order', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/progreso');
+  const filas = findAll(app, (n) => n.tag === 'tr').map(textOf);
+  const idx = (t) => filas.findIndex((f) => f.includes(t));
+  assert.ok(idx('Vocabulario') > 0 && idx('Pensamiento analítico') > 0, 'Práctica extra debe aparecer en Progreso');
+  assert.ok(idx('Paradigmas de la investigación') < idx('Aritmética') && idx('Aritmética') < idx('Vocabulario'));
+});
+
+test('simulacro_can_be_taken_per_section_or_as_a_global_exam', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/simulacro');
+  const solos = findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Solo esta sección');
+  assert.equal(solos.length, 5, 'una opción por sección');
+  assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar simulacro').length === 1, 'el global sigue disponible');
+  solos[1].click(); await tick(); await tick();   // Comprensión lectora
+  assert.ok(textOf(app).includes('Comprensión lectora') && /sección 1 de 1/.test(textOf(app)), 'solo esa sección');
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Terminar sección')[0].click(); await tick(); await tick();
+  const res = textOf(app);
+  assert.ok(res.includes('Resultado') && res.includes('Comprensión lectora'));
+  assert.ok(!res.includes('Global (4 áreas)') && !res.includes('Metodología de la investigación'), 'el resultado de una sección no mezcla las demás');
+  assert.ok(res.includes('no es una calificación oficial'));
+  assert.equal(A('A.state.log.length') >= 1, true);
 });
