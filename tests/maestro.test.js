@@ -39,3 +39,15 @@ test('paa_questions_are_labeled_material_have_keys_and_checked_answers', () => {
   assert.deepEqual(['paa-020', 'paa-017', 'paa-024', 'paa-031', 'paa-076'].map(k), ['C', 'D', 'D', 'B', 'D']);
   assert.ok(!paa.some((q) => /[√∑∫]/.test(q.enunciado + Object.values(q.opciones).join(' '))), 'sin símbolos perdidos');
 });
+
+test('the_33_image_only_pages_are_transcribed_to_text_in_the_library', () => {
+  const d = bib.find((x) => /solo imagen/.test(x.titulo));
+  assert.equal(d.secciones.length, 33);
+  for (const n of [20, 22, 23, 30, 31, 33, 35, 36, 37, 39, 41, 43, 48, 53, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76, 77, 78, 79, 82, 86, 87, 88, 152, 154]) {
+    assert.ok(d.secciones.some((s) => s.titulo.startsWith(`Pág. ${n} `)), 'falta la página ' + n);
+  }
+  const t = d.secciones.map((s) => s.texto).join('\n');
+  // valores comprobados contra la cuenta: P(10,4)=5040, C(11,5)=462, C(8,3)·C(4,2)+C(8,4)·C(4,1)+C(8,5)=672, 4.07/8=0.508
+  for (const f of ['P(10,4) = 5040', 'C(11,5) = 462', '= 672', '4.07/8 = 0.508', '16ab·∛a', 'Redundancia']) assert.ok(t.includes(f), f);
+  assert.ok(!t.includes('\ufffd'));
+});
