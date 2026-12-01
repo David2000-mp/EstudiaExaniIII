@@ -1,7 +1,8 @@
 function temasConPreguntas() {
   const set = new Map();
   A.bank.filter((q) => q.area !== 'extra').forEach((q) => set.set(q.area + '|' + q.tema, [q.area, q.tema]));
-  return [...set.values()];
+  const pos = (a, t) => { const j = rutaPlana(a).indexOf(t); return ORDEN_AREAS.indexOf(a) * 1000 + (j < 0 ? 999 : j); };
+  return [...set.values()].sort((x, y) => pos(...x) - pos(...y)); // mismo orden que la ruta del Aula
 }
 
 async function viewDashboard() {
