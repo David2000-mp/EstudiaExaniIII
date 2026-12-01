@@ -73,7 +73,10 @@ def main():
     docs.append(dict(titulo='Formularios (transcritos a texto)', area='matematico',
                      fuente='FORMULARIOEXANIIII.pdf y FORMUALRIO2.pdf (manuscritos; ya no se muestran como imagen)',
                      secciones=[dict(titulo=t, texto=x, fuente=f) for t, x, f in FORM.SECCIONES]))
-    json.dump(docs, open(os.path.join(ROOT, 'data', 'biblioteca.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    pb = os.path.join(ROOT, 'data', 'biblioteca.json')
+    if os.path.exists(pb):  # conserva el documento de la guía didáctica (lo genera ingest_explicaciones.py)
+        docs += [d for d in json.load(open(pb, encoding='utf-8')) if 'explicaciones didácticas' in d['titulo'].lower()]
+    json.dump(docs, open(pb, 'w', encoding='utf-8'), ensure_ascii=False)
     print({d['titulo'][:30]: len(d['secciones']) for d in docs})
 
 

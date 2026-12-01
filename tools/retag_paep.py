@@ -27,6 +27,9 @@ def main():
             continue
         if parte == 'VI':
             q['tema'] = 'Ortográfica' if et <= 6 else 'Comunicativa' if et <= 10 else 'Gramatical y semántica'
+        elif parte == 'VII':  # preguntas 1-12: gramática en contexto; 13 en adelante: lectura de pasajes
+            q['subarea'], q['tema'] = (('Redacción indirecta', 'Redacción de reportes y ensayos') if et <= 12
+                                       else ('Comprensión lectora', 'Leer en busca de información y argumento'))
         elif parte in ('III', 'IV'):
             t = MAT.get((parte, et))
             if t is None:

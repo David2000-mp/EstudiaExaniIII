@@ -30,6 +30,10 @@ def main():
     otras = [c for c in json.load(open(pt, encoding='utf-8')) if c['area'] != 'metodologia'] if os.path.exists(pt) else []
     otras_l = {k: v for k, v in json.load(open(pl, encoding='utf-8')).items() if not k.startswith('metodologia|')} if os.path.exists(pl) else {}
     json.dump(otras + cards, open(pt, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    viejas = json.load(open(pl, encoding='utf-8')) if os.path.exists(pl) else {}
+    for k, v in L.items():  # conserva la profundización importada por ingest_explicaciones.py
+        if viejas.get(k, {}).get('profundizacion'):
+            v['profundizacion'] = viejas[k]['profundizacion']
     json.dump({**otras_l, **L}, open(pl, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(Q)} preguntas, {len(cards)} tarjetas, {len(L)} lecciones')
 

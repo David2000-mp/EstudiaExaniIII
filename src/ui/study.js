@@ -34,13 +34,26 @@ function viewLeccion(area, tema, paso = 'aprender') {
   const lec = A.lecciones[area + '|' + tema];
   const m = topicMastery(A.state, A.bank, area, tema);
   const pool = A.bank.filter((q) => q.area === area && q.tema === tema);
-  const pasos = [['aprender', '1 Aprender'], ['comprender', '2 Comprender'], ['practicar', '3 Practicar'], ['comprobar', '4 Comprobar'], ['reforzar', '5 Reforzar']];
+  const prof = (lec && lec.profundizacion) || [];
+  const pasos = [['aprender', '1 Aprender'], ...(prof.length ? [['profundizar', '＋ Profundizar']] : []),
+    ['comprender', '2 Comprender'], ['practicar', '3 Practicar'], ['comprobar', '4 Comprobar'], ['reforzar', '5 Reforzar']];
   const tabs = h('div', { class: 'tabs' }, pasos.map(([k, t]) => h('button', { class: 'btn ' + (k === paso ? '' : 'alt'), onclick: () => viewLeccion(area, tema, k) }, t)));
+  const parrafos = (texto) => texto.split('\n\n').map((p) => h('p', { class: 'leccion' }, p));
   const cuerpo = [];
   if (paso === 'aprender') {
-    if (lec) lec.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...s.texto.split('\n\n').map((p) => h('p', {}, p)),
+    if (lec && lec.secciones.length) lec.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...parrafos(s.texto),
       s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null));
+    else if (prof.length) cuerpo.push(h('p', {}, 'Este tema se estudia en la pestaña «Profundizar», con ejemplos paso a paso.'),
+      h('button', { class: 'btn', onclick: () => viewLeccion(area, tema, 'profundizar') }, 'Ir a Profundizar'));
     else cuerpo.push(h('p', {}, 'Este tema aún no tiene lección escrita. Estudia la teoría en la Biblioteca y practica abajo.'), h('a', { class: 'btn', href: '#/biblioteca' }, 'Abrir Biblioteca'));
+  } else if (paso === 'profundizar') {
+    cuerpo.push(h('p', { class: 'aviso-compl' }, 'Material didáctico complementario, con ejemplos paso a paso. No es material oficial de Ceneval ni son reactivos oficiales; '
+      + 'algunos contenidos amplían el temario y no están garantizados en el EXANI-III vigente.'));
+    prof.forEach((p) => {
+      cuerpo.push(h('h2', {}, p.titulo));
+      p.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...parrafos(s.texto)));
+      cuerpo.push(h('div', { class: 'fuente' }, 'Fuente: ' + p.fuente));
+    });
   } else if (paso === 'comprender') {
     const ej = lec ? lec.secciones.flatMap((s) => (s.ejemplos || []).map((e) => [s.titulo, e])) : [];
     if (ej.length) ej.forEach(([t, e]) => cuerpo.push(h('div', { class: 'ejemplo' }, h('b', {}, t + ': '), e)));

@@ -94,6 +94,209 @@
     "texto": "Consentimiento informado, confidencialidad, voluntariedad y honestidad en los datos (no inventar ni eliminar los que contradicen).",
     "ejemplos": []
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 13,
+    "titulo": "Hipótesis, valor p y tipos de relación",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 13: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué es una hipótesis",
+      "texto": "Una hipótesis es una proposición que plantea una respuesta tentativa a una pregunta de investigación. En los estudios cuantitativos suele expresar una relación esperada entre variables y debe poder contrastarse con datos.\n\nEjemplo de pregunta: ¿existe relación entre las horas de estudio y el promedio escolar?\nHipótesis de investigación: “A mayor número de horas de estudio, mayor promedio escolar”.\nVariables: horas de estudio y promedio escolar."
+     },
+     {
+      "titulo": "Hipótesis nula y alternativa",
+      "texto": "La hipótesis nula (H0) representa normalmente ausencia de efecto, diferencia o asociación, o una afirmación de referencia que se somete a prueba.\n\nEjemplo:\nH0: la media del grupo que recibió el taller es igual a la media del grupo que no lo recibió.\n\nLa hipótesis alternativa (H1 o Ha) plantea la diferencia o relación que sería incompatible con H0.\n\nHa bilateral: las medias son diferentes.\nHa direccional: la media del grupo que recibió el taller es mayor.\n\nLa dirección debe establecerse antes de mirar los resultados, con justificación teórica y metodológica. No se debe cambiar la hipótesis después de ver qué resultado conviene."
+     },
+     {
+      "titulo": "Hipótesis correlacional y causal",
+      "texto": "Correlacional: propone que dos o más variables están asociadas, sin afirmar necesariamente que una cause la otra.\nEjemplo: “Existe una relación entre las horas de estudio y el promedio escolar”.\n\nCausal: propone que un cambio en una variable produce un cambio en otra, bajo condiciones justificadas.\nEjemplo: “La participación en un programa de tutoría aumenta el promedio escolar”.\n\nLa frase causal exige más que una correlación. Se necesita un diseño que permita descartar explicaciones alternativas —por ejemplo, asignación aleatoria, control adecuado y temporalidad clara— o una estrategia causal convincente. No basta con que dos variables se muevan juntas."
+     },
+     {
+      "titulo": "Valor p",
+      "texto": "El valor p es la probabilidad de obtener un resultado igual o más extremo que el observado, suponiendo que la hipótesis nula es verdadera y que se cumplen los supuestos del procedimiento estadístico.\n\nEjemplo: p = 0.03 y nivel de significancia α = 0.05.\nPaso 1. Compara p con α.\nPaso 2. Como 0.03 es menor que 0.05, el resultado es estadísticamente significativo al nivel establecido.\nPaso 3. Se rechaza H0 en favor de la evidencia compatible con Ha.\n\nInterpretación correcta: “Si H0 fuera cierta, un resultado igual o más extremo tendría una probabilidad de 3 % bajo el modelo y los supuestos utilizados”.\n\nInterpretaciones incorrectas:\n- “Hay 3 % de probabilidad de que H0 sea verdadera”.\n- “Hay 97 % de probabilidad de que Ha sea verdadera”.\n- “El efecto es grande o importante”.\n\nEl valor p no mide el tamaño del efecto ni la relevancia práctica. Para eso se revisan magnitudes, intervalos de confianza y contexto sustantivo."
+     },
+     {
+      "titulo": "Errores tipo I y tipo II",
+      "texto": "- Tipo I: rechazar H0 cuando en realidad es verdadera. Es un falso positivo; α controla el riesgo establecido para este error.\n- Tipo II: no rechazar H0 cuando en realidad es falsa. Es un falso negativo; su probabilidad se representa con β.\n- Potencia estadística: 1−β; probabilidad de detectar un efecto determinado cuando existe, bajo los supuestos del diseño.\n\nNo rechazar H0 no demuestra que H0 sea verdadera. Significa que los datos no aportaron evidencia suficiente para rechazarla con el procedimiento y nivel elegidos."
+     },
+     {
+      "titulo": "Ejemplo integrado",
+      "texto": "Una universidad compara el promedio de dos grupos de estudiantes. H0 sostiene que las medias son iguales; Ha sostiene que son distintas. La prueba produce p=0.02 con α=0.05.\n\nConclusión apropiada: “Se encontró evidencia estadística de una diferencia entre las medias de los grupos”.\nNo se puede concluir automáticamente que el programa causó la diferencia si los grupos no fueron asignados o comparados de manera que permita sostener causalidad."
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "titulo": "Cómo elegir una prueba estadística",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 14: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "Antes de elegir una prueba, responde cuatro preguntas:\n1. ¿Qué quiero saber: diferencia, asociación, predicción o relación?\n2. ¿La variable de resultado es numérica o categórica?\n3. ¿Cuántos grupos o mediciones comparo?\n4. ¿Las observaciones son independientes o están emparejadas?"
+     },
+     {
+      "titulo": "Guía rápida",
+      "texto": "- t de Student: compara medias, generalmente de una variable numérica, entre una o dos condiciones.\n- Chi cuadrada: analiza frecuencias y asociación entre variables categóricas.\n- Pearson: cuantifica dirección y fuerza de la relación lineal entre dos variables numéricas.\n- ANOVA: compara medias de tres o más grupos.\n- Regresión lineal: modela o predice una variable numérica a partir de una o más variables explicativas."
+     },
+     {
+      "titulo": "t de Student",
+      "texto": "Se usa para comparar medias cuando el resultado es numérico y se cumplen los supuestos pertinentes.\n\nVariantes comunes:\nA) Una muestra: compara la media de una muestra con un valor de referencia.\nB) Dos muestras independientes: compara la media de dos grupos diferentes, como grupo A y grupo B.\nC) Muestras relacionadas o pareadas: compara dos mediciones vinculadas, como antes y después en las mismas personas o pares emparejados.\n\nEjemplo: medir la presión arterial de las mismas personas antes y después de un programa. Corresponde una t pareada, porque las observaciones de cada persona están vinculadas.\n\nSupuestos y decisiones: independencia entre unidades (o pares), distribución aproximadamente normal de las diferencias en el caso pareado, y para la t clásica de grupos independientes, igualdad de varianzas. Si las varianzas no son iguales, puede utilizarse la versión de Welch. En muestras grandes la robustez puede mejorar, pero no elimina la necesidad de revisar el diseño y los datos."
+     },
+     {
+      "titulo": "Chi cuadrada (χ²)",
+      "texto": "Se utiliza con frecuencias de categorías. Dos usos habituales:\n- Independencia o asociación: ¿hay relación entre tipo de escuela y preferencia de carrera?\n- Bondad de ajuste: ¿las proporciones observadas coinciden con una distribución esperada?\n\nEjemplo de asociación: 100 estudiantes se clasifican por turno (matutino/vespertino) y preferencia (A/B). Se construye una tabla de contingencia y se compara la frecuencia observada con la esperada si las variables fueran independientes.\n\nLa prueba compara conteos observados y esperados. No compara directamente promedios. Es importante revisar que las frecuencias esperadas no sean demasiado pequeñas; cuando lo son, pueden requerirse alternativas exactas o ajustes."
+     },
+     {
+      "titulo": "Correlación de Pearson",
+      "texto": "El coeficiente r mide fuerza y dirección de una relación lineal entre dos variables numéricas. Va de −1 a +1:\n- r cercano a +1: relación lineal positiva fuerte.\n- r cercano a −1: relación lineal negativa fuerte.\n- r cercano a 0: poca o ninguna relación lineal.\n\nEjemplo: horas de estudio y puntuación de examen. Si r=0.70, existe una asociación lineal positiva relativamente fuerte en los datos analizados.\n\nNo significa que estudiar cause necesariamente la puntuación; podrían intervenir otras variables. Tampoco detecta bien relaciones curvas. Revisa un diagrama de dispersión y posibles valores atípicos antes de interpretar r."
+     },
+     {
+      "titulo": "ANOVA",
+      "texto": "ANOVA (análisis de varianza) se utiliza para comparar las medias de tres o más grupos. La hipótesis nula suele establecer que todas las medias poblacionales son iguales.\n\nEjemplo: comparar el promedio de estudiantes de tres modalidades de tutoría.\n\nSi ANOVA resulta significativo, concluyes que al menos una media difiere; no sabes automáticamente qué pares son distintos. Para identificar los pares se realizan comparaciones posteriores (post hoc) con control apropiado del error por comparaciones múltiples.\n\nSupuestos habituales: independencia, residuos aproximadamente normales y varianzas razonablemente homogéneas. Hay versiones alternativas cuando estos supuestos no son adecuados."
+     },
+     {
+      "titulo": "Regresión lineal",
+      "texto": "La regresión lineal representa una relación entre una variable resultado Y y una o más variables explicativas X.\n\nEn regresión simple:\n\nY = β0 + β1X + error\n\nβ0 es el intercepto; β1 es la pendiente. Si β1=2, el modelo estima que Y cambia en promedio 2 unidades por cada unidad adicional de X, dentro del rango y condiciones del modelo.\n\nR² representa la proporción de variabilidad de Y explicada por el modelo en la muestra. No significa porcentaje de causalidad ni garantiza buenas predicciones fuera de los datos observados."
+     },
+     {
+      "titulo": "Árbol de decisión práctico",
+      "texto": "- ¿Resultado categórico y quiero asociación entre categorías? Considera chi cuadrada.\n- ¿Dos variables numéricas y quiero relación lineal? Considera Pearson.\n- ¿Comparo dos medias? Considera t; decide si los grupos son independientes o relacionados.\n- ¿Comparo tres o más medias? Considera ANOVA.\n- ¿Quiero estimar o predecir un resultado numérico con variables explicativas? Considera regresión.\n\nLa elección final también depende del muestreo, el diseño, la distribución, la independencia, el tamaño de muestra y el objetivo analítico."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Elegir la prueba solo por el número de grupos, sin revisar el tipo de variable.\n- Usar Pearson para categorías nominales.\n- Decir que ANOVA identifica por sí solo qué grupos son diferentes.\n- Interpretar correlación o regresión como causalidad sin diseño que lo sustente.\n- Reportar solo el valor p y omitir tamaño del efecto e intervalos de confianza."
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "titulo": "Experimental, cuasiexperimental y no experimental",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 15: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Diseño experimental",
+      "texto": "El investigador introduce o manipula una intervención o variable independiente y observa su efecto sobre una variable resultado. En un experimento verdadero, la asignación aleatoria a condiciones fortalece la comparabilidad inicial de los grupos.\n\nEjemplo: se asigna aleatoriamente a estudiantes elegibles a un grupo que recibe una tutoría nueva y a otro que continúa con el método habitual. Después se comparan los resultados.\n\nFortaleza: permite una inferencia causal más defendible cuando la aleatorización, la implementación, la medición y el seguimiento son adecuados.\n\nLimitaciones: puede ser costoso, inviable o poco ético; la situación experimental también puede diferir de la vida cotidiana."
+     },
+     {
+      "titulo": "Diseño cuasiexperimental",
+      "texto": "Existe una intervención, pero no hay asignación aleatoria de los participantes a los grupos. Pueden utilizarse grupos ya formados, como dos salones o dos escuelas.\n\nEjemplo: una escuela aplica un nuevo programa de lectura a un grupo existente y otra escuela mantiene el programa anterior. Se comparan resultados antes y después.\n\nRiesgo principal: los grupos pueden diferir desde antes. La diferencia final podría deberse al programa, pero también a composición, docentes, recursos u otros factores. Se necesita medir condiciones iniciales y justificar la estrategia de comparación."
+     },
+     {
+      "titulo": "Diseño no experimental u observacional",
+      "texto": "El investigador no asigna una intervención ni manipula deliberadamente la variable explicativa; observa los fenómenos tal como ocurren.\n\nEjemplo transversal: aplicar una encuesta una sola vez para estudiar la relación entre horas de estudio y promedio.\nEjemplo longitudinal: observar a los mismos estudiantes durante cuatro años.\n\nFortaleza: permite estudiar fenómenos reales y variables que no pueden manipularse. Limitación: suele ser más difícil identificar causas porque pueden existir confusores y problemas de temporalidad."
+     },
+     {
+      "titulo": "Cómo distinguirlos en un reactivo",
+      "texto": "Pregunta 1: ¿El investigador introduce una intervención?\n- Sí: experimental o cuasiexperimental.\n- No: no experimental.\n\nPregunta 2: si hay intervención, ¿asigna al azar a las personas o unidades?\n- Sí: diseño experimental verdadero, si además existe control y comparación adecuados.\n- No: diseño cuasiexperimental.\n\nPregunta 3: ¿se mide una vez o en varios momentos?\n- Una vez: transversal.\n- Varios momentos: longitudinal.\n\nNo confundas “transversal” con “no experimental” como si fueran sinónimos universales: transversal describe el momento de observación; no experimental describe ausencia de manipulación."
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "titulo": "Tipos de muestreo",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 16: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Población, muestra y marco muestral",
+      "texto": "Población: conjunto de unidades sobre las que se quiere concluir.\nMuestra: subconjunto observado.\nMarco muestral: lista o procedimiento que permite identificar las unidades elegibles.\n\nEjemplo: población = todos los estudiantes inscritos en una universidad en 2026; muestra = 400 estudiantes seleccionados; marco = padrón institucional de inscritos."
+     },
+     {
+      "titulo": "Muestreo probabilístico",
+      "texto": "Cada unidad tiene una probabilidad conocida y no nula de ser seleccionada, según el diseño.\n\nA) Aleatorio simple: selección al azar desde un marco completo. Cada unidad tiene la misma probabilidad si el diseño es equiprobable.\nB) Sistemático: se elige un punto de inicio aleatorio y luego cada k-ésimo elemento de una lista. Debe revisarse que el orden de la lista no introduzca periodicidad relacionada con la variable.\nC) Estratificado: se divide la población en estratos relevantes —por ejemplo, campus o nivel escolar— y se selecciona una muestra dentro de cada estrato.\nD) Por conglomerados o racimos: se seleccionan grupos naturales —por ejemplo, escuelas o salones— y después se estudian todos sus integrantes o una submuestra dentro de ellos.\n\nDiferencia entre estratos y conglomerados:\n- Estratificado: se busca representación de cada estrato; se toma muestra de todos los estratos relevantes.\n- Conglomerados: se eligen algunos grupos, porque seleccionar individuos dispersos puede ser costoso."
+     },
+     {
+      "titulo": "Muestreo no probabilístico",
+      "texto": "La probabilidad de inclusión no es conocida para todas las unidades. Es útil en muchos estudios exploratorios o cualitativos, pero no permite aplicar automáticamente la inferencia de una muestra probabilística.\n\nA) Conveniencia: se eligen personas accesibles.\nB) Intencional o por criterio: se eligen casos que cumplen características relevantes para la pregunta.\nC) Por cuotas: se fijan cantidades por categorías y se reclutan casos hasta cubrirlas, sin selección aleatoria necesariamente.\nD) Bola de nieve: participantes iniciales remiten a otros; puede ayudar a acceder a poblaciones difíciles de localizar.\nE) Teórico: en teoría fundamentada, se seleccionan nuevos casos para desarrollar o contrastar categorías emergentes."
+     },
+     {
+      "titulo": "Cómo elegir",
+      "texto": "Si deseas estimar proporciones poblacionales y tienes un marco adecuado, un muestreo probabilístico suele ser preferible.\nSi buscas comprender experiencias específicas o acceder a una población difícil, un muestreo intencional o bola de nieve puede ser más pertinente.\n\nUn tamaño grande no corrige por sí solo un sesgo de selección. Mil respuestas reclutadas solo entre voluntarios de una red social no se convierten automáticamente en una muestra representativa."
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "titulo": "Tipos de validez y confiabilidad",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 17: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Validez: ¿el instrumento mide lo que pretende medir?",
+      "texto": "La validez se refiere a la calidad de la interpretación de las puntuaciones para un propósito y población concretos. Tres evidencias comunes son:\n\nA) Validez de contenido: los ítems cubren adecuadamente el dominio del concepto. Se puede revisar con especialistas y una tabla que vincule contenidos con reactivos.\nEjemplo: un examen que pretende medir comprensión lectora debe incluir distintas habilidades de lectura y no solo vocabulario.\n\nB) Validez de constructo: la evidencia respalda que el instrumento representa el concepto teórico que se desea medir.\nEjemplo: una escala de ansiedad debería relacionarse con variables con las que teóricamente debe relacionarse y distinguirse de conceptos distintos.\n\nC) Validez de criterio: las puntuaciones se comparan con un criterio externo pertinente.\n- Concurrente: criterio medido aproximadamente al mismo tiempo.\n- Predictiva: el instrumento anticipa un resultado posterior.\n\nLa validez aparente o de cara es que el instrumento parezca medir lo que dice medir; puede ayudar a la aceptación, pero por sí sola no constituye evidencia suficiente."
+     },
+     {
+      "titulo": "Validez interna y externa de un diseño",
+      "texto": "Validez interna: confianza en que el efecto observado se debe a la intervención y no a explicaciones alternativas. Puede amenazarse por diferencias iniciales, acontecimientos externos, maduración, abandono diferencial o cambios en los instrumentos.\n\nValidez externa: posibilidad de extender los resultados a otras personas, contextos, tiempos o condiciones. No se garantiza por tener un experimento aleatorio; depende de a quiénes se estudió, dónde y cómo."
+     },
+     {
+      "titulo": "Confiabilidad: ¿la medición es consistente?",
+      "texto": "Confiabilidad significa estabilidad o consistencia de las mediciones.\n\nMétodos frecuentes:\n- Test-retest: aplicar el instrumento dos veces y observar estabilidad cuando el constructo debería permanecer.\n- Formas paralelas: comparar dos versiones equivalentes.\n- Mitades partidas: comparar partes del instrumento.\n- Alfa de Cronbach: estima consistencia interna de ítems bajo determinados supuestos.\n- Acuerdo entre evaluadores: examina si distintos codificadores o jueces llegan a resultados consistentes; puede usarse, según el tipo de dato, un índice como kappa."
+     },
+     {
+      "titulo": "Relación entre validez y confiabilidad",
+      "texto": "Un instrumento puede ser confiable pero medir lo equivocado. Por ejemplo, una báscula que siempre marca 3 kg de más podría ser consistente, pero no exacta para medir el peso real.\n\nLa consistencia es necesaria para una medición sólida, pero no basta para demostrar validez.\n\nNo interpretes alfa de Cronbach como prueba automática de validez, ni como garantía de que la escala sea unidimensional. Su evaluación depende del tipo de ítems y del modelo de medición."
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "titulo": "Niveles de medición",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 18: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Nominal",
+      "texto": "Clasifica en categorías sin orden inherente.\nEjemplos: carrera, tipo de escuela, estado civil, turno.\nSe pueden contar frecuencias y porcentajes. No tiene sentido decir que una categoría es “mayor” que otra ni calcular una media de códigos arbitrarios."
+     },
+     {
+      "titulo": "Ordinal",
+      "texto": "Las categorías tienen orden, pero la distancia entre ellas no necesariamente es igual.\nEjemplos: satisfacción baja/media/alta; nivel de acuerdo; lugar en una competencia.\nSe pueden ordenar y calcular frecuencias, medianas o rangos. No se debe asumir que la distancia entre “bajo” y “medio” es idéntica a la distancia entre “medio” y “alto”."
+     },
+     {
+      "titulo": "Intervalo",
+      "texto": "Tiene orden e intervalos iguales, pero no un cero absoluto que represente ausencia de la magnitud.\nEjemplo clásico: temperatura en grados Celsius. La diferencia entre 10 °C y 20 °C es igual a la diferencia entre 20 °C y 30 °C, pero 20 °C no significa “el doble de calor” que 10 °C."
+     },
+     {
+      "titulo": "Razón",
+      "texto": "Tiene orden, intervalos iguales y cero absoluto significativo.\nEjemplos: edad, tiempo transcurrido, distancia, peso o número de libros.\nSe pueden interpretar razones: 20 minutos es el doble de 10 minutos."
+     },
+     {
+      "titulo": "Ejemplo de clasificación",
+      "texto": "- Código postal: nominal, aunque contenga números.\n- Nivel educativo ordenado: ordinal.\n- Temperatura Celsius: intervalo.\n- Número de horas de estudio: razón.\n- Ítem individual Likert de “totalmente en desacuerdo” a “totalmente de acuerdo”: ordinal. Una puntuación sumada de varios ítems a veces se analiza como aproximadamente intervalar, pero requiere justificación y revisión de la escala.\n\nError frecuente: creer que cualquier variable escrita con números es de razón. El número puede ser solo una etiqueta."
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "titulo": "Codificación cualitativa: abierta, axial y selectiva",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 19: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "NOTA: Esta secuencia corresponde a una forma clásica de explicar la codificación en teoría fundamentada. No todas las metodologías cualitativas usan exactamente estas tres fases ni las aplican como pasos rígidos."
+     },
+     {
+      "titulo": "¿Qué es codificar?",
+      "texto": "Codificar consiste en asignar etiquetas a fragmentos de información para organizar lo que dicen, hacen o muestran los participantes. El código debe representar una idea relevante para la pregunta de investigación.\n\nEjemplo de fragmento de entrevista:\n“Uso la plataforma porque me ahorra tiempo, pero cuando falla no sé a quién pedir ayuda”.\nPosibles códigos iniciales: “ahorro de tiempo”, “dependencia de la plataforma”, “falta de soporte”."
+     },
+     {
+      "titulo": "Codificación abierta",
+      "texto": "Se examinan los datos y se identifican conceptos, acciones, experiencias o problemas. Se asignan códigos iniciales cercanos al material, sin forzar todo a una teoría preestablecida.\n\nEjemplo:\nFragmento: “Me ahorro veinte minutos, pero a veces se cae el sistema”.\nCódigos abiertos: “ahorro de tiempo”; “interrupción del servicio”.\n\nPregunta útil: ¿qué está pasando en este fragmento?"
+     },
+     {
+      "titulo": "Codificación axial",
+      "texto": "Se relacionan categorías y subcategorías. Se pregunta bajo qué condiciones aparece un fenómeno, qué acciones o estrategias realizan las personas y qué consecuencias observan.\n\nEjemplo:\nCategoría: “uso condicionado por la confiabilidad tecnológica”.\nSubcategorías: “ahorro de tiempo”, “fallas”, “estrategias de respaldo”, “búsqueda de asistencia”.\nSe conectan las fallas con las estrategias de respaldo y con la confianza en la plataforma.\n\nPregunta útil: ¿cómo se relacionan los códigos y bajo qué condiciones?"
+     },
+     {
+      "titulo": "Codificación selectiva",
+      "texto": "Se integra el análisis alrededor de una categoría central que organiza la explicación. Se revisa cómo las categorías principales se conectan con esa idea y se desarrolla una explicación integradora.\n\nEjemplo de categoría central: “la apropiación de la plataforma depende de que su utilidad compense la incertidumbre operativa”.\nEsta idea conecta el ahorro de tiempo, las fallas, los apoyos y las estrategias de respaldo.\n\nPregunta útil: ¿qué categoría central permite integrar la explicación del fenómeno?"
+     },
+     {
+      "titulo": "Recomendaciones para codificar con rigor",
+      "texto": "- Conserva una cita o fragmento que respalde cada código.\n- Define qué incluye y qué excluye cada código.\n- Compara casos semejantes y distintos.\n- Registra cambios en un memorando analítico.\n- No confundas frecuencia con importancia: un tema poco frecuente puede ser analíticamente decisivo.\n- Revisa casos que contradigan la interpretación dominante.\n- No presentes las categorías como si hubieran aparecido solas: explica cómo se construyeron y con qué evidencia."
+     }
+    ]
+   }
   ]
  },
  "metodologia|Resultados": {
@@ -109,6 +312,234 @@
     "titulo": "Caracterización de resultados",
     "texto": "Cuantitativos: tablas, gráficas, estadísticos descriptivos e inferenciales; si p < nivel de significancia (0.05) se rechaza la nula. Cualitativos: categorías y temas ilustrados con citas.",
     "ejemplos": []
+   }
+  ]
+ },
+ "ingles|Redacción de reportes y ensayos": {
+  "secciones": [],
+  "profundizacion": [
+   {
+    "n": 31,
+    "titulo": "Tiempos verbales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 31: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "La elección del tiempo verbal depende de cuándo ocurre la acción y de cómo la presenta quien habla: habitual, en progreso, terminada, anterior a otra, o prevista."
+     },
+     {
+      "titulo": "Present simple",
+      "texto": "Forma:\n- I/you/we/they + verbo base.\n- He/she/it + verbo con -s o -es.\n\nUsos:\n- Hábitos: “She studies every evening”.\n- Hechos generales: “Water boils at 100°C at sea level”.\n- Situaciones relativamente estables: “He works at a university”.\n\nNegación: do not/don't + verbo base; does not/doesn't + verbo base para tercera persona singular.\nPregunta: Do/Does + sujeto + verbo base?\n\nEjemplo:\nAfirmativa: “She works here”.\nNegativa: “She doesn't work here”.\nPregunta: “Does she work here?”\n\nError frecuente: no agregues -s al verbo principal después de does/doesn't. “Does she works?” es incorrecto."
+     },
+     {
+      "titulo": "Present continuous / progressive",
+      "texto": "Forma: am/is/are + verbo-ing.\n\nUsos:\n- Acción en progreso: “I am reading now”.\n- Situación temporal: “She is working from home this month”.\n- Plan futuro ya organizado: “We are meeting the professor tomorrow”.\n\nNo se usa normalmente con muchos verbos de estado cuando describen pensamientos, posesión o percepción: know, believe, own, prefer, understand. Hay usos especiales, pero para el nivel general conviene reconocer el contraste."
+     },
+     {
+      "titulo": "Present perfect",
+      "texto": "Forma: have/has + participio pasado.\n\nUsos:\n- Experiencia sin indicar un momento pasado específico: “I have visited Bogotá”.\n- Acción pasada con resultado presente: “She has lost her keys”.\n- Situación que empezó antes y continúa: “They have lived here for five years”.\n\nSince indica punto de inicio: since 2022.\nFor indica duración: for three years.\n\nComparación:\n“I visited Bogotá in 2022” — pasado simple; el momento está terminado y especificado.\n“I have visited Bogotá” — experiencia hasta el presente; no se indica un momento acabado."
+     },
+     {
+      "titulo": "Present perfect continuous",
+      "texto": "Forma: have/has been + verbo-ing.\n\nEnfatiza duración o actividad que empezó en el pasado y continúa, o acaba de terminar con efectos visibles.\nEjemplo: “I have been studying for three hours”."
+     },
+     {
+      "titulo": "Past simple",
+      "texto": "Forma: verbo en pasado; regular -ed o forma irregular.\n\nUso: acción terminada en un momento pasado.\nEjemplo: “They published the article yesterday”.\n\nNegativa: did not/didn't + verbo base.\nPregunta: Did + sujeto + verbo base?\n\nError frecuente: no uses el pasado dos veces. “Did you went?” es incorrecto; lo correcto es “Did you go?”."
+     },
+     {
+      "titulo": "Past continuous",
+      "texto": "Forma: was/were + verbo-ing.\n\nUso: acción en progreso en un momento pasado, a menudo como contexto de otra acción.\nEjemplo: “I was reading when the phone rang”.\nLa lectura estaba en progreso; el teléfono sonó en ese momento."
+     },
+     {
+      "titulo": "Past perfect",
+      "texto": "Forma: had + participio pasado.\n\nUso: acción anterior a otra acción pasada.\nEjemplo: “When we arrived, the meeting had started”.\nPrimero empezó la reunión; después llegamos."
+     },
+     {
+      "titulo": "Futuro: will, going to y presente continuo",
+      "texto": "Will + verbo base:\n- Decisión tomada en el momento: “I’ll answer the phone”.\n- Predicción u opinión: “I think it will rain”.\n- Promesa: “I will help you”.\n\nBe going to + verbo base:\n- Plan o intención previa: “I am going to apply for a master's degree”.\n- Predicción con evidencia presente: “Look at those clouds; it is going to rain”.\n\nPresent continuous:\n- Arreglo futuro confirmado: “I am meeting my tutor at 10”.\n\nNo existe una regla mecánica que resuelva todos los casos: lee el contexto y decide si hay plan previo, evidencia, promesa o arreglo."
+     },
+     {
+      "titulo": "Ruta para identificar el tiempo",
+      "texto": "- Every day, usually, always: suele indicar hábito; considera present simple.\n- Now, at the moment: acción en curso; considera present continuous.\n- Yesterday, last year, ago: tiempo pasado terminado; considera past simple.\n- Since, for, already, yet, ever: pueden apuntar a present perfect, según la estructura.\n- By the time + evento pasado: puede requerir past perfect para la acción anterior."
+     }
+    ]
+   },
+   {
+    "n": 32,
+    "titulo": "Verbos modales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 32: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Estructura",
+      "texto": "Los modales más comunes son can, could, may, might, must, should, will, would y shall. Normalmente van seguidos de verbo en forma base, sin “to”.\n\nCorrecto: “She can swim”.\nIncorrecto: “She can to swim” o “She can swims”.\n\nLa excepción aparente “have to” no es un modal puro, pero expresa obligación y se conjuga con do/does/did."
+     },
+     {
+      "titulo": "Capacidad",
+      "texto": "Can: capacidad presente o general.\n“Tom can swim”.\nCould: capacidad general en el pasado o posibilidad más tentativa.\n“I could read when I was four”.\nBe able to: permite expresar capacidad en tiempos donde can no encaja fácilmente.\n“She will be able to join us”.\n\nPara una capacidad lograda en una situación específica del pasado suele utilizarse was/were able to:\n“The team was able to finish the project”."
+     },
+     {
+      "titulo": "Permiso",
+      "texto": "Can: permiso informal o cotidiano.\n“Can I use your phone?”\nCould: solicitud más cortés.\n“Could I ask you a question?”\nMay: más formal.\n“May I come in?”"
+     },
+     {
+      "titulo": "Obligación y necesidad",
+      "texto": "Must: obligación fuerte, a menudo expresada desde la perspectiva de quien habla o de una norma.\n“You must wear a helmet”.\nHave to: obligación impuesta por una regla o circunstancia.\n“I have to submit the form today”.\n\nPasado de obligación: normalmente had to.\n“I had to work yesterday”."
+     },
+     {
+      "titulo": "Consejo",
+      "texto": "Should / ought to: recomendación o deber.\n“You should rest”.\nHad better: consejo fuerte para una situación específica.\n“You'd better leave now”."
+     },
+     {
+      "titulo": "Posibilidad y deducción",
+      "texto": "May/might/could: posibilidad.\n“She might be at home”.\n\nMust: deducción fuerte positiva.\n“They must be tired”.\n\nCan't: deducción de imposibilidad.\n“He can't be serious”."
+     },
+     {
+      "titulo": "Modales en pasado",
+      "texto": "Modal + have + participio pasado:\n- must have + participio: deducción fuerte sobre el pasado.\n- may/might/could have + participio: posibilidad pasada.\n- should have + participio: algo que habría sido aconsejable.\n\nEjemplos:\n“She must have forgotten the meeting”.\n“You should have called me”.\n\nNo confundas “must have” con obligación en pasado. Para obligación pasada ordinaria suele usarse had to."
+     }
+    ]
+   },
+   {
+    "n": 33,
+    "titulo": "Condicionales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 33: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "Una oración condicional relaciona una condición con un resultado. La cláusula con if expresa la condición; la cláusula principal expresa el resultado."
+     },
+     {
+      "titulo": "Zero conditional",
+      "texto": "Estructura habitual: If + present simple, present simple.\nUso: hechos generales o relaciones que se presentan como regulares.\nEjemplo: “If you heat ice, it melts”."
+     },
+     {
+      "titulo": "First conditional",
+      "texto": "Estructura habitual: If + present simple, will + verbo base.\nUso: posibilidad real o probable en el futuro.\nEjemplo: “If I study, I will pass the exam”.\n\nNo se suele colocar will dentro de la cláusula if para expresar la condición normal: “If I will study” no es la forma estándar en este caso."
+     },
+     {
+      "titulo": "Second conditional",
+      "texto": "Estructura habitual: If + past simple, would + verbo base.\nUso: situación hipotética o poco probable en presente/futuro.\nEjemplo: “If I had more time, I would learn French”.\n\nEn estilo formal puede usarse were con todas las personas en la condición hipotética: “If I were you…”."
+     },
+     {
+      "titulo": "Third conditional",
+      "texto": "Estructura habitual: If + past perfect, would have + participio pasado.\nUso: situación pasada irreal; expresa un resultado que ya no puede cambiarse.\nEjemplo: “If she had left earlier, she would have caught the train”."
+     },
+     {
+      "titulo": "Método para elegir",
+      "texto": "- ¿Es una regla o hecho general? Zero.\n- ¿Es una posibilidad real futura? First.\n- ¿Es hipotético o poco probable ahora? Second.\n- ¿Habla de un pasado que no ocurrió? Third.\n\nEjemplo de contraste:\n“If I study, I will pass” = considero posible que estudie y apruebe.\n“If I studied more, I would pass” = imagino una situación diferente a la actual.\n“If I had studied, I would have passed” = no estudié lo necesario y no aprobé."
+     },
+     {
+      "titulo": "Unless",
+      "texto": "Unless significa “a menos que” y suele introducir una condición negativa equivalente.\n“Unless you hurry, you will miss the bus” ≈ “If you don't hurry, you will miss the bus”.\n\nEvita duplicar la negación sin necesidad: “Unless you don't hurry…” cambia el sentido y suele ser incorrecto para la intención común."
+     }
+    ]
+   },
+   {
+    "n": 34,
+    "titulo": "Cláusulas adverbiales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 34: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué son",
+      "texto": "Una cláusula adverbial es una subordinada que aporta información de tiempo, causa, condición, contraste, propósito o resultado. Tiene sujeto y verbo.\n\nEjemplo: “Because it was raining, we stayed home”.\nLa cláusula “Because it was raining” explica la causa."
+     },
+     {
+      "titulo": "Tipos y marcadores frecuentes",
+      "texto": "Tiempo:\n- when: cuando.\n- while: mientras.\n- before: antes de que.\n- after: después de que.\n- as soon as: tan pronto como.\nEjemplo: “Call me when you arrive”.\n\nCausa:\n- because: porque.\n- since/as: puesto que/como, según contexto.\nEjemplo: “Because she was ill, she stayed home”.\n\nCondición:\n- if: si.\n- unless: a menos que.\nEjemplo: “If you need help, call me”.\n\nContraste o concesión:\n- although/even though: aunque.\n- whereas/while: mientras que, en contraste.\nEjemplo: “Although the test was difficult, she passed”.\n\nPropósito:\n- so that: para que.\nEjemplo: “He spoke slowly so that everyone could understand”.\n\nResultado:\n- so...that: tan...que.\nEjemplo: “The text was so complex that I read it twice”."
+     },
+     {
+      "titulo": "Puntuación",
+      "texto": "Si la cláusula adverbial aparece primero, normalmente se separa con coma:\n“Because it was late, we went home”.\n\nSi aparece después de la cláusula principal, normalmente no se necesita coma:\n“We went home because it was late”."
+     },
+     {
+      "titulo": "Cláusula frente a frase preposicional",
+      "texto": "Because + cláusula con sujeto y verbo:\n“because it was raining”.\n\nBecause of + sustantivo o frase nominal:\n“because of the rain”.\n\nAlthough + cláusula:\n“although he was tired”.\n\nDespite / in spite of + sustantivo o gerundio:\n“despite the rain”; “in spite of being tired”."
+     },
+     {
+      "titulo": "Orden de palabras en cláusulas subordinadas",
+      "texto": "En una cláusula adverbial se usa el orden normal sujeto + verbo. No inviertas el orden como si fuera pregunta directa.\n\nCorrecto: “I don't know when she arrives”.\nIncorrecto: “I don't know when does she arrive”."
+     }
+    ]
+   },
+   {
+    "n": 35,
+    "titulo": "Voz pasiva y raíces de palabras",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 35: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Voz activa y pasiva",
+      "texto": "Activa: el sujeto realiza la acción.\n“The researcher published the article”.\n\nPasiva: el sujeto recibe la acción.\n“The article was published by the researcher”.\n\nLa pasiva suele usarse cuando interesa el proceso o el resultado más que quién realiza la acción, o cuando el agente es desconocido o irrelevante."
+     },
+     {
+      "titulo": "Estructura de la pasiva",
+      "texto": "Be conjugado + participio pasado.\n\nEl tiempo verbal se refleja en el verbo be; el participio principal se mantiene.\n\nPresent simple:\n“People speak English worldwide”.\n“English is spoken worldwide”.\n\nPast simple:\n“They built the bridge in 1990”.\n“The bridge was built in 1990”.\n\nPresent perfect:\n“They have completed the study”.\n“The study has been completed”.\n\nModal:\n“You must submit the form”.\n“The form must be submitted”."
+     },
+     {
+      "titulo": "Pasos para transformar",
+      "texto": "1. Identifica el objeto de la oración activa.\n2. Colócalo como sujeto de la pasiva.\n3. Conjuga be en el mismo tiempo de la oración original.\n4. Añade el participio pasado del verbo principal.\n5. Añade “by + agente” solo si es relevante."
+     },
+     {
+      "titulo": "Cuándo no se forma una pasiva normal",
+      "texto": "Los verbos intransitivos que no llevan objeto directo no suelen transformarse a pasiva de la misma manera.\nEjemplo: “The baby slept”. No hay un objeto que pase a sujeto."
+     },
+     {
+      "titulo": "Raíces, prefijos y sufijos",
+      "texto": "Conocer partes de palabras ayuda a deducir vocabulario en textos académicos.\n\nRaíces frecuentes:\n- bio: vida (biology, biography).\n- geo: tierra (geography, geology).\n- chron: tiempo (chronology, chronic).\n- graph: escritura/representación (graphic, photograph).\n- port: llevar (transport, portable).\n- spect: mirar (inspect, spectator).\n\nPrefijos:\n- un-/in-/im-: negación o ausencia, según la palabra (unusual, inactive, impossible).\n- re-: repetición (rewrite, reconsider).\n- pre-: anterioridad (preview, prehistoric).\n- anti-: oposición (antibiotic, antiwar).\n- inter-: entre (international, interact).\n\nSufijos:\n- -tion/-sion: forman sustantivos relacionados con acciones o procesos (education, decision).\n- -ment: sustantivo de resultado o proceso (development).\n- -able/-ible: posibilidad o capacidad (readable, visible).\n- -less: ausencia (careless).\n- -ful: abundancia o presencia (useful).\n- -ly: suele formar adverbios (carefully), aunque hay excepciones."
+     },
+     {
+      "titulo": "Cómo deducir una palabra desconocida",
+      "texto": "1. Busca prefijo, raíz y sufijo.\n2. Identifica si la palabra funciona como sustantivo, verbo, adjetivo o adverbio.\n3. Lee la oración completa y las frases cercanas.\n4. Sustituye mentalmente por una definición posible.\n5. Comprueba que la opción funcione gramatical y semánticamente.\n\nNo atribuyas una definición exacta solo por la raíz: el contexto y la historia de la palabra pueden modificar el significado."
+     }
+    ]
+   }
+  ]
+ },
+ "ingles|Leer en busca de información y argumento": {
+  "secciones": [],
+  "profundizacion": [
+   {
+    "n": 36,
+    "titulo": "Comprensión lectora de nivel B2",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 36: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "El nivel B2 requiere comprender las ideas principales de textos relativamente complejos, incluidos temas concretos y abstractos, seguir argumentos y reconocer posturas, matices y relaciones. Esta sección es una guía de estrategia; no representa una certificación oficial de nivel ni sustituye la práctica con textos reales."
+     },
+     {
+      "titulo": "Primera lectura: orientación general",
+      "texto": "Antes de traducir palabra por palabra, identifica:\n- Tema general.\n- Tipo de texto: artículo, informe, ensayo, reseña, noticia, instrucciones.\n- Propósito: informar, explicar, argumentar, comparar, persuadir.\n- Estructura: introducción, desarrollo, contraste, conclusión."
+     },
+     {
+      "titulo": "Skimming y scanning",
+      "texto": "Skimming: lectura rápida para captar tema e idea general. Observa título, primer párrafo, oraciones temáticas y cierre.\n\nScanning: búsqueda de un dato concreto. Busca nombres, fechas, cifras, términos o palabras equivalentes a lo solicitado.\n\nNo son técnicas opuestas; se usan en momentos distintos."
+     },
+     {
+      "titulo": "Inferir vocabulario por contexto",
+      "texto": "Ejemplo:\n“The treatment was effective; symptoms decreased considerably after two weeks”.\nAunque no conozcas “effective”, la segunda parte indica que los síntomas disminuyeron. “Effective” significa que produjo el resultado buscado.\n\nPistas de contexto:\n- Definición cercana.\n- Ejemplo.\n- Contraste con “however”, “although” o “unlike”.\n- Causa y consecuencia.\n- Sinónimo o paráfrasis."
+     },
+     {
+      "titulo": "Referentes",
+      "texto": "Pronombres como it, they, this, these, which o those suelen remitir a una palabra o idea anterior.\n\nEstrategia:\n1. Localiza el pronombre.\n2. Busca un antecedente que concuerde en número y sentido.\n3. Inserta el antecedente en la oración.\n4. Comprueba que la idea siga siendo lógica."
+     },
+     {
+      "titulo": "Tesis, evidencia y tono",
+      "texto": "Distingue:\n- Claim: afirmación o tesis.\n- Evidence: datos, ejemplos o fuentes que la respaldan.\n- Counterargument: objeción o postura alternativa.\n- Conclusion: cierre que integra el argumento.\n\nEl tono puede ser cautious, critical, optimistic, neutral, skeptical, concerned, entre otros. No lo deduzcas de una palabra aislada; observa el texto completo."
+     },
+     {
+      "titulo": "Distractores frecuentes",
+      "texto": "- Una opción verdadera en general, pero que no responde al texto.\n- Una opción que exagera con always, never, only o completely.\n- Una opción que confunde un ejemplo con la idea central.\n- Una opción que atribuye una opinión al autor cuando solo cita a otra persona.\n- Una opción que invierte causa y consecuencia."
+     },
+     {
+      "titulo": "Procedimiento para responder",
+      "texto": "1. Lee la pregunta antes de volver al pasaje.\n2. Localiza el párrafo relacionado.\n3. Identifica qué evidencia exacta responde la pregunta.\n4. Revisa la paráfrasis de las opciones: pueden usar palabras distintas con el mismo sentido.\n5. Descarta afirmaciones que añadan información externa.\n6. Elige la respuesta mejor respaldada, no la que suena más sofisticada."
+     },
+     {
+      "titulo": "Mini-ejemplo",
+      "texto": "Passage: “Although online courses make education more flexible, students may struggle when they lack reliable internet access or academic support”.\n\nPregunta: What is the author's main point?\n\nA) Online courses are always better than classroom learning.\nB) Online courses offer flexibility, but access and support remain important challenges.\nC) Students do not need academic support when studying online.\n\nPaso 1. La oración reconoce una ventaja: flexibility.\nPaso 2. Introduce un contraste con “although”.\nPaso 3. La segunda parte menciona internet y apoyo académico.\nRespuesta: B. A y C exageran y contradicen el texto."
+     }
+    ]
    }
   ]
  },
@@ -218,6 +649,92 @@
     ],
     "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 55-61"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 20,
+    "titulo": "Gerundio y gerundio de posterioridad",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 20: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué es el gerundio",
+      "texto": "El gerundio es una forma no personal del verbo, normalmente terminada en -ando, -iendo o -yendo: hablando, comiendo, construyendo. Puede expresar una acción simultánea, una circunstancia o una acción anterior relacionada con el verbo principal.\n\nEjemplo de simultaneidad:\n“Los estudiantes tomaban apuntes escuchando la explicación”.\nLas acciones ocurren al mismo tiempo.\n\nEjemplo de anterioridad:\n“Habiendo terminado el informe, lo entregó”.\nPrimero terminó el informe y después lo entregó; la construcción con gerundio compuesto presenta la acción anterior."
+     },
+     {
+      "titulo": "Gerundio de posterioridad",
+      "texto": "En la redacción formal conviene evitar el gerundio cuando presenta una acción claramente posterior e independiente a la del verbo principal.\n\nVersión poco recomendable:\n“El comité aprobó el proyecto, publicándose los resultados tres semanas después”.\nLa publicación ocurre mucho después de la aprobación y constituye una acción posterior.\n\nMejor:\n“El comité aprobó el proyecto y los resultados se publicaron tres semanas después”.\n\nOtro ejemplo:\nPoco recomendable: “El investigador presentó el informe, iniciando después una nueva etapa”.\nMejor: “El investigador presentó el informe y después inició una nueva etapa”."
+     },
+     {
+      "titulo": "Tres cuidados prácticos",
+      "texto": "1. Simultaneidad: el gerundio puede expresar una acción que acompaña al verbo principal.\n2. Posterioridad: si el gerundio introduce un hecho posterior, sobre todo si hay distancia temporal o una nueva acción, suele ser mejor coordinar con “y”, “después” o una oración independiente.\n3. Función adjetiva: evita usarlo como si describiera directamente a un sustantivo cuando no expresa una circunstancia verbal.\n\nEjemplo:\nPoco recomendable: “Se publicó una resolución regulando los horarios”.\nMás claro: “Se publicó una resolución que regula los horarios”.\n\nHay usos de resultado inmediato o consecuencia que pueden aceptarse según el contexto y la norma; por eso no conviene memorizar que todo gerundio posterior es siempre incorrecto. Para el examen y la escritura cuidada, identifica si el gerundio está funcionando como una segunda acción autónoma y, en caso de duda, reescribe.\n\nEl PDF de redacción trabaja el gerundio en las páginas 49–53 y subraya que la acción del gerundio debe ser simultánea o anterior en los usos que explica."
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "titulo": "Dequeísmo y queísmo",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 21: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Dequeísmo",
+      "texto": "Es introducir “de” antes de “que” cuando la estructura no lo requiere.\n\nIncorrecto: “Pienso de que el examen será difícil”.\nCorrecto: “Pienso que el examen será difícil”.\n\nEl verbo “pensar” en este sentido se construye sin la preposición de."
+     },
+     {
+      "titulo": "Queísmo",
+      "texto": "Es omitir una preposición que sí exige la expresión.\n\nIncorrecto: “Me di cuenta que faltaba una página”.\nCorrecto: “Me di cuenta de que faltaba una página”.\n\nLa expresión “darse cuenta” requiere “de”."
+     },
+     {
+      "titulo": "Prueba práctica: sustituir la subordinada por “eso”",
+      "texto": "Pregunta: “¿Qué pienso?”\nRespuesta: “Pienso eso”. No aparece “de”; por tanto: “Pienso que…”.\n\nPregunta: “¿De qué me di cuenta?”\nRespuesta: “Me di cuenta de eso”. La preposición permanece; por tanto: “Me di cuenta de que…”.\n\nOtros ejemplos:\n- “Estoy seguro de que vendrá”: “Estoy seguro de eso”.\n- “Me alegra que hayas venido”: “Me alegra eso”.\n- “Insistió en que lo escucharan”: “Insistió en eso”.\n- “Tengo la impresión de que falta información”: “Tengo la impresión de eso”.\n\nNo todas las expresiones se resuelven por intuición. Aprende qué preposición exige cada verbo o locución: confiar en, depender de, insistir en, acordarse de, darse cuenta de, estar convencido de."
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "titulo": "Anfibología y uso de preposiciones",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 22: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Anfibología o ambigüedad",
+      "texto": "Una oración es anfibológica cuando su construcción permite más de una interpretación.\n\nEjemplo: “Rosario ofreció una fiesta a Carolina en su casa”.\n¿La casa es de Rosario o de Carolina? El posesivo “su” no deja claro el referente.\n\nReescrituras posibles:\n- “Rosario ofreció una fiesta a Carolina en la casa de Rosario”.\n- “Rosario ofreció una fiesta a Carolina en la casa de Carolina”.\n\nOtro ejemplo: “Compró un juguete para el niño que estaba en oferta”.\nPor la posición del relativo, podría parecer que quien estaba en oferta era el niño.\nMejor: “Compró un juguete que estaba en oferta para el niño”."
+     },
+     {
+      "titulo": "Cómo detectar una ambigüedad",
+      "texto": "1. Busca pronombres o posesivos: su, él, ella, lo, la, ellos.\n2. Pregunta a qué persona u objeto se refieren.\n3. Revisa si el orden de las palabras permite dos asociaciones.\n4. Reescribe con el referente explícito o mueve el complemento junto al elemento que modifica."
+     },
+     {
+      "titulo": "Preposiciones",
+      "texto": "Las preposiciones relacionan elementos: a, ante, bajo, con, contra, de, desde, durante, en, entre, hacia, hasta, mediante, para, por, según, sin, sobre y tras, entre otras formas reconocidas en distintos registros.\n\nNo se deben elegir solo por sonido. Muchas dependen del régimen de la palabra:\n- depender de algo.\n- insistir en algo.\n- confiar en alguien.\n- contribuir a algo.\n- carecer de algo.\n- soñar con algo.\n\nDiferencias frecuentes:\n- “A” puede señalar destino, destinatario o complemento: “viajó a Puebla”, “entregó el informe a la directora”.\n- “De” puede indicar origen, pertenencia o materia: “viene de Oaxaca”, “el libro de Ana”, “mesa de madera”.\n- “En” suele expresar ubicación o situación: “está en el aula”.\n- “Por” puede indicar causa, medio, recorrido o intercambio: “por la lluvia”, “por correo”, “por la avenida”, “lo compró por cien pesos”.\n- “Para” puede señalar finalidad o destinatario: “estudia para aprender”, “el paquete es para Luis”."
+     },
+     {
+      "titulo": "Errores por sustitución, aumento, omisión o dislocación",
+      "texto": "- Sustitución: usar una preposición en lugar de la requerida.\n- Aumento: introducir una preposición innecesaria.\n- Omisión: quitar una preposición requerida.\n- Dislocación: colocar la preposición o complemento en una relación incorrecta.\n\nEjemplo de sustitución:\nPoco recomendable: “Insistió de que lo escucharan”.\nCorrecto: “Insistió en que lo escucharan”.\n\nEjemplo de omisión:\nIncorrecto: “Se dio cuenta que había un error”.\nCorrecto: “Se dio cuenta de que había un error”.\n\nLos apuntes de redacción desarrollan estos problemas y presentan ejemplos en las páginas 55–61; varios ejemplos aparecen como imagen, por lo que conviene revisar el escaneo cuando se estudie el reactivo concreto."
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "titulo": "Marcadores textuales y cohesión",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 25: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué son los marcadores textuales",
+      "texto": "Son expresiones que hacen explícita la relación lógica entre partes del texto. Orientan al lector sobre cómo debe conectar las ideas.\n\nAdición: además, asimismo, también, de igual manera.\nContraste: sin embargo, no obstante, en cambio, por el contrario.\nCausa: porque, puesto que, debido a que.\nConsecuencia: por ello, por tanto, en consecuencia, de ahí que.\nEjemplificación: por ejemplo, en particular, como muestra.\nOrden: primero, después, por último, finalmente.\nReformulación: es decir, en otras palabras, dicho de otro modo.\nConclusión: en suma, en conclusión, en síntesis."
+     },
+     {
+      "titulo": "Cómo elegir el marcador",
+      "texto": "Primero identifica la relación entre las ideas; después elige el conector.\n\nEjemplo:\n“El instrumento tenía buena consistencia interna. ______, no cubría todos los contenidos del constructo”.\nLa relación es de contraste. Conector adecuado: “Sin embargo”.\n\nNo elijas “por tanto”, porque la segunda oración no es una consecuencia de la primera; más bien introduce una limitación que contrasta con la fortaleza anterior."
+     },
+     {
+      "titulo": "Cohesión",
+      "texto": "La cohesión es la conexión lingüística entre las partes de un texto. Puede lograrse mediante:\n- Referencia: pronombres que remiten a un elemento anterior. “El estudio fue longitudinal. Este siguió a los mismos participantes”.\n- Sustitución: reemplazar un término por otro equivalente para evitar repetición.\n- Elipsis: omitir un elemento que se entiende por el contexto.\n- Conectores: hacer visible la relación lógica.\n- Repetición controlada de palabras clave: a veces repetir el término exacto es más claro que forzar un sinónimo."
+     },
+     {
+      "titulo": "Cohesión no es lo mismo que coherencia",
+      "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
+     }
+    ]
+   }
   ]
  },
  "redaccion|Ortográfica": {
@@ -251,6 +768,66 @@
      "Incorrecto: «Los alumnos de la escuela, aprobaron el examen» (coma entre sujeto y verbo)."
     ],
     "fuente": "Conocimiento general (no está en tus PDFs); el temario oficial lo incluye (el PDF no desarrolla puntuación)"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 23,
+    "titulo": "Ortografía: b/v, g/j, c/s/z y h",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 23: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "La ortografía española incluye reglas y muchas familias de palabras. Estas pautas ayudan a resolver casos frecuentes, pero no sustituyen la consulta de un diccionario cuando hay excepciones."
+     },
+     {
+      "titulo": "B y V",
+      "texto": "Pistas frecuentes para B:\n- Después de m suele escribirse b: también, cambio, ambiente.\n- En las terminaciones del pretérito imperfecto de los verbos de la primera conjugación: cantaba, estudiábamos, caminaban.\n- En muchas palabras con las secuencias bla, ble, bli, blo, blu y bra, bre, bri, bro, bru: blanco, cable, brazo.\n- Verbos terminados en -bir suelen escribirse con b: escribir, recibir, prohibir; hay excepciones importantes como vivir, servir y hervir.\n\nPistas frecuentes para V:\n- Después de n suele escribirse v: enviar, invierno, convivencia.\n- En formas de algunos verbos irregulares: tuve, estuvo, anduvieron; conviene reconocer la familia verbal.\n- En palabras como llave, lluvia, llevar y derivados, la v se conserva por familia léxica.\n\nPares que conviene distinguir:\n- tuvo: forma del verbo tener; tubo: pieza cilíndrica.\n- bienes: posesiones; vienes: forma del verbo venir.\n- votar: emitir un voto; botar: arrojar o hacer rebotar."
+     },
+     {
+      "titulo": "G y J",
+      "texto": "G:\n- Suena fuerte ante a, o, u: gato, gota, gusto.\n- Ante e, i suele sonar como jota: gente, girar.\n- Para conservar el sonido /g/ ante e, i se escribe gu: guerra, guitarra. La u no se pronuncia.\n- Si la u debe sonar, se escribe diéresis: vergüenza, pingüino.\n\nJ:\n- Mantiene el sonido /j/ ante a, o, u: jamón, joven, juntar.\n- Muchas palabras terminadas en -aje y -eje llevan j: paisaje, viaje, eje. Hay que aprender las excepciones y las familias.\n- Verbos terminados en -ger y -gir suelen escribirse con g: proteger, dirigir; ante a/o cambian a j en algunas formas: protejo, dirijo.\n\nPares útiles: gente/jente (la forma correcta es gente); proteger/protejo; dirigir/dirijo."
+     },
+     {
+      "titulo": "C, S y Z",
+      "texto": "La pronunciación puede variar entre regiones, por lo que conviene observar la escritura de las familias de palabras.\n\nC:\n- Antes de e, i puede representar el sonido /s/ en gran parte de Hispanoamérica: cena, ciudad.\n- En muchas palabras se conserva c en derivados: educación/educar; dirección/directo.\n\nS:\n- Aparece en terminaciones frecuentes como -oso/-osa: cuidadoso, hermosa; -ísimo/-ísima: rapidísimo.\n- Muchas familias mantienen s: decisión/decidir no es una regla automática; aprende cada familia y su grafía.\n\nZ:\n- Aparece en muchas palabras terminadas en -azo/-aza: golpazo, manaza; -ez/-eza en ciertos sustantivos: niñez, belleza.\n- En plural, la z suele cambiar a c ante e: lápiz/lápices; voz/voces.\n\nPares útiles:\n- cima: parte alta; sima: cavidad profunda.\n- abrasar: quemar; abrazar: rodear con los brazos.\n- tasa: tarifa o proporción; taza: recipiente."
+     },
+     {
+      "titulo": "H",
+      "texto": "La h no representa sonido en la pronunciación general del español, por eso se confunde con frecuencia. No existe una regla breve que resuelva todos los casos. Conviene memorizar familias y pares.\n\nEjemplos:\n- hecho: participio de hacer; echo: forma del verbo echar.\n- habría: forma de haber; abría: forma de abrir.\n- hasta: preposición; asta: cuerno o palo de una bandera.\n- hola: saludo; ola: movimiento del mar.\n- haber: verbo; a ver: secuencia formada por preposición y verbo ver.\n\nMétodo para resolver\n1. Identifica la función de la palabra en la oración.\n2. Sustitúyela por un sinónimo o cambia el tiempo verbal para comprobar su familia.\n3. Revisa la palabra en el diccionario cuando no haya regla segura.\n\nEl material de redacción presenta homófonos y parónimos, y ejercicios con pares como vasto/basto, bienes/vienes, tuvo/tubo y revelar/rebelar. Se localizan alrededor de las páginas 67–69."
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "titulo": "Acentuación y puntuación",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 24: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Sílaba tónica",
+      "texto": "La sílaba tónica es la que se pronuncia con mayor intensidad. La tilde es el signo gráfico que se coloca cuando la regla lo exige. Todas las palabras tienen sílaba tónica, pero no todas llevan tilde."
+     },
+     {
+      "titulo": "Reglas generales",
+      "texto": "Agudas: la sílaba tónica es la última. Llevan tilde cuando terminan en vocal, n o s.\nEjemplos: canción, café, compás. No llevan en reloj, pared, capaz.\n\nLlanas o graves: la sílaba tónica es la penúltima. Llevan tilde cuando NO terminan en vocal, n o s.\nEjemplos: árbol, lápiz, césped. No llevan en casa, examen, joven.\n\nEsdrújulas: la sílaba tónica es la antepenúltima. Siempre llevan tilde: música, rápido, análisis.\n\nSobresdrújulas: la sílaba tónica está antes de la antepenúltima. Siempre llevan tilde: explícamelo, devuélveselo."
+     },
+     {
+      "titulo": "Diptongo e hiato",
+      "texto": "Diptongo: dos vocales se pronuncian en una misma sílaba. Hiato: se separan en sílabas distintas.\n\nCuando una vocal cerrada tónica (í, ú) aparece junto a una abierta (a, e, o), suele llevar tilde para marcar el hiato:\n- país: pa-ís.\n- baúl: ba-úl.\n- María: Ma-rí-a.\n\nNo se trata solo de contar vocales juntas: hay que reconocer cómo se separan en sílabas."
+     },
+     {
+      "titulo": "Tilde diacrítica",
+      "texto": "Distingue palabras que se escriben igual, pero tienen funciones diferentes:\n- tú (pronombre) / tu (posesivo): Tú tienes tu guía.\n- él (pronombre) / el (artículo): Él leyó el texto.\n- mí (pronombre) / mi (posesivo): Es para mí; es mi libro.\n- sí (afirmación o pronombre) / si (condición): Sí iré si termino.\n- té (bebida) / te (pronombre): Te preparo un té.\n- dé (verbo dar) / de (preposición): Espero que dé el libro de Ana.\n- más (cantidad) / mas (pero): Quiero más tiempo, mas no puedo quedarme.\n- sé (saber o ser) / se (pronombre): Sé la respuesta; se fue."
+     },
+     {
+      "titulo": "Puntuación",
+      "texto": "Punto:\n- Punto y seguido separa oraciones dentro del mismo párrafo.\n- Punto y aparte separa párrafos.\n- Punto final cierra el texto.\n\nComa:\n- Separa elementos de una enumeración: “Compré libros, cuadernos y lápices”.\n- Aísla vocativos: “David, revisa el archivo”.\n- Separa conectores incidentales: “Sin embargo, el resultado fue distinto”.\n- Puede separar una subordinada inicial: “Cuando termine el examen, saldré”.\n- Se usa antes de “pero” cuando une dos segmentos: “Estudió mucho, pero no descansó”.\n\nNo se coloca coma entre sujeto y verbo solo porque el sujeto sea largo.\nIncorrecto: “El grupo de estudiantes que llegó temprano, presentó el examen”.\nCorrecto: “El grupo de estudiantes que llegó temprano presentó el examen”.\n\nDos puntos:\n- Introducen una explicación, enumeración o cita: “Necesitamos tres cosas: tiempo, datos y revisión”.\n\nPunto y coma:\n- Puede separar segmentos relacionados que ya contienen comas: “En el primer grupo, la media fue 8.2; en el segundo, 7.9”.\n\nSignos de interrogación y exclamación:\n- En español se escriben de apertura y cierre: ¿…? y ¡…!.\n- No se coloca punto después del signo de cierre cuando este ya cierra el enunciado."
+     },
+     {
+      "titulo": "Método de revisión",
+      "texto": "1. Localiza el verbo principal.\n2. Identifica el sujeto y evita separarlos con coma.\n3. Comprueba dónde termina cada idea.\n4. Usa coma para incisos y enumeraciones, no como pausa respiratoria arbitraria.\n5. Revisa tildes después de corregir la estructura."
+     }
+    ]
    }
   ]
  },
@@ -291,6 +868,109 @@
      "2 + 3 × 4² = 2 + 3 × 16 = 50."
     ],
     "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-3; CONSEJOSEXANIIII.pdf, págs. 13-15; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 18-20"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Fracciones, razones y proporcionalidad",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 1: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "¿Qué representa una fracción?",
+      "texto": "Una fracción representa una cantidad dividida en partes iguales. En a/b:\n- a es el numerador: cuántas partes se toman.\n- b es el denominador: en cuántas partes iguales se dividió la unidad.\n- El denominador no puede ser cero.\n\nPor ejemplo, 3/4 significa tres de cuatro partes iguales. La fracción 6/8 representa la misma cantidad porque, aunque los números son distintos, la proporción no cambia."
+     },
+     {
+      "titulo": "Fracciones equivalentes y simplificación",
+      "texto": "Dos fracciones son equivalentes cuando representan la misma cantidad. Para simplificar, divide numerador y denominador entre el mismo número distinto de cero.\n\nEjemplo: simplificar 18/24.\nPaso 1. Busca un divisor común de 18 y 24. El máximo común divisor es 6.\nPaso 2. Divide ambos términos entre 6: 18 ÷ 6 = 3 y 24 ÷ 6 = 4.\nResultado: 18/24 = 3/4.\n\nNo se puede simplificar restando o dividiendo solo uno de los términos. La operación debe hacerse arriba y abajo."
+     },
+     {
+      "titulo": "Suma y resta",
+      "texto": "Caso A: mismo denominador.\nSe conserva el denominador y se suman o restan los numeradores.\n\nEjemplo: 2/7 + 3/7 = (2 + 3)/7 = 5/7.\n\nCaso B: denominadores distintos.\nPrimero se busca un denominador común. Una forma eficiente es utilizar el mínimo común múltiplo.\n\nEjemplo: 2/3 + 3/4.\nPaso 1. El mínimo común múltiplo de 3 y 4 es 12.\nPaso 2. Convierte ambas fracciones: 2/3 = 8/12 y 3/4 = 9/12.\nPaso 3. Suma: 8/12 + 9/12 = 17/12.\nPaso 4. Si se desea, expresa el resultado como número mixto: 1 5/12.\n\nPara restar se sigue exactamente el mismo procedimiento, pero se restan los numeradores."
+     },
+     {
+      "titulo": "Multiplicación y división",
+      "texto": "Para multiplicar, multiplica numerador por numerador y denominador por denominador.\n\nEjemplo: (2/3) × (3/5) = 6/15 = 2/5.\n\nPara dividir, multiplica la primera fracción por el recíproco de la segunda.\n\nEjemplo: (2/3) ÷ (4/5).\nPaso 1. Invierte la segunda fracción: 4/5 se convierte en 5/4.\nPaso 2. Multiplica: (2/3) × (5/4) = 10/12.\nPaso 3. Simplifica: 10/12 = 5/6.\n\nRegla para recordar: dividir entre una fracción equivale a multiplicar por su recíproco. No inviertas las dos fracciones; solo la segunda."
+     },
+     {
+      "titulo": "Razón y proporción",
+      "texto": "Una razón compara dos cantidades mediante una división. La razón de 18 a 72 puede escribirse 18/72 y simplificarse a 1/4. Esto significa que 18 representa una cuarta parte de 72.\n\nUna proporción es una igualdad entre dos razones:\n\n a/b = c/d\n\nEn una proporción, si los denominadores y numeradores están correctamente emparejados, puede utilizarse el producto cruzado:\n\n a × d = b × c\n\nEjemplo: si 3 cuadernos cuestan 45 pesos, ¿cuánto cuestan 7 cuadernos al mismo precio unitario?\nPaso 1. Identifica que más cuadernos implican mayor costo: es proporcionalidad directa.\nPaso 2. Plantea 3/45 = 7/x, o bien 45/3 = x/7.\nPaso 3. Calcula el precio unitario: 45 ÷ 3 = 15 pesos.\nPaso 4. Multiplica: 7 × 15 = 105 pesos."
+     },
+     {
+      "titulo": "Proporcionalidad directa e inversa",
+      "texto": "Directa: las dos cantidades cambian en el mismo sentido. Si una se duplica, la otra también, siempre que la relación sea proporcional.\nEjemplo: más artículos al mismo precio unitario producen un costo mayor.\n\nInversa: las cantidades cambian en sentido contrario. Si una aumenta, la otra disminuye, manteniendo constante el total de trabajo o recurso.\nEjemplo: si 4 personas tardan 12 días en completar una tarea y todas trabajan al mismo ritmo, 6 personas tardarían menos.\nPaso 1. Calcula el trabajo total en persona-días: 4 × 12 = 48.\nPaso 2. Divide entre las 6 personas: 48 ÷ 6 = 8 días.\n\nLa regla de tres no debe aplicarse automáticamente. Antes hay que decidir si la relación es directa o inversa."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Sumar fracciones con denominadores diferentes sin igualarlos.\n- Invertir la primera fracción en una división en vez de la segunda.\n- Comparar razones en orden distinto: 2/5 no es lo mismo que 5/2.\n- Usar regla de tres directa en un problema inversamente proporcional."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "titulo": "Porcentajes: variación porcentual y aumentos sucesivos",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 2: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Porcentaje como parte de cien",
+      "texto": "Por ciento significa “por cada cien”. Para convertir:\n- De porcentaje a decimal: divide entre 100.\n- De decimal a porcentaje: multiplica por 100.\n- De porcentaje a fracción: escribe el número sobre 100 y simplifica.\n\nEjemplo: 18 % = 18/100 = 0.18 = 9/50."
+     },
+     {
+      "titulo": "Calcular un porcentaje de una cantidad",
+      "texto": "Para calcular p % de una cantidad C:\n\nResultado = C × (p/100)\n\nEjemplo: ¿cuánto es 15 % de 800?\nPaso 1. Convierte 15 % a decimal: 0.15.\nPaso 2. Multiplica: 800 × 0.15 = 120.\nResultado: 120."
+     },
+     {
+      "titulo": "Encontrar qué porcentaje representa una parte",
+      "texto": "Fórmula:\n\nPorcentaje = (parte / total) × 100\n\nEjemplo: 24 estudiantes de un grupo de 40 aprobaron. ¿Qué porcentaje aprobó?\nPaso 1. Divide 24 entre 40: 0.6.\nPaso 2. Multiplica por 100: 60 %."
+     },
+     {
+      "titulo": "Variación porcentual",
+      "texto": "La variación porcentual compara un valor nuevo con un valor inicial. El denominador siempre es el valor inicial:\n\nVariación % = [(valor nuevo − valor inicial) / valor inicial] × 100\n\nEjemplo: un precio pasa de 500 a 575 pesos.\nPaso 1. Calcula el cambio: 575 − 500 = 75.\nPaso 2. Divide entre el valor inicial: 75/500 = 0.15.\nPaso 3. Multiplica por 100: 15 %.\nEl precio aumentó 15 %.\n\nSi el resultado es negativo, hubo una disminución."
+     },
+     {
+      "titulo": "Aumentos y descuentos sucesivos",
+      "texto": "No se suman directamente los porcentajes cuando se aplican uno después de otro. Cada porcentaje se calcula sobre la nueva cantidad.\n\nEjemplo: un producto cuesta 1,000 pesos. Primero aumenta 10 % y luego aumenta 5 %.\nPaso 1. Primer aumento: 1,000 × 1.10 = 1,100.\nPaso 2. Segundo aumento: 1,100 × 1.05 = 1,155.\nResultado: 1,155 pesos.\n\nEl aumento total fue de 155 pesos, equivalente a 15.5 %, no a 15 %. El segundo 5 % se calculó sobre 1,100 y no sobre 1,000.\n\nEjemplo de aumento y descuento: un precio sube 20 % y después baja 20 %.\nPaso 1. Multiplica por 1.20.\nPaso 2. Después multiplica por 0.80.\nPaso 3. Factor total: 1.20 × 0.80 = 0.96.\nEl precio final equivale al 96 % del inicial: hubo una disminución neta de 4 %."
+     },
+     {
+      "titulo": "Regla práctica",
+      "texto": "- Aumento de p %: multiplica por 1 + p/100.\n- Descuento de p %: multiplica por 1 − p/100.\n- Para varios cambios sucesivos, multiplica los factores; no sumes los porcentajes."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Calcular todos los cambios sobre el precio original.\n- Confundir “aumentó 20 %” con “ahora representa 20 % del precio”.\n- Dividir la diferencia entre el valor nuevo en lugar del inicial."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "titulo": "Exponentes y radicales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 3: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué significa una potencia",
+      "texto": "Una potencia indica una multiplicación repetida. En a^n, a es la base y n es el exponente.\n\nEjemplo: 2^4 = 2 × 2 × 2 × 2 = 16."
+     },
+     {
+      "titulo": "Leyes de los exponentes",
+      "texto": "Para bases iguales:\n- Producto: a^m × a^n = a^(m+n).\n- Cociente: a^m / a^n = a^(m−n), con a distinto de cero.\n- Potencia de una potencia: (a^m)^n = a^(m×n).\n- Potencia de un producto: (ab)^n = a^n b^n.\n- Exponente cero: a^0 = 1, si a es distinto de cero.\n- Exponente negativo: a^(−n) = 1/a^n, si a es distinto de cero.\n\nEjemplo: 3^2 × 3^4 = 3^(2+4) = 3^6 = 729.\n\nEjemplo: (x^2)^3 = x^(2×3) = x^6. No es x^5: al elevar una potencia a otra potencia se multiplican los exponentes.\n\nEjemplo de exponente negativo: 2^(−3) = 1/2^3 = 1/8."
+     },
+     {
+      "titulo": "Raíces y radicales",
+      "texto": "La raíz cuadrada pregunta qué número multiplicado por sí mismo produce el radicando. Por ejemplo, √49 = 7 porque 7 × 7 = 49.\n\nSimplificar un radical consiste en separar factores que sean cuadrados perfectos.\n\nEjemplo: √72.\nPaso 1. Busca un cuadrado perfecto que divida 72: 72 = 36 × 2.\nPaso 2. Separa la raíz: √72 = √36 × √2.\nPaso 3. Calcula la raíz exacta: 6√2.\n\nPor tanto, √72 = 6√2."
+     },
+     {
+      "titulo": "Operaciones con radicales",
+      "texto": "Solo se suman o restan directamente radicales semejantes, es decir, con el mismo índice y el mismo radicando después de simplificar.\n\nEjemplo: 2√3 + 5√3 = 7√3.\n\nEjemplo con simplificación previa: √12 + √27.\nPaso 1. √12 = √(4×3) = 2√3.\nPaso 2. √27 = √(9×3) = 3√3.\nPaso 3. Suma: 2√3 + 3√3 = 5√3.\n\nEn cambio, √2 + √3 no se puede reducir a √5 ni a otra suma de un solo radical."
+     },
+     {
+      "titulo": "Cuidado con los paréntesis y el signo",
+      "texto": "√(a²) = |a| en los números reales. La raíz cuadrada principal nunca es negativa.\nPor ejemplo, √((-5)²) = √25 = 5, no −5."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Sumar exponentes cuando se tiene una potencia elevada a otra potencia.\n- Aplicar la regla del producto de potencias a bases diferentes.\n- Convertir √a + √b en √(a+b), operación que en general es incorrecta.\n- Olvidar que un exponente negativo produce el recíproco."
+     }
+    ]
    }
   ]
  },
@@ -341,6 +1021,70 @@
     ],
     "fuente": "CONSEJOSEXANIIII.pdf, pág. 20; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 24-25"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 4,
+    "titulo": "Factorización de trinomios y método de “tijera”",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 4: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué significa factorizar",
+      "texto": "Factorizar es convertir una suma o resta algebraica en un producto. Es el proceso inverso de desarrollar paréntesis.\n\nPor ejemplo:\n(x + 2)(x + 3) = x² + 5x + 6.\nFactorizar x² + 5x + 6 consiste en recuperar (x + 2)(x + 3)."
+     },
+     {
+      "titulo": "Trinomio de la forma x² + bx + c",
+      "texto": "Se buscan dos números que:\n1. Multiplicados den c.\n2. Sumados den b.\n\nEjemplo: x² + 7x + 12.\nPaso 1. Busca parejas de factores de 12: (1,12), (2,6), (3,4).\nPaso 2. Encuentra la pareja cuya suma sea 7: 3 y 4.\nPaso 3. Escribe los factores: (x + 3)(x + 4).\nPaso 4. Comprueba: x² + 4x + 3x + 12 = x² + 7x + 12.\n\nSi c es positivo y b es positivo, ambos números suelen ser positivos. Si c es positivo y b es negativo, ambos suelen ser negativos. Si c es negativo, los factores tienen signos distintos."
+     },
+     {
+      "titulo": "Trinomio de la forma ax² + bx + c: método de descomposición o “tijera”",
+      "texto": "El nombre “tijera” puede variar según el curso. Aquí se usa como procedimiento de buscar factores y cruzar productos para encontrar dos binomios. Una forma verificable es descomponer el término central.\n\nEjemplo: 6x² + 11x + 3.\nPaso 1. Multiplica el coeficiente principal por el término independiente: 6 × 3 = 18.\nPaso 2. Busca dos números cuyo producto sea 18 y cuya suma sea 11: 9 y 2.\nPaso 3. Descompón el término central: 6x² + 9x + 2x + 3.\nPaso 4. Agrupa: (6x² + 9x) + (2x + 3).\nPaso 5. Saca factor común en cada grupo: 3x(2x + 3) + 1(2x + 3).\nPaso 6. Extrae el binomio común: (3x + 1)(2x + 3).\n\nComprobación: 3x×2x = 6x²; los productos cruzados son 9x y 2x, que suman 11x; y 1×3 = 3."
+     },
+     {
+      "titulo": "Diferencia de cuadrados",
+      "texto": "Una identidad importante es:\n\na² − b² = (a − b)(a + b)\n\nEjemplo: 9x² − 25 = (3x − 5)(3x + 5)."
+     },
+     {
+      "titulo": "Trinomio cuadrado perfecto",
+      "texto": "Identidades:\n- a² + 2ab + b² = (a+b)².\n- a² − 2ab + b² = (a−b)².\n\nEjemplo: x² + 10x + 25. La raíz de x² es x; la raíz de 25 es 5; el doble producto es 2×x×5 = 10x. Por tanto: (x+5)²."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Buscar números que sumen b, pero cuyo producto no sea ac.\n- Cambiar signos al agrupar.\n- No comprobar multiplicando de nuevo.\n- Confundir diferencia de cuadrados con suma de cuadrados: a²+b² no se factoriza sobre los reales con la fórmula anterior."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "titulo": "Ecuaciones cuadráticas y sistemas con casos especiales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 5: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Ecuación cuadrática",
+      "texto": "Una ecuación cuadrática tiene la forma:\n\nax² + bx + c = 0, con a distinto de cero.\n\nSe puede resolver por factorización, completando el cuadrado o mediante la fórmula general:\n\nx = [−b ± √(b² − 4ac)] / (2a)\n\nLa expresión D = b² − 4ac se llama discriminante. Indica el tipo de soluciones reales:\n- D > 0: dos soluciones reales distintas.\n- D = 0: una solución real doble.\n- D < 0: no hay soluciones reales (sí hay soluciones complejas)."
+     },
+     {
+      "titulo": "Ejemplo con fórmula general",
+      "texto": "Resolver 2x² − 5x − 3 = 0.\nPaso 1. Identifica a=2, b=−5 y c=−3.\nPaso 2. Calcula el discriminante: D = (−5)² − 4(2)(−3) = 25 + 24 = 49.\nPaso 3. Sustituye: x = [5 ± √49]/4.\nPaso 4. √49 = 7, así que x = (5 ± 7)/4.\nPaso 5. Dos resultados: x₁ = 12/4 = 3; x₂ = −2/4 = −1/2."
+     },
+     {
+      "titulo": "Sistemas lineales: tres casos",
+      "texto": "Un sistema de dos ecuaciones lineales puede tener:\nA) Una solución: las rectas se cruzan en un solo punto.\nB) Ninguna solución: las rectas son paralelas distintas.\nC) Infinitas soluciones: las ecuaciones representan la misma recta.\n\nCaso A, solución única:\n\nx + y = 3\nx − y = 1\n\nSuma las ecuaciones: 2x = 4, por tanto x=2. Sustituye: 2+y=3, entonces y=1. Solución: (2,1).\n\nCaso B, ninguna solución:\n\nx + y = 3\n2x + 2y = 8\n\nLa primera ecuación, multiplicada por 2, sería 2x+2y=6. La segunda exige 2x+2y=8. No pueden cumplirse al mismo tiempo. Son rectas paralelas distintas.\n\nCaso C, infinitas soluciones:\n\nx + y = 3\n2x + 2y = 6\n\nLa segunda ecuación es exactamente el doble de la primera. Ambas describen la misma recta; cada punto de esa recta es solución."
+     },
+     {
+      "titulo": "Cómo detectar rápidamente el caso",
+      "texto": "Si una ecuación es múltiplo de la otra en todos sus términos, el sistema tiene infinitas soluciones.\nSi los coeficientes de x e y son proporcionales, pero los términos independientes no guardan esa misma proporción, no hay solución.\nSi los coeficientes no son proporcionales, normalmente hay una solución única."
+     },
+     {
+      "titulo": "Cuidado con sistemas no lineales o con ecuaciones cuadráticas",
+      "texto": "En un sistema con una ecuación lineal y una cuadrática, puede haber cero, una o dos intersecciones reales. No se debe aplicar automáticamente la clasificación de dos rectas. Sustituye una ecuación en la otra y analiza las soluciones."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Olvidar que la fórmula general lleva ±.\n- Usar b como positivo cuando la ecuación tiene b negativo.\n- Dividir por 2a antes de sustituir todos los términos.\n- Concluir que dos ecuaciones son diferentes solo porque están escritas de manera distinta: primero simplifica y compara."
+     }
+    ]
+   }
   ]
  },
  "matematico|Geometría": {
@@ -377,6 +1121,35 @@
     ],
     "fuente": "CONSEJOSEXANIIII.pdf, pág. 25"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 6,
+    "titulo": "Geometría: semejanza, áreas compuestas y sectores",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 6: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Semejanza de figuras",
+      "texto": "Dos figuras son semejantes cuando tienen la misma forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una proporción constante. Pueden tener tamaños diferentes.\n\nLa razón de semejanza k compara las longitudes correspondientes.\n- Longitudes: se multiplican por k.\n- Perímetros: se multiplican por k.\n- Áreas: se multiplican por k².\n- Volúmenes: se multiplican por k³.\n\nEjemplo: un triángulo tiene lados 3, 4 y 5. Otro triángulo semejante tiene razón k=2.\nSus lados son 6, 8 y 10. Su perímetro se duplica, pero su área se multiplica por 4.\n\n¿Por qué el área por cuatro? Porque el área depende de dos dimensiones: 2×2=4."
+     },
+     {
+      "titulo": "Áreas básicas",
+      "texto": "- Rectángulo: A = base × altura.\n- Triángulo: A = (base × altura)/2.\n- Paralelogramo: A = base × altura.\n- Círculo: A = πr².\n- Trapecio: A = [(base mayor + base menor) × altura]/2.\n\nNo confundas perímetro con área. El perímetro mide longitud del contorno; el área mide superficie."
+     },
+     {
+      "titulo": "Áreas compuestas",
+      "texto": "Una figura compuesta puede dividirse en figuras conocidas o calcularse como una figura grande menos las partes que sobran.\n\nEjemplo: un rectángulo de 10 cm por 6 cm tiene recortado un rectángulo pequeño de 2 cm por 3 cm.\nPaso 1. Área grande: 10×6 = 60 cm².\nPaso 2. Área recortada: 2×3 = 6 cm².\nPaso 3. Resta: 60−6 = 54 cm².\n\nOtra estrategia es dividir una figura irregular en dos rectángulos y sumar sus áreas. Dibuja líneas auxiliares y etiqueta las medidas; no intentes calcular todo de memoria."
+     },
+     {
+      "titulo": "Sectores circulares",
+      "texto": "Un sector es una “rebanada” del círculo delimitada por dos radios y un arco.\n\nSi el ángulo central θ está medido en grados:\n\nÁrea del sector = (θ/360°) × πr²\nLongitud del arco = (θ/360°) × 2πr\n\nEjemplo: sector de 90° en un círculo de radio 4 cm.\nPaso 1. 90°/360° = 1/4.\nPaso 2. Área del círculo completo: π×4² = 16π.\nPaso 3. Área del sector: (1/4)×16π = 4π cm².\nPaso 4. Longitud del arco: (1/4)×2π×4 = 2π cm."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
+     }
+    ]
+   }
   ]
  },
  "matematico|Trigonometría": {
@@ -396,6 +1169,35 @@
      "sen 330° = −1/2: 330° está en el IV cuadrante (seno negativo) y su ángulo de referencia es 30°."
     ],
     "fuente": "CONSEJOSEXANIIII.pdf, págs. 28-29"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 7,
+    "titulo": "Trigonometría: ángulo de referencia e identidades",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 7: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Razones trigonométricas en un triángulo rectángulo",
+      "texto": "Respecto de un ángulo agudo θ:\n- seno = cateto opuesto / hipotenusa.\n- coseno = cateto adyacente / hipotenusa.\n- tangente = cateto opuesto / cateto adyacente.\n\nUna forma de recordarlo es SOH-CAH-TOA."
+     },
+     {
+      "titulo": "Ángulo de referencia",
+      "texto": "El ángulo de referencia es el ángulo agudo entre el lado terminal del ángulo y el eje x. Sirve para encontrar el valor absoluto de seno, coseno y tangente. Después se asigna el signo según el cuadrante.\n\nReglas por cuadrante:\n- I: seno, coseno y tangente positivos.\n- II: solo seno positivo; coseno y tangente negativos.\n- III: solo tangente positiva; seno y coseno negativos.\n- IV: solo coseno positivo; seno y tangente negativos.\n\nEjemplo: θ = 150°.\nPaso 1. Está en el cuadrante II.\nPaso 2. Ángulo de referencia: 180° − 150° = 30°.\nPaso 3. Valores de 30°: sin 30°=1/2; cos 30°=√3/2; tan 30°=1/√3.\nPaso 4. Aplica signos del cuadrante II:\n sin 150° = 1/2.\n cos 150° = −√3/2.\n tan 150° = −1/√3."
+     },
+     {
+      "titulo": "Ángulos de referencia en otros cuadrantes",
+      "texto": "- Cuadrante I: α = θ.\n- Cuadrante II: α = 180° − θ.\n- Cuadrante III: α = θ − 180°.\n- Cuadrante IV: α = 360° − θ."
+     },
+     {
+      "titulo": "Identidades básicas",
+      "texto": "Identidad pitagórica:\n\nsin²θ + cos²θ = 1\n\nRelación de tangente:\n\ntan θ = sin θ / cos θ, cuando cos θ no es cero.\n\nTambién pueden utilizarse:\n1 + tan²θ = sec²θ.\n1 + cot²θ = csc²θ.\n\nEjemplo: si sin θ = 3/5 y θ está en el primer cuadrante, calcula cos θ.\nPaso 1. Sustituye en sin²θ + cos²θ = 1.\nPaso 2. (3/5)² + cos²θ = 1.\nPaso 3. 9/25 + cos²θ = 25/25.\nPaso 4. cos²θ = 16/25.\nPaso 5. cos θ = 4/5 porque en el primer cuadrante el coseno es positivo.\n\nSi el cuadrante fuera otro, el signo podría ser negativo. La identidad entrega el cuadrado; el cuadrante decide el signo."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Usar el ángulo original como si siempre fuera agudo.\n- Olvidar el signo del cuadrante.\n- Confundir cateto opuesto y adyacente: dependen del ángulo elegido.\n- Elevar solo una parte de la expresión al cuadrado; sin²θ significa (sin θ)²."
+     }
+    ]
    }
   ]
  },
@@ -438,6 +1240,43 @@
     ],
     "fuente": "FORMULARIOEXANIIII.pdf, pág. 4; CONSEJOSEXANIIII.pdf, págs. 30-34"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 8,
+    "titulo": "Cálculo: derivadas, optimización y razones de cambio",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 8: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Introducción",
+      "texto": "NOTA: Este apartado es una ampliación matemática. Estudia estos procedimientos como apoyo si aparecen en tus materiales; no asumas que todos forman parte del núcleo del EXANI-III vigente."
+     },
+     {
+      "titulo": "Qué representa una derivada",
+      "texto": "La derivada mide la tasa de cambio instantánea de una función. Geométricamente, es la pendiente de la recta tangente a la curva en un punto.\n\nSi una función representa posición respecto del tiempo, su derivada representa velocidad instantánea. Si representa costo respecto de unidades producidas, la derivada representa costo marginal."
+     },
+     {
+      "titulo": "Reglas iniciales",
+      "texto": "- Derivada de una constante: d(c)/dx = 0.\n- Regla de la potencia: d(x^n)/dx = n x^(n−1).\n- Constante por función: d[c f(x)]/dx = c f'(x).\n- Suma: se deriva cada término.\n\nEjemplo: f(x) = 3x² − 12x + 5.\nPaso 1. Deriva 3x²: 3×2x = 6x.\nPaso 2. Deriva −12x: −12.\nPaso 3. Deriva 5: 0.\nResultado: f'(x)=6x−12.\n\nEn x=4, f'(4)=24−12=12. La tasa instantánea de cambio en ese punto es 12 unidades de salida por unidad de x."
+     },
+     {
+      "titulo": "Regla del producto y de la cadena",
+      "texto": "Producto: si y=f(x)g(x), entonces y'=f'g+fg'.\nCadena: si y=f(g(x)), deriva la función exterior y multiplica por la derivada de la interior.\n\nEjemplo de cadena: y=(3x+1)².\nPaso 1. La función exterior es u²; su derivada respecto de u es 2u.\nPaso 2. La interior es u=3x+1; su derivada es 3.\nPaso 3. Multiplica: y'=2(3x+1)×3 = 6(3x+1) = 18x+6."
+     },
+     {
+      "titulo": "Optimización",
+      "texto": "Para buscar máximos o mínimos de una función:\n1. Define qué cantidad se quiere maximizar o minimizar.\n2. Escribe la función en una sola variable usando las restricciones.\n3. Deriva la función.\n4. Igualala a cero para encontrar puntos críticos.\n5. Comprueba si el punto es máximo o mínimo y revisa los límites del problema.\n\nEjemplo: se construye un rectángulo con 20 metros de perímetro. ¿Qué dimensiones maximizan el área?\nPaso 1. Perímetro: 2x+2y=20, de modo que x+y=10 y y=10−x.\nPaso 2. Área: A=xy=x(10−x)=10x−x².\nPaso 3. Deriva: A'=10−2x.\nPaso 4. Igualar a cero: 10−2x=0, así que x=5.\nPaso 5. y=10−5=5.\nLa figura de mayor área es un cuadrado de 5×5 y el área máxima es 25 m²."
+     },
+     {
+      "titulo": "Razones de cambio relacionadas",
+      "texto": "En estos problemas dos cantidades cambian con el tiempo y se relacionan mediante una fórmula. Se deriva la relación respecto del tiempo.\n\nEjemplo: el volumen de una esfera es V=(4/3)πr³. Al derivar respecto del tiempo:\n\ndV/dt = 4πr² (dr/dt)\n\nLa fórmula conecta la rapidez con que cambia el volumen con la rapidez con que cambia el radio. Para obtener un número se necesitan valores de r y dr/dt."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Confundir f'(x) con f(x): la derivada es una función nueva.\n- Derivar una constante como si fuera la variable.\n- En la regla de la cadena, olvidar multiplicar por la derivada de la función interior.\n- En optimización, resolver f'(x)=0 sin revisar si el resultado pertenece al dominio del problema."
+     }
+    ]
+   }
   ]
  },
  "matematico|Conjuntos y conteo": {
@@ -459,6 +1298,62 @@
     ],
     "fuente": "CONSEJOSEXANIIII.pdf, pág. 36"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 9,
+    "titulo": "Diagramas de venn de tres conjuntos",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 9: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Las ocho regiones",
+      "texto": "Con tres conjuntos A, B y C, el diagrama tiene ocho regiones:\n1. Solo A.\n2. Solo B.\n3. Solo C.\n4. A y B, pero no C.\n5. A y C, pero no B.\n6. B y C, pero no A.\n7. Intersección de los tres conjuntos.\n8. Fuera de A, B y C.\n\nLa clave es colocar primero el centro, es decir, la intersección triple. Después se calculan las intersecciones dobles exclusivas y finalmente las regiones de un solo conjunto."
+     },
+     {
+      "titulo": "Fórmula de inclusión-exclusión",
+      "texto": "Para tres conjuntos:\n\nn(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)\n\nLas intersecciones dobles de esta fórmula incluyen a quienes pertenecen a los tres conjuntos. Por eso se suma de nuevo la intersección triple al final."
+     },
+     {
+      "titulo": "Ejemplo resuelto",
+      "texto": "En un grupo de 100 estudiantes:\n- 45 estudian inglés (A).\n- 40 estudian francés (B).\n- 35 estudian alemán (C).\n- 20 estudian inglés y francés.\n- 15 estudian inglés y alemán.\n- 10 estudian francés y alemán.\n- 5 estudian los tres idiomas.\n\nPregunta: ¿cuántos estudian al menos uno de los tres idiomas?\n\nPaso 1. Suma los tamaños individuales: 45+40+35=120.\nPaso 2. Resta las intersecciones dobles: 120−20−15−10=75.\nPaso 3. Suma la intersección triple: 75+5=80.\nRespuesta: 80 estudian al menos uno.\n\nPaso adicional: ¿cuántos estudian inglés y francés, pero no alemán?\nLos 20 de A∩B incluyen a los 5 que estudian los tres. Entonces: 20−5=15.\n\nPaso adicional: ¿cuántos no estudian ninguno?\nTotal menos unión: 100−80=20."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Restar las intersecciones dobles y olvidarse de volver a sumar la triple.\n- Tratar “A y B” como si excluyera C; normalmente la intersección A∩B incluye a quienes también están en C.\n- Confundir “al menos uno” con “exactamente uno”."
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "titulo": "Conteo: permutaciones y combinaciones",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 10: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Principio multiplicativo",
+      "texto": "Si una decisión tiene m opciones y, después de elegir una, otra decisión tiene n opciones, hay m×n resultados posibles, cuando todas las combinaciones son posibles.\n\nEjemplo: 3 camisas y 2 pantalones producen 3×2=6 atuendos."
+     },
+     {
+      "titulo": "Factorial",
+      "texto": "El factorial de n se escribe n! y representa:\n\nn! = n×(n−1)×(n−2)×...×2×1\n\nPor convención, 0! = 1.\n\nEjemplo: 4! = 4×3×2×1 = 24."
+     },
+     {
+      "titulo": "Permutaciones: el orden importa",
+      "texto": "Una permutación cuenta arreglos donde cambiar el orden produce un resultado distinto.\n\nSi se ordenan todos los n elementos diferentes: n!.\nSi se eligen y ordenan r elementos de n: P(n,r)=n!/(n−r)!.\n\nEjemplo: se quieren asignar primero, segundo y tercer lugar entre 10 participantes.\nPaso 1. Para el primer lugar hay 10 opciones.\nPaso 2. Para el segundo quedan 9.\nPaso 3. Para el tercero quedan 8.\nResultado: 10×9×8=720 formas."
+     },
+     {
+      "titulo": "Combinaciones: el orden no importa",
+      "texto": "Una combinación cuenta selecciones donde solo importa quiénes integran el grupo, no el orden.\n\nC(n,r) = n! / [r!(n−r)!]\n\nEjemplo: elegir 3 representantes entre 10 estudiantes.\nC(10,3)=10!/[3!7!] = (10×9×8)/(3×2×1)=120.\n\n¿Por qué 120 y no 720? Porque en una permutación, el mismo grupo puede ordenarse de 3! = 6 formas. Al dividir 720 entre 6 se obtiene 120."
+     },
+     {
+      "titulo": "Cómo decidir cuál usar",
+      "texto": "Pregunta clave: ¿cambiar el orden cambia el resultado?\n- Podio, contraseñas, puestos o asientos: normalmente permutación.\n- Comité, equipo, grupo o selección de personas: normalmente combinación.\n- Si hay repetición permitida, restricciones o elementos idénticos, la fórmula puede cambiar. Primero define el procedimiento exacto."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Elegir combinación cuando los cargos son distintos.\n- Elegir permutación cuando solo se está formando un grupo.\n- No considerar si se permite repetir elementos."
+     }
+    ]
+   }
   ]
  },
  "matematico|Probabilidad y estadística": {
@@ -479,6 +1374,66 @@
      "Datos 3, 5, 7, 9, 100: mediana 7 y media 24.8; con valores extremos la mediana representa mejor."
     ],
     "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; CONSEJOSEXANIIII.pdf, pág. 36; Guía EXANI-III 2025, pág. 28"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 11,
+    "titulo": "Probabilidad condicional e independencia",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 11: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Probabilidad básica",
+      "texto": "La probabilidad de un evento A es la proporción de resultados favorables respecto del total de resultados igualmente posibles:\n\nP(A)=casos favorables/casos posibles\n\nSu valor está entre 0 y 1. Un valor de 0 representa imposibilidad; 1 representa certeza."
+     },
+     {
+      "titulo": "Probabilidad condicional",
+      "texto": "La probabilidad condicional de A dado B se escribe P(A|B). Responde: “¿qué probabilidad tiene A si ya sabemos que ocurrió B?”.\n\nP(A|B)=P(A∩B)/P(B), siempre que P(B)>0.\n\nEl espacio de referencia se reduce a los casos en que B ocurrió.\n\nEjemplo: una bolsa contiene 5 fichas rojas y 3 azules. Se extraen dos sin reemplazo. Sabiendo que la primera ficha fue roja, ¿cuál es la probabilidad de que la segunda también sea roja?\nPaso 1. La primera roja ya salió; quedan 4 rojas.\nPaso 2. Quedan 7 fichas en total.\nResultado: 4/7.\n\nLa probabilidad no es 5/8 porque esa era la proporción antes de la primera extracción."
+     },
+     {
+      "titulo": "Independencia",
+      "texto": "Dos eventos A y B son independientes si saber que ocurrió B no cambia la probabilidad de A.\n\nP(A|B)=P(A)\n\nUna forma equivalente, si las probabilidades están definidas, es:\n\nP(A∩B)=P(A)×P(B)\n\nEjemplo: lanzar una moneda dos veces.\nA = “sale cara en el primer lanzamiento”.\nB = “sale cara en el segundo lanzamiento”.\nEl primer lanzamiento no modifica el segundo. Son eventos independientes.\n\nEn cambio, extraer dos fichas sin reemplazo normalmente produce eventos dependientes: la primera extracción cambia la composición de la bolsa."
+     },
+     {
+      "titulo": "Diferencia entre independencia y exclusión mutua",
+      "texto": "Eventos mutuamente excluyentes no pueden ocurrir juntos: P(A∩B)=0.\nEventos independientes no se modifican entre sí.\nSi dos eventos tienen probabilidad positiva y son mutuamente excluyentes, no son independientes: si ocurre A, B queda descartado."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Confundir “no puede ocurrir al mismo tiempo” con “no influye”.\n- Usar el total original después de una extracción sin reemplazo.\n- Leer P(A|B) como P(B|A): el orden de la condición importa."
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "titulo": "Estadística: desviación estándar, cuartiles y diagrama de cajas",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 12: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Media y dispersión",
+      "texto": "La media es el promedio. La desviación estándar indica cuánto se dispersan los datos alrededor de la media, expresado en las mismas unidades de la variable.\n\nUna desviación estándar pequeña indica que los datos suelen estar cerca de la media. Una grande indica más dispersión. No describe por sí sola la forma completa de la distribución."
+     },
+     {
+      "titulo": "Cálculo sencillo de desviación estándar",
+      "texto": "Datos: 2, 4, 4, 6, 9.\nPaso 1. Calcula la media: (2+4+4+6+9)/5 = 25/5 = 5.\nPaso 2. Resta la media a cada dato y eleva al cuadrado:\n- (2−5)² = 9.\n- (4−5)² = 1.\n- (4−5)² = 1.\n- (6−5)² = 1.\n- (9−5)² = 16.\nPaso 3. Suma los cuadrados: 9+1+1+1+16=28.\nPaso 4. Si se trata de toda la población, divide entre N=5: varianza poblacional = 28/5 = 5.6.\nPaso 5. Raíz cuadrada: desviación estándar poblacional = √5.6 ≈ 2.37.\n\nSi los datos son una muestra para estimar la variabilidad de una población, la varianza muestral divide entre n−1=4: 28/4=7. La desviación estándar muestral es √7≈2.65.\n\nNo mezcles las dos fórmulas: identifica si el conjunto es la población completa o una muestra."
+     },
+     {
+      "titulo": "Cuartiles",
+      "texto": "Los cuartiles dividen los datos ordenados en cuatro partes. Q1 corresponde aproximadamente al percentil 25; Q2 es la mediana o percentil 50; Q3 es aproximadamente el percentil 75.\n\nEjemplo con ocho datos ordenados: 2, 4, 5, 7, 8, 10, 12, 15.\nPaso 1. Mediana Q2: promedio del cuarto y quinto dato: (7+8)/2=7.5.\nPaso 2. Mitad inferior: 2,4,5,7. Su mediana es Q1=(4+5)/2=4.5.\nPaso 3. Mitad superior: 8,10,12,15. Su mediana es Q3=(10+12)/2=11.\nPaso 4. Rango intercuartílico: RIC=Q3−Q1=11−4.5=6.5.\n\nExisten distintos métodos de cálculo de percentiles y cuartiles cuando el número de observaciones es impar o se utilizan interpolaciones. En un examen, sigue el método que indique el enunciado o el ejemplo de referencia."
+     },
+     {
+      "titulo": "Diagrama de cajas y bigotes",
+      "texto": "El diagrama resume cinco valores:\n- Mínimo no atípico.\n- Primer cuartil Q1.\n- Mediana Q2.\n- Tercer cuartil Q3.\n- Máximo no atípico.\n\nLa caja va de Q1 a Q3; una línea dentro señala la mediana. Los bigotes muestran el alcance de los datos no considerados atípicos según la convención utilizada.\n\nUna regla frecuente para detectar posibles valores atípicos usa 1.5 veces el RIC:\n- Límite inferior = Q1 − 1.5×RIC.\n- Límite superior = Q3 + 1.5×RIC.\n\nCon los datos anteriores, RIC=6.5. El límite inferior es 4.5−9.75=−5.25; el superior es 11+9.75=20.75. Ninguno de los datos queda fuera de esos límites."
+     },
+     {
+      "titulo": "Lectura rápida",
+      "texto": "- Caja larga: el 50 % central de los datos está más disperso.\n- Mediana cerca de un extremo: puede sugerir asimetría.\n- Punto separado o dato fuera de los bigotes: posible valor atípico.\n- No se puede conocer la media exacta solo mirando el diagrama."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Confundir desviación estándar con rango.\n- Calcular la media de las desviaciones sin elevarlas al cuadrado; las desviaciones positivas y negativas se compensan.\n- No ordenar los datos antes de calcular cuartiles.\n- Creer que los bigotes siempre llegan al mínimo y máximo absolutos; depende de la regla para valores atípicos."
+     }
+    ]
    }
   ]
  },
@@ -507,6 +1462,54 @@
      "En el programa «Morelos Contigo», la segunda etapa ofrece de $5,500 a $8,000; por eso el monto máximo de esa etapa es $8,000."
     ],
     "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, págs. 14-16; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 15-21"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 27,
+    "titulo": "Tema e idea central",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 27: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Tema",
+      "texto": "El tema indica de qué trata el texto. Suele expresarse con una frase nominal breve, sin desarrollar todavía lo que el autor afirma.\n\nEjemplo: “La relación entre música y cerebro”."
+     },
+     {
+      "titulo": "Idea central",
+      "texto": "La idea central expresa qué se afirma sobre el tema. Normalmente puede formularse como una oración completa.\n\nEjemplo: “La música influye en la identidad y puede contribuir al bienestar y al tratamiento de ciertas condiciones neurológicas”."
+     },
+     {
+      "titulo": "Diferencia",
+      "texto": "Tema: asunto general.\nIdea central: afirmación más importante que el texto sostiene sobre ese asunto.\n\nUna respuesta demasiado amplia puede nombrar el tema, pero no la idea central. Una respuesta demasiado específica puede mencionar un ejemplo secundario."
+     },
+     {
+      "titulo": "Método de tres pasos",
+      "texto": "1. Pregunta: “¿De qué habla principalmente?”. Responde con el tema.\n2. Pregunta: “¿Qué dice el autor sobre eso?”. Responde con la idea central.\n3. Comprueba que la idea central abarque la mayor parte del texto y no solo un párrafo.\n\nEjemplo basado en el texto de Musicofilia de tu PDF:\nTema: la relación entre música, cerebro y vida humana.\nIdea central posible: la música es una experiencia profundamente arraigada en las personas y puede influir en la identidad, la memoria y ciertos procesos terapéuticos."
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "titulo": "Lectura de tablas",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 30: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Antes de calcular",
+      "texto": "1. Lee el título: indica qué se mide.\n2. Revisa la fuente y la fecha.\n3. Identifica unidades: personas, porcentajes, miles, pesos, años.\n4. Lee encabezados de filas y columnas.\n5. Comprueba si los datos son totales, porcentajes, tasas o promedios."
+     },
+     {
+      "titulo": "Diferencia entre cantidad y porcentaje",
+      "texto": "Ejemplo:\nGrupo A: 40 de 100 estudiantes aprobaron.\nGrupo B: 60 de 200 estudiantes aprobaron.\n\nEn cantidad absoluta, B tuvo más aprobados (60 frente a 40).\nEn porcentaje, A tuvo mayor tasa de aprobación (40 % frente a 30 %).\n\nLa pregunta determina qué medida debe compararse."
+     },
+     {
+      "titulo": "Comparaciones",
+      "texto": "Para calcular una proporción:\nporcentaje = parte / total × 100.\n\nPara comparar cambios en el tiempo, distingue:\n- Diferencia absoluta: nuevo − anterior.\n- Variación relativa: (nuevo − anterior)/anterior × 100.\n\nEjemplo: los casos pasan de 50 a 65.\nDiferencia: 15 casos.\nVariación: 15/50×100 = 30 %."
+     },
+     {
+      "titulo": "Cuidado con las inferencias",
+      "texto": "Una tabla puede mostrar asociación o diferencia, pero no necesariamente causalidad. Si una categoría tiene un valor mayor, no inventes la razón si la tabla no la proporciona.\n\nTambién revisa si el total cambia entre columnas. Comparar porcentajes con denominadores distintos puede ser engañoso si no se identifica la base."
+     }
+    ]
    }
   ]
  },
@@ -543,6 +1546,50 @@
     ],
     "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, pág. 20"
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 26,
+    "titulo": "Inferencia y conclusión",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 26: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Inferencia",
+      "texto": "Inferir es obtener una información que no está expresada literalmente, pero que puede deducirse a partir de pistas del texto.\n\nEjemplo:\nTexto: “Al salir de casa, Elena tomó un paraguas, miró las nubes oscuras y guardó el teléfono en una bolsa”.\nInferencia razonable: Elena espera lluvia o considera probable que llueva.\nEl texto no afirma literalmente “va a llover”; la inferencia se apoya en las pistas.\n\nUna inferencia válida no es cualquier idea posible. Debe estar apoyada por el texto y no agregar supuestos innecesarios."
+     },
+     {
+      "titulo": "Conclusión",
+      "texto": "Una conclusión es una afirmación de cierre que integra los datos o argumentos relevantes y responde a la pregunta que se está analizando. Puede ser explícita al final del texto o construirse al terminar la lectura.\n\nEjemplo:\nPremisas del texto: el programa redujo los tiempos de espera en tres clínicas, pero no modificó el número de consultas disponibles.\nConclusión prudente: “El programa mejoró la organización de la atención, pero no aumentó la capacidad total de consulta”."
+     },
+     {
+      "titulo": "Diferencia práctica",
+      "texto": "- Inferencia: paso interpretativo local o global a partir de indicios no literales.\n- Conclusión: síntesis o juicio que se desprende del conjunto de datos y argumentos.\n\nAmbas pueden estar implícitas. La inferencia suele responder “¿qué se puede deducir?”; la conclusión, “¿qué resultado general se sostiene después de considerar la evidencia?”."
+     },
+     {
+      "titulo": "Cómo resolver",
+      "texto": "1. Subraya la información explícita.\n2. Identifica la relación lógica entre las pistas.\n3. Formula una deducción que no vaya más allá del texto.\n4. Descarta opciones que introduzcan causas, intenciones o datos no mencionados.\n5. Si piden conclusión, revisa el conjunto del texto, no una frase aislada."
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "titulo": "Postura del autor",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 29: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué significa postura",
+      "texto": "La postura es la posición que el autor adopta frente al tema o frente a la obra, fenómeno o argumento que presenta. Puede ser favorable, crítica, neutral, escéptica, irónica, preocupada, entre otras.\n\nNo es lo mismo que el tema ni que el propósito.\n- Tema: de qué se habla.\n- Propósito: para qué se escribió.\n- Postura: desde qué posición se aborda.\n- Tono: qué matiz expresivo transmite el lenguaje."
+     },
+     {
+      "titulo": "Cómo identificarla",
+      "texto": "Busca:\n- Adjetivos valorativos: valioso, insuficiente, problemático, admirable.\n- Verbos de opinión: sostiene, cuestiona, advierte, celebra.\n- Conectores adversativos: aunque, sin embargo, pese a.\n- Selección de ejemplos: qué aspectos decide destacar el autor.\n- Conclusión: qué valoración deja al final."
+     },
+     {
+      "titulo": "Ejemplo",
+      "texto": "“Si bien la plataforma facilita el acceso a materiales, su diseño no resuelve las diferencias de conectividad y acompañamiento”.\n\nPostura: crítica o cautelosa, no totalmente negativa. El autor reconoce una ventaja, pero enfatiza limitaciones.\n\nNo concluyas que el autor “rechaza” la plataforma si el texto reconoce beneficios. Las respuestas absolutas —“siempre”, “nunca”, “completamente”— suelen exceder la evidencia."
+     }
+    ]
+   }
   ]
  },
  "lectora|Evaluación de la forma y el contenido": {
@@ -569,6 +1616,31 @@
      "En el ejercicio de tu PDF, las líneas 21 a 28 del pasaje B buscan limitar la validez de la medida del cociente intelectual."
     ],
     "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 10-12"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 28,
+    "titulo": "Lectura de textos comparados",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 28: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué se compara",
+      "texto": "Dos pasajes pueden hablar del mismo asunto desde enfoques diferentes. La tarea consiste en identificar coincidencias, diferencias, argumentos, propósitos y relaciones entre las posturas.\n\nNo basta con resumir cada texto por separado; hay que establecer la relación entre ambos."
+     },
+     {
+      "titulo": "Matriz de comparación",
+      "texto": "Para cada texto anota:\n- Tema común.\n- Tesis o idea central.\n- Postura del autor.\n- Argumentos o evidencias principales.\n- Conceptos que ambos comparten.\n- Aspectos en que discrepan.\n- Propósito comunicativo."
+     },
+     {
+      "titulo": "Ejemplo",
+      "texto": "Texto A: sostiene que la educación a distancia amplía el acceso porque reduce las barreras geográficas.\nTexto B: reconoce esa ventaja, pero señala que las desigualdades de conectividad limitan sus beneficios.\n\nCoincidencia: ambos analizan la relación entre educación a distancia y acceso.\nDiferencia: A enfatiza la ampliación de oportunidades; B subraya las condiciones materiales que pueden reproducir desigualdades.\nRelación: B matiza la postura de A, no necesariamente la contradice por completo."
+     },
+     {
+      "titulo": "Cómo resolver una pregunta comparativa",
+      "texto": "1. Lee cada texto por separado y resume su postura en una oración.\n2. Identifica si el segundo texto confirma, amplía, matiza, ejemplifica o contradice al primero.\n3. Verifica que la opción elegida se apoye en los dos pasajes.\n4. Evita atribuir a un autor afirmaciones del otro."
+     }
+    ]
    }
   ]
  },

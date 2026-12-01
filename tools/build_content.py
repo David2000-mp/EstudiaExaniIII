@@ -36,6 +36,9 @@ def main():
     L = {k: v for k, v in load('lecciones.json').items() if not k.startswith(('redaccion|', 'matematico|', 'lectora|', 'extra|Vocabulario'))}
     L.update(lessons('redaccion', RED.LESSONS)); L.update(lessons('matematico', MAT.LESSONS))
     L.update({k: {'secciones': [dict(titulo=t, texto=x, ejemplos=e, fuente=f) for t, x, e, f in secs]} for k, secs in LEC.LESSONS.items()})
+    for k, v in load('lecciones.json').items():  # conserva la profundización importada por ingest_explicaciones.py
+        if v.get('profundizacion') and k in L:
+            L[k]['profundizacion'] = v['profundizacion']
     save('lecciones.json', L)
     C = [c for c in load('tarjetas.json') if c['area'] not in ('redaccion', 'matematico', 'lectora') and not (c['area'] == 'extra' and c['tema'] == 'Vocabulario')]
     C += cards('redaccion', 'red', RED.CARDS) + cards('matematico', 'mat', MAT.CARDS)

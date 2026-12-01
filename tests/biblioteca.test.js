@@ -6,8 +6,8 @@ const root = new URL('../', import.meta.url);
 const bib = JSON.parse(fs.readFileSync(new URL('data/biblioteca.json', root), 'utf8'));
 const formularios = bib.find((d) => /Formularios/.test(d.titulo));
 
-test('biblioteca_has_the_five_pdf_documents_plus_the_transcribed_formularios', () => {
-  assert.equal(bib.length, 6);
+test('biblioteca_has_the_five_pdfs_plus_formularios_and_the_didactic_guide', () => {
+  assert.equal(bib.length, 7); // 5 PDFs + formularios transcritos + guía didáctica
   bib.forEach((d) => { assert.ok(d.titulo && d.fuente && d.area, d.titulo); assert.ok(d.secciones.length > 0, d.titulo); });
   assert.ok(formularios, 'falta el documento de formularios transcritos');
 });

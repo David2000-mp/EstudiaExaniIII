@@ -122,3 +122,21 @@ test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
   await tick();
   assert.ok(textOf(app).includes('números de línea'), 'debe avisar que el texto no conserva la numeración de líneas');
 });
+
+test('lessons_have_a_profundizar_tab_with_the_worked_explanations_and_english_is_covered', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
+  const tab = findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n)))[0];
+  assert.ok(tab, 'debe existir la pestaña Profundizar');
+  tab.click(); await tick();
+  const txt = textOf(app);
+  assert.ok(txt.includes('Fracciones equivalentes y simplificación') && txt.includes('Paso 1. Busca un divisor común'));
+  assert.ok(/complementario/i.test(txt) && /no (es|son) (material )?oficial|no oficial/i.test(txt), 'debe indicar que es material complementario no oficial');
+  await render('#/aula/ingles/' + encodeURIComponent('Redacción de reportes y ensayos'));
+  const t2 = findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n)))[0];
+  t2.click(); await tick();
+  assert.ok(textOf(app).includes('Voz pasiva'), 'el tema de inglés debe mostrar su profundización');
+  await render('#/aula');
+  assert.ok(textOf(app).includes('Inglés') && textOf(app).includes('Redacción de reportes y ensayos'));
+});
