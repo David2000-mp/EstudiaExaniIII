@@ -3528,5 +3528,1525 @@
   "dificultad": "intermedia",
   "parte": "VII",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\nA common plant (Cannabis sativa), its chief\npsychoactive ingrediant is delta\n9-\ntetrahydrocannabinol, or THC. The amount of THC in\nthe marijuana cigarette (joint) primarily determines its\npsychoactive potencial.\nMost users experience an increase in heart rate,\nreddening of the eyes, and dryness in the mouth and\nthroat. Studies indicate the drug temporarily impairs\nshort-term memory, alters sense of time, and reduces\nthe ability to perform tasks requiring concentration,\nswift reactions, and coordination. Many feel that their\nhearing, vision, and skin sensitivity are enhanced by\nthe drug, but these reports have not been objectively\nconfirmed by research. Feelings of euphoria,\nrelaxation, altered sense of body image, and bouts of\nexaggerated laughter are also commonly reported.\nScientists believe marijuana can be particularly\nharmful to lungs because users typically inhale the\nfiltered smoke deeply and hold it in their lungs for\nprolonged periods of time. Marijuana smoke has been\nfound to have more cancer-causing agents than are\nfound in cigarette smoke. Because marijuana use\nincreases heart rate as much as 50% and brings on\nchest pains in people who have a poor blood supply to\nthe heart (and more rapidly than tobacco smoke does),\ndoctors believe people with heart conditions or who\nare at high risk for heart ailments, should not use\nmarijuana. Findings also suggest that regular use may\nreduce fertility in women and that men with marginal\nfertility or endocrine functioning should avoid\nmarijuana use and that it is especially harmful during\nadolescence, a period of rapid physical and sexual\ndevelopment.\nResearch is limited, but scientists believe marijuana\nwhich crosses the placential barrier, may have a toxic\neffect on embryos and fetuses.\nTolerance to marijuana, the need to take more and\nmore of the drug over time to get the original effect,\nhas been proven in humans and animals. Physical\ndependence has been demonstrated in research\nsubjects who ingested an amount equal to smoking 10\nto 20 joints a day. When the drug was discontinued,\nsubjects experienced withdrawal symptoms\n-irritability, sleep disturbances, loss of appetite and\nweight, sweating, and stomach upset-.\nMost commonly reported immediate adverse reaction\nto marijuana use is the \"acute panic anxiety reaction,\"\nusually described as an exaggeration of normal\nmarijuana effects in which intense fears of losing\ncontrol and going crazy accompany severe anxiety.\nThe symptoms often disappear in a few hours when\nthe acute drug effects have worn off."
+ },
+ {
+  "id": "met-001",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma positivista",
+  "enunciado": "El paradigma positivista concibe la investigación principalmente como",
+  "opciones": {
+   "A": "la comprensión de los significados que los participantes dan a sus experiencias.",
+   "B": "la explicación de fenómenos mediante la medición objetiva y la verificación empírica.",
+   "C": "la transformación de las estructuras sociales con la participación de la comunidad.",
+   "D": "la descripción de experiencias individuales sin intención de generalizar."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el positivismo busca leyes y explicaciones verificables con datos medibles. Las otras opciones describen el paradigma interpretativo, el sociocrítico y un enfoque puramente descriptivo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 3, 5-6",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-002",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma interpretativo",
+  "enunciado": "El propósito central del paradigma interpretativo es",
+  "opciones": {
+   "A": "predecir fenómenos con modelos matemáticos.",
+   "B": "probar hipótesis causales mediante experimentos.",
+   "C": "comprender el sentido que las personas atribuyen a sus acciones dentro de su contexto.",
+   "D": "emancipar a los grupos oprimidos mediante la acción política."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el interpretativo parte de que la realidad se construye socialmente y se estudia desde la perspectiva de los participantes.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-003",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma sociocrítico",
+  "enunciado": "Un rasgo distintivo del paradigma sociocrítico es que",
+  "opciones": {
+   "A": "exige que el investigador se mantenga neutral y ajeno al grupo estudiado.",
+   "B": "se limita a describir la cultura de un grupo sin intervenir.",
+   "C": "rechaza cualquier valoración ética o política en el estudio.",
+   "D": "vincula el conocimiento con la transformación de la realidad social y la participación de los implicados."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: el sociocrítico une teoría y práctica con un interés emancipador; por eso suele relacionarse con la investigación-acción.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-004",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma interpretativo",
+  "enunciado": "Una investigadora convive durante meses con docentes de una escuela para entender cómo interpretan su rol profesional. El paradigma que orienta el estudio es el",
+  "opciones": {
+   "A": "interpretativo.",
+   "B": "positivista.",
+   "C": "sociocrítico.",
+   "D": "experimental."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el interés es comprender significados desde los propios actores. \"Experimental\" es un diseño, no un paradigma.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-005",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma positivista",
+  "enunciado": "Un estudio mide con una escala estandarizada las horas de sueño y el rendimiento de 400 estudiantes para generalizar los resultados. El estudio se ubica en el paradigma",
+  "opciones": {
+   "A": "interpretativo.",
+   "B": "positivista.",
+   "C": "sociocrítico.",
+   "D": "fenomenológico."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: medición, muestra amplia y generalización son rasgos positivistas. La fenomenología es un diseño cualitativo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-006",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma sociocrítico",
+  "enunciado": "Un equipo trabaja con los habitantes de una colonia para identificar un problema de contaminación y diseñar acciones de cambio que ellos mismos ejecutarán. Esta orientación corresponde al paradigma",
+  "opciones": {
+   "A": "positivista.",
+   "B": "interpretativo.",
+   "C": "sociocrítico.",
+   "D": "hipotético-deductivo."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: hay participación de la comunidad y finalidad transformadora. \"Hipotético-deductivo\" es un método, no un paradigma.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-007",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Paradigma positivista",
+  "enunciado": "En términos ontológicos, el positivismo sostiene que la realidad",
+  "opciones": {
+   "A": "se construye en la interacción social y es múltiple.",
+   "B": "depende de los intereses de grupos sociales.",
+   "C": "no puede conocerse ni describirse.",
+   "D": "es objetiva y existe independientemente de quien la investiga."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: la ontología positivista es realista y objetiva. Las otras posturas corresponden al interpretativo, al sociocrítico y al escepticismo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-008",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Definiciones de epistemología, ontología y axiología",
+  "enunciado": "La epistemología es la rama de la filosofía que estudia",
+  "opciones": {
+   "A": "el origen, la naturaleza y los límites del conocimiento.",
+   "B": "la naturaleza de lo que existe.",
+   "C": "los valores y su papel en la investigación.",
+   "D": "las reglas del razonamiento correcto."
+  },
+  "clave": "A",
+  "explicacion": "Correcta. Estudiar lo que existe es ontología; los valores, axiología; las reglas del razonamiento, lógica.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-009",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Definiciones de epistemología, ontología y axiología",
+  "enunciado": "La ontología se ocupa de",
+  "opciones": {
+   "A": "cómo se justifica el conocimiento.",
+   "B": "la naturaleza de la realidad y de lo que se considera que existe.",
+   "C": "qué valores guían al investigador.",
+   "D": "cómo se recolectan los datos."
+  },
+  "clave": "B",
+  "explicacion": "Correcta. La justificación del conocimiento es epistemología; los valores, axiología; la recolección de datos es método.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-010",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Definiciones de epistemología, ontología y axiología",
+  "enunciado": "Reflexionar sobre cómo influyen los valores y la ética del investigador en su estudio es un asunto de la",
+  "opciones": {
+   "A": "ontología.",
+   "B": "epistemología.",
+   "C": "axiología.",
+   "D": "estadística."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la axiología estudia los valores y su papel en el conocimiento y la investigación.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-011",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de conocimiento",
+  "enunciado": "El conocimiento empírico se caracteriza por",
+  "opciones": {
+   "A": "basarse en hipótesis contrastadas con datos controlados.",
+   "B": "ser producto exclusivo de la reflexión filosófica.",
+   "C": "organizarse en teorías verificables.",
+   "D": "obtenerse de la experiencia cotidiana, sin un método sistemático de comprobación."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: el conocimiento empírico (vulgar) surge de la vivencia diaria; el científico exige método y verificación.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 2, 4",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-012",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Características del conocimiento científico",
+  "enunciado": "Una característica del conocimiento científico es que es",
+  "opciones": {
+   "A": "sistemático, metódico y verificable.",
+   "B": "subjetivo y no contrastable.",
+   "C": "inmutable y definitivo.",
+   "D": "basado en la autoridad de quien lo enuncia."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la ciencia organiza su conocimiento y lo somete a contrastación. Además es provisional y perfectible, no definitivo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 2, 4",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-013",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de conocimiento",
+  "enunciado": "La reflexión sobre el sentido de la existencia, que no se somete a contrastación empírica, corresponde al conocimiento",
+  "opciones": {
+   "A": "empírico.",
+   "B": "filosófico.",
+   "C": "científico.",
+   "D": "técnico."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el filosófico reflexiona sobre problemas generales mediante argumentación, no mediante contrastación empírica.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-014",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de investigación: básica y aplicada; inductiva, deductiva e hipotética-deductiva",
+  "enunciado": "Estudiar los mecanismos de la memoria sin buscar una aplicación inmediata es un ejemplo de investigación",
+  "opciones": {
+   "A": "aplicada.",
+   "B": "documental.",
+   "C": "básica.",
+   "D": "de campo."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la investigación básica amplía el conocimiento teórico sin una finalidad práctica inmediata.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 10",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-015",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de investigación: básica y aplicada; inductiva, deductiva e hipotética-deductiva",
+  "enunciado": "Diseñar un método para enseñar lectura y probarlo en tres escuelas para mejorar su aprendizaje es investigación",
+  "opciones": {
+   "A": "básica.",
+   "B": "exploratoria pura.",
+   "C": "histórica.",
+   "D": "aplicada."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: busca resolver un problema práctico, que es lo propio de la investigación aplicada.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 10",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-016",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de investigación: básica y aplicada; inductiva, deductiva e hipotética-deductiva",
+  "enunciado": "El razonamiento inductivo consiste en",
+  "opciones": {
+   "A": "partir de casos particulares para llegar a generalizaciones.",
+   "B": "partir de premisas generales para llegar a casos particulares.",
+   "C": "contrastar una hipótesis derivada de una teoría.",
+   "D": "aceptar una afirmación por la autoridad de quien la dice."
+  },
+  "clave": "A",
+  "explicacion": "Correcta. Ir de lo general a lo particular es deducción; contrastar hipótesis es el método hipotético-deductivo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 2; investigacion2.pdf pág. 12",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-017",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Tipos de investigación: básica y aplicada; inductiva, deductiva e hipotética-deductiva",
+  "enunciado": "El método hipotético-deductivo se distingue porque",
+  "opciones": {
+   "A": "solo describe casos sin plantear hipótesis.",
+   "B": "formula hipótesis a partir de una teoría y las contrasta con datos para aceptarlas o refutarlas.",
+   "C": "infiere teorías únicamente a partir de observaciones libres.",
+   "D": "prescinde de la contrastación empírica."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: combina deducción de consecuencias contrastables con verificación empírica.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 12",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-018",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información: primarias, secundarias y terciarias",
+  "enunciado": "Un artículo en el que los autores reportan los resultados de su propio experimento es una fuente",
+  "opciones": {
+   "A": "secundaria.",
+   "B": "terciaria.",
+   "C": "primaria.",
+   "D": "no científica."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: contiene información original publicada por quienes la generaron.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 30-31; investigacion2.pdf pág. 16",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-019",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información: primarias, secundarias y terciarias",
+  "enunciado": "Una revisión de la literatura que resume y comenta estudios previos de otros autores es una fuente",
+  "opciones": {
+   "A": "primaria.",
+   "B": "terciaria.",
+   "C": "de datos brutos.",
+   "D": "secundaria."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: interpreta y sintetiza fuentes primarias. Las terciarias son compilaciones o índices que localizan fuentes.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 31; investigacion2.pdf pág. 17",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-020",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información: primarias, secundarias y terciarias",
+  "enunciado": "Un catálogo de bases de datos o un directorio de publicaciones que solo ayuda a localizar documentos es una fuente",
+  "opciones": {
+   "A": "terciaria.",
+   "B": "primaria.",
+   "C": "secundaria.",
+   "D": "empírica."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: las fuentes terciarias compilan o indexan fuentes primarias y secundarias.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 30-31",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-021",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Etapas del proceso de la investigación científica",
+  "enunciado": "En el proceso de investigación, la revisión de la literatura se realiza normalmente",
+  "opciones": {
+   "A": "al terminar el análisis de resultados.",
+   "B": "después de plantear el problema y antes de formular las hipótesis.",
+   "C": "solo si el estudio es cualitativo.",
+   "D": "después de elaborar el informe final."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la literatura ayuda a afinar el problema, a construir el marco teórico y a plantear hipótesis.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 25",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-022",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "Un elemento del planteamiento del problema es",
+  "opciones": {
+   "A": "la conclusión del estudio.",
+   "B": "el instrumento ya validado.",
+   "C": "la pregunta de investigación.",
+   "D": "el análisis estadístico de los datos."
+  },
+  "clave": "C",
+  "explicacion": "Correcta. Objetivos, preguntas, justificación y viabilidad forman el planteamiento; conclusiones, instrumentos y análisis vienen después.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 9, 14, 16",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-023",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "La justificación de una investigación explica",
+  "opciones": {
+   "A": "qué método estadístico se usará.",
+   "B": "cuántos participantes habrá.",
+   "C": "qué resultados se esperan obtener.",
+   "D": "por qué es importante y qué beneficios aporta realizarla."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: argumenta su relevancia (social, teórica, práctica o metodológica).",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-024",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "La viabilidad de un estudio se refiere a",
+  "opciones": {
+   "A": "si es factible realizarlo con los recursos, el tiempo y el acceso disponibles.",
+   "B": "si los resultados serán estadísticamente significativos.",
+   "C": "si el tema es novedoso.",
+   "D": "si la hipótesis es verdadera."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: evalúa recursos, tiempo, acceso a los datos y consideraciones éticas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-025",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "Delimitar un problema de investigación implica precisar",
+  "opciones": {
+   "A": "solo el título del trabajo.",
+   "B": "la población, el lugar, el periodo y las variables que se estudiarán.",
+   "C": "únicamente el número de páginas del informe.",
+   "D": "las conclusiones esperadas."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: delimitar hace el problema concreto y abordable.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-026",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "El objetivo de una investigación",
+  "enunciado": "¿Cuál de los siguientes objetivos está mejor formulado?",
+  "opciones": {
+   "A": "Mejorar el mundo mediante la educación.",
+   "B": "Hablar sobre las redes sociales.",
+   "C": "Analizar la relación entre el uso de redes sociales y el rendimiento académico de estudiantes de bachillerato de una escuela en 2025.",
+   "D": "Demostrar que las redes sociales son malas."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: usa un verbo en infinitivo, es concreto, delimitado y medible. Las demás son vagas o parten de una conclusión predeterminada.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 7-9",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-027",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "El objetivo de una investigación",
+  "enunciado": "Los objetivos específicos de una investigación sirven para",
+  "opciones": {
+   "A": "sustituir a la hipótesis.",
+   "B": "resumir las conclusiones.",
+   "C": "justificar el presupuesto.",
+   "D": "desglosar las etapas o componentes necesarios para alcanzar el objetivo general."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: precisan los pasos medibles que llevan al objetivo general.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-028",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "El objetivo de una investigación",
+  "enunciado": "Un objetivo como \"mejorar la sociedad\" es inadecuado porque",
+  "opciones": {
+   "A": "es demasiado amplio y no es medible ni está delimitado.",
+   "B": "usa un verbo en infinitivo.",
+   "C": "menciona una población.",
+   "D": "es demasiado específico."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: un buen objetivo es claro, alcanzable y verificable.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-029",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "¿Cuál es la pregunta de investigación mejor planteada?",
+  "opciones": {
+   "A": "¿Cómo está la educación?",
+   "B": "¿Existe relación entre las horas semanales de estudio y el promedio de los alumnos de primer semestre de la carrera X?",
+   "C": "¿Es bueno estudiar?",
+   "D": "¿Qué opina el mundo sobre las escuelas?"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: es delimitada, identifica variables y población y puede responderse con datos.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-030",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos del problema de investigación",
+  "enunciado": "Plantear el problema de investigación requiere, entre otros aspectos,",
+  "opciones": {
+   "A": "presentar ya los resultados definitivos.",
+   "B": "elegir el programa estadístico.",
+   "C": "identificar lo que aún no se sabe o no se ha resuelto sobre el tema.",
+   "D": "redactar las recomendaciones."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el vacío de conocimiento da sentido al problema. Resultados y recomendaciones son posteriores.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-031",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Variables dependientes e independientes",
+  "enunciado": "En un estudio sobre el efecto de un método de enseñanza en las calificaciones, la variable independiente es",
+  "opciones": {
+   "A": "las calificaciones.",
+   "B": "la edad de los estudiantes.",
+   "C": "el promedio del grupo.",
+   "D": "el método de enseñanza."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: es la que se manipula o se considera causa. Las calificaciones son la variable dependiente.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 10, 14, 18",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-032",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Variables dependientes e independientes",
+  "enunciado": "La variable dependiente es",
+  "opciones": {
+   "A": "el efecto o resultado que se mide.",
+   "B": "la que el investigador manipula.",
+   "C": "la que nunca cambia.",
+   "D": "la que explica a las demás."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: su valor depende de la variable independiente.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 10",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-033",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Variables dependientes e independientes",
+  "enunciado": "Una variable extraña o de control es aquella que",
+  "opciones": {
+   "A": "es el objetivo del estudio.",
+   "B": "puede afectar la variable dependiente y se mantiene bajo control para no sesgar los resultados.",
+   "C": "se manipula siempre.",
+   "D": "se mide solo al final."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: controlarla evita explicaciones alternativas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-034",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Niveles de medición de las variables",
+  "enunciado": "El estado civil (soltero, casado, viudo) se mide en nivel",
+  "opciones": {
+   "A": "ordinal.",
+   "B": "de intervalo.",
+   "C": "nominal.",
+   "D": "de razón."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: son categorías sin orden jerárquico.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 35, 37",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-035",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Niveles de medición de las variables",
+  "enunciado": "El grado de satisfacción (bajo, medio, alto) es una variable de nivel",
+  "opciones": {
+   "A": "nominal.",
+   "B": "de razón.",
+   "C": "de intervalo.",
+   "D": "ordinal."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: hay un orden, pero las distancias entre categorías no son iguales.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 27; investigacion2.pdf pág. 37",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-036",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Niveles de medición de las variables",
+  "enunciado": "La temperatura en grados Celsius es una variable de nivel",
+  "opciones": {
+   "A": "de intervalo.",
+   "B": "nominal.",
+   "C": "ordinal.",
+   "D": "de razón."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: tiene distancias iguales pero el cero no indica ausencia de la magnitud.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 26-28",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-037",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Niveles de medición de las variables",
+  "enunciado": "El peso en kilogramos es una variable de nivel",
+  "opciones": {
+   "A": "nominal.",
+   "B": "de razón.",
+   "C": "ordinal.",
+   "D": "de intervalo."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: tiene cero absoluto, lo que permite comparar proporciones.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 26-28; investigacion2.pdf pág. 38",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-038",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Enfoques de investigación",
+  "enunciado": "El enfoque cuantitativo se caracteriza por",
+  "opciones": {
+   "A": "analizar solo narraciones sin cuantificar.",
+   "B": "no plantear preguntas de investigación.",
+   "C": "medir variables y analizar los datos con procedimientos estadísticos.",
+   "D": "estudiar un único caso sin generalizar nunca."
+  },
+  "clave": "C",
+  "explicacion": "Correcta. Interpretar narraciones y significados es propio del enfoque cualitativo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-039",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Enfoques de investigación",
+  "enunciado": "El enfoque cualitativo se orienta a",
+  "opciones": {
+   "A": "probar hipótesis con muestras aleatorias grandes.",
+   "B": "obtener solo datos numéricos.",
+   "C": "controlar variables como en un experimento.",
+   "D": "comprender los fenómenos desde la perspectiva de los participantes, con datos como textos o imágenes."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: privilegia profundidad y significados sobre la medición.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-040",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Enfoques de investigación",
+  "enunciado": "Un estudio que combina encuestas estadísticas con entrevistas en profundidad utiliza un enfoque",
+  "opciones": {
+   "A": "mixto.",
+   "B": "solo cuantitativo.",
+   "C": "solo cualitativo.",
+   "D": "experimental."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: integra elementos de ambos enfoques.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-041",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Componentes de la hipótesis",
+  "enunciado": "Los componentes básicos de una hipótesis son",
+  "opciones": {
+   "A": "el título, el autor y la fecha.",
+   "B": "las unidades de análisis, las variables y la relación entre ellas.",
+   "C": "el objetivo, la justificación y la bibliografía.",
+   "D": "el instrumento, la muestra y el presupuesto."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: toda hipótesis enuncia una relación entre variables en ciertas unidades de observación.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 8",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-042",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Componentes de la hipótesis",
+  "enunciado": "La hipótesis nula afirma que",
+  "opciones": {
+   "A": "la relación entre variables es perfecta.",
+   "B": "la muestra es perfecta.",
+   "C": "no existe relación o diferencia entre las variables.",
+   "D": "el investigador tiene razón."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es la que se somete a contraste estadístico; se rechaza o no.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-043",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Componentes de la hipótesis",
+  "enunciado": "La hipótesis \"a mayor número de horas de estudio, mayor calificación\" es de tipo",
+  "opciones": {
+   "A": "nula.",
+   "B": "descriptiva de un solo dato.",
+   "C": "sin relación entre variables.",
+   "D": "correlacional."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: establece una asociación entre dos variables sin afirmar causalidad. Una causal diría que una \"provoca\" la otra.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 17",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-044",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Alcances de la investigación cuantitativa",
+  "enunciado": "Un estudio con alcance exploratorio se realiza cuando",
+  "opciones": {
+   "A": "el tema ha sido poco estudiado o es nuevo.",
+   "B": "ya existen leyes bien establecidas.",
+   "C": "se quiere probar causalidad con experimento.",
+   "D": "se mide un solo dato descriptivo conocido."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: busca familiarizarse con un fenómeno poco conocido.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 16, 33",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-045",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Alcances de la investigación cuantitativa",
+  "enunciado": "Un estudio descriptivo tiene como propósito",
+  "opciones": {
+   "A": "explicar sus causas.",
+   "B": "especificar propiedades y características de un fenómeno.",
+   "C": "crear una teoría nueva sin datos.",
+   "D": "medir la relación causa-efecto."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: mide o recoge información sobre variables sin explicar sus causas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 16, 33",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-046",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Alcances de la investigación cuantitativa",
+  "enunciado": "Si el objetivo es conocer el grado de asociación entre dos variables, el alcance es",
+  "opciones": {
+   "A": "exploratorio.",
+   "B": "descriptivo.",
+   "C": "correlacional.",
+   "D": "explicativo."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el alcance correlacional mide la relación entre variables.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 16-17, 33",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-047",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Alcances de la investigación cuantitativa",
+  "enunciado": "Un estudio que busca determinar las causas de un fenómeno tiene alcance",
+  "opciones": {
+   "A": "exploratorio.",
+   "B": "descriptivo.",
+   "C": "correlacional.",
+   "D": "explicativo."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: responde por qué ocurre un fenómeno y en qué condiciones.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 16-17, 33",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-048",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Principios éticos de la investigación en la recolección y el análisis de datos",
+  "enunciado": "El consentimiento informado implica que los participantes",
+  "opciones": {
+   "A": "conocen el propósito del estudio y aceptan voluntariamente participar.",
+   "B": "no necesitan saber para qué se usan sus datos.",
+   "C": "participan por obligación.",
+   "D": "reciben información falsa para no sesgar."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: respeta la autonomía de las personas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-049",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Principios éticos de la investigación en la recolección y el análisis de datos",
+  "enunciado": "¿Cuál es una práctica éticamente adecuada en el análisis de datos?",
+  "opciones": {
+   "A": "Eliminar los datos que no confirman la hipótesis.",
+   "B": "Reportar los resultados tal como se obtuvieron, aunque contradigan la hipótesis.",
+   "C": "Inventar datos faltantes.",
+   "D": "Publicar los nombres de los participantes sin permiso."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: manipular o fabricar datos es mala conducta científica; la confidencialidad también es una exigencia.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-050",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "Un diseño experimental se caracteriza por",
+  "opciones": {
+   "A": "observar sin intervenir.",
+   "B": "no usar grupos de comparación.",
+   "C": "manipular la variable independiente y asignar al azar a los participantes.",
+   "D": "trabajar siempre con grupos ya formados."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: manipulación, asignación aleatoria y control definen al experimento.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 18-20",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-051",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "En un diseño cuasiexperimental",
+  "opciones": {
+   "A": "no se manipula ninguna variable.",
+   "B": "todos los sujetos se asignan al azar.",
+   "C": "no hay variable dependiente.",
+   "D": "se manipula la variable independiente, pero los grupos ya estaban formados y no hay asignación aleatoria."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: trabaja con grupos intactos.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 20",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-052",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "En un diseño no experimental",
+  "opciones": {
+   "A": "se observan los fenómenos tal como ocurren, sin manipular las variables.",
+   "B": "se asignan tratamientos al azar.",
+   "C": "se manipula la variable independiente.",
+   "D": "siempre existe un grupo de control."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: no hay intervención deliberada del investigador.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-053",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "Un estudio que recolecta los datos de una muestra en un solo momento tiene diseño",
+  "opciones": {
+   "A": "longitudinal.",
+   "B": "transversal.",
+   "C": "experimental puro.",
+   "D": "histórico."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el longitudinal recoge datos en distintos momentos para ver cambios.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 18; investigacion2.pdf pág. 10",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-054",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "Estudiar las costumbres, creencias y prácticas de una comunidad mediante inmersión prolongada corresponde a un diseño",
+  "opciones": {
+   "A": "experimental.",
+   "B": "transversal correlacional.",
+   "C": "etnográfico.",
+   "D": "cuasiexperimental."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la etnografía describe la cultura de un grupo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 3, 6",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-055",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
+  "enunciado": "El diseño fenomenológico busca",
+  "opciones": {
+   "A": "medir la relación causa-efecto.",
+   "B": "comparar medias entre grupos.",
+   "C": "generalizar a toda la población.",
+   "D": "comprender la experiencia vivida de las personas respecto a un fenómeno."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: se centra en la esencia de la experiencia subjetiva.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 3",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-056",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
+  "enunciado": "En el muestreo probabilístico",
+  "opciones": {
+   "A": "todos los elementos de la población tienen una probabilidad conocida de ser elegidos.",
+   "B": "se eligen los casos más convenientes.",
+   "C": "el investigador decide subjetivamente quién participa.",
+   "D": "se estudia únicamente a voluntarios."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: permite estimar errores y generalizar.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 21-22; investigacion2.pdf pág. 22",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-057",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
+  "enunciado": "El muestreo estratificado consiste en",
+  "opciones": {
+   "A": "elegir a las personas más accesibles.",
+   "B": "dividir la población en estratos y seleccionar casos de cada uno.",
+   "C": "tomar grupos naturales completos al azar.",
+   "D": "elegir a quienes se ofrezcan voluntariamente."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: asegura representación de subgrupos (por ejemplo, por sexo o nivel).",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 21",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-058",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
+  "enunciado": "En un muestreo por conglomerados se seleccionan al azar",
+  "opciones": {
+   "A": "individuos uno por uno sin agrupar.",
+   "B": "solo a los casos accesibles.",
+   "C": "grupos naturales, como escuelas o colonias, y se estudia a sus integrantes.",
+   "D": "únicamente a expertos."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la unidad de selección es el conglomerado.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 28",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-059",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
+  "enunciado": "Elegir a los participantes porque están disponibles y es fácil acceder a ellos es un muestreo",
+  "opciones": {
+   "A": "aleatorio simple.",
+   "B": "estratificado.",
+   "C": "por conglomerados aleatorios.",
+   "D": "no probabilístico por conveniencia."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: no garantiza que todos tengan oportunidad de ser elegidos.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-060",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
+  "enunciado": "En investigación cualitativa es frecuente el muestreo intencional porque",
+  "opciones": {
+   "A": "se eligen casos ricos en información para profundizar en el fenómeno.",
+   "B": "busca que la muestra sea estadísticamente representativa.",
+   "C": "requiere sorteo de todos los habitantes.",
+   "D": "evita conocer a los participantes."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: interesa la profundidad, no la representatividad estadística.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-061",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de recolección de datos",
+  "enunciado": "El cuestionario es una técnica adecuada para",
+  "opciones": {
+   "A": "observar un ritual durante meses.",
+   "B": "obtener datos estandarizados de muchas personas.",
+   "C": "realizar una conversación libre sin preguntas previas.",
+   "D": "analizar documentos históricos."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: preguntas iguales para todos permiten comparar y cuantificar.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 21-24",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-062",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de recolección de datos",
+  "enunciado": "Una entrevista semiestructurada se basa en",
+  "opciones": {
+   "A": "preguntas cerradas idénticas sin modificación.",
+   "B": "ninguna guía previa.",
+   "C": "una guía de temas con flexibilidad para profundizar según las respuestas.",
+   "D": "solo escalas numéricas."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: equilibra estructura y flexibilidad.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 21-23",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-063",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de recolección de datos",
+  "enunciado": "En la observación participante el investigador",
+  "opciones": {
+   "A": "observa siempre desde fuera sin interactuar.",
+   "B": "solo aplica encuestas.",
+   "C": "delega totalmente la recolección.",
+   "D": "se integra al grupo estudiado y vive sus actividades."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: busca comprender desde dentro.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-064",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad en una investigación",
+  "enunciado": "La validez de un instrumento indica que",
+  "opciones": {
+   "A": "mide realmente lo que pretende medir.",
+   "B": "arroja siempre el mismo resultado.",
+   "C": "es fácil de aplicar.",
+   "D": "tiene muchas preguntas."
+  },
+  "clave": "A",
+  "explicacion": "Correcta. Que arroje resultados consistentes es confiabilidad.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 19-23",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-065",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad en una investigación",
+  "enunciado": "La confiabilidad de un instrumento se refiere a",
+  "opciones": {
+   "A": "la capacidad de medir lo que se desea medir.",
+   "B": "la consistencia y estabilidad de los resultados al aplicarlo repetidamente.",
+   "C": "la cantidad de personas que lo responden.",
+   "D": "su costo de aplicación."
+  },
+  "clave": "B",
+  "explicacion": "Correcta. Medir lo que se pretende es validez.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 19, 22-23; investigacion2.pdf pág. 24",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-066",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad en una investigación",
+  "enunciado": "Aplicar la misma prueba dos veces al mismo grupo y obtener resultados muy parecidos evidencia",
+  "opciones": {
+   "A": "validez de contenido.",
+   "B": "validez de criterio.",
+   "C": "confiabilidad (test-retest).",
+   "D": "sesgo de selección."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la estabilidad en el tiempo es una forma de confiabilidad.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-067",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad en una investigación",
+  "enunciado": "La validez de contenido se obtiene comúnmente",
+  "opciones": {
+   "A": "calculando la media del grupo.",
+   "B": "aumentando el tamaño de muestra.",
+   "C": "repitiendo la medición.",
+   "D": "mediante el juicio de expertos sobre si los ítems cubren el tema medido."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: los expertos evalúan si el instrumento representa el dominio.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-068",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Tipos de validez interna en la investigación cualitativa",
+  "enunciado": "La triangulación en investigación cualitativa consiste en",
+  "opciones": {
+   "A": "usar varias fuentes, métodos o investigadores para contrastar los hallazgos.",
+   "B": "aplicar tres veces el mismo instrumento.",
+   "C": "seleccionar tres participantes.",
+   "D": "elaborar tres hipótesis."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: aumenta la credibilidad de los resultados.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-069",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de análisis de datos de la investigación cuantitativa",
+  "enunciado": "Para comparar las medias de dos grupos independientes se usa comúnmente la prueba",
+  "opciones": {
+   "A": "chi cuadrada.",
+   "B": "t de Student.",
+   "C": "moda.",
+   "D": "rango."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: compara medias. La chi cuadrada relaciona variables categóricas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 26-27",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-070",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de análisis de datos de la investigación cuantitativa",
+  "enunciado": "Para analizar la asociación entre dos variables categóricas se usa",
+  "opciones": {
+   "A": "la t de Student.",
+   "B": "la media aritmética.",
+   "C": "la chi cuadrada.",
+   "D": "la desviación estándar."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: contrasta si dos variables nominales u ordinales son independientes.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-071",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Técnicas de análisis de datos de la investigación cuantitativa",
+  "enunciado": "El coeficiente de correlación de Pearson mide",
+  "opciones": {
+   "A": "la diferencia entre dos grupos.",
+   "B": "el número de casos.",
+   "C": "la frecuencia de la moda.",
+   "D": "la intensidad y la dirección de la relación lineal entre dos variables numéricas."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: va de -1 a +1.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 17, 26-27; investigacion2.pdf págs. 38-39",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-072",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "subtema": "Categorías de codificación de datos en el análisis cualitativo",
+  "enunciado": "En el análisis cualitativo, codificar consiste en",
+  "opciones": {
+   "A": "asignar etiquetas a fragmentos de los datos y agruparlas en categorías.",
+   "B": "calcular promedios.",
+   "C": "ordenar numéricamente a los participantes.",
+   "D": "eliminar los datos poco claros."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: los códigos se agrupan en categorías y temas.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 22, 24; investigacion2.pdf pág. 39",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-073",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "La media aritmética de los valores 4, 6, 8 y 10 es",
+  "opciones": {
+   "A": "6.",
+   "B": "7.",
+   "C": "8.",
+   "D": "28."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: (4+6+8+10)/4 = 28/4 = 7.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-074",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "La mediana de los valores 3, 5, 7, 9 y 100 es",
+  "opciones": {
+   "A": "24.8.",
+   "B": "100.",
+   "C": "7.",
+   "D": "5."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es el valor central ordenado (7). La media (24.8) se distorsiona por el valor extremo.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 25",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-075",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "La moda de 2, 3, 3, 4, 5, 3 es",
+  "opciones": {
+   "A": "2.",
+   "B": "4.",
+   "C": "3.33.",
+   "D": "3."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: es el valor que más se repite.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 25",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "met-076",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "Dos grupos tienen la misma media pero uno tiene mayor desviación estándar. Eso significa que ese grupo es",
+  "opciones": {
+   "A": "más heterogéneo, con valores más alejados de la media.",
+   "B": "más homogéneo.",
+   "C": "de mayor tamaño.",
+   "D": "necesariamente mejor."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la desviación estándar mide la dispersión de los datos respecto a la media.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 25; investigacion2.pdf pág. 39",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-077",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "El rango de los datos 4, 9, 12 y 19 es",
+  "opciones": {
+   "A": "19.",
+   "B": "15.",
+   "C": "4.",
+   "D": "11."
+  },
+  "clave": "B",
+  "explicacion": "Correcta: máximo menos mínimo = 19 - 4 = 15.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-078",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Medidas de tendencia central y de dispersión",
+  "enunciado": "Cuando la distribución tiene valores extremos muy altos, la medida de tendencia central más representativa suele ser",
+  "opciones": {
+   "A": "la media.",
+   "B": "el rango.",
+   "C": "la mediana.",
+   "D": "la varianza."
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la mediana no se afecta por los extremos. Rango y varianza son medidas de dispersión.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 25",
+  "origen": "generada",
+  "dificultad": "avanzada"
+ },
+ {
+  "id": "met-079",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Caracterización de los resultados en la investigación cuantitativa y cualitativa",
+  "enunciado": "En un estudio cuantitativo, un valor p menor que el nivel de significancia (por ejemplo 0.05) indica que",
+  "opciones": {
+   "A": "la hipótesis nula es verdadera.",
+   "B": "el estudio no es válido.",
+   "C": "no hay diferencias de ningún tipo.",
+   "D": "el resultado es estadísticamente significativo y se rechaza la hipótesis nula."
+  },
+  "clave": "D",
+  "explicacion": "Correcta: la probabilidad de obtener ese resultado por azar es baja.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 26",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "met-080",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "subtema": "Caracterización de los resultados en la investigación cuantitativa y cualitativa",
+  "enunciado": "En un estudio cualitativo, los resultados se presentan generalmente como",
+  "opciones": {
+   "A": "categorías y temas ilustrados con fragmentos de los datos (citas).",
+   "B": "solo tablas de estadística inferencial.",
+   "C": "un único coeficiente numérico.",
+   "D": "una prueba de hipótesis nula."
+  },
+  "clave": "A",
+  "explicacion": "Correcta: describen patrones y significados con evidencia textual.",
+  "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
  }
 ]

@@ -1,1 +1,115 @@
-{}
+{
+ "metodologia|Paradigmas de la investigación": {
+  "secciones": [
+   {
+    "titulo": "Los tres paradigmas",
+    "texto": "Un paradigma es el conjunto de supuestos sobre la realidad (ontología), el conocimiento (epistemología) y los valores (axiología) que orienta cómo se investiga.\n\nEl positivista asume una realidad objetiva, mide y busca explicar y generalizar. El interpretativo asume realidades construidas socialmente y busca comprender significados. El sociocrítico une el conocimiento con la transformación de la realidad con participación de los implicados.",
+    "ejemplos": [
+     "Medir con una escala el efecto de las horas de sueño en el rendimiento de 400 alumnos: positivista.",
+     "Convivir meses con docentes para comprender cómo viven su rol: interpretativo.",
+     "Trabajar con una colonia para diseñar acciones contra la contaminación: sociocrítico."
+    ]
+   },
+   {
+    "titulo": "Cómo reconocerlos en un reactivo",
+    "texto": "Pregunta clave: ¿qué busca el investigador? Explicar y generalizar con datos medibles → positivista. Comprender significados → interpretativo. Transformar la realidad con la comunidad → sociocrítico.\n\nCuidado: \"hipotético-deductivo\", \"experimental\" o \"fenomenológico\" no son paradigmas; son métodos o diseños.",
+    "ejemplos": []
+   }
+  ]
+ },
+ "metodologia|Construcción del conocimiento científico": {
+  "secciones": [
+   {
+    "titulo": "Epistemología, ontología y axiología",
+    "texto": "Epistemología: cómo se conoce (origen, naturaleza y límites del conocimiento). Ontología: qué es la realidad. Axiología: qué valores intervienen.",
+    "ejemplos": [
+     "¿Qué influencia tienen mis valores en el estudio? → axiología."
+    ]
+   },
+   {
+    "titulo": "Tipos de conocimiento y características del científico",
+    "texto": "El conocimiento empírico surge de la experiencia cotidiana; el filosófico reflexiona sobre problemas generales; el científico es sistemático, metódico, verificable y perfectible.",
+    "ejemplos": []
+   },
+   {
+    "titulo": "Tipos de investigación",
+    "texto": "Básica: amplía el conocimiento teórico. Aplicada: resuelve un problema práctico.\n\nInductivo: de lo particular a lo general. Deductivo: de lo general a lo particular. Hipotético-deductivo: se formula una hipótesis desde una teoría y se contrasta con datos.",
+    "ejemplos": [
+     "Estudiar los mecanismos de la memoria sin fin práctico: básica.",
+     "Probar un método de lectura en tres escuelas: aplicada."
+    ]
+   },
+   {
+    "titulo": "Fuentes de información",
+    "texto": "Primarias: información original (artículo de un experimento, tesis). Secundarias: resumen o interpretan primarias (revisiones, libros de texto). Terciarias: compilan o indexan (catálogos, directorios, bases de datos).",
+    "ejemplos": []
+   }
+  ]
+ },
+ "metodologia|Planteamiento del problema": {
+  "secciones": [
+   {
+    "titulo": "Elementos del planteamiento",
+    "texto": "El planteamiento incluye los objetivos, las preguntas de investigación, la justificación y la viabilidad, además de delimitar el problema (población, lugar, periodo, variables) e identificar qué no se sabe.",
+    "ejemplos": []
+   },
+   {
+    "titulo": "Objetivos y preguntas",
+    "texto": "Un objetivo se redacta con verbo en infinitivo (analizar, identificar, comparar), es concreto, medible y congruente con el problema. Los específicos desglosan al general. La pregunta debe ser concreta y poder responderse con datos.",
+    "ejemplos": [
+     "Bien: \"Analizar la relación entre el uso de redes sociales y el rendimiento de estudiantes de bachillerato de la escuela X en 2025\".",
+     "Mal: \"Mejorar el mundo mediante la educación\"."
+    ]
+   }
+  ]
+ },
+ "metodologia|Método": {
+  "secciones": [
+   {
+    "titulo": "Variables y niveles de medición",
+    "texto": "Independiente: se manipula o es causa. Dependiente: el efecto que se mide. De control: factores que se mantienen constantes.\n\nNominal: categorías sin orden. Ordinal: orden sin distancias iguales. Intervalo: distancias iguales, cero no absoluto. Razón: cero absoluto.",
+    "ejemplos": [
+     "Estado civil: nominal. Satisfacción baja/media/alta: ordinal. Temperatura en °C: intervalo. Peso en kg: razón."
+    ]
+   },
+   {
+    "titulo": "Enfoques, hipótesis y alcances",
+    "texto": "Cuantitativo: mide y usa estadística. Cualitativo: comprende desde los participantes. Mixto: combina ambos.\n\nUna hipótesis relaciona variables en ciertas unidades de análisis. La nula afirma que no hay relación o diferencia.\n\nAlcances: exploratorio (tema nuevo), descriptivo (características), correlacional (asociación), explicativo (causas).",
+    "ejemplos": [
+     "\"A mayor tiempo de estudio, mayor calificación\": hipótesis correlacional."
+    ]
+   },
+   {
+    "titulo": "Diseños y muestreo",
+    "texto": "Experimental: manipulación, azar y control. Cuasiexperimental: grupos intactos. No experimental: sin manipular. Transversal: un momento. Longitudinal: varios momentos. Cualitativos: etnográfico (cultura), fenomenológico (experiencia vivida).\n\nProbabilístico: todos con probabilidad conocida (aleatorio, estratificado, por conglomerados). No probabilístico: por conveniencia o intencional.",
+    "ejemplos": []
+   },
+   {
+    "titulo": "Recolección, validez y análisis",
+    "texto": "Técnicas: cuestionario (datos estandarizados), entrevista (estructurada o semiestructurada), observación (participante o no), grupos focales.\n\nValidez: mide lo que pretende. Confiabilidad: resultados consistentes. Triangulación aumenta la credibilidad cualitativa.\n\nt de Student compara dos medias; chi cuadrada asocia variables categóricas; Pearson mide relación lineal entre variables numéricas. Codificar es etiquetar y agrupar fragmentos en categorías.",
+    "ejemplos": []
+   },
+   {
+    "titulo": "Ética",
+    "texto": "Consentimiento informado, confidencialidad, voluntariedad y honestidad en los datos (no inventar ni eliminar los que contradicen).",
+    "ejemplos": []
+   }
+  ]
+ },
+ "metodologia|Resultados": {
+  "secciones": [
+   {
+    "titulo": "Tendencia central y dispersión",
+    "texto": "Media: promedio (sensible a extremos). Mediana: valor central. Moda: valor más frecuente. Rango: máximo menos mínimo. Desviación estándar: dispersión respecto a la media.",
+    "ejemplos": [
+     "Media de 4, 6, 8, 10 = 7. Mediana de 3, 5, 7, 9, 100 = 7. Moda de 2, 3, 3, 4, 5, 3 = 3. Rango de 4, 9, 12, 19 = 15."
+    ]
+   },
+   {
+    "titulo": "Caracterización de resultados",
+    "texto": "Cuantitativos: tablas, gráficas, estadísticos descriptivos e inferenciales; si p < nivel de significancia (0.05) se rechaza la nula. Cualitativos: categorías y temas ilustrados con citas.",
+    "ejemplos": []
+   }
+  ]
+ }
+}

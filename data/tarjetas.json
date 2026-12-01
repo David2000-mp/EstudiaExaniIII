@@ -1,1 +1,1298 @@
-[]
+[
+ {
+  "id": "card-met-001",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivista",
+  "frente": "¿Qué busca el paradigma positivista?",
+  "reverso": "Explicar fenómenos con leyes, medición objetiva y verificación empírica.",
+  "dificultad": "basica",
+  "tags": [
+   "Positivista",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-002",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivista",
+  "frente": "Paradigma que concibe la realidad como objetiva e independiente del investigador.",
+  "reverso": "Paradigma que concibe la realidad como objetiva e independiente del investigador.",
+  "dificultad": "basica",
+  "tags": [
+   "Positivista",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "El paradigma {{c1::positivista}} concibe la realidad como objetiva e independiente del investigador."
+ },
+ {
+  "id": "card-met-003",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Interpretativo",
+  "frente": "¿Qué busca el paradigma interpretativo?",
+  "reverso": "Comprender el sentido que las personas dan a sus acciones en su contexto.",
+  "dificultad": "basica",
+  "tags": [
+   "Interpretativo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-004",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Interpretativo",
+  "frente": "Para el paradigma interpretativo, la realidad se construye socialmente.",
+  "reverso": "Para el paradigma interpretativo, la realidad se construye socialmente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Interpretativo",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "Para el paradigma interpretativo, la realidad se {{c1::construye socialmente}}."
+ },
+ {
+  "id": "card-met-005",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Sociocrítico",
+  "frente": "¿Qué caracteriza al paradigma sociocrítico?",
+  "reverso": "Une conocimiento y transformación social, con participación de los implicados.",
+  "dificultad": "basica",
+  "tags": [
+   "Sociocrítico",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-006",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Sociocrítico",
+  "frente": "El paradigma sociocrítico suele aplicarse mediante la investigación-acción.",
+  "reverso": "El paradigma sociocrítico suele aplicarse mediante la investigación-acción.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Sociocrítico",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "El paradigma sociocrítico suele aplicarse mediante la {{c1::investigación-acción}}."
+ },
+ {
+  "id": "card-met-007",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Comparación",
+  "frente": "¿Qué paradigma usa muestras grandes, medición y generalización?",
+  "reverso": "El positivista.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Comparación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-008",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Comparación",
+  "frente": "¿Qué paradigma conviene para estudiar cómo viven los docentes su rol?",
+  "reverso": "El interpretativo (comprensión de significados).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Comparación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-009",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Comparación",
+  "frente": "¿Qué paradigma busca el cambio con la comunidad?",
+  "reverso": "El sociocrítico.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Comparación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-010",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Ontología",
+  "frente": "¿Qué supuesto ontológico tiene el positivismo?",
+  "reverso": "La realidad es objetiva y existe independientemente de quien investiga.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Ontología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-011",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Ontología",
+  "frente": "¿Qué supuesto ontológico tiene el paradigma interpretativo?",
+  "reverso": "Existen realidades múltiples construidas socialmente.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Ontología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-012",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Axiología",
+  "frente": "¿Qué papel tiene la neutralidad del investigador en el positivismo?",
+  "reverso": "Se busca que el investigador sea neutral y objetivo.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Axiología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-013",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Comparación",
+  "frente": "¿Es el \"método hipotético-deductivo\" un paradigma?",
+  "reverso": "No. Es un método; los paradigmas son positivista, interpretativo y sociocrítico.",
+  "dificultad": "basica",
+  "tags": [
+   "Comparación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-014",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Interpretativo",
+  "frente": "¿Qué tipo de datos suele producir el paradigma interpretativo?",
+  "reverso": "Datos cualitativos: textos, observaciones, entrevistas.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Interpretativo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-015",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivista",
+  "frente": "¿Qué tipo de datos suele producir el positivismo?",
+  "reverso": "Datos cuantitativos analizados estadísticamente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Positivista",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-016",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Epistemología",
+  "frente": "¿Qué estudia la epistemología?",
+  "reverso": "El origen, la naturaleza y los límites del conocimiento.",
+  "dificultad": "basica",
+  "tags": [
+   "Epistemología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-017",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Ontología",
+  "frente": "¿Qué estudia la ontología?",
+  "reverso": "La naturaleza de la realidad: lo que existe.",
+  "dificultad": "basica",
+  "tags": [
+   "Ontología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-018",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Axiología",
+  "frente": "¿Qué estudia la axiología?",
+  "reverso": "Los valores y su papel en el conocimiento y la investigación.",
+  "dificultad": "basica",
+  "tags": [
+   "Axiología",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-019",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento empírico",
+  "frente": "El conocimiento empírico surge de la experiencia cotidiana sin método sistemático.",
+  "reverso": "El conocimiento empírico surge de la experiencia cotidiana sin método sistemático.",
+  "dificultad": "basica",
+  "tags": [
+   "Conocimiento empírico",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "El conocimiento {{c1::empírico}} surge de la experiencia cotidiana sin método sistemático."
+ },
+ {
+  "id": "card-met-020",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento científico",
+  "frente": "¿Qué caracteriza al conocimiento científico?",
+  "reverso": "Es sistemático, metódico y verificable, y se puede perfeccionar.",
+  "dificultad": "basica",
+  "tags": [
+   "Conocimiento científico",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-021",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento filosófico",
+  "frente": "¿Cómo se llama el conocimiento que reflexiona sobre problemas generales sin contrastación empírica?",
+  "reverso": "Conocimiento filosófico.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Conocimiento filosófico",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-022",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Investigación básica",
+  "frente": "¿Qué es la investigación básica?",
+  "reverso": "La que amplía el conocimiento teórico sin una aplicación práctica inmediata.",
+  "dificultad": "basica",
+  "tags": [
+   "Investigación básica",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-023",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Investigación aplicada",
+  "frente": "¿Qué es la investigación aplicada?",
+  "reverso": "La que busca resolver un problema práctico.",
+  "dificultad": "basica",
+  "tags": [
+   "Investigación aplicada",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-024",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Método inductivo",
+  "frente": "¿Qué va de lo particular a lo general?",
+  "reverso": "El razonamiento inductivo.",
+  "dificultad": "basica",
+  "tags": [
+   "Método inductivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-025",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Método deductivo",
+  "frente": "¿Qué va de lo general a lo particular?",
+  "reverso": "El razonamiento deductivo.",
+  "dificultad": "basica",
+  "tags": [
+   "Método deductivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-026",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Método hipotético-deductivo",
+  "frente": "¿En qué consiste el método hipotético-deductivo?",
+  "reverso": "Formular hipótesis desde una teoría y contrastarlas con datos para aceptarlas o refutarlas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Método hipotético-deductivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-027",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información",
+  "frente": "Fuente que contiene información original: artículo de investigación, tesis.",
+  "reverso": "Fuente que contiene información original: artículo de investigación, tesis.",
+  "dificultad": "basica",
+  "tags": [
+   "Fuentes de información",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "Una fuente {{c1::primaria}} contiene información original (por ejemplo, el artículo del experimento)."
+ },
+ {
+  "id": "card-met-028",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información",
+  "frente": "¿Qué es una fuente secundaria?",
+  "reverso": "La que interpreta o resume fuentes primarias, como una revisión de la literatura o un libro de texto.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Fuentes de información",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-029",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Fuentes de información",
+  "frente": "¿Qué es una fuente terciaria?",
+  "reverso": "La que compila o indexa otras fuentes, como un catálogo o directorio de bases de datos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Fuentes de información",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-030",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Proceso de investigación",
+  "frente": "¿Cuándo se hace la revisión de la literatura?",
+  "reverso": "Después de plantear el problema y antes de formular las hipótesis.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Proceso de investigación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-031",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos",
+  "frente": "¿Cuáles son elementos del planteamiento del problema?",
+  "reverso": "Objetivos, preguntas de investigación, justificación y viabilidad.",
+  "dificultad": "basica",
+  "tags": [
+   "Elementos",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-032",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Objetivo",
+  "frente": "¿Con qué tipo de verbo se redacta un objetivo?",
+  "reverso": "Con un verbo en infinitivo que indique una acción medible: analizar, identificar, comparar.",
+  "dificultad": "basica",
+  "tags": [
+   "Objetivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-033",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Objetivo",
+  "frente": "¿Para qué sirven los objetivos específicos?",
+  "reverso": "Para desglosar los pasos necesarios para lograr el objetivo general.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Objetivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-034",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Pregunta de investigación",
+  "frente": "¿Cómo debe ser una pregunta de investigación?",
+  "reverso": "Concreta, delimitada, sin ambigüedad y con variables identificables.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pregunta de investigación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-035",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Justificación",
+  "frente": "¿Qué explica la justificación?",
+  "reverso": "Por qué es importante realizar el estudio y qué beneficios aporta.",
+  "dificultad": "basica",
+  "tags": [
+   "Justificación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-036",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Viabilidad",
+  "frente": "La viabilidad evalúa si el estudio es factible con los recursos, tiempo y acceso disponibles.",
+  "reverso": "La viabilidad evalúa si el estudio es factible con los recursos, tiempo y acceso disponibles.",
+  "dificultad": "basica",
+  "tags": [
+   "Viabilidad",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "La {{c1::viabilidad}} evalúa si el estudio es factible con los recursos, tiempo y acceso disponibles."
+ },
+ {
+  "id": "card-met-037",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Delimitación",
+  "frente": "¿Qué se precisa al delimitar un problema?",
+  "reverso": "Población, lugar, periodo y variables.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Delimitación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-038",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Objetivo",
+  "frente": "¿Por qué \"mejorar la sociedad\" es un mal objetivo?",
+  "reverso": "Es demasiado amplio y no es medible ni delimitado.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Objetivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-039",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos",
+  "frente": "¿Qué vacío debe identificarse al plantear el problema?",
+  "reverso": "Lo que aún no se sabe o no se ha resuelto sobre el tema.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Elementos",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-040",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Objetivo",
+  "frente": "¿Puede un objetivo partir de la conclusión que se quiere demostrar?",
+  "reverso": "No: eso sesga el estudio; debe formularse de manera neutral.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Objetivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-041",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Pregunta de investigación",
+  "frente": "¿Qué diferencia hay entre una pregunta vaga y una bien planteada?",
+  "reverso": "La bien planteada se puede responder con datos; la vaga no.",
+  "dificultad": "basica",
+  "tags": [
+   "Pregunta de investigación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-042",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Elementos",
+  "frente": "¿Qué va primero: el planteamiento del problema o los resultados?",
+  "reverso": "El planteamiento; los resultados vienen al final del proceso.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Elementos",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-043",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Justificación",
+  "frente": "¿Qué tipos de relevancia suele argumentar la justificación?",
+  "reverso": "Social, teórica, práctica y metodológica.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Justificación",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-044",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Viabilidad",
+  "frente": "¿Qué aspecto ético puede afectar la viabilidad?",
+  "reverso": "Si el estudio requiere procedimientos que dañen a los participantes o sin su consentimiento.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Viabilidad",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-045",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Objetivo",
+  "frente": "¿Cuál es un buen verbo para un objetivo?",
+  "reverso": "Analizar, identificar, describir, comparar, determinar.",
+  "dificultad": "basica",
+  "tags": [
+   "Objetivo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-046",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Variables",
+  "frente": "¿Qué es la variable independiente?",
+  "reverso": "La que se manipula o se considera causa o predictor.",
+  "dificultad": "basica",
+  "tags": [
+   "Variables",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-047",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Variables",
+  "frente": "¿Qué es la variable dependiente?",
+  "reverso": "El efecto o resultado que se mide.",
+  "dificultad": "basica",
+  "tags": [
+   "Variables",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-048",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Niveles de medición",
+  "frente": "Nivel de medición con categorías sin orden: nominal.",
+  "reverso": "Nivel de medición con categorías sin orden: nominal.",
+  "dificultad": "basica",
+  "tags": [
+   "Niveles de medición",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "El nivel de medición con categorías sin orden es el {{c1::nominal}}."
+ },
+ {
+  "id": "card-met-049",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Niveles de medición",
+  "frente": "¿Qué nivel de medición tiene un orden pero no distancias iguales?",
+  "reverso": "Ordinal.",
+  "dificultad": "basica",
+  "tags": [
+   "Niveles de medición",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-050",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Niveles de medición",
+  "frente": "¿Qué nivel tiene distancias iguales pero cero no absoluto?",
+  "reverso": "Intervalo (por ejemplo, temperatura en °C).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Niveles de medición",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-051",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Niveles de medición",
+  "frente": "¿Qué nivel tiene cero absoluto?",
+  "reverso": "Razón (por ejemplo, peso o ingreso).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Niveles de medición",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-052",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques",
+  "frente": "¿Qué caracteriza al enfoque cuantitativo?",
+  "reverso": "Mide variables y usa análisis estadístico.",
+  "dificultad": "basica",
+  "tags": [
+   "Enfoques",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-053",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques",
+  "frente": "¿Qué caracteriza al enfoque cualitativo?",
+  "reverso": "Comprende fenómenos desde la perspectiva de los participantes.",
+  "dificultad": "basica",
+  "tags": [
+   "Enfoques",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-054",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Hipótesis",
+  "frente": "¿Cuáles son los componentes de una hipótesis?",
+  "reverso": "Unidades de análisis, variables y la relación entre ellas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Hipótesis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-055",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Hipótesis",
+  "frente": "¿Qué afirma la hipótesis nula?",
+  "reverso": "Que no hay relación o diferencia entre las variables.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Hipótesis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-056",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Alcances",
+  "frente": "¿Cuándo se usa un alcance exploratorio?",
+  "reverso": "Cuando el tema es nuevo o poco estudiado.",
+  "dificultad": "basica",
+  "tags": [
+   "Alcances",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-057",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Alcances",
+  "frente": "¿Qué hace un estudio descriptivo?",
+  "reverso": "Especifica propiedades y características del fenómeno.",
+  "dificultad": "basica",
+  "tags": [
+   "Alcances",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-058",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Alcances",
+  "frente": "¿Qué mide un estudio correlacional?",
+  "reverso": "El grado de asociación entre variables.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Alcances",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-059",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Alcances",
+  "frente": "¿Qué busca un estudio explicativo?",
+  "reverso": "Determinar las causas del fenómeno.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Alcances",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-060",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Ética",
+  "frente": "¿Qué es el consentimiento informado?",
+  "reverso": "Aceptación voluntaria de participar tras conocer el propósito y los riesgos.",
+  "dificultad": "basica",
+  "tags": [
+   "Ética",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-061",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños",
+  "frente": "¿Qué define a un experimento?",
+  "reverso": "Manipulación de la variable independiente, asignación al azar y control.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Diseños",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-062",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños",
+  "frente": "¿En qué se diferencia el cuasiexperimento?",
+  "reverso": "Manipula la variable pero usa grupos ya formados, sin asignación aleatoria.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Diseños",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-063",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños",
+  "frente": "¿Qué diferencia hay entre estudio transversal y longitudinal?",
+  "reverso": "El transversal recoge datos en un momento; el longitudinal, en varios momentos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Diseños",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-064",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños",
+  "frente": "¿Qué diseño cualitativo describe la cultura de un grupo?",
+  "reverso": "Etnográfico.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Diseños",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-065",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños",
+  "frente": "¿Qué diseño cualitativo estudia la experiencia vivida?",
+  "reverso": "Fenomenológico.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Diseños",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-066",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Muestreo",
+  "frente": "¿Qué define al muestreo probabilístico?",
+  "reverso": "Todos los elementos tienen una probabilidad conocida de ser elegidos.",
+  "dificultad": "basica",
+  "tags": [
+   "Muestreo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-067",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Muestreo",
+  "frente": "¿Qué es el muestreo estratificado?",
+  "reverso": "Dividir la población en estratos y elegir casos de cada uno.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Muestreo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-068",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Muestreo",
+  "frente": "¿Qué se selecciona en un muestreo por conglomerados?",
+  "reverso": "Grupos naturales completos, como escuelas o colonias.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Muestreo",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-069",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Técnicas de recolección",
+  "frente": "¿Para qué sirve el cuestionario?",
+  "reverso": "Para obtener datos estandarizados de muchas personas.",
+  "dificultad": "basica",
+  "tags": [
+   "Técnicas de recolección",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-070",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Técnicas de recolección",
+  "frente": "¿Qué es una entrevista semiestructurada?",
+  "reverso": "Una guía de temas con flexibilidad para profundizar.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Técnicas de recolección",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-071",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad",
+  "frente": "La validez indica que el instrumento mide lo que pretende medir.",
+  "reverso": "La validez indica que el instrumento mide lo que pretende medir.",
+  "dificultad": "basica",
+  "tags": [
+   "Validez y confiabilidad",
+   "Temario_guia"
+  ],
+  "origen": "generada",
+  "cloze": "La {{c1::validez}} indica que el instrumento mide lo que pretende medir."
+ },
+ {
+  "id": "card-met-072",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad",
+  "frente": "¿Qué es la confiabilidad?",
+  "reverso": "La consistencia y estabilidad de los resultados al repetir la medición.",
+  "dificultad": "basica",
+  "tags": [
+   "Validez y confiabilidad",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-073",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez y confiabilidad",
+  "frente": "¿Qué es la triangulación?",
+  "reverso": "Usar varias fuentes, métodos o investigadores para contrastar hallazgos.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Validez y confiabilidad",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-074",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Análisis",
+  "frente": "¿Qué prueba compara las medias de dos grupos independientes?",
+  "reverso": "t de Student.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Análisis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-075",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Análisis",
+  "frente": "¿Qué prueba asocia dos variables categóricas?",
+  "reverso": "Chi cuadrada.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Análisis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-076",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Análisis",
+  "frente": "¿Qué mide el coeficiente de Pearson?",
+  "reverso": "La intensidad y dirección de la relación lineal entre dos variables numéricas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Análisis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-077",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Análisis",
+  "frente": "¿Qué es codificar en análisis cualitativo?",
+  "reverso": "Asignar etiquetas a fragmentos de datos y agruparlas en categorías.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Análisis",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-078",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "¿Qué es la media aritmética?",
+  "reverso": "La suma de los valores dividida entre el número de valores.",
+  "dificultad": "basica",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-079",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "¿Qué es la mediana?",
+  "reverso": "El valor central de los datos ordenados.",
+  "dificultad": "basica",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-080",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "¿Qué es la moda?",
+  "reverso": "El valor que más se repite.",
+  "dificultad": "basica",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-081",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Dispersión",
+  "frente": "¿Qué es el rango?",
+  "reverso": "La diferencia entre el valor máximo y el mínimo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Dispersión",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-082",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Dispersión",
+  "frente": "¿Qué mide la desviación estándar?",
+  "reverso": "Qué tan dispersos están los datos respecto a la media.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Dispersión",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-083",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "¿Qué medida de tendencia central se afecta menos por valores extremos?",
+  "reverso": "La mediana.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-084",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "¿Qué medida de tendencia central se afecta más por valores extremos?",
+  "reverso": "La media aritmética.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-085",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Dispersión",
+  "frente": "Si dos grupos tienen la misma media y uno mayor desviación estándar, ¿qué significa?",
+  "reverso": "Ese grupo es más heterogéneo.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Dispersión",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-086",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Significancia",
+  "frente": "¿Qué significa p < 0.05?",
+  "reverso": "El resultado es estadísticamente significativo y se rechaza la hipótesis nula.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Significancia",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-087",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Resultados cualitativos",
+  "frente": "¿Cómo se presentan los resultados cualitativos?",
+  "reverso": "Como categorías y temas ilustrados con citas de los datos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Resultados cualitativos",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-088",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Resultados cuantitativos",
+  "frente": "¿Cómo se presentan los resultados cuantitativos?",
+  "reverso": "Con tablas, gráficas y estadísticos descriptivos e inferenciales.",
+  "dificultad": "basica",
+  "tags": [
+   "Resultados cuantitativos",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-089",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "Media de 4, 6, 8 y 10",
+  "reverso": "7",
+  "dificultad": "basica",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-090",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "Mediana de 3, 5, 7, 9 y 100",
+  "reverso": "7",
+  "dificultad": "intermedia",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-091",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Dispersión",
+  "frente": "Rango de 4, 9, 12 y 19",
+  "reverso": "15",
+  "dificultad": "intermedia",
+  "tags": [
+   "Dispersión",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-met-092",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Tendencia central",
+  "frente": "Moda de 2, 3, 3, 4, 5, 3",
+  "reverso": "3",
+  "dificultad": "basica",
+  "tags": [
+   "Tendencia central",
+   "Temario_guia"
+  ],
+  "origen": "generada"
+ }
+]
