@@ -1,0 +1,74 @@
+// Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
+function runPractice(preguntas, { titulo, volver, alTerminar }) {
+  let i = 0;
+  let sel = null;
+  let t0 = Date.now();
+  const aciertos = [];
+  const paint = () => {
+    if (i >= preguntas.length) {
+      const ok = aciertos.filter(Boolean).length;
+      page('#/practica', h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`),
+        h('p', {}, 'Las respuestas falladas se guardaron en el laboratorio de errores.'),
+        h('a', { class: 'btn', href: volver || '#/practica' }, 'Volver'));
+      if (alTerminar) alTerminar(ok);
+      return;
+    }
+    const q = preguntas[i];
+    page('#/practica', h('h1', {}, titulo), h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
+      questionView(q, { seleccion: sel, revelar: sel !== null, onSelect: async (l) => {
+        sel = l;
+        A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: l === q.clave, ms: Date.now() - t0, now: Date.now() });
+        aciertos.push(l === q.clave);
+        await persist();
+        paint();
+      } }),
+      sel !== null ? h('button', { class: 'btn', onclick: () => { i += 1; sel = null; t0 = Date.now(); paint(); } },
+        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado') : null);
+  };
+  paint();
+}
+
+function sample(arr, n) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
+
+function viewPractica() {
+  const areaSel = h('select', {}, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
+    Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
+  const temaSel = h('select', {}, h('option', { value: '' }, 'Todos los temas'));
+  const difSel = h('select', {}, h('option', { value: '' }, 'Cualquier dificultad'),
+    ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));
+  const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
+  areaSel.onchange = () => {
+    const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
+    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), temas.map((t) => h('option', { value: t }, t)));
+  };
+  const info = h('p', { class: 'muted' }, '');
+  page('#/practica', h('h1', {}, 'Practicar'),
+    h('div', { class: 'form' }, areaSel, temaSel, difSel, nSel,
+      h('button', { class: 'btn', onclick: () => {
+        const pool = A.bank.filter((q) => (!areaSel.value || q.area === areaSel.value) && (!temaSel.value || q.tema === temaSel.value)
+          && (!difSel.value || q.dificultad === difSel.value));
+        if (!pool.length) { info.textContent = 'No hay preguntas con ese filtro.'; return; }
+        runPractice(sample(pool, Number(nSel.value)), { titulo: 'Práctica' });
+      } }, 'Empezar')),
+    info,
+    h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada o generada).`));
+}
+
+function viewErrores() {
+  const ids = dueQuestions(A.state, Date.now());
+  const byId = new Map(A.bank.map((q) => [q.id, q]));
+  const pend = Object.entries(A.state.intentos).filter(([, v]) => v.proximoRepaso !== null);
+  page('#/errores', h('h1', {}, 'Laboratorio de errores'),
+    h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
+    ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
+      { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),
+    h('h2', {}, 'En seguimiento'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
+      pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
+        return h('tr', {}, h('td', {}, q ? q.enunciado.slice(0, 70) : id), h('td', {}, q ? q.tema : ''), h('td', {}, v.errores),
+          h('td', {}, new Date(v.proximoRepaso).toLocaleDateString())); })));
+}

@@ -1,0 +1,96 @@
+// Simulacros. La sesión en curso vive en el store ('sesiones'/'actual') y se reanuda al recargar.
+let EX = null; // { sess, exam, timer }
+
+function buildFromSess(sess) {
+  const bp = OFFICIAL_BLUEPRINT.map((b) => ({ ...b, minutos: sess.minutos[b.area] }));
+  return buildExam(A.bank, bp, sess.seed);
+}
+
+async function viewSimulacro() {
+  const actual = await A.store.get('sesiones', 'actual');
+  if (actual && !actual.fin) return resumeExam(actual);
+  const minutos = (await A.store.get('config', 'minutos')) || {};
+  const inputs = {};
+  const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
+  page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
+    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija.'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos')),
+      probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', {}, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', {}, inputs[s.area])); })),
+    Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
+      '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
+    h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
+    h('button', { class: 'btn', onclick: async () => {
+      const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
+      await A.store.put('config', 'minutos', m);
+      const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+      await A.store.put('sesiones', 'actual', sess);
+      resumeExam(sess);
+    } }, 'Iniciar simulacro'));
+}
+
+function resumeExam(sess) {
+  EX = { sess, exam: buildFromSess(sess), timer: null };
+  paintExam();
+}
+
+async function saveSess() { await A.store.put('sesiones', 'actual', EX.sess); }
+
+function paintExam() {
+  clearInterval(EX.timer);
+  const { sess, exam } = EX;
+  const sec = exam.secciones[sess.secIdx];
+  if (!sec) return finishExam();
+  const dur = sec.minutos * 60000;
+  const left = () => remainingMs(sess.secStart, dur, Date.now());
+  if (left() <= 0 || !sec.preguntas.length) return nextSection();
+  const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
+  const clock = h('span', { class: 'clock' }, fmtTime(left()));
+  const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
+    h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
+    h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
+      class: 'qn' + (sess.resp[x.id] ? ' done' : '') + (sess.marc[x.id] ? ' flag' : '') + (k === sess.qIdx ? ' cur' : ''),
+      onclick: () => { sess.qIdx = k; saveSess(); paintExam(); } }, k + 1))),
+    questionView(q, { seleccion: sess.resp[q.id], revelar: false, onSelect: (l) => { sess.resp[q.id] = l; saveSess(); paintExam(); } }),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn alt', onclick: () => { sess.marc[q.id] = !sess.marc[q.id]; saveSess(); paintExam(); } }, sess.marc[q.id] ? 'Quitar marca' : 'Marcar para revisar'),
+      h('button', { class: 'btn alt', disabled: sess.qIdx === 0 ? true : null, onclick: () => { sess.qIdx -= 1; saveSess(); paintExam(); } }, 'Anterior'),
+      h('button', { class: 'btn alt', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente'),
+      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')));
+  EX.timer = setInterval(() => {
+    const l = left();
+    clock.textContent = fmtTime(l);
+    clock.className = 'clock' + (l < 60000 ? ' warn' : '');
+    if (l <= 0) nextSection();
+  }, 1000);
+}
+
+function nextSection() {
+  clearInterval(EX.timer);
+  EX.sess.secIdx += 1; EX.sess.qIdx = 0; EX.sess.secStart = Date.now();
+  saveSess();
+  paintExam();
+}
+
+async function finishExam() {
+  const { sess, exam } = EX;
+  sess.fin = true;
+  const g = grade(exam, sess.resp);
+  for (const s of exam.secciones) for (const q of s.preguntas) {
+    if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
+  }
+  await persist();
+  await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla });
+  await A.store.put('sesiones', 'actual', sess);
+  const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
+  page('#/simulacro', h('h1', {}, 'Resultado del simulacro'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
+      Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
+      h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
+    h('p', { class: 'aviso' }, NO_OFICIAL),
+    Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
+    h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
+    h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio'), ' ',
+    h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo simulacro'));
+}

@@ -1,0 +1,63 @@
+// Utilidades de UI compartidas. Variables globales: A (estado de la app).
+const A = { bank: [], temario: [], lecciones: {}, tarjetas: [], biblioteca: [], store: null, state: null, aviso: '' };
+const AREA_NOMBRE = {
+  metodologia: 'Metodología de la investigación', lectora: 'Comprensión lectora', redaccion: 'Redacción indirecta',
+  matematico: 'Pensamiento matemático', ingles: 'Inglés (diagnóstico)', extra: 'Práctica extra (PAEP)',
+};
+const ORIGEN_ETIQUETA = { oficial: 'Oficial Ceneval', adaptada: 'Adaptada (PAEP)', generada: 'Generada · no oficial' };
+const NO_OFICIAL = 'Esto no es una calificación oficial de Ceneval: solo cuenta tus aciertos por área.';
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach((c) => { if (c != null && c !== false) el.append(c.nodeType ? c : String(c)); });
+  return el;
+}
+const mount = (...nodes) => document.getElementById('app').replaceChildren(...nodes);
+const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
+const pct = (x) => Math.round(x * 100) + ' %';
+function fmtTime(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+async function persist() { await A.store.put('intentos', 'state', A.state); }
+const go = (hash) => { location.hash = hash; };
+
+function nav(active) {
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'],
+    ['#/errores', 'Errores'], ['#/anki', 'Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Progreso']];
+  return h('nav', {}, h('b', {}, 'CENEVAL LAB'),
+    items.map(([href, t]) => h('a', { href, class: active === href ? 'on' : '' }, t)));
+}
+function page(active, ...body) {
+  mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+}
+
+// Vista de una pregunta. opts: {seleccion, revelar, onSelect}
+function questionView(q, { seleccion, revelar, onSelect } = {}) {
+  const letras = Object.keys(q.opciones).sort();
+  return h('section', { class: 'q' },
+    h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
+      ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
+    q.contexto ? h('details', {}, h('summary', {}, 'Ver texto / pasaje'), h('pre', { class: 'ctx' }, q.contexto)) : null,
+    q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Figura o página de la pregunta' }) : null,
+    h('p', { class: 'enun' }, q.enunciado),
+    h('div', { class: 'ops' }, letras.map((l) => {
+      let cls = 'op';
+      if (revelar) cls += l === q.clave ? ' ok' : l === seleccion ? ' mal' : '';
+      else if (l === seleccion) cls += ' sel';
+      return h('button', { class: cls, disabled: revelar ? true : null, onclick: () => onSelect && onSelect(l) },
+        h('b', {}, l + ') '), q.opciones[l]);
+    })),
+    revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? '✔ Correcto. ' : `✘ La correcta es ${q.clave}. `),
+      q.explicacion, h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
+}
+
+function barra(valor, etiqueta) {
+  return h('div', { class: 'barra' }, h('span', {}, etiqueta),
+    h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(valor * 100)}%` })), h('em', {}, pct(valor)));
+}
