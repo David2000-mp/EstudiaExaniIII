@@ -17,7 +17,8 @@ function h(tag, attrs, ...kids) {
   kids.flat(Infinity).forEach((c) => { if (c != null && c !== false) el.append(c.nodeType ? c : String(c)); });
   return el;
 }
-const mount = (...nodes) => document.getElementById('app').replaceChildren(...nodes);
+// El DOM convierte null/undefined en el texto "null": se filtran antes de montar.
+const mount = (...nodes) => document.getElementById('app').replaceChildren(...nodes.filter(Boolean));
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 function fmtTime(ms) {

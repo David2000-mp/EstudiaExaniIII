@@ -42,3 +42,9 @@ test('key_letter_counts_match_annex_1_table_per_part', () => {
     assert.deepEqual(got, esperado, 'Parte ' + p);
   }
 });
+
+test('image_only_questions_say_which_question_of_the_page_they_are', () => {
+  const soloImagen = paep.filter((q) => /ver imagen/.test(q.enunciado));
+  assert.ok(soloImagen.length >= 10, "hay " + soloImagen.length);
+  soloImagen.forEach((q) => assert.match(q.enunciado, /^\(ver imagen: Parte [IVX]+, pregunta \d+\)$/, q.id));
+});

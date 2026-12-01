@@ -180,7 +180,7 @@ def main():
                 ops = {l: f'Opción {l} (ver imagen)' for l in 'ABCDE'}
                 if 'Columna' in ' '.join(q['enun']) or name in ('III', 'IV'):
                     ops = dict(QC_OPS) if 'Columna' in ' '.join(q['enun']) else ops
-                enun = enun or '(ver imagen)'
+                enun = enun or f'(ver imagen: Parte {name}, pregunta {n})'
             area, sub, tema = MAP[name]
             if name in ('I', 'II') and ctx:
                 area, sub, tema = 'lectora', 'Ámbito de estudio', 'Interpretación'

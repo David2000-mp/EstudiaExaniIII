@@ -14,7 +14,8 @@ class Node_ {
   setAttribute(k, v) { this.attrs[k] = v; }
   getAttribute(k) { return this.attrs[k]; }
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
-  append(...k) { k.forEach((c) => this.children.push(typeof c === 'string' ? { nodeType: 3, text: c } : c)); }
+  // Como el DOM real: lo que no es un nodo se convierte en texto (null -> "null").
+  append(...k) { k.forEach((c) => this.children.push(c && c.nodeType ? c : { nodeType: 3, text: String(c) })); }
   replaceChildren(...k) { this.children = []; this.append(...k); }
   click() { (this.listeners.click || []).forEach((f) => f({ target: this })); }
   set value(v) { this.attrs.value = v; }
@@ -46,11 +47,16 @@ async function boot() {
 }
 
 test('every_route_renders_with_its_heading', async () => {
-  const { app, render } = await boot();
+  const { app, render, A } = await boot();
+  A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
   const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacro EXANI-III'],
     ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'],
     ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
-  for (const [h, titulo] of rutas) { await render(h); assert.ok(textOf(app).includes(titulo), `${h} → ${titulo}`); }
+  for (const [h, titulo] of rutas) {
+    await render(h);
+    assert.ok(textOf(app).includes(titulo), `${h} → ${titulo}`);
+    assert.ok(!/\bnull\b|\bundefined\b|\[object/.test(textOf(app)), `${h} muestra null/undefined en pantalla`);
+  }
 });
 
 test('practice_flow_records_answers_and_origin_badge_is_shown', async () => {

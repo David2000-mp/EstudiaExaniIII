@@ -22,6 +22,8 @@ def main():
     bank = json.load(open(P, encoding='utf-8'))
     for q in bank:
         i = q['id']
+        if q.get('parte') and q['enunciado'].startswith('(ver imagen'):  # la imagen es la página entera: decir cuál es la pregunta
+            q['enunciado'] = f"(ver imagen: Parte {q['parte']}, pregunta {int(i[-2:])})"
         if q.get('parte') == 'VI':
             n = int(i[-2:])
             q['tema'] = 'Ortográfica' if n <= 6 else 'Comunicativa' if n <= 10 else 'Gramatical y semántica'
