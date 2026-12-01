@@ -1,0 +1,59 @@
+// Empaqueta src/ + data/ + imágenes en un único index.html (abre con doble clic).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const BS = String.fromCharCode(92);
+const safeJson = (o) => JSON.stringify(o).replace(/</g, BS + 'u003c')
+  .replace(new RegExp(String.fromCharCode(0x2028), 'g'), BS + 'u2028')
+  .replace(new RegExp(String.fromCharCode(0x2029), 'g'), BS + 'u2029');
+
+export function inline(template, { js, css, json = {}, images = {} }) {
+  const data = `window.__DATA__=${safeJson(json)};window.__IMAGES__=${safeJson(images)};`;
+  return template
+    .replace('<!--CSS-->', () => `<style>${css}</style>`)
+    .replace('<!--JS-->', () => `<script>${data}\n${js.replace(/<\/script/gi, '<' + BS + '/script')}</script>`);
+}
+
+// shortcut: quita import/export con regex y concatena; sirve para módulos simples sin nombres repetidos entre archivos.
+export function bundleModules(sources) {
+  return sources.map((s) => s
+    .replace(/^\s*import\s[^;]*;?\s*$/gm, '')
+    .replace(/^\s*export\s+default\s+/gm, '')
+    .replace(/^\s*export\s+/gm, '')).join('\n;\n');
+}
+
+// Orden de dependencias; los archivos que aún no existen se omiten.
+export const ORDER = ['src/schema.js', 'src/engine.js', 'src/store.js', 'src/backup.js', 'src/srs.js',
+  'src/mastery.js', 'src/anki.js', 'src/ui/common.js', 'src/ui/dashboard.js', 'src/ui/practice.js',
+  'src/ui/exam.js', 'src/ui/study.js', 'src/ui/anki.js', 'src/ui/library.js', 'src/main.js'];
+
+async function main() {
+  const root = path.dirname(fileURLToPath(import.meta.url));
+  const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+  const files = ORDER.filter((p) => fs.existsSync(path.join(root, p)));
+  const json = {};
+  const dataDir = path.join(root, 'data');
+  for (const f of fs.existsSync(dataDir) ? fs.readdirSync(dataDir) : []) {
+    if (f.endsWith('.json')) json[f.replace('.json', '')] = JSON.parse(rd(`data/${f}`));
+  }
+  const schemaPath = path.join(root, 'src/schema.js');
+  if (fs.existsSync(schemaPath) && json.preguntas) {
+    const { validateBank } = await import(pathToFileURL(schemaPath).href);
+    const errs = validateBank(json.preguntas, root);
+    if (errs.length) { console.error('Banco inválido:\n' + errs.join('\n')); process.exit(1); }
+  }
+  const images = {};
+  for (const sub of ['assets/images', 'assets/formulas']) {
+    const dir = path.join(root, sub);
+    for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      const ext = path.extname(f).slice(1).toLowerCase().replace('jpg', 'jpeg');
+      images[`${sub}/${f}`] = `data:image/${ext};base64,` + fs.readFileSync(path.join(dir, f)).toString('base64');
+    }
+  }
+  const html = inline(rd('src/index.template.html'), {
+    js: bundleModules(files.map(rd)), css: rd('src/styles.css'), json, images });
+  fs.writeFileSync(path.join(root, 'index.html'), html);
+  console.log(`index.html: ${(html.length / 1024).toFixed(0)} KB, ${files.length} módulos`);
+}
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();
