@@ -9,8 +9,11 @@ function logOf(state, bank, filtro) {
 }
 
 // Dominado = las 5 respuestas más recientes a preguntas DISTINTAS del tema, con >= 80 % de aciertos.
-export function topicMastery(state, bank, area, tema) {
-  const log = logOf(state, bank, (q) => q.area === area && q.tema === tema);
+export const topicMastery = (state, bank, area, tema) => poolMastery(state, bank, (q) => q.area === area && q.tema === tema);
+
+// Mismo criterio sobre cualquier subconjunto de preguntas (p. ej. las de una lección: q.leccion === título).
+export function poolMastery(state, bank, filtro) {
+  const log = logOf(state, bank, filtro);
   if (!log.length) return { estado: 'sin-iniciar', respondidas: 0, precision: 0 };
   const vistos = new Set();
   const recientes = [];

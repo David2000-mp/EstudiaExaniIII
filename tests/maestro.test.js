@@ -51,3 +51,17 @@ test('the_33_image_only_pages_are_transcribed_to_text_in_the_library', () => {
   for (const f of ['P(10,4) = 5040', 'C(11,5) = 462', '= 672', '4.07/8 = 0.508', '16ab·∛a', 'Redundancia']) assert.ok(t.includes(f), f);
   assert.ok(!t.includes('\ufffd'));
 });
+
+test('questions_are_tagged_by_lesson_and_every_tag_points_to_an_existing_lesson', () => {
+  const titulos = new Set(mae.map((p) => p.titulo));
+  const tag = bank.filter((q) => q.leccion);
+  assert.ok(tag.length > 450, 'hay ' + tag.length);
+  tag.forEach((q) => assert.ok(titulos.has(q.leccion), `${q.id}: «${q.leccion}» no es una lección`));
+  const met = bank.filter((q) => q.area === 'metodologia');
+  assert.ok(met.filter((q) => q.leccion).length / met.length > 0.95, 'casi toda Metodología debe quedar etiquetada');
+  const por = (t) => tag.filter((q) => q.leccion === t).length;
+  for (const p of mae.filter((x) => x.k.startsWith('metodologia|'))) assert.ok(por(p.titulo) >= 2, `Metodología: «${p.titulo}» sin preguntas`);
+  // comprobadas a mano: porcentajes, sistemas, trigonometría y muestreo
+  const de = (id) => bank.find((q) => q.id === id).leccion;
+  assert.match(de('sim3-035'), /Porcentajes/); assert.match(de('mat-004'), /Sistemas/); assert.match(de('mat-009'), /Seno, coseno/);
+});

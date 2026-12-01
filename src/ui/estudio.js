@@ -73,6 +73,8 @@ function viewAprender(areaPedida, tema) {
   const ts = rutaPlana(area);
   const todas = ts.flatMap((t) => filasDeTema(area, t).map((f) => claveLeido(area, t, f.titulo)));
   const dom = ts.filter((t) => estadoTema(area, t).estado === 'dominado').length;
+  const titulosMaestro = ts.flatMap((x) => filasDeTema(area, x)).filter((f) => /MAESTRO/.test(f.fuente || '')).map((f) => f.titulo);
+  const leccionesDominadas = titulosMaestro.filter((ti) => poolMastery(A.state, A.bank, (q) => q.area === area && q.leccion === ti).estado === 'dominado').length;
   const cuentaLeidos = (claves) => claves.filter((k) => A.leidos[k]).length;
   const refrescos = [];
   const refrescar = () => refrescos.forEach((f) => f());
@@ -81,6 +83,9 @@ function viewAprender(areaPedida, tema) {
 
   const fila = (t, f, num, abierta) => {
     const k = claveLeido(area, t, f.titulo);
+    const pool = /MAESTRO/.test(f.fuente || '') ? A.bank.filter((q) => q.area === area && q.leccion === f.titulo) : [];  // preguntas etiquetadas con esta lección
+    const dom = pool.length ? poolMastery(A.state, A.bank, (q) => q.area === area && q.leccion === f.titulo) : null;
+    const volver = enlaceTema(area, t);
     const chip = h('span', { class: 'chip leido-chip' });
     const boton = h('button', { class: 'btn alt', onclick: async () => {
       A.leidos[k] = !A.leidos[k];
@@ -92,9 +97,13 @@ function viewAprender(areaPedida, tema) {
       h('h3', {}, s.titulo), ...parrafosLeccion(s.texto),
       ...(s.ejemplos || []).map((e) => h('div', { class: 'ejemplo' }, h('b', {}, 'Ejemplo: '), e)), s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null));
     if (f.fuente) cuerpo.push(h('div', { class: 'fuente' }, 'Fuente: ' + f.fuente));
-    cuerpo.push(h('div', { class: 'row' }, boton, h('a', { class: 'btn', href: `#/aula/practicar/${area}` }, 'Practicar este tema')));
+    cuerpo.push(h('div', { class: 'row' }, boton,
+      pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + f.titulo, volver }) }, 'Practicar 10') : null,
+      pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Comprobar: ' + f.titulo, volver }) }, 'Comprobar 5')
+        : h('a', { class: 'btn', href: `#/aula/practicar/${area}` }, pool.length ? `Solo hay ${pool.length} pregunta(s): practicar el tema` : 'Practicar el tema general')));
     const d = h('details', { class: 'tema' }, h('summary', { 'data-tema': t, 'data-fino': f.titulo },
-      h('span', { class: 'num' }, String(num)), h('span', { class: 'nm' }, f.titulo), h('span', { class: 'origen' }, f.origen), chip), ...cuerpo);
+      h('span', { class: 'num' }, String(num)), h('span', { class: 'nm' }, f.titulo), h('span', { class: 'origen' }, f.origen),
+      pool.length ? h('span', { class: 'ct' }, `${pool.length} preguntas`) : null, dom ? h('span', { class: 'chip ' + dom.estado }, ESTADO_TXT[dom.estado]) : null, chip), ...cuerpo);
     if (abierta) d.setAttribute('open', '');
     return d;
   };
@@ -115,7 +124,7 @@ function viewAprender(areaPedida, tema) {
   const barra = h('i', {});
   refrescos.push(() => {
     const l = cuentaLeidos(todas);
-    resumen.textContent = `${ts.length} temas · ${todas.length} lecciones · ${l} leídas · ${dom} temas dominados`;
+    resumen.textContent = `${ts.length} temas · ${todas.length} lecciones · ${l} leídas · ${dom} temas dominados · ${leccionesDominadas} lecciones dominadas`;
     barra.setAttribute('style', `width:${todas.length ? Math.round(l / todas.length * 100) : 0}%`);
   });
   const etapas = rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`), ...temas.map(grupo)));
