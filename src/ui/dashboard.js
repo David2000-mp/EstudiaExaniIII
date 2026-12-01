@@ -17,20 +17,27 @@ async function viewDashboard() {
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewDashboard(); } });
 
-  page('#/', h('h1', {}, 'Tu preparación'),
+  const hora = new Date().getHours();
+  const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
+  page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
+      h('p', {}, `${saludo} ${total ? `Llevas ${total} preguntas contestadas.` : 'Empecemos con una práctica corta.'}`),
+      h('p', {}, h('b', {}, 'Hoy te sugiero: '), rec.motivo),
+      h('a', { class: 'btn', href: rec.tipo === 'repaso' ? '#/errores' : '#/practica' }, 'Empezar')),
     h('div', { class: 'grid' },
-      h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
-      h('div', { class: 'tile' }, h('big', {}, total), 'preguntas contestadas'),
-      h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
-      h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
-      h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
-    h('div', { class: 'reco' }, h('b', {}, 'Recomendación de hoy: '), rec.motivo, ' ',
-      h('a', { class: 'btn', href: rec.tipo === 'repaso' ? '#/errores' : rec.area ? '#/practica' : '#/practica' }, 'Empezar')),
-    h('h2', {}, 'Rendimiento por área'),
-    Object.entries(AREA_NOMBRE).filter(([a]) => stats[a] && stats[a].respondidas)
-      .map(([a]) => barra(stats[a].precision, `${AREA_NOMBRE[a]} (${stats[a].respondidas})`)),
-    total ? null : h('p', { class: 'muted' }, 'Aún no has contestado preguntas. Empieza con una práctica corta de cada área.'),
-    h('p', { class: 'muted' }, 'Dominar un tema exige contestar preguntas: las últimas 5 distintas con al menos 80 % de aciertos.'));
+      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '🏆'), h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
+      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '✍️'), h('big', {}, total), 'preguntas contestadas'),
+      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '🎯'), h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
+      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '⏱️'), h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
+      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '📅'), h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
+    h('h2', {}, 'Tu avance por área'),
+    h('div', { class: 'areas' }, Object.keys(AREA_NOMBRE).filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
+      const s = stats[a] || { respondidas: 0, precision: 0 };
+      return h('a', { class: 'areacard area-' + a, href: '#/aula', style: 'text-decoration:none;color:inherit' },
+        h('div', { class: 't' }, h('span', { class: 'em' }, AREA_ICON[a]), AREA_NOMBRE[a]),
+        h('div', { class: 'n' }, s.respondidas ? `${s.respondidas} contestadas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
+        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
+    })),
+    h('p', { class: 'muted' }, 'Un tema se domina al contestar bien (80 % o más) las últimas 5 preguntas distintas.'));
 }
 
 async function viewProgreso() {

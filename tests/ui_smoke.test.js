@@ -118,9 +118,9 @@ test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
   await tick();
   assert.ok(textOf(app).includes('Figura:') && textOf(app).includes('rectas paralelas'), 'la figura debe verse como texto');
   assert.equal(findAll(app, (n) => n.tag === 'img').length, 0, 'no debe haber imágenes');
-  A("runPractice([A.bank.find((q) => q.contexto && /l[ií]neas? \\d/.test(q.enunciado))], { titulo: 'lin' })");
+  A("runPractice([A.bank.find((q) => q.id === 'paep-I-17')], { titulo: 'lin' })");
   await tick();
-  assert.ok(textOf(app).includes('números de línea'), 'debe avisar que el texto no conserva la numeración de líneas');
+  assert.ok(findAll(app, (n) => n.tag === 'pre' && /^ {0,2}1  /m.test(textOf(n))).length > 0, 'el pasaje debe mostrar sus líneas numeradas');
 });
 
 test('lessons_have_a_profundizar_tab_with_the_worked_explanations_and_english_is_covered', async () => {
@@ -139,4 +139,11 @@ test('lessons_have_a_profundizar_tab_with_the_worked_explanations_and_english_is
   assert.ok(textOf(app).includes('Voz pasiva'), 'el tema de inglés debe mostrar su profundización');
   await render('#/aula');
   assert.ok(textOf(app).includes('Inglés') && textOf(app).includes('Redacción de reportes y ensayos'));
+});
+
+test('library_text_is_reflowed_so_pdf_line_breaks_do_not_look_broken', async () => {
+  const { A } = await boot();
+  const NL = String.fromCharCode(10);
+  const r = A(`reflow(['Los antónimos son conceptos que expresan', 'ideas opuestas o contrastantes.', '', 'Segundo párrafo.', '- viñeta uno', '- viñeta dos'].join(String.fromCharCode(10)))`);
+  assert.equal(r, 'Los antónimos son conceptos que expresan ideas opuestas o contrastantes.' + NL + NL + 'Segundo párrafo.' + NL + '- viñeta uno' + NL + '- viñeta dos');
 });

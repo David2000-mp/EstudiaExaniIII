@@ -1,33 +1,39 @@
 // Aula de estudio: Aprender -> Comprender -> Practicar -> Comprobar -> Reforzar.
 const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ✔' };
 
+function filaTema(area, t, n) {
+  const m = topicMastery(A.state, A.bank, area, t);
+  const hay = A.lecciones[area + '|' + t];
+  return h('a', { class: 'temarow', href: `#/aula/${area}/${encodeURIComponent(t)}` },
+    h('span', { class: 'nm' }, t), hay ? h('span', { class: 'ct' }, '📘') : null,
+    h('span', { class: 'ct' }, `${n} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]));
+}
+
 function viewAula() {
-  const bloques = A.temario.map((a) => h('section', {},
-    h('h2', {}, AREA_NOMBRE[a.area]),
-    a.subareas.map((s) => h('div', { class: 'sub' }, h('b', {}, s.subarea), ` (${s.reactivos} reactivos)`,
-      h('ul', {}, s.temas.map((t) => {
-        const n = A.bank.filter((q) => q.area === a.area && q.tema === t).length;
-        const m = topicMastery(A.state, A.bank, a.area, t);
-        return h('li', {}, h('a', { href: `#/aula/${a.area}/${encodeURIComponent(t)}` }, t), ' ',
-          h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), h('span', { class: 'muted' }, ` · ${n} preguntas`));
-      }))))));
-  // Lecciones por materia de tus PDFs cuyo tema no es uno de los temas oficiales (p. ej. Aritmética, Álgebra).
+  // Un tema puede repetirse en varias subáreas del temario (p. ej. los 3 ámbitos de Comprensión lectora): se muestra una sola vez.
+  const cajas = A.temario.map((a) => {
+    const temas = [...new Set(a.subareas.flatMap((s) => s.temas))];
+    const dominados = temas.filter((t) => topicMastery(A.state, A.bank, a.area, t).estado === 'dominado').length;
+    return h('section', { class: 'areabox area-' + a.area },
+      h('header', {}, h('span', { class: 'em' }, AREA_ICON[a.area]), h('div', {}, h('h2', {}, AREA_NOMBRE[a.area]),
+        h('small', {}, `${dominados} de ${temas.length} temas dominados · ${a.reactivos} reactivos en el examen`))),
+      h('p', { class: 'sub' }, a.subareas.map((s) => `${s.subarea}: ${s.reactivos}`).join(' · ')),
+      temas.map((t) => filaTema(a.area, t, A.bank.filter((q) => q.area === a.area && q.tema === t).length)));
+  });
+  // Lecciones de tus PDFs que no corresponden a un tema oficial (p. ej. Aritmética, Álgebra).
   const oficiales = new Set(A.temario.flatMap((a) => a.subareas.flatMap((s) => s.temas.map((t) => a.area + '|' + t))));
   const porMateria = {};
   Object.keys(A.lecciones).filter((k) => !oficiales.has(k)).forEach((k) => { const [a, t] = k.split('|'); (porMateria[a] ||= []).push(t); });
-  const materias = Object.entries(porMateria).map(([a, temas]) => h('section', {},
-    h('h2', {}, `${AREA_NOMBRE[a]}: por materia (de tus PDFs)`),
-    h('p', { class: 'muted' }, a === 'matematico'
+  const materias = Object.entries(porMateria).map(([a, temas]) => h('section', { class: 'areabox area-' + a },
+    h('header', {}, h('span', { class: 'em' }, AREA_ICON[a]), h('div', {}, h('h2', {}, `${AREA_NOMBRE[a]}: por materia`),
+      h('small', {}, 'De tus PDFs'))),
+    h('p', { class: 'sub' }, a === 'matematico'
       ? 'Los temas oficiales de esta área son categorías de proceso; aquí estudias por materia y las preguntas se registran por materia.'
       : 'Lecciones de tus PDFs que no corresponden a un tema oficial del examen.'),
-    h('ul', {}, temas.map((t) => {
-      const m = topicMastery(A.state, A.bank, a, t);
-      return h('li', {}, h('a', { href: `#/aula/${a}/${encodeURIComponent(t)}` }, t), ' ',
-        h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]),
-        h('span', { class: 'muted' }, ` · ${A.bank.filter((q) => q.area === a && q.tema === t).length} preguntas`));
-    }))));
+    temas.map((t) => filaTema(a, t, A.bank.filter((q) => q.area === a && q.tema === t).length))));
   page('#/aula', h('h1', {}, 'Aula de estudio'),
-    h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'), bloques, materias);
+    h('p', { class: 'muted' }, 'Elige un tema. Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
+    h('div', { class: 'aulagrid' }, cajas, materias));
 }
 
 function viewLeccion(area, tema, paso = 'aprender') {
@@ -41,8 +47,8 @@ function viewLeccion(area, tema, paso = 'aprender') {
   const parrafos = (texto) => texto.split('\n\n').map((p) => h('p', { class: 'leccion' }, p));
   const cuerpo = [];
   if (paso === 'aprender') {
-    if (lec && lec.secciones.length) lec.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...parrafos(s.texto),
-      s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null));
+    if (lec && lec.secciones.length) lec.secciones.forEach((s) => cuerpo.push(h('div', { class: 'seccion' }, h('h3', {}, s.titulo), ...parrafos(s.texto),
+      s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null)));
     else if (prof.length) cuerpo.push(h('p', {}, 'Este tema se estudia en la pestaña «Profundizar», con ejemplos paso a paso.'),
       h('button', { class: 'btn', onclick: () => viewLeccion(area, tema, 'profundizar') }, 'Ir a Profundizar'));
     else cuerpo.push(h('p', {}, 'Este tema aún no tiene lección escrita. Estudia la teoría en la Biblioteca y practica abajo.'), h('a', { class: 'btn', href: '#/biblioteca' }, 'Abrir Biblioteca'));
@@ -51,7 +57,7 @@ function viewLeccion(area, tema, paso = 'aprender') {
       + 'algunos contenidos amplían el temario y no están garantizados en el EXANI-III vigente.'));
     prof.forEach((p) => {
       cuerpo.push(h('h2', {}, p.titulo));
-      p.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...parrafos(s.texto)));
+      p.secciones.forEach((s) => cuerpo.push(h('div', { class: 'seccion' + (/^(Errores|Cuidado)/.test(s.titulo) ? ' alerta' : '') }, h('h3', {}, (/^Errores/.test(s.titulo) ? '⚠️ ' : '') + s.titulo), ...parrafos(s.texto))));
       cuerpo.push(h('div', { class: 'fuente' }, 'Fuente: ' + p.fuente));
     });
   } else if (paso === 'comprender') {
@@ -70,8 +76,11 @@ function viewLeccion(area, tema, paso = 'aprender') {
     cuerpo.push(h('p', {}, m.estado === 'dominado' ? 'Tema dominado. Se repasarán solo los errores que vuelvan a vencer.' : 'Aún no dominas este tema: repite Practicar y Comprobar.'),
       due.length ? h('button', { class: 'btn', onclick: () => runPractice(due.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + tema }) }, `Repasar ${due.length} error(es)`) : h('p', { class: 'muted' }, 'No hay errores vencidos de este tema.'));
   }
-  page('#/aula', h('p', {}, h('a', { href: '#/aula' }, '← Todos los temas')), h('h1', {}, tema),
-    h('p', {}, AREA_NOMBRE[area], ' · ', h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), ` · ${m.respondidas} respondidas`), tabs, ...cuerpo);
+  page('#/aula', h('a', { class: 'volver', href: '#/aula' }, '← Todos los temas'),
+    h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
+      h('div', {}, h('h1', {}, tema), h('div', { class: 'muted' }, AREA_NOMBRE[area], ' · ',
+        h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), ` · ${m.respondidas} respondidas`))),
+    tabs, ...cuerpo);
 }
 
 // Exportar a Anki

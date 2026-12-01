@@ -5,6 +5,7 @@ const AREA_NOMBRE = {
   matematico: 'Pensamiento matemático', ingles: 'Inglés (diagnóstico)', extra: 'Práctica extra (PAEP)',
 };
 const ORIGEN_ETIQUETA = { oficial: 'Oficial Ceneval', adaptada: 'Adaptada (PAEP)', material: 'De tus materiales · no oficial', generada: 'Generada · no oficial' };
+const AREA_ICON = { metodologia: '🔬', lectora: '📖', redaccion: '✍️', matematico: '🧮', ingles: '🌎', extra: '🧩' };
 const NO_OFICIAL = 'Esto no es una calificación oficial de Ceneval: solo cuenta tus aciertos por área.';
 
 function h(tag, attrs, ...kids) {
@@ -29,9 +30,9 @@ async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'],
-    ['#/errores', 'Errores'], ['#/anki', 'Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Progreso']];
-  return h('nav', {}, h('b', {}, 'CENEVAL LAB'),
+  const items = [['#/', '🏠 Inicio'], ['#/aula', '🎓 Estudiar'], ['#/practica', '✏️ Practicar'], ['#/simulacro', '⏱️ Simulacros'],
+    ['#/errores', '🔁 Errores'], ['#/anki', '🃏 Anki'], ['#/biblioteca', '📚 Biblioteca'], ['#/progreso', '📊 Progreso']];
+  return h('nav', {}, h('b', {}, '🧠 CENEVAL LAB'),
     items.map(([href, t]) => h('a', { href, class: active === href ? 'on' : '' }, t)));
 }
 function page(active, ...body) {
@@ -44,8 +45,7 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
   return h('section', { class: 'q' },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
-    q.contexto ? h('details', {}, h('summary', {}, 'Ver texto / pasaje'),
-      /l[ií]neas? \d/.test(q.enunciado) ? h('p', { class: 'muted' }, 'Nota: la pregunta cita números de línea del examen impreso; este texto no conserva esa numeración.') : null,
+    q.contexto ? h('details', { open: true }, h('summary', {}, '📄 Texto / pasaje'),
       h('pre', { class: 'ctx' }, q.contexto)) : null,
     q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
