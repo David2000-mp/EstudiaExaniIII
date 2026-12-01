@@ -1330,11 +1330,12 @@
    "E": "−x³ − x² − 3x − 11"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Si A + X = B, entonces X = B − A. X = (3x − 6) − (x³ − x² + 5) = −x³ + x² + 3x − 11.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 1 del PDF (n.º 1 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Ecuaciones cuadráticas y discriminante",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-02",
@@ -1352,11 +1353,12 @@
    "E": "faltan datos."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Si 48 es el 39 %, la cantidad completa es 48 ÷ 0.39 ≈ 123.08. El 26 % de esa cantidad es 123.08 × 0.26 = 32. También: 48 ÷ 39 × 26 = 32.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 2 del PDF (n.º 2 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-03",
@@ -1374,10 +1376,11 @@
    "E": "119"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "La rampa es la hipotenusa de un triángulo rectángulo con catetos 5 y 12: √(5² + 12²) = √169 = 13 m.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 3 del PDF (n.º 3 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-04",
@@ -1395,11 +1398,12 @@
    "E": "17/16"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Primero el paréntesis: 1 − 3/4 = 1/4. Luego la potencia: (1/4)² = 1/16. Por último, −2 × 1/16 = −1/8.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 5 del PDF (n.º 4 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-05",
@@ -1417,11 +1421,12 @@
    "E": "5/6"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Hay 6 × 6 = 36 resultados posibles. Suman 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 casos. P = 6/36 = 1/6.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 6 del PDF (n.º 5 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-06",
@@ -1439,11 +1444,12 @@
    "E": "100"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "La velocidad es la derivada de x(t): v = −12t² + 40t + 80. En t = 3: −12(9) + 40(3) + 80 = −108 + 120 + 80 = 92.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 7 del PDF (n.º 6 del Anexo 1), pág. 13 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Derivadas: tasa de cambio y reglas básicas"
+  "leccion": "Derivadas: tasa de cambio y reglas básicas",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-07",
@@ -1461,10 +1467,11 @@
    "E": "13√3 + ∛27"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "√12 = 2√3 y √27 = 3√3, así que suman 5√3. Además ∛27 = 3. Resultado: 5√3 + 3.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 9 del PDF (n.º 7 del Anexo 1), pág. 14 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-08",
@@ -1504,12 +1511,13 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "(x − 1)³ ÷ (x − 1) = (x − 1)² = x² − 2x + 1 (con x ≠ 1). Es exactamente la Columna B: las dos cantidades son iguales.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 11 del PDF (n.º 9 del Anexo 1), pág. 15 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la respuesta,\nNUNCA  MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo                 bo\nA\nB\nC\nD\nE\nb\na\nr\ns\nColumna A                           Columna B",
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Ecuaciones cuadráticas y discriminante",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-10",
@@ -1526,12 +1534,13 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Ambas columnas llevan el factor 1/53. Se comparan 41 × 82 = 3362 (A) contra 83 × 41 = 3403 (B). Como 3403 > 3362, la Columna B es mayor.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 12 del PDF (n.º 10 del Anexo 1), pág. 15 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la respuesta,\nNUNCA  MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo                 bo\nA\nB\nC\nD\nE\nb\na\nr\ns\nColumna A                           Columna B",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-11",
@@ -1613,12 +1622,13 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "√(a²) = |a|. Si a ≥ 0 las columnas son iguales, pero si a < 0 la A (|a|) es mayor que la B (a). Como no se sabe el signo de a, la relación no puede determinarse.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte III, pregunta 16 del PDF (n.º 14 del Anexo 1), pág. 15 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la respuesta,\nNUNCA  MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo                 bo\nA\nB\nC\nD\nE\nb\na\nr\ns\nColumna A                           Columna B",
-  "leccion": "Radicales y exponentes fraccionarios"
+  "leccion": "Radicales y exponentes fraccionarios",
+  "explicacion_manual": true
  },
  {
   "id": "paep-III-15",
@@ -1768,11 +1778,12 @@
    "E": "1/4%"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "4 ÷ 800 = 0.005 = 0.5 %, es decir, 1/2 %.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 1 del PDF (n.º 1 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-02",
@@ -1790,10 +1801,11 @@
    "E": "9"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "El desarrollo de (x + y)ⁿ tiene n + 1 términos. Para n = 6 son 7 términos.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 2 del PDF (n.º 2 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-03",
@@ -1811,11 +1823,12 @@
    "E": "21 × 5"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Perímetro: 2(largo + alto) = 52, así que largo + alto = 26. Con largo = 2·alto + 5: 3·alto + 5 = 26, alto = 7 y largo = 19. Dimensiones: 7 × 19.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 3 del PDF (n.º 3 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-04",
@@ -1833,11 +1846,12 @@
    "E": "0.3"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Las probabilidades de todos los resultados suman 1: P(2) = 1 − 0.3 − 0.3 − 0.25 = 0.15.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 5 del PDF (n.º 4 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-05",
@@ -1855,11 +1869,12 @@
    "E": "23764"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "El divisor es 109 y el cociente es el doble del divisor: 2 × 109 = 218. El número es el divisor por el cociente: 109 × 218 = 23 762.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 6 del PDF (n.º 5 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Divisibilidad, números primos, MCD y MCM"
+  "leccion": "Divisibilidad, números primos, MCD y MCM",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-06",
@@ -1877,11 +1892,12 @@
    "E": "11/2"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "330° está en el cuarto cuadrante, donde el seno es negativo, y su ángulo de referencia es 30°. Por eso sen 330° = −sen 30° = −1/2.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 7 del PDF (n.º 6 del Anexo 1), pág. 17 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Seno, coseno, tangente y ángulos notables"
+  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-07",
@@ -1900,11 +1916,12 @@
    "E": "17 metros."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "sen A = cateto opuesto ÷ hipotenusa = 3/5 y la hipotenusa mide 15, así que la altura es 9. Por Pitágoras la longitud horizontal es √(15² − 9²) = √144 = 12 m (triángulo 3-4-5 escalado ×3).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 9 del PDF (n.º 7 del Anexo 1), pág. 18 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "Seno, coseno, tangente y ángulos notables"
+  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-08",
@@ -1922,10 +1939,11 @@
    "E": "t³"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Si la razón de cambio (dP/dt) es proporcional a t, entonces P es la integral de t, es decir, proporcional a t²/2. El crecimiento es proporcional a t².",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 10 del PDF (n.º 8 del Anexo 1), pág. 18 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-09",
@@ -1963,12 +1981,13 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "5/2 = 2.5 y 5/3 ≈ 1.67. A igual numerador, la fracción con menor denominador es mayor: la Columna A es mayor.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 12 del PDF (n.º 10 del Anexo 1), pág. 19 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la\nrespuesta, NUNCA MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo               bo\nA\nB\nC\nD\nE\nA\nB\nColumna A                         Columna B",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-11",
@@ -2029,12 +2048,13 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Cilindro: π × 5² × 10 = 250π. Cono: (1/3) × π × 5² × 30 = 250π. Los volúmenes son iguales.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 15 del PDF (n.º 13 del Anexo 1), pág. 19 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la\nrespuesta, NUNCA MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo               bo\nA\nB\nC\nD\nE\nA\nB\nColumna A                         Columna B",
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Circunferencia, círculo y sector circular",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-14",
@@ -2051,11 +2071,12 @@
    "D": "La relación no puede determinarse con la información proporcionada"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "|a| = a solo si a ≥ 0; si a < 0, |a| > a. Como no se conoce el signo de a, la relación no puede determinarse.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 16 del PDF (n.º 14 del Anexo 1), pág. 19 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la\nrespuesta, NUNCA MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo               bo\nA\nB\nC\nD\nE\nA\nB\nColumna A                         Columna B"
+  "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la\nrespuesta, NUNCA MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo               bo\nA\nB\nC\nD\nE\nA\nB\nColumna A                         Columna B",
+  "explicacion_manual": true
  },
  {
   "id": "paep-IV-15",
@@ -7628,11 +7649,12 @@
    "D": "20"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Si 6 es el 24 %, el número es 6 ÷ 0.24 = 25. El 40 % de 25 es 10.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 1, pág. 17 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-002",
@@ -7647,11 +7669,12 @@
    "D": "9"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Entre los dos libros hay 600 + 300 = 900 páginas y 150 errores: 900 ÷ 150 = 6 páginas por error en promedio.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 2, pág. 17 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-003",
@@ -7666,11 +7689,12 @@
    "D": "96"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Promedio de 2 números = 48, así que suman 96. El otro es 96 − 30 = 66.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 3, pág. 17 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-004",
@@ -7685,11 +7709,12 @@
    "D": "15"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Principio multiplicativo: 3 carreteras de A a B por 5 rutas de B a C = 3 × 5 = 15 caminos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 4, pág. 17 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
+  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-005",
@@ -7704,11 +7729,12 @@
    "D": "6,700"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Reprobó el 100 % − 67 % = 33 %: 13 400 × 0.33 = 4 422 alumnos. La mitad lo hizo en Matemáticas: 4 422 ÷ 2 = 2 211.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 5, pág. 17 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-006",
@@ -7723,11 +7749,12 @@
    "D": "$998.48"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "El precio de venta es el costo más 35 %: 1 340 = costo × 1.35, así que costo = 1 340 ÷ 1.35 ≈ $992.59.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 6, pág. 18 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-007",
@@ -7742,11 +7769,12 @@
    "D": "45"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Respondieron bien al menos una: 20 + 23 − 9 = 34 (los 9 estaban contados dos veces). Se suman los 12 que fallaron las dos: 34 + 12 = 46.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 7, pág. 18 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Plano cartesiano, pendiente y distancia"
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-008",
@@ -7761,11 +7789,12 @@
    "D": "A/2"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Sean x y 2x los números. Su promedio es 3x/2 = A, de donde x = 2A/3. El menor es (2/3)A.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 8, pág. 18 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-009",
@@ -7780,11 +7809,12 @@
    "D": "48"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Sea n el número de monedas de $10; las de $5 son 2n. Al añadir 4 de cada una: (n + 4)/(2n + 4) = 4/7, entonces 7n + 28 = 8n + 16 y n = 12. Había 12 monedas de $10 y 2 × 12 = 24 de $5.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 9, pág. 18 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-010",
@@ -7799,11 +7829,12 @@
    "D": "30"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Si el promedio de 3 números es 10, suman 30. Dos de ellos suman 8, así que el tercero vale 30 − 8 = 22.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 10, pág. 18 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-011",
@@ -7818,11 +7849,12 @@
    "D": "25"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Tres consecutivos: n, n + 1, n + 2. 3n + 3 = 60, n = 19. Los números son 19, 20 y 21; el mayor es 21.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 11, pág. 19 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-012",
@@ -7837,11 +7869,12 @@
    "D": "19"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Si Simón tiene S: Luis tiene S + 6 y Juan S + 11. La suma 3S + 17 = 41 da S = 8.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 12, pág. 19 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-013",
@@ -7875,10 +7908,11 @@
    "D": "28"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Sea n las naranjas: manzanas = n + 12. n + (n + 12) = 36, 2n = 24 y n = 12.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 14, pág. 19 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-015",
@@ -7893,11 +7927,12 @@
    "D": "48S y 43P"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Debe cumplirse 46S + 44P = 4 100. A: 184 + 3 916 = 4 100 ✓. B: 552 + 3 124 = 3 676 ≠ 4 100, por eso es imposible. C: 1 196 + 2 904 = 4 100 ✓. D: 2 208 + 1 892 = 4 100 ✓.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 15, pág. 19 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Unión, intersección, complemento y diagramas de Venn"
+  "leccion": "Unión, intersección, complemento y diagramas de Venn",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-016",
@@ -7912,10 +7947,11 @@
    "D": "10y"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "De 15z = 3y se obtiene y = 5z. Como r = 5z, entonces r = y.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 16, pág. 20 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-017",
@@ -7930,11 +7966,12 @@
    "D": "b - a"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Con a > 0 y b < 0: a − b y a + b pueden ser positivas, b es negativa y b − a es más negativa todavía (a b se le resta un positivo). Por eso b − a es la menor.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 17, pág. 20 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Jerarquía de operaciones y números enteros"
+  "leccion": "Jerarquía de operaciones y números enteros",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-018",
@@ -7949,11 +7986,12 @@
    "D": "2n2 + 5"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "n² puede ser par o impar, pero 2n² siempre es par; al sumar 5 (impar), 2n² + 5 es siempre impar. Las demás opciones dependen de si n es par o impar.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 18, pág. 20 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Jerarquía de operaciones y números enteros"
+  "leccion": "Jerarquía de operaciones y números enteros",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-019",
@@ -7968,11 +8006,12 @@
    "D": "610"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Velocidad media = distancia total ÷ tiempo: (600 + 560 + 640 + 680 + 520) ÷ 5 = 3 000 ÷ 5 = 600 km/h.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 19, pág. 20 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-020",
@@ -7987,11 +8026,12 @@
    "D": "77"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Con 2 exámenes y promedio 65, suma 130. Para promedio 69 en 3 exámenes se necesitan 3 × 69 = 207 puntos; le faltan 207 − 130 = 77.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 20, pág. 20 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-021",
@@ -8006,11 +8046,12 @@
    "D": "(10/2) * 100 = 500%"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Hay 2 becas para 10 candidatos: probabilidad = 2/10 = 20 %.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 21, pág. 21 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-022",
@@ -8061,11 +8102,12 @@
    "D": "24 y 48"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Ser múltiplo de 2, 3 y 4 a la vez equivale a ser múltiplo de 12 (mcm). Entre 1 y 60: 12, 24, 36, 48 y 60. De las opciones, 24 y 48.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 25, pág. 22 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Divisibilidad, números primos, MCD y MCM"
+  "leccion": "Divisibilidad, números primos, MCD y MCM",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-026",
@@ -8080,10 +8122,11 @@
    "D": "algunos reptiles caminan en cuatro patas"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Todos los cuadrúpedos caminan en cuatro patas y algunos reptiles son cuadrúpedos; por lo tanto, algunos reptiles caminan en cuatro patas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 26, pág. 22 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-027",
@@ -8117,10 +8160,11 @@
    "D": "algunas aves no comen carne"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Algunas aves son herbívoras y ningún herbívoro come carne; por lo tanto, esas aves no comen carne: algunas aves no comen carne.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 28, pág. 22 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-030",
@@ -8135,10 +8179,11 @@
    "D": "sonido"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "La relación es «efecto de un fenómeno». El reflejo es un efecto de la luz; el eco es un efecto del sonido.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 30, pág. 23 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-032",
@@ -8153,10 +8198,11 @@
    "D": "Antítesis - oposición"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Apócrifo y auténtico son antónimos. El par con la misma relación es inane (vacío, sin valor) – importante, que también son opuestos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 32, pág. 23 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-034",
@@ -8171,10 +8217,11 @@
    "D": "2, 4, 5"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "A = 4B y B = C/5, así que A = 4C/5. Por lo tanto a ≠ c (1), a < c (3) y a = 4c/5 (5): son verdaderas 1, 3 y 5.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 34, pág. 24 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-035",
@@ -8189,10 +8236,11 @@
    "D": "3"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Un triángulo isósceles tiene 2 lados iguales; uno escaleno tiene 0 lados iguales.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 35, pág. 25 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-039",
@@ -8207,10 +8255,11 @@
    "D": "75"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Las diferencias entre términos son 1, 4, 9, 16: los cuadrados consecutivos. La siguiente es 25: 62 + 25 = 87.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 39, pág. 26 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-040",
@@ -8225,10 +8274,11 @@
    "D": "pasillo lado izquierdo"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Cada fila tiene 2 + 3 = 5 asientos. 123 = 24 × 5 + 3: el asiento 123 es el 3.º de su fila, el primero del bloque de 3, o sea el que está junto al pasillo en el lado derecho.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 40, pág. 26 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-043",
@@ -9049,11 +9099,12 @@
    "D": "las indagaciones"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "En los antecedentes se presentan los textos y estudios previos sobre el tema; con ellos se sustenta que vale la pena hacer el estudio. La metodología explica cómo se hará; la hipótesis es una respuesta tentativa.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 91, pág. 41 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-092",
@@ -9068,11 +9119,12 @@
    "D": "Identificar la relación entre las condiciones económicas y los patrones de crianza"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "El problema se deriva de la relación que plantea el texto: los patrones de crianza se vinculan con los momentos económicos. Por eso se trata de identificar la relación entre las condiciones económicas y los patrones de crianza.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 92, pág. 41 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-093",
@@ -9087,10 +9139,11 @@
    "D": "Se desconoce el interés de los ambientalistas por la merluza negra"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Una justificación señala qué se desconoce o por qué es relevante estudiar el tema. Aquí lo que falta es conocer el impacto de la pesca de la merluza negra en el Antártico.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 93, pág. 42 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-094",
@@ -9145,11 +9198,12 @@
    "D": "VD: hora del día VI: personas"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "La variable independiente es la que influye (la hora del día) y la dependiente es la que cambia como efecto (el desempeño académico). Se lee: «la hora del día afecta el desempeño».",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 96, pág. 43 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-097",
@@ -9164,11 +9218,12 @@
    "D": "es necesario para garantizar un suministro adecuado de agua?"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "La pregunta de investigación sale del problema que plantea el texto: la crisis del agua solo se resuelve con cooperación. Por eso se pregunta qué es necesario para garantizar un suministro adecuado de agua.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 97, pág. 43 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Conocimiento, ciencia y método científico"
+  "leccion": "Conocimiento, ciencia y método científico",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-099",
@@ -9183,11 +9238,12 @@
    "D": "4, 2, 1, 3"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "El orden lógico del método científico es: 4 (identificar el problema), 2 (formular la hipótesis), 1 (comprobarla) y 3 (construir la teoría).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 99, pág. 44 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-100",
@@ -9202,11 +9258,12 @@
    "D": "el análisis experimental es método del conocimiento"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Que un problema sea susceptible de comprobación empírica significa que sus variables se pueden observar y medir, aunque sea potencialmente.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 100, pág. 44 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-101",
@@ -9260,12 +9317,13 @@
    "D": "Participativa"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Los datos comparan el abstencionismo en distintos años ya ocurridos (1997, 2000, 2003…). Estudiar hechos del pasado con registros es una investigación histórica.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 103, pág. 45 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Cifras del Instituto Federal Electoral, (IFE) [ahora INE] y de la Facultad de Derecho de la UNAM advierten que en 1997 se registró un abstencionismo de 42.31%; tres años después, alcanzó el 36.03%; aumentó la no participación a 58.32% en 2003 y en el proceso electoral federal de 2006 se colocó en 41%. El Universal Elija los enunciados que justifican el problema de investigación. 1. El sistema político mexicano se dirige a una crisis de legitimidad que lo separa de la sociedad 2. En México, el sistema político se organiza bajo una democracia representativa 3. El IFE (ahora INE) ha dejado de representar los intereses de la ciudadanía 4. La abstención sugiere una falta de legitimidad en la democracia representativa 5. La sociedad ha decidido otras formas de organización y participación política 6. Se requiere estudiar la abstención para fortalecer al sistema político mexicano",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-108",
@@ -9280,11 +9338,12 @@
    "D": "$20,000"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "La desviación estándar mide cuánto se alejan en promedio los datos de la media y usa todos los valores. El rango (máximo − mínimo) solo depende de dos datos extremos, y la media, mediana y moda son medidas de tendencia central.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 108, pág. 47 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-109",
@@ -9318,11 +9377,12 @@
    "D": "Causal multivariada"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Una hipótesis que afirma que existe relación entre dos variables (alimentación y estatura), sin decir cuál causa a cuál, es correlacional.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 111, pág. 48 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-112",
@@ -9337,11 +9397,12 @@
    "D": "La poca colaboración de los padres de familia en las actividades escolares"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "El texto afirma que a mayor eficacia parental, mayor involucramiento escolar: es una relación entre dos variables. El problema es, por tanto, la relación entre eficacia e involucramiento.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 112, pág. 48 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-113",
@@ -9356,11 +9417,12 @@
    "D": "De campo"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Se busca identificar cómo influyen variables de los progenitores en el rendimiento de los estudiantes, sin manipular nada y recogiendo datos de la población en su contexto: es investigación de campo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 113, pág. 49 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y técnicas de muestreo",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-114",
@@ -9375,11 +9437,12 @@
    "D": "¿Cuáles son las propiedades nutricionales de la miel de colmena?"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "La pregunta debe corresponder a la utilidad de la miel en el tratamiento de heridas infectadas. Las propiedades de la miel que permiten sanar una herida infectada responden justo a eso.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 114, pág. 49 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-115",
@@ -10161,11 +10224,12 @@
    "D": "86"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "La señora (1) + 5 hijas + 5 × 4 = 20 nietas + 20 × 3 = 60 bisnietos: 1 + 5 + 20 + 60 = 86 personas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 1, pág. 64 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Seno, coseno, tangente y ángulos notables"
+  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-002",
@@ -10180,10 +10244,11 @@
    "D": "$110.11"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El monto completo era 20 × 100 = 2 000, pero solo se juntaron 18 × 100 = 1 800. Faltan 200, que entre los 18 son 200 ÷ 18 ≈ $11.11 cada uno.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 2, pág. 64 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-003",
@@ -10198,11 +10263,12 @@
    "D": "85"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Con 4 exámenes y promedio 80, suma 320. Para promedio 83 en 5 exámenes se necesitan 415; le faltan 415 − 320 = 95.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 3, pág. 64 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-004",
@@ -10217,11 +10283,12 @@
    "D": "40%"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Los descuentos se aplican uno tras otro: se paga 0.80 × 0.70 = 0.56 del precio. El descuento total es 1 − 0.56 = 44 %, no 50 %.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 4, pág. 64 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-005",
@@ -10236,11 +10303,12 @@
    "D": "1:5500"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Escala = medida en la foto ÷ medida real. 0.4 cm ÷ 2 200 cm (22 m) = 1/5 500, es decir, 1:5500.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 5, pág. 65 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Semejanza de triángulos, escalas y proporciones"
+  "leccion": "Semejanza de triángulos, escalas y proporciones",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-006",
@@ -10255,11 +10323,12 @@
    "D": "x2 = 54"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Si Pedro tiene x años, Juan tiene 2x. Entre ambos: x + 2x = 54, que se escribe 2x + x = 54.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 6, pág. 65 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Ecuaciones cuadráticas y discriminante",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-007",
@@ -10274,11 +10343,12 @@
    "D": "2πra"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Área del círculo = πr². Área del rectángulo = base × a. Si son iguales, la base es πr²/a.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 7, pág. 65 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Circunferencia, círculo y sector circular",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-008",
@@ -10293,11 +10363,12 @@
    "D": "(K - M)/K"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Después de K minutos ha podado K/M del césped; queda sin podar 1 − K/M = (M − K)/M.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 8, pág. 65 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-009",
@@ -10312,11 +10383,12 @@
    "D": "118"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Don Omar con 2 ayudantes son 3 personas: 3 × 72 = 216 horas-persona de trabajo. Con un solo ayudante son 2 personas: 216 ÷ 2 = 108 horas (suponiendo igual ritmo).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 9, pág. 66 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-010",
@@ -10331,11 +10403,12 @@
    "D": "20"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Datos ordenados: 0, 2, 3, 5, 5, 7, 8, 10, 13, 20, 32, 34 (n = 12). Para el percentil 80: 0.80 × 12 = 9.6, se redondea a la posición 10, que es 20. (Hay varias convenciones de percentil; aquí la opción coincide con esta.)",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 10, pág. 66 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuartiles, percentiles y posición relativa"
+  "leccion": "Cuartiles, percentiles y posición relativa",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-011",
@@ -10350,11 +10423,12 @@
    "D": "80"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Datos ordenados: 10, 12, 28, 30, 35, 65, 80, 120, 140, 180 (n = 10). Primer cuartil: 0.25 × 10 = 2.5, se redondea a la posición 3: 28.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 11, pág. 66 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuartiles, percentiles y posición relativa"
+  "leccion": "Cuartiles, percentiles y posición relativa",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-012",
@@ -10369,10 +10443,11 @@
    "D": "a = 0"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "a − b = b + a. Al restar a en ambos lados queda −b = b, así que 2b = 0 y b = 0.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 12, pág. 66 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-013",
@@ -10387,10 +10462,11 @@
    "D": "Marcia, Martha, Mariana y Marisol"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Martha es más joven que Marisol (1 mes) y Mariana está entre ellas; Marcia nació 1 año después que Martha, así que es la menor. De menor a mayor edad: Marcia, Martha, Mariana, Marisol.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 13, pág. 67 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-014",
@@ -10405,11 +10481,12 @@
    "D": "$950"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Si ya tiene 20 % de descuento, se paga el 80 %: precio original = 660 ÷ 0.8 = $825.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 14, pág. 67 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-015",
@@ -10424,10 +10501,11 @@
    "D": "28"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Blancas b y negras b + 8: b + (b + 8) = 36, 2b = 28 y b = 14.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 15, pág. 67 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-016",
@@ -10442,11 +10520,12 @@
    "D": "350"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El contenedor gana 4 − 1/2 = 3.5 L por minuto. Para llenar 700 L: 700 ÷ 3.5 = 200 minutos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 16, pág. 67 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Volumen y área superficial de sólidos"
+  "leccion": "Volumen y área superficial de sólidos",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-017",
@@ -10461,11 +10540,12 @@
    "D": "120"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Datos ordenados: 80, 95, 95, 100, 100, 110, 110, 110, 115, 120, 120, 130 (n = 12). Tercer cuartil: 0.75 × 12 = 9, posición 9: 115. (Con otras convenciones puede salir 117.5; la opción dada corresponde a esta.)",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 17, pág. 67 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuartiles, percentiles y posición relativa"
+  "leccion": "Cuartiles, percentiles y posición relativa",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-018",
@@ -10480,11 +10560,12 @@
    "D": "Si y es igual a cero entonces x es igual a 21"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Si x = 9: (1/3)(9) + (1/4)y = 7, es decir 3 + y/4 = 7, y/4 = 4 y y = 16, entero positivo distinto de x. La afirmación de la opción A es verdadera.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 18, pág. 68 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-019",
@@ -10499,11 +10580,12 @@
    "D": "70"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Media = (11 + 14 + 10 + 16 + 19) ÷ 5 = 70 ÷ 5 = 14.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 19, pág. 68 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-020",
@@ -10518,11 +10600,12 @@
    "D": "68 km/h"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Velocidad promedio = distancia total ÷ tiempo total = (2 × 70 + 5 × 60) ÷ 7 = (140 + 300) ÷ 7 = 440/7 km/h (no es el promedio simple de 70 y 60).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 20, pág. 68 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-021",
@@ -10556,11 +10639,12 @@
    "D": "5"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El trabajo total son 3 × 6 = 18 horas-persona. Con 4 personas: 18 ÷ 4 = 4.5 horas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 22, pág. 69 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-023",
@@ -10575,11 +10659,12 @@
    "D": "Primero pesa 3 monedas en cada platillo y deja fuera 3; en la segunda operación elige el conjunto donde está la moneda más liviana, coloca 1 en cada platillo y deja afuera 1"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Se divide en 3 grupos de 3 monedas. En la primera pesada se comparan dos grupos: si uno pesa menos, ahí está la falsa; si equilibran, está en el tercero. En la segunda pesada se comparan 2 de las 3 monedas de ese grupo para encontrar la falsa. Así bastan 2 pesadas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 23, pág. 69 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-024",
@@ -10594,11 +10679,12 @@
    "D": "8.0"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "3.2 cm en un mapa 1:5000 equivalen a 3.2 × 5000 = 16 000 cm reales. En un mapa 1:2000 miden 16 000 ÷ 2000 = 8.0 cm.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 24, pág. 69 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Semejanza de triángulos, escalas y proporciones"
+  "leccion": "Semejanza de triángulos, escalas y proporciones",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-025",
@@ -10613,11 +10699,12 @@
    "D": "6 y 5"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Sean a niños de 5 años y b de 6: a + b = 11 y 5a + 6b = 62. Como 5(a + b) = 55, b = 62 − 55 = 7 y a = 4. Son 4 de 5 años y 7 de 6 años.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 25, pág. 69 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-026",
@@ -10632,10 +10719,11 @@
    "D": "algunos ovíparos tienen escamas"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Todos los reptiles tienen escamas y algunos ovíparos son reptiles; por lo tanto, algunos ovíparos tienen escamas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 26, pág. 70 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-027",
@@ -10650,10 +10738,11 @@
    "D": "solo es honrado el que es digno de crédito"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Los honrados son dignos de crédito y los embusteros no lo son, así que ningún embustero puede ser honrado: los embusteros no son honrados.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 27, pág. 70 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-028",
@@ -10668,11 +10757,12 @@
    "D": "Cada quien lo que merece"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "«Al pan, pan y al vino, vino» significa llamar a las cosas por su nombre, hablar claro y sin rodeos: claramente y sin ambages.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 28, pág. 70 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Semejanza de triángulos, escalas y proporciones"
+  "leccion": "Semejanza de triángulos, escalas y proporciones",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-031",
@@ -10724,10 +10814,11 @@
    "D": "inventor a creador"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Probo (honesto) y corrupto son antónimos. El par con la misma relación es obnubilado (confuso) – claro, que también son opuestos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 33, pág. 72 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-034",
@@ -10742,11 +10833,12 @@
    "D": "No consecutivos"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Son consecutivos solo si difieren en 1. 10 − 8 = 2, así que 8 y 10 no son consecutivos (son pares consecutivos, pero no enteros consecutivos).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 34, pág. 72 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-035",
@@ -10816,11 +10908,12 @@
    "D": "18"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Cada término es la suma de los dos anteriores: 1 + 3 = 4, 3 + 4 = 7, 4 + 7 = 11. El siguiente es 7 + 11 = 18.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 38, pág. 73 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-039",
@@ -10835,11 +10928,12 @@
    "D": "1/36"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Cada término es el anterior multiplicado por 2/3: 1/8 → 1/12 → 1/18 → 1/27 → 2/81 → 4/243. Falta 1/27.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 39, pág. 74 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-040",
@@ -11548,10 +11642,11 @@
    "D": "Los requerimientos ambientales de germinación de los cactus"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El texto plantea que se propone cultivar cactus por semillas, pero que falta información. El problema por investigar es ese vacío: los requerimientos ambientales de germinación de los cactus.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 91, pág. 89 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-092",
@@ -11566,10 +11661,11 @@
    "D": "Se desconoce el origen de los cambios de frecuencia en la luz del Sol"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Una justificación explica qué se desconoce y por qué importa estudiarlo. El texto habla de oscilaciones solares que cambian la frecuencia de la luz; lo que falta saber es el origen de esos cambios.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 92, pág. 89 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-093",
@@ -11584,11 +11680,12 @@
    "D": "Conocer el contenido de Sabios del Agua respecto al problema político"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "La justificación del estudio es lo que se gana al realizarlo. Como la crisis del agua exige cooperación, se justifica conocer lo necesario para garantizar un suministro adecuado de agua.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 93, pág. 89 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Conocimiento, ciencia y método científico"
+  "leccion": "Conocimiento, ciencia y método científico",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-094",
@@ -11603,11 +11700,12 @@
    "D": "Justificación"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "La frase «Con todo, estimo… me inclino a pensar» cierra el razonamiento del autor con su valoración final, propia de las conclusiones, no de una introducción o un resumen.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 94, pág. 90 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-095",
@@ -11641,11 +11739,12 @@
    "D": "¿De qué manera influyen las características personales en la salud?"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El hallazgo relaciona un patrón de personalidad con enfermedades cardiovasculares. La pregunta que lo aborda es de qué manera influyen las características personales en la salud.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 96, pág. 90 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Problema, pregunta, objetivos y justificación",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-097",
@@ -11660,11 +11759,12 @@
    "D": "El número de coches fabricados en México y las exportaciones"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "La variable dependiente es la que se explica o resulta afectada: las importaciones y exportaciones. Tipo de cambio, inflación y número de coches son las que influyen (independientes).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 97, pág. 91 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-099",
@@ -11679,11 +11779,12 @@
    "D": "De valor"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "En el muestreo de aceptación doble se toma una primera muestra; si los defectos son pocos se acepta, si son muchos se rechaza, y en los casos intermedios se toma una segunda muestra. Aquí se aplica eso.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 99, pág. 91 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y técnicas de muestreo",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-100",
@@ -11736,11 +11837,12 @@
    "D": "6,573.50"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Media = suma ÷ número de años. Suma: 33 507.80 + 3 618.00 + 4 050.10 + 4 782.10 + 6 573.50 + 9 258.70 = 61 790.20. Entre 6 años: 61 790.20 ÷ 6 = 10 298.37.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 103, pág. 93 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+  "leccion": "Descriptivos, tablas, porcentajes y correlación",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-106",
@@ -11774,11 +11876,12 @@
    "D": "estables en mediciones sucesivas"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "La confiabilidad es la consistencia de un instrumento: da resultados estables cuando se mide lo mismo en ocasiones sucesivas. No es lo mismo que validez ni que objetividad.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 107, pág. 94 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-109",
@@ -11831,11 +11934,12 @@
    "D": "Justificación"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "El enunciado indica lo que se quiere lograr con el estudio (determinar si ciertos factores influyen): corresponde a los objetivos de la investigación.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 111, pág. 95 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-112",
@@ -11869,11 +11973,12 @@
    "D": "Correlacional"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Los resultados muestran que dos variables (agua contaminada y enfermedades) se relacionan con un coeficiente: es una investigación correlacional, que mide el grado de asociación.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 113, pág. 95 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y técnicas de muestreo",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-116",
@@ -12610,11 +12715,12 @@
    "E": "55"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Dos impares consecutivos son n y n + 2: 2n + 2 = 104, n = 51. Son 51 y 53; el mayor es 53.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 12 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "paa-017",
@@ -12630,11 +12736,12 @@
    "E": "40%"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Cada dimensión se multiplica por 1.15 y 1.20; el área por 1.15 × 1.20 = 1.38. El área aumenta 38 % (no 15 % + 20 %).",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 17 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Plano cartesiano, pendiente y distancia"
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "explicacion_manual": true
  },
  {
   "id": "paa-019",
@@ -12650,11 +12757,12 @@
    "E": "6h. 40 min."
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "3 escritos en 4 h son 4/3 h por escrito. Para 5: 5 × 4/3 = 20/3 h = 6 h 40 min.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 19 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "paa-020",
@@ -12670,11 +12778,12 @@
    "E": "4000"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Si ya se descontó el 15 %, 3 060 es el 85 % del precio original: 3 060 ÷ 0.85 = $3 600.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 20 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "paa-024",
@@ -12690,10 +12799,11 @@
    "E": "75"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Para cortar ambos listones en trozos iguales lo más largos posibles se usa el máximo común divisor: MCD(75, 175) = 25 m.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 24 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paa-031",
@@ -12709,11 +12819,12 @@
    "E": "11"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Como todos tienen al menos un aparato: 14 + 30 − ambos = 40, así que ambos = 4.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 31 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Unión, intersección, complemento y diagramas de Venn"
+  "leccion": "Unión, intersección, complemento y diagramas de Venn",
+  "explicacion_manual": true
  },
  {
   "id": "paa-032",
@@ -12729,10 +12840,11 @@
    "E": "14"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Sea x los que están en ambos clubes. Solo Matemáticas: 15 − x; solo Ciencias: 12 − x. (15 − x) + (12 − x) = 13 da 27 − 2x = 13 y x = 7.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 32 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paa-033",
@@ -12748,10 +12860,11 @@
    "E": "316"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Los que tienen ipod pero no celular = (ipod, celular o ambos) − (celular) = 416 − 316 = 100.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 33 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paa-036",
@@ -12767,11 +12880,12 @@
    "E": "19"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "√(x − 3) + 5 = 9, entonces √(x − 3) = 4, x − 3 = 16 y x = 19.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 36 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Radicales y exponentes fraccionarios"
+  "leccion": "Radicales y exponentes fraccionarios",
+  "explicacion_manual": true
  },
  {
   "id": "paa-038",
@@ -12787,11 +12901,12 @@
    "E": "9"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Sean decenas d, centenas 3d y unidades 2d. La suma 3d + d + 2d = 6d = 12, así que d = 2. Las unidades valen 2d = 4 (el número es 624).",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 38 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "paa-054",
@@ -12807,11 +12922,12 @@
    "E": "100 veces."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Si el perímetro es 5 veces mayor, el lado es 5 veces mayor y el área, 5² = 25 veces mayor.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 54 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "paa-066",
@@ -12827,11 +12943,12 @@
    "E": "7 y 8"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Con 10 datos ordenados, la mediana es el promedio de los lugares 5 y 6: (7 + 8) ÷ 2 = 7.5.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 66 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-069",
@@ -12847,11 +12964,12 @@
    "E": "Jueves, viernes y sábado"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Un mes de 31 días tiene 4 semanas completas más 3 días. Los 3 primeros días de la semana del mes (lunes, martes y miércoles) aparecen 5 veces; los demás, 4. Esos tres son la moda.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 69 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-076",
@@ -12867,11 +12985,12 @@
    "E": "40"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Si el promedio de 4 números es 30, suman 120. Faltan 120 − (45 + 30 + 25) = 20.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 76 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-077",
@@ -12887,11 +13006,12 @@
    "E": "80"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Dos números con promedio 47 suman 94. El otro es 94 − 24 = 70.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 77 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-078",
@@ -12907,11 +13027,12 @@
    "E": "20"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Media = (32 + 28 + 25 + 20 + 25 + 25 + 27) ÷ 7 = 182 ÷ 7 = 26.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 78 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-079",
@@ -12927,11 +13048,12 @@
    "E": "38"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Suma de los 9 números: 4 × 9 + 5 × 8 = 36 + 40 = 76. Promedio: 76 ÷ 9 ≈ 8.4.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 79 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
+  "leccion": "Media, mediana, moda y rango",
+  "explicacion_manual": true
  },
  {
   "id": "paa-088",
@@ -12947,11 +13069,12 @@
    "E": "2x-3(x-y)2"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "«El doble de un número» es 2x; «el cuadrado de otro» es y². «Menos» las une: 2x − y².",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 88 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "paa-094",
@@ -12967,11 +13090,12 @@
    "E": "4"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "El orden de los ingredientes no importa, así que son combinaciones: C(8, 2) = 8 × 7 ÷ 2 = 28.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 94 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
+  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "explicacion_manual": true
  },
  {
   "id": "paa-095",
@@ -12987,10 +13111,11 @@
    "E": "60"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "De los 110 católicos, 50 son hombres; las mujeres católicas son 110 − 50 = 60.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 95 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "paa-097",
@@ -13006,11 +13131,12 @@
    "E": "El área del círculo A es una sexta parte del área del círculo B"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "explicacion": "Si los radios están en razón 1:2, las áreas (πr²) están en razón 1²:2² = 1:4. Cuatro veces el área de A es igual al área de B.",
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 97 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Circunferencia, círculo y sector circular",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-002",
@@ -13026,10 +13152,11 @@
    "E": "93"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Cada ficha cuesta $0.50, así que $37.00 ÷ 0.50 = 74 fichas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 2, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-003",
@@ -13045,11 +13172,12 @@
    "E": "20,8"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Si las cantidades son x y y: x + y = 28 y x − y = 8. Sumando, 2x = 36, x = 18 y y = 10.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 3, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-004",
@@ -13065,10 +13193,11 @@
    "E": "$1140.00"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Días completos: 20 × $40 = $800. Medios días: 10 × $20 = $200. Total: $1 000.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 4, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-007",
@@ -13084,11 +13213,12 @@
    "E": "90"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "16 m² = 160 000 cm². Cada loseta mide 20 × 20 = 400 cm². 160 000 ÷ 400 = 400 losetas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 7, pág. 111 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-008",
@@ -13104,11 +13234,12 @@
    "E": "5"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Primer círculo: 5; segundo: 5 × 5 = 25; tercero: 25 × 5 = 125. Avanzó 3 círculos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 8, pág. 111 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Circunferencia, círculo y sector circular",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-009",
@@ -13124,10 +13255,11 @@
    "E": "260"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Azules: 40. Verdes: el doble de las azules = 80. Rojos: el triple de las azules = 120. Total: 40 + 80 + 120 = 240.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 9, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-011",
@@ -13143,10 +13275,11 @@
    "E": "38"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Hoy tiene 16 años − 7 meses = 15 años 5 meses. Para 18 años 6 meses faltan 3 años 1 mes = 37 meses.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 11, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-012",
@@ -13162,11 +13295,12 @@
    "E": "8,6"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Hay dos series intercaladas: 1, 2, 3, 4, 5 y 4, 5, 6, 7, 8. Faltan 4 y 7.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 12, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-013",
@@ -13182,11 +13316,12 @@
    "E": "3.8, 7.2"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Cada término es el doble del anterior: 1.6 × 2 = 3.2 y 3.2 × 2 = 6.4.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 13, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-020",
@@ -13202,11 +13337,12 @@
    "E": "7,5"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Las restas son −6, −5, −4, −3, ... Siguen −2 y −1: 12 − 2 = 10 y 10 − 1 = 9.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 20, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-021",
@@ -13222,11 +13358,12 @@
    "E": "15"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Hay dos series intercaladas que suben de 2 en 2: 7, 9, 11, 13 y 6, 8, 10, 12. Falta 12.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 21, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-023",
@@ -13242,11 +13379,12 @@
    "E": "75,45"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Alternan dos series que bajan de 5 en 5: 80, 75, 70, 65 y 40, 35, 30, 25. Faltan 70 y 30.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 23, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-024",
@@ -13262,11 +13400,12 @@
    "E": "900 Km"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "180 km en 3 h son 60 km/h. En 5 h: 60 × 5 = 300 km.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 24, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-025",
@@ -13282,11 +13421,12 @@
    "E": "10 días"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Es proporcionalidad inversa: 5 carpinteros × 4 días = 20 días-persona. Con 10 carpinteros: 20 ÷ 10 = 2 días.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 25, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-027",
@@ -13302,10 +13442,11 @@
    "E": "752"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "12 vagones × 6 compartimientos × 6 lugares = 432 pasajeros.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 27, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-029",
@@ -13321,11 +13462,12 @@
    "E": "$15.100.00"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Perímetro = 2(25 + 40) = 130 m. Costo = 130 × $115 = $14 950.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 29, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-030",
@@ -13341,11 +13483,12 @@
    "E": "13, 14, 15"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Con n, n + 1, n + 2: n + 2(n + 1) + 3(n + 2) = 6n + 8 = 86, así que n = 13. Son 13, 14 y 15.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 30, pág. 117 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-034",
@@ -13361,11 +13504,12 @@
    "E": "17"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Cada término sube 5: 2, 7, 12, 17, 22. Falta 17.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 34, pág. 118 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Sucesiones numéricas y término general",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-035",
@@ -13381,11 +13525,12 @@
    "E": "$45.50"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "IVA: 110 × 0.15 = 16.50; total a pagar 126.50. Pagó 3 × 50 = 150, así que le dieron 150 − 126.50 = $23.50.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 35, pág. 118 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-037",
@@ -13401,10 +13546,11 @@
    "E": "500"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "De 27\": 50. De 21\" se vende el doble: 100. De 14\" se vende cuatro veces las de 21\": 4 × 100 = 400.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 37, pág. 119 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-038",
@@ -13420,10 +13566,11 @@
    "E": "85"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Fernando recibió $55 y Alejandro el triple: $165. Entre ambos $220, así que a Daniel le tocan 300 − 220 = $80.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 38, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-039",
@@ -13439,10 +13586,11 @@
    "E": "$36 y $12"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Si una cuesta x y la otra 3x: 4x = 48, x = 12. Las pelotas cuestan $12 y $36.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 39, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-040",
@@ -13458,10 +13606,11 @@
    "E": "100kg"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "20 cajas vacías pesan 20 × 5 = 100 kg. Los melones pesan 800 − 100 = 700 kg.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 40, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-041",
@@ -13477,10 +13626,11 @@
    "E": "$160 000"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Si tenía x: 2x − 70 000 = 90 000, así que 2x = 160 000 y x = $80 000.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 41, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-042",
@@ -13496,10 +13646,11 @@
    "E": "1010"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "El menor es 1001. El siguiente en valor es 1010 (después van 1090, 1099 y 1999).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 42, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-043",
@@ -13515,10 +13666,11 @@
    "E": "12"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "5 × 8 × 2 = 80. Si «23» es 2³ = 8, entonces 80 ÷ 8 = 10 veces.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 43, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-044",
@@ -13554,11 +13706,12 @@
    "E": "5050"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Suma de 1 a n = n(n + 1)/2. Para n = 100: 100 × 101 ÷ 2 = 5 050.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 45, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-046",
@@ -13574,11 +13727,12 @@
    "E": "3150"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Suma de 1 a 50 = 50 × 51 ÷ 2 = 1 275.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 46, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-047",
@@ -13594,11 +13748,12 @@
    "E": "5"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Entre 10 y 20 los primos son 11, 13, 17 y 19: son 4.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 47, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Divisibilidad, números primos, MCD y MCM"
+  "leccion": "Divisibilidad, números primos, MCD y MCM",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-048",
@@ -13614,10 +13769,11 @@
    "E": "abuelo"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "El esposo de mi hermana es mi cuñado; su suegro es el padre de mi hermana, que también es mi padre.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 48, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-049",
@@ -13633,10 +13789,11 @@
    "E": "240"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "El triple de 80 es 240; su mitad es 120.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 49, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-050",
@@ -13652,11 +13809,12 @@
    "E": "35%"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "No contestó 80 − 60 = 20 preguntas: 20 ÷ 80 = 25 %.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 50, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-051",
@@ -13672,11 +13830,12 @@
    "E": "25"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Si 20 es el 50 % de x, entonces x = 40. El 25 % de 40 es 10.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 51, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Porcentajes y variaciones sucesivas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-054",
@@ -13692,11 +13851,12 @@
    "E": "3,8"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Buscamos dos números con suma 11 y producto 24: 3 + 8 = 11 y 3 × 8 = 24.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 54, pág. 123 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones lineales de una incógnita",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-055",
@@ -13712,11 +13872,12 @@
    "E": "40 m"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Si el área es 121 m², el lado es √121 = 11 m y el perímetro 4 × 11 = 44 m.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 55, pág. 123 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-057",
@@ -13732,11 +13893,12 @@
    "E": "$ 5"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "$500 ÷ 100 monedas = $5 por moneda.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 57, pág. 124 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Probabilidad clásica, complemento y unión",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-060",
@@ -13752,11 +13914,12 @@
    "E": "15"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Sean t días completos y 30 − t medios: 40t + 25(30 − t) = 1 020, 15t + 750 = 1 020, t = 18.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 60, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-063",
@@ -13772,11 +13935,12 @@
    "E": "20.5 m"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Área del triángulo = base × altura ÷ 2, así que altura = 2 × 10.5 ÷ 3 = 7 m.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 63, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-064",
@@ -13792,11 +13956,12 @@
    "E": "65°"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "En un triángulo rectángulo los ángulos agudos suman 90°: 90° − 25° = 65°.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 64, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-065",
@@ -13812,11 +13977,12 @@
    "E": "62.5 m"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Un pentágono regular tiene 5 lados iguales: 5 × 2.5 = 12.5 m.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 65, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Perímetros y áreas de figuras planas",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-067",
@@ -13832,10 +13998,11 @@
    "E": "$ 1440"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Paty ahorró 360 ÷ 4 = $90 y Gaby, la tercera parte de Paty: 90 ÷ 3 = $30.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 67, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-068",
@@ -13851,11 +14018,12 @@
    "E": "89o"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Con catetos iguales el triángulo es isósceles rectángulo: los dos ángulos agudos son iguales y suman 90°, así que miden 45° cada uno.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 68, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-069",
@@ -13890,11 +14058,12 @@
    "E": "16"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "La población se duplica cada minuto. Si a los 10 min el vaso está a 1/4, a los 11 está a 1/2 y a los 12 min, lleno.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 70, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-072",
@@ -13910,10 +14079,11 @@
    "E": "La de azúcar pesa 300 gramos"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Medio kilogramo son 500 gramos: las dos bolsas pesan lo mismo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 72, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-073",
@@ -13929,11 +14099,12 @@
    "E": "34"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Maestros con esposas: 2 + 2 = 4. Abogados con esposas: 6 + 6 = 12. Niños: 3 × 6 = 18. Total: 4 + 12 + 18 = 34.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 73, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Razones, tasas y proporcionalidad",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-074",
@@ -13949,11 +14120,12 @@
    "E": "6"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Hay solo 2 colores. Con 2 calcetines pueden salir de colores distintos, pero con 3 siempre habrá al menos 2 del mismo color (principio del palomar).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 74, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Máximos, mínimos y puntos críticos"
+  "leccion": "Máximos, mínimos y puntos críticos",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-075",
@@ -13969,10 +14141,11 @@
    "E": "6 días"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Un tubo de 10 m se divide en trozos de 2 m con 4 cortes (el quinto trozo queda solo al cortar el cuarto), así que se termina en 4 días.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 75, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-076",
@@ -13988,10 +14161,11 @@
    "E": "Las dos tienen la misma edad"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "explicacion": "Lulú le lleva 20 años a Julieta: tiene 10 + 20 = 30 años, el triple de la edad de Julieta.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 76, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim3-108",
@@ -15434,11 +15608,12 @@
    "D": "le permite observar el comportamiento de las personas directamente."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "En la observación estructurada el investigador registra directamente lo que las personas hacen, en lugar de depender de lo que dicen que hacen en una encuesta.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 72, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-073",
@@ -15453,11 +15628,12 @@
    "D": "Una forma de probar la validez de la medición."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "Un horario (o protocolo) de observación es el conjunto de reglas explícitas que indican cómo clasificar cada comportamiento observado en categorías.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 73, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-074",
@@ -15491,11 +15667,12 @@
    "D": "los investigadores prefieren no usar muestras aleatorias siempre que sea posible."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "Una muestra probabilística necesita un marco de muestreo (lista de la que todos tengan probabilidad de salir). En lugares públicos no se puede construir un marco de todas las interacciones posibles.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 75, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y técnicas de muestreo",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-076",
@@ -15510,11 +15687,12 @@
    "D": "Muestreo de comportamiento"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "Los muestreos usados en la observación estructurada son, entre otros, focal, de escaneo, de comportamiento, de eventos y de tiempo. «Muestreo emocional» no existe.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 76, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-077",
@@ -15529,11 +15707,12 @@
    "D": "el grado de coherencia de la aplicación del cronograma de observación a lo largo del tiempo"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "La consistencia intraobservador es el grado en que un mismo observador aplica el horario de observación de manera coherente a lo largo del tiempo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 77, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-078",
@@ -15548,10 +15727,11 @@
    "D": "Los participantes pueden reaccionar al perfume del observador."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "El efecto reactivo ocurre cuando las personas saben que las observan y por ello cambian su comportamiento natural.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 78, pág. 167 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
-  "dificultad": "intermedia"
+  "dificultad": "intermedia",
+  "explicacion_manual": true
  },
  {
   "id": "sim4-079",
@@ -15566,11 +15746,12 @@
    "D": "Las encuestas realizadas en el campo son más efectivas que la observación estructurada."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "explicacion": "Las «estimulaciones de campo» son situaciones en las que el investigador interviene y manipula el entorno para observar los efectos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 79, pág. 167 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Cuestionarios, entrevistas, observación y escalas"
+  "leccion": "Cuestionarios, entrevistas, observación y escalas",
+  "explicacion_manual": true
  },
  {
   "id": "mae-01-1",

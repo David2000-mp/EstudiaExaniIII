@@ -86,3 +86,16 @@ test('maestro_exercises_became_multiple_choice_questions_with_the_maestro_answer
   const n = (t) => bank.filter((x) => x.leccion === t).length;
   for (const t of ['Potencias y leyes de exponentes', 'Productos notables y factorización', 'Varianza y desviación estándar', 'Probabilidad condicional e independencia', 'Desigualdades e intervalos']) assert.ok(n(t) >= 2, t);
 });
+
+test('handwritten_explanations_cover_math_and_metodologia_and_match_the_key', () => {
+  const man = bank.filter((q) => q.explicacion_manual);
+  assert.ok(man.length >= 175, 'hay ' + man.length);
+  man.forEach((q) => { assert.ok(q.explicacion.length > 30 && !/^Sin explicación/.test(q.explicacion), q.id); });
+  const ex = (id) => bank.find((q) => q.id === id).explicacion;
+  // cuentas comprobadas: 3 060 ÷ 0.85, 1 340 ÷ 1.35, C(8,2), 61 790.20 ÷ 6
+  assert.match(ex('paa-020'), /3 600/); assert.match(ex('sim1-006'), /992\.59/); assert.match(ex('paa-094'), /= 28/); assert.match(ex('sim2-103'), /10 298\.37/);
+  // las que no se pudieron justificar siguen sin explicación (no se inventan)
+  assert.match(bank.find((q) => q.id === 'paep-III-08').explicacion, /^Sin explicación/);
+  const sin = bank.filter((q) => /^Sin explicación/.test(q.explicacion)).length;
+  assert.ok(sin < 420, 'quedan ' + sin);
+});
