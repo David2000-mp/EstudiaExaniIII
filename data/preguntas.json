@@ -12413,5 +12413,2450 @@
   "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 97 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
   "origen": "material",
   "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-002",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Paco fue a los video juegos y cambió $37.00 para poder jugar, si las fichas valen 50.00 ctvos. ¿Cuántas fichas le dieron?",
+  "opciones": {
+   "A": "32",
+   "B": "63",
+   "C": "74",
+   "D": "83",
+   "E": "93"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 2, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-003",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La suma de los CD´s de Ana y Silvia es de 28, si la diferencia de CD´s entre ellas es de 8. ¿Cuáles son los números que corresponden a la cantidad de CD´s que cada una tiene?",
+  "opciones": {
+   "A": "11,17",
+   "B": "10,18",
+   "C": "19,9",
+   "D": "21,7",
+   "E": "20,8"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 3, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-004",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La jornada de trabajo completa es de 8 horas y su pago es de $ 40.00. ¿Cuánto recibe un trabajador al mes si trabaja 20 días completos y 10 días medio tiempo?",
+  "opciones": {
+   "A": "$1020.00",
+   "B": "$1000.00",
+   "C": "$1080.00",
+   "D": "$1110.00",
+   "E": "$1140.00"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 4, pág. 110 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-007",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un piso de 16 m2 será cubierto con losetas de 20 cm de lado ¿Cuántas losetas se necesitan?",
+  "opciones": {
+   "A": "50",
+   "B": "60",
+   "C": "400",
+   "D": "80",
+   "E": "90"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 7, pág. 111 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-008",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un juego de mesa da por cada círculo que avance 5 veces más los puntos anteriores, si el primer círculo me da 5 puntos y llegue a 125 puntos. ¿Cuántos círculos avancé?",
+  "opciones": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4",
+   "E": "5"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 8, pág. 111 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-009",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "En un cajón hay el triple de listones rojos respecto a los azules, los cuales son la mitad, de los listones verdes; si hay 40 listones azules. ¿Cuántos listones hay en total?",
+  "opciones": {
+   "A": "180",
+   "B": "200",
+   "C": "220",
+   "D": "240",
+   "E": "260"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 9, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-011",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Raúl cumplirá 16 años dentro de 7 meses. ¿Cuántos meses le faltan para cumplir 18 años y medio?",
+  "opciones": {
+   "A": "28",
+   "B": "31",
+   "C": "35",
+   "D": "37",
+   "E": "38"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 11, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-012",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encuentre los números que faltan en la secuencia: 1, 4, 2, 5, 3, 6, ____, ____, 5, 8",
+  "opciones": {
+   "A": "4,7",
+   "B": "5,8",
+   "C": "6,9",
+   "D": "7,10",
+   "E": "8,6"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 12, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-013",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encuentre los números que faltan en la secuencia: 0.2, 0.4, 0.8, 1.6, ___, ____",
+  "opciones": {
+   "A": "1.8, 3.6",
+   "B": "2.3, 4.8",
+   "C": "3.2, 6.4",
+   "D": "3.6, 6.2",
+   "E": "3.8, 7.2"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 13, pág. 112 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-020",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encuentre los números que faltan en la siguiente secuencia: 30, 24, 19, 15, 12, ___ , ___",
+  "opciones": {
+   "A": "10,9",
+   "B": "11,8",
+   "C": "13,7",
+   "D": "8,6",
+   "E": "7,5"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 20, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-021",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encuentre el número que falta en la siguiente secuencia: 7, 6, 9, 8, 11, 10, 13, ___,",
+  "opciones": {
+   "A": "11",
+   "B": "12",
+   "C": "13",
+   "D": "14",
+   "E": "15"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 21, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-023",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encuentre los números que faltan en la secuencia: 80, 40, 75, 35, ___, ___, 65,25",
+  "opciones": {
+   "A": "45,20",
+   "B": "50,35",
+   "C": "65,40",
+   "D": "70,30",
+   "E": "75,45"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 23, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-024",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si un auto recorre 180 Km. en 3 horas. ¿Cuánto recorrerá en 5 horas a la misma velocidad?",
+  "opciones": {
+   "A": "60 Km",
+   "B": "240 Km",
+   "C": "300 Km",
+   "D": "360 Km",
+   "E": "900 Km"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 24, pág. 115 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-025",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un grupo de 5 carpinteros terminan un mueble en 4 días, 10 carpinteros lo terminarán en:",
+  "opciones": {
+   "A": "2 días",
+   "B": "3 días",
+   "C": "5 días",
+   "D": "8 días",
+   "E": "10 días"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 25, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-027",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un tren tiene 12 vagones, cada vagón tiene 6 compartimientos, y cada compartimiento 6 lugares. ¿Cuántos pasajeros pueden viajar sentados en el tren?",
+  "opciones": {
+   "A": "122",
+   "B": "233",
+   "C": "346",
+   "D": "432",
+   "E": "752"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 27, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-029",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "¿Cuánto cuesta cercar un terreno de 25 m X 40 m. Si el m lineal de cerca cuesta $ 115.00?",
+  "opciones": {
+   "A": "$14.500.00",
+   "B": "$14.800.00",
+   "C": "$14.950.00",
+   "D": "$15.050.00",
+   "E": "$15.100.00"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 29, pág. 116 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-030",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Encontrar 3 números consecutivos tales que al sumar el primero, más el doble del segundo más el triple del tercero se obtengan 86.",
+  "opciones": {
+   "A": "7, 8, 9",
+   "B": "8, 9, 10",
+   "C": "9, 10, 11",
+   "D": "10, 11, 12",
+   "E": "13, 14, 15"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 30, pág. 117 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-034",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "¿Cuál es el número que falta 2, 7, 12, ___, 22?",
+  "opciones": {
+   "A": "6",
+   "B": "8",
+   "C": "9",
+   "D": "13",
+   "E": "17"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 34, pág. 118 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-035",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Lulú pagó una playera de $110 más el 15% de IVA con tres billetes de $50 ¿Cuánto le dieron de cambio?",
+  "opciones": {
+   "A": "$14.50",
+   "B": "$23.50",
+   "C": "$34.50",
+   "D": "$44.50",
+   "E": "$45.50"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 35, pág. 118 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-037",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Se vende el doble de TV de 21\" con respecto a las de 27\", y cuatro veces TV de 14\" con respecto a los de 21\". Si en un año se vendieron 50 TV de 27\". ¿Cuántas TV de 14\" se vendieron ese año?",
+  "opciones": {
+   "A": "100",
+   "B": "200",
+   "C": "300",
+   "D": "400",
+   "E": "500"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 37, pág. 119 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-038",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Tres amigos tenían $300.00, y lo repartieron de la siguiente manera: a Fernando le tocaron $55.00, Alejandro el triple de Fernanc. ¿Cuánto le tocó a Daniel?",
+  "opciones": {
+   "A": "65",
+   "B": "70",
+   "C": "75",
+   "D": "80",
+   "E": "85"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 38, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-039",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Dos pelotas costaron $48.00, una costó el triple de la otra, por lo tanto el precio de las pelotas es de:",
+  "opciones": {
+   "A": "$16 y $32",
+   "B": "$18 y $30",
+   "C": "$20 y $28",
+   "D": "$30 y $18",
+   "E": "$36 y $12"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 39, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-040",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si 20 cajas con melones pesan 800 kg y cada caja vacía pesa 5kg; entonces todos los melones pesan:",
+  "opciones": {
+   "A": "900kg",
+   "B": "795 kg",
+   "C": "780kg",
+   "D": "700kg",
+   "E": "100kg"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 40, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-041",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Gaby logra duplicar su dinero y pagar $70,000 que debía; le quedan $90,000 ¿Cuánto dinero tenía Gaby al inicio?",
+  "opciones": {
+   "A": "$20 000",
+   "B": "$ 135 000",
+   "C": "$45 000",
+   "D": "$ 80 000",
+   "E": "$160 000"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 41, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-042",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "De los siguientes números, ¿Cuál sigue en valor al menor?",
+  "opciones": {
+   "A": "1999",
+   "B": "1001",
+   "C": "1099",
+   "D": "1090",
+   "E": "1010"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 42, pág. 120 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-043",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "¿Cuántas veces es más 5 x 8 x 2, que 23 ?",
+  "opciones": {
+   "A": "4",
+   "B": "6",
+   "C": "8",
+   "D": "10",
+   "E": "12"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 43, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-044",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si el mayor número impar menor que 70 es divisible entre 4 marca A, si es divisible entre 3 marca la B, si es divisible entre 6 marca la C, si es divisible entre 7 marca la D y si no es divisible entre ninguno marca la E.",
+  "opciones": {
+   "A": "D",
+   "B": "B",
+   "C": "E",
+   "D": "C",
+   "E": "A"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 44, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-045",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La suma de los primeros 100 números enteros positivos, consecutivos es:",
+  "opciones": {
+   "A": "1000",
+   "B": "2000",
+   "C": "3500",
+   "D": "4000",
+   "E": "5050"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 45, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-046",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La suma de los primeros cincuenta números enteros, consecutivos es:",
+  "opciones": {
+   "A": "1275",
+   "B": "2525",
+   "C": "3000",
+   "D": "3025",
+   "E": "3150"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 46, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-047",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "¿Cuántos números primos hay entre 10 y 20?",
+  "opciones": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4",
+   "E": "5"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 47, pág. 121 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-048",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "El suegro del esposo de mi hermana es mi:",
+  "opciones": {
+   "A": "tío",
+   "B": "cuñado",
+   "C": "padre",
+   "D": "suegro",
+   "E": "abuelo"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 48, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-049",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La mitad del triple de 80 es:",
+  "opciones": {
+   "A": "40",
+   "B": "80",
+   "C": "120",
+   "D": "160",
+   "E": "240"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 49, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-050",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Miguel hizo un examen de física de 80 preguntas, de las cuales contestó 60, por lo que dejó de contestar el:",
+  "opciones": {
+   "A": "15%",
+   "B": "75%",
+   "C": "25%",
+   "D": "80%",
+   "E": "35%"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 50, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-051",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si 20 es el 50% de x el 25% de x es:",
+  "opciones": {
+   "A": "5",
+   "B": "10",
+   "C": "15",
+   "D": "20",
+   "E": "25"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 51, pág. 122 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-054",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "La suma de 2 números es 11 y su producto 24, dichos números son:",
+  "opciones": {
+   "A": "1, 10",
+   "B": "4,7",
+   "C": "2,9",
+   "D": "95,6",
+   "E": "3,8"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 54, pág. 123 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-055",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "- Si el área de un cuadrado es 121 m2, ¿Cuál es su perímetro?",
+  "opciones": {
+   "A": "11 m",
+   "B": "22 m",
+   "C": "44 m",
+   "D": "121 m",
+   "E": "40 m"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 55, pág. 123 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-057",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un billete de $ 500 es equivalente a 100 monedas de:",
+  "opciones": {
+   "A": "$ 10",
+   "B": "$ 50",
+   "C": "$ 2",
+   "D": "$ 1",
+   "E": "$ 5"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 57, pág. 124 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-060",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "A una persona le pagan $40 por cada día que trabaja tiempo completo y $25 por cada día que trabaja medio tiempo. Después de 30 días esta persona recibe $1020. ¿Cuántos de estos 30 días trabajo tiempo completo?",
+  "opciones": {
+   "A": "12",
+   "B": "18",
+   "C": "20",
+   "D": "10",
+   "E": "15"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 60, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-063",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un triángulo que mide 3 m de base y 10.5 m2 de área, entonces su altura es:",
+  "opciones": {
+   "A": "63 m",
+   "B": "7 m",
+   "C": "10 m",
+   "D": "21 m",
+   "E": "20.5 m"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 63, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-064",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "En un triángulo rectángulo, uno de sus ángulos agudos mide 25º, por lo tanto el otro ángulo agudo tendrá:",
+  "opciones": {
+   "A": "35º",
+   "B": "155º",
+   "C": "90°",
+   "D": "335º",
+   "E": "65°"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 64, pág. 125 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-065",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un pentágono regular que mide 2.5 m de lado tiene un perímetro de:",
+  "opciones": {
+   "A": "12.5 m",
+   "B": "15 m",
+   "C": "1.25 m",
+   "D": "6.25 m",
+   "E": "62.5 m"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 65, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-067",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Lilia ahorró $360, esto es cuatro veces lo que ahorró Paty, quien a su vez ahorró el triple de lo que ahorró Gaby ¿Cuánto dinero ahorró Gaby?",
+  "opciones": {
+   "A": "$ 30",
+   "B": "$ 40",
+   "C": "$ 180",
+   "D": "$ 60",
+   "E": "$ 1440"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 67, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-068",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si los catetos de un triángulo rectángulo miden 1 cm. cada uno, entonces los ángulos agudos de este triángulo miden:",
+  "opciones": {
+   "A": "30°",
+   "B": "45º",
+   "C": "60°",
+   "D": "85º",
+   "E": "89o"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 68, pág. 126 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-069",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si un reloj marca las 13 horas con 55 minutos y las manecillas son intercambiadas, el reloj marcará las:",
+  "opciones": {
+   "A": "13:05",
+   "B": "13:10",
+   "C": "11:10",
+   "D": "11:05",
+   "E": "5:05"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 69, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-070",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Unos microbios al reproducirse duplican su número cada minuto, y hay un vaso con microbios hasta la cuarta parte a los 10 minutos, por lo tanto el vaso se llenará al minuto:",
+  "opciones": {
+   "A": "12",
+   "B": "13",
+   "C": "14",
+   "D": "15",
+   "E": "16"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 70, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-072",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si tenemos una bolsa con medio kilogramo de fríjol y otra con 500 gramos de azúcar, entonces:",
+  "opciones": {
+   "A": "La de fríjol pesa menos",
+   "B": "La de azúcar pesa más",
+   "C": "La de fríjol pesa más",
+   "D": "Las dos bolsas pesan lo mismo",
+   "E": "La de azúcar pesa 300 gramos"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 72, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-073",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si a una fiesta asisten dos maestros con sus esposas, seis abogados con sus esposas y tres niños por cada familia de abogado, el número de personas asistentes a la fiesta es de:",
+  "opciones": {
+   "A": "11",
+   "B": "13",
+   "C": "19",
+   "D": "24",
+   "E": "34"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 73, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-074",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si Darío mete la mano en un cajón donde hay igual cantidad de calcetines grises y cafés, el mínimo que debe sacar para completar con seguridad un par del mismo color es de:",
+  "opciones": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "5",
+   "E": "6"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 74, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-075",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Un plomero tiene un tubo de 10 m, si diariamente corta un pedazo de 2 m terminará de cortarlo en:",
+  "opciones": {
+   "A": "2 días",
+   "B": "3 días",
+   "C": "4 días",
+   "D": "5 días",
+   "E": "6 días"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 75, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-076",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (simulacro)",
+  "enunciado": "Si Julieta tiene 10 años y Lulú le lleva 20 años de edad, entonces:",
+  "opciones": {
+   "A": "Julieta es mayor que Lulú",
+   "B": "Lulú tiene el doble de la edad de Julieta.",
+   "C": "Dentro de 10 años las dos tendrán la misma edad",
+   "D": "Lulú tiene el triple de la edad de Julieta",
+   "E": "Las dos tienen la misma edad"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 76, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-108",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Realizó una búsqueda exitosa de trabajo y ahora tiene tres ofertas para elegir. ¿Qué puedes hacer para investigar más exhaustivamente a tus posibles empleadores? (Elija todos los que apliquen)",
+  "opciones": {
+   "A": "echa un vistazo a sus sitios web",
+   "B": "mira las noticias para ver si se mencionan las compañías",
+   "C": "investigar sus situaciones financieras",
+   "D": "hablar con personas que ya trabajan para ellos"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 108, pág. 137 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-109",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál NO es un ejemplo de una técnica de persuasión?",
+  "opciones": {
+   "A": "\"Si le importa el medio ambiente, y quién no, ¡dé generosamente a nuestro Fondo Save the Mongoose hoy!\"",
+   "B": "\"He estado comiendo cereal de Wheat-O desde que era un niño\", dice el super-atleta Mark Guyerman. \"Me dan energía para ganar ... ¡y harán lo mismo por ti!\"",
+   "C": "Las zapatillas de deporte Soft-Sole para niños pequeños están disponibles en Murphy's Discount Store.",
+   "D": "\"Envíenme a Washington como su senador si quiere que se hagan las cosas. ¡Detendré toda la basura del gobierno!\""
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 109, pág. 138 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-110",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Elija la mejor conclusión para un argumento que comienza, \"Los otros miembros del equipo de natación de Philip ...\"",
+  "opciones": {
+   "A": "ganaron sus eventos, por lo que Philip también ganará su evento.",
+   "B": "han estado nadando durante al menos seis años, por lo que Philip también ha estado nadando durante seis años.",
+   "C": "prefieren nadar en piscinas al aire libre, por lo que Philip prefiere piscinas al aire libre, también.",
+   "D": "use bañadores con el logo de la escuela, así que Philip también los usa."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 110, pág. 138 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-111",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "El maestro de Marcy's American Lit realiza un examen todos los lunes en las 50 páginas de lectura que asigna los viernes. Sus cuestionarios son cada vez más difíciles a medida que avanza el semestre, y Marcy no ha estado muy bien en ellos. ¿Qué puede hacer ella para solucionar el problema y, con suerte, obtener mejores calificaciones en los cuestionarios?",
+  "opciones": {
+   "A": "plan para llegar a clase temprano el lunes para leer las páginas",
+   "B": "busca un nuevo atuendo para usar el lunes para estar relajada",
+   "C": "reservar tiempo el domingo para leer y revisar el nuevo material",
+   "D": "pasar una hora el sábado revisando lo que se perdió en las pruebas pasadas"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 111, pág. 138 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-112",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál NO es un argumento sólido?",
+  "opciones": {
+   "A": "Sabrina quería ser una mejor patinadora artística, así que tomó lecciones extra y practicó todos los días. Su patinaje mejoró tanto que entró en una competencia.",
+   "B": "Ayer, un gato negro corrió frente a mí, y más tarde, perdí mi billetera. Si hoy no veo ese gato negro, no tendré mala suerte.",
+   "C": "Anoche tuvimos una tormenta con vientos huracanados y muchos árboles fueron derribados. Hubo un corte de energía en toda la ciudad.",
+   "D": "En un día despejado, puedo ver la parte superior del Monumento Murphy desde mi casa. Si mañana está despejado, podré ver el monumento."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 112, pág. 138 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-114",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué escenario representa mejor una situación que ha sido decidida solo por la emoción?",
+  "opciones": {
+   "A": "Sue odia el invierno, por eso, aunque no puede pagarlo, se toma unas vacaciones en las Bahamas.",
+   "B": "La escuela se cierra después de una amenaza de bomba.",
+   "C": "Las ganancias del tercer trimestre para la compañía de Marie fueron mucho más altas de lo previsto.",
+   "D": "Alexis necesita un mezclador nuevo, por lo que mira los anuncios del periódico y compra uno cuando sale a la venta."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 114, pág. 139 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-115",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuándo sería mejor investigar en la biblioteca que en Internet?",
+  "opciones": {
+   "A": "Usted está escribiendo un informe sobre decisiones recientes de la Corte Suprema de Estados Unidos.",
+   "B": "Desea conocer el rendimiento histórico de una acción que está considerando comprar.",
+   "C": "Necesita comparar las tasas de interés de las tarjetas de crédito.",
+   "D": "Desea saber más sobre los senderos antiguos a través del bosque de su ciudad."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 115, pág. 139 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-116",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Lees una historia en el periódico sobre negociaciones salariales con trabajadores del transporte público. Los trabajadores amenazan con ir a la huelga mañana si no se satisfacen sus demandas de salarios más altos y mejores beneficios. ¿Qué puedes inferir de esta noticia?",
+  "opciones": {
+   "A": "Las primas del seguro de salud son muy costosas.",
+   "B": "El costo del gas hará que los precios de los boletos aumenten en las próximas semanas.",
+   "C": "Las personas que viajan en el autobús deben buscar un posible transporte alternativo.",
+   "D": "A los empleadores nunca les gusta cumplir con las demandas salariales."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 116, pág. 139 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-117",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué está mal con este argumento? \"¿Crees que necesitamos una nueva regulación para controlar la contaminación del aire? Creo que ya tenemos demasiadas reglamentaciones. A los políticos les encanta pasar por nuevos y controlarnos aún más de lo que ya lo hacen. Es sofocante. Definitivamente no necesitamos nuevas regulaciones! \"",
+  "opciones": {
+   "A": "La persona que habla no se preocupa por el medio ambiente.",
+   "B": "La persona que habla ha cambiado el tema.",
+   "C": "La persona que habla se postula para un cargo político.",
+   "D": "La persona que habla no entiende la contaminación."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 117, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-118",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿En qué NO debes confiar cuando haces un juicio?",
+  "opciones": {
+   "A": "intuición",
+   "B": "sentido común",
+   "C": "chisme",
+   "D": "experiencia pasada"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 118, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-119",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál NO es un argumento válido?",
+  "opciones": {
+   "A": "Hay seis latas de tomates en la despensa de Carlo y 14 en su sótano. No hay otras latas de tomates en su casa. Por lo tanto, tiene 20 latas de tomates en su casa.",
+   "B": "Todos los que llegaron al norte en la interestatal ayer llegaron tarde al trabajo. Faith estaba en dirección norte en la carretera interestatal. Faith llegó tarde al trabajo.",
+   "C": "Huang vive en Kansas City, Kansas o Kansas City, Missouri. Si él vive en Kansas, entonces él es un estadounidense.",
+   "D": "A nadie que come en la cafetería le gusta la pizza. Mi jefe come en la cafetería. Por lo tanto, a mi jefe no le gusta la pizza."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 119, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-120",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué enunciado representa un juicio en lugar de un hecho?",
+  "opciones": {
+   "A": "Mi presentación fue excelente. Estoy seguro de que mi jefe me promocionará ahora.",
+   "B": "Mi presentación fue excelente. Todos los clientes me dijeron que les gustaba.",
+   "C": "Mi presentación fue excelente. Ganó un premio de la gerencia.",
+   "D": "Mi presentación fue excelente. Fue citado como tal en mi evaluación de pares."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 120, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-121",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué es un juicio, no un hecho?",
+  "opciones": {
+   "A": "Esa producción de Hamlet fue de primera clase; nunca lo verás mejor.",
+   "B": "Esa producción de Hamlet fue de primera clase; fue citado como tal en el Daily News.",
+   "C": "Esa producción de Hamlet fue de primera clase; ganó un premio este año.",
+   "D": "Esa producción de Hamlet fue de primera clase; El 94% de los miembros de la audiencia entrevistados después del espectáculo estuvo de acuerdo."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 121, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-122",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué está mal con el siguiente argumento? América, ámalo, o déjalo!",
+  "opciones": {
+   "A": "No hay nada de malo con el argumento.",
+   "B": "Implica que si sales del país de vacaciones, no te encanta.",
+   "C": "No te dice cómo amarlo.",
+   "D": "Presenta solo dos opciones, cuando en realidad hay muchas más."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 122, pág. 141 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-123",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál de estas situaciones NO requiere la resolución de problemas?",
+  "opciones": {
+   "A": "Después de que recupere su nueva computadora, verá que no hay ningún mouse en la caja.",
+   "B": "Cuando recuperas tus imágenes para que no se desarrollen, te das cuenta de que son de otra persona.",
+   "C": "Todo el mundo en tu equipo quiere celebrar en el Burger Palace, pero acabas de comer allí anoche.",
+   "D": "Te han asignado que termines un informe para mañana por la mañana, pero es el cumpleaños de tu hijo, y prometiste que lo llevarías al partido esta noche."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 123, pág. 141 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-124",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué tipo de sitio web brinda la información más objetiva sobre Abraham Lincoln?",
+  "opciones": {
+   "A": "la página de inicio de un profesor de historia que escribió un libro sobre la presidencia de Lincoln",
+   "B": "el sitio de un grupo confederado sobre asesinatos famosos, con la mayoría de las páginas dedicadas a Lincoln",
+   "C": "el sitio de un grupo de preservación histórica que archiva la correspondencia de Lincoln",
+   "D": "el sitio oficial de la biblioteca presidencial en Springfield, Illinois, dedicado a contar la historia de la vida del 16 ° presidente"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 124, pág. 141 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-125",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál NO es una causa probable de esta situación? \"¡No puedo encender la lámpara en la sala de estar!\"",
+  "opciones": {
+   "A": "La lámpara no está conectada a una toma de corriente.",
+   "B": "Acabamos de comprar un sofá nuevo en un color que coincide con la lámpara.",
+   "C": "Hay un corte de energía en el vecindario.",
+   "D": "La bombilla de la lámpara se ha quemado."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 125, pág. 141 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-126",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué está mal con la lógica de la siguiente declaración? \"¿Cómo puedes creer en su testimonio? ¡Es un delincuente condenado!\"",
+  "opciones": {
+   "A": "El hecho de que la persona que testificó fue declarada culpable de un delito no significa que esté mintiendo.",
+   "B": "Un delincuente convicto no puede testificar en la corte.",
+   "C": "La persona que habla tiene un prejuicio contra los delincuentes.",
+   "D": "La persona que habla obviamente no asistió a la escuela de leyes."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 126, pág. 141 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-127",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "La evidencia muestra que las personas que viven en la Antártida obtienen puntajes más altos en las encuestas de felicidad que aquellos que viven en Florida. ¿Cuál es la mejor conclusión que se puede extraer de estos datos?",
+  "opciones": {
+   "A": "Los floridanos serían más felices si se mudaran a la Antártida.",
+   "B": "Las personas en climas más fríos son más felices que aquellas en climas más cálidos.",
+   "C": "Solo hay personas felices en la Antártida.",
+   "D": "Aquellos en la Antártida que obtuvieron altos puntajes en una encuesta de felicidad probablemente les gusta la nieve."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 127, pág. 142 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-129",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué es el fitoplancton?",
+  "opciones": {
+   "A": "otro nombre para la clorofila",
+   "B": "una planta microscópica",
+   "C": "un animal microscópico",
+   "D": "un tipo de pez"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 129, pág. 142 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-130",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "El objetivo del grupo de estudio era investigar si había más personas pescando en la zona",
+  "opciones": {
+   "A": "un impacto positivo en la economía local.",
+   "B": "agotado el suministro de pescado.",
+   "C": "hecho más trabajo para biólogos marinos.",
+   "D": "un impacto negativo en la salud de las aguas circundantes."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 130, pág. 142 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-131",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "Desea vender su automóvil de tres años y comprar uno nuevo. ¿Qué sitio web probablemente te brinde la mejor información sobre cómo vender un auto usado?",
+  "opciones": {
+   "A": "Auto Trader: obtenga los precios y revisiones más recientes para automóviles nuevos y usados; consejos sobre detallar por un precio más alto",
+   "B": "Better Business Bureau: brinda educación gratuita para consumidores y empresas; consúltenos antes de comenzar en su nuevo negocio!",
+   "C": "New Wheels: investiga cada marca y modelo de las últimas ofertas de Detroit",
+   "D": "Consejos para comprar un auto: todo lo que necesita saber antes de comprar su auto nuevo"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 131, pág. 143 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-132",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál explicación es la más débil?",
+  "opciones": {
+   "A": "El bistec estaba recocido porque lo cociné demasiado tiempo.",
+   "B": "José no manejó su automóvil hoy porque estaba en la tienda para reparaciones.",
+   "C": "Ya no pertenecemos al club de campo porque no podemos pagarlo.",
+   "D": "Gabrielle se quedó dormida porque se quedó despierta hasta muy tarde la noche anterior."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 132, pág. 143 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-133",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál de estos problemas es más grave?",
+  "opciones": {
+   "A": "Su profesor está enfermo y falta a clase la mañana en que debe rendir un examen grande.",
+   "B": "Pierdes tu agenda y te olvidas de estudiar para un gran examen.",
+   "C": "No puede encontrar uno de los libros que necesita estudiar para un gran examen.",
+   "D": "El examen grande es más difícil de lo que pensaste que sería e incluye una sección que no estudiaste."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 133, pág. 143 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-134",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál es la razón más importante para evaluar la información que se encuentra en Internet?",
+  "opciones": {
+   "A": "Los autores que publican en Internet son menos hábiles que aquellos que publican en forma impresa.",
+   "B": "Los escritores web suelen ser parciales.",
+   "C": "Cualquiera puede publicar en Internet; no hay garantía de que lo que está leyendo sea veraz u objetivo.",
+   "D": "La información que se encuentra impresa es casi siempre más precisa que la que se encuentra en Internet."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 134, pág. 143 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-135",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Qué está mal con el siguiente argumento? \"No deberíamos cambiar nuestro sistema de calificación por números en lugar de letras. ¡Lo siguiente que sabrá es que nos quitarán nuestros nombres y nos referirán por números también!\"",
+  "opciones": {
+   "A": "La conclusión es demasiado extrema.",
+   "B": "No hay nada de malo con el argumento.",
+   "C": "Los estudiantes no deberían opinar sobre el tipo de sistema de calificación utilizado en sus escuelas.",
+   "D": "No explica por qué quieren deshacerse de las calificaciones de letras."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 135, pág. 143 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim3-136",
+  "area": "extra",
+  "subarea": "Pensamiento analítico (simulacro 2026)",
+  "tema": "Pensamiento analítico",
+  "enunciado": "¿Cuál es el problema real, en lugar de ser una derivación de ese problema?",
+  "opciones": {
+   "A": "Su banco cobra una tarifa de $ 40 por sobregiros.",
+   "B": "Usted escribió un cheque en la tienda de comestibles, pero no tenía el dinero para cubrirlo.",
+   "C": "Todos los meses, gastas más dinero de lo que ganas.",
+   "D": "El mes pasado, pagó $ 120 en cargos por sobregiro a su banco."
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 136, pág. 144 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-001",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cómo se denominan las palabras entre comillas? No escucho bien la \"pieza\" que interpretan en la \"pieza\" contigua.",
+  "opciones": {
+   "A": "Antónimas",
+   "B": "Homónimas",
+   "C": "Palíndromas",
+   "D": "Sinónimas"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 1, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-002",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "¿Cuál es el significado de la palabra entre comillas? Mucha gente hace \"caravana\" con sombrero ajeno",
+  "opciones": {
+   "A": "Gesto que denota enojo y desagrado",
+   "B": "Inclinación del cuerpo en señal de respeto",
+   "C": "Movimiento del cuerpo que indica fatiga",
+   "D": "Movimiento rápido de los pies"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 2, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-003",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál de las opciones es una palabra aguda?",
+  "opciones": {
+   "A": "Envolveríamos",
+   "B": "Fácil",
+   "C": "Sábana",
+   "D": "Subí"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 3, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-004",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál de las opciones es una palabra esdrújula?",
+  "opciones": {
+   "A": "Debían",
+   "B": "indicó",
+   "C": "metodología",
+   "D": "Sílabas"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 4, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-005",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "¿Cuál es el antónimo de la palabra resaltada entre comillas? La \"libertad\", Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos. (Miguel de Cervantes)",
+  "opciones": {
+   "A": "Emancipación",
+   "B": "Opresión",
+   "C": "Prerrogativa",
+   "D": "Privilegio"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 5, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-006",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Es en la crisis que nace la inventiva, los descubrimientos y las grandes estrategias, _____, quien sobrevive la crisis se supera a sí mismo.",
+  "opciones": {
+   "A": "a través de",
+   "B": "al principio",
+   "C": "de hecho",
+   "D": "también"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 6, pág. 153 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-007",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Él fue juzgado por el tribunal supremo; de no ser por las declaraciones de los testigos...",
+  "opciones": {
+   "A": "fue declarado inocente",
+   "B": "había sido declarado inocente",
+   "C": "habría sido declarado inocente",
+   "D": "será declarado inocente"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 7, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-008",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "¿Cuál es el sinónimo de la palabra entre comillas? Por \"consenso\" se eligió al nuevo director de la empresa.",
+  "opciones": {
+   "A": "Anuencia",
+   "B": "Derecho",
+   "C": "Desaprobación",
+   "D": "Disconformidad"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 8, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-009",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "¿Cuál es el sinónimo de la palabra entre comillas? Encontré un \"guijarro\" y lo guardé en una caja.",
+  "opciones": {
+   "A": "Escarabajo",
+   "B": "Flor",
+   "C": "Luciérnaga",
+   "D": "Piedrita"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 9, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-010",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "¿Cuál es el antónimo de la palabra entre comillas? Una de las mayores \"hazañas\" de la historia de la humanidad fue pisar la Luna por primera vez.",
+  "opciones": {
+   "A": "Ilusiones",
+   "B": "Injusticias",
+   "C": "Proezas",
+   "D": "Pusilanimidades"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 10, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-011",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "El automóvil que cayó al _______, es el que _______ a tus ovejas",
+  "opciones": {
+   "A": "arrolló - arrolló",
+   "B": "arrolló - arroyo",
+   "C": "arroyo - arrolló",
+   "D": "arroyo - arroyo"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 11, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-012",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cuál es el núcleo del predicado en la siguiente oración? Las débiles antorchas del castillo iluminaban los pasadizos en las noches",
+  "opciones": {
+   "A": "antorchas",
+   "B": "iluminaban",
+   "C": "Las débiles",
+   "D": "los pasadizos"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 12, pág. 154 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-013",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Es una oración en modo imperativo.",
+  "opciones": {
+   "A": "A callar, todo el mundo guarde silencio.",
+   "B": "Estudiaría pintura si tuviera tiempo",
+   "C": "Han venido desde muy lejos",
+   "D": "No quiero que vendas la casa."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 13, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-014",
+  "area": "extra",
+  "subarea": "Estructura de la lengua",
+  "tema": "Vocabulario",
+  "enunciado": "Elija el nexo que tiene el mismo significado que la palabra entre comillas en la siguiente frase: Me gusta ir al campo, \"pero\" soy alérgica al sol.",
+  "opciones": {
+   "A": "a fin de que",
+   "B": "más",
+   "C": "porque",
+   "D": "sin embargo"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 14, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-015",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¿Dónde ____________ una farmacia?",
+  "opciones": {
+   "A": "está",
+   "B": "hay",
+   "C": "es"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 15, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-016",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Juan _________ alto e inteligente",
+  "opciones": {
+   "A": "está",
+   "B": "tiene",
+   "C": "es"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 16, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-017",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta El rotulador ______ al lado de la pizarra.",
+  "opciones": {
+   "A": "está",
+   "B": "es",
+   "C": "hay"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 17, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-018",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Juan y Pedro _____________ ocho horas",
+  "opciones": {
+   "A": "trabaja",
+   "B": "trabajáis",
+   "C": "trabajan"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 18, pág. 155 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-019",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Señora, ¿cómo ____________ esta mañana?",
+  "opciones": {
+   "A": "se encuentra",
+   "B": "te encuentras",
+   "C": "encuentra"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 19, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-020",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Vamos ______________ al fútbol.",
+  "opciones": {
+   "A": "jugando",
+   "B": "jugar",
+   "C": "a jugar"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 20, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-021",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¿A qué hora te acuestas?",
+  "opciones": {
+   "A": "a las diez",
+   "B": "son las diez",
+   "C": "a diez horas"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 21, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-022",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta _______________ pronto por la mañana.",
+  "opciones": {
+   "A": "Me levanto",
+   "B": "Yo levanto",
+   "C": "levanto"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 22, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-023",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta A Julio y a Miriam ___________ bailar el tango.",
+  "opciones": {
+   "A": "les gusta",
+   "B": "les gustan",
+   "C": "se gustan"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 23, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-024",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Normalmente desayuno café con leche, pero hoy _______________ sólo té.",
+  "opciones": {
+   "A": "ha desayunado",
+   "B": "desayuno",
+   "C": "he desayunado"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 24, pág. 156 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-025",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Ayer ___________________ a las doce de la noche.",
+  "opciones": {
+   "A": "Nos hemos acostado",
+   "B": "Acostamos",
+   "C": "nos acostamos"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 25, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-026",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Ayer no _______, porque estaba enfermo",
+  "opciones": {
+   "A": "he venido",
+   "B": "venía",
+   "C": "vine"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 26, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-027",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Ahora las cocinas son pequeñas, pero antes _______________ más grandes.",
+  "opciones": {
+   "A": "eran",
+   "B": "han sido",
+   "C": "fueron"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 27, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-028",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¿Puedo abrir la ventana?",
+  "opciones": {
+   "A": "Sí, ábrela",
+   "B": "Sí, la abres",
+   "C": "Sí, abrirla"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 28, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-029",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Ana, ¿dónde están tus libros? lo siento, _________ , están en casa.",
+  "opciones": {
+   "A": "No los he llevado",
+   "B": "No están conmigo",
+   "C": "No los he traído"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 29, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-030",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Quiero comprarle un libro a Jaime.",
+  "opciones": {
+   "A": "Le quiero lo comprar",
+   "B": "Quiero comprarlo",
+   "C": "Se lo quiero comprar"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 30, pág. 157 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-031",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¿Cómo se llama tu compañero de piso?...",
+  "opciones": {
+   "A": "No me recuerdo",
+   "B": "No me acuerdo",
+   "C": "No acuerdo"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 31, pág. 158 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-032",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¿Dónde está Marcos?. Pues, no sé ___________ en el supermercado",
+  "opciones": {
+   "A": "va a estar",
+   "B": "estará",
+   "C": "está"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 32, pág. 158 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-033",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Jaime: ¿Quién era ésa de blanco que estaba con Héctor? Felipe: No tengo ni idea, _________ su hermana, porque se parecían.",
+  "opciones": {
+   "A": "sería",
+   "B": "será",
+   "C": "era"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 33, pág. 158 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-034",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Ojalá _____________ buen tiempo mañana, porque quiero ir a la piscina.",
+  "opciones": {
+   "A": "hará",
+   "B": "hace",
+   "C": "haga"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 34, pág. 158 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-035",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta El año pasado cuando ________ de trabajar, ________ a tomar algo.",
+  "opciones": {
+   "A": "salimos / íbamos",
+   "B": "salíamos / fuimos",
+   "C": "salíamos / íbamos"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 35, pág. 158 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-036",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Puede que ____________ en París el año que viene si tenemos dinero.",
+  "opciones": {
+   "A": "estudiáis",
+   "B": "estudiareis",
+   "C": "estudiéis"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 36, pág. 159 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-037",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Es necesario que los estudiantes _____________ una prueba de nivel al llegar a la escuela.",
+  "opciones": {
+   "A": "hicieran",
+   "B": "hacen",
+   "C": "hagan"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 37, pág. 159 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-038",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Tadeo: fumar ____ malo para la salud. Jerónimo: Pues, voy a dejar de fumar. Tadeo: pues eso ______ bien, ¡hombre!.",
+  "opciones": {
+   "A": "es / está",
+   "B": "es /es",
+   "C": "está / es"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 38, pág. 159 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-039",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Cuando _________ el nombre del restaurante, llámame",
+  "opciones": {
+   "A": "sabes",
+   "B": "sepas",
+   "C": "sabrás"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 39, pág. 159 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-040",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Este piso no estaría mal si ________________ un poco más grande.",
+  "opciones": {
+   "A": "sería",
+   "B": "era",
+   "C": "fuera"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 40, pág. 159 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-041",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta ¡Si ______________ terminar todo el trabajo en estas semanas...!.",
+  "opciones": {
+   "A": "pudierais",
+   "B": "podrías",
+   "C": "podíais"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 41, pág. 160 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-042",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Conozco a una chica que ______bailar muy bien sevillanas pero necesito buscar a otra que _______ bailar tango.",
+  "opciones": {
+   "A": "sabe/sabe",
+   "B": "sepa/sabe",
+   "C": "sabe/sepa"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 42, pág. 160 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-043",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Aunque ________ a mares, que no lo creo, yo me ________ igualmente de vacaciones",
+  "opciones": {
+   "A": "llueve/iba",
+   "B": "llovería/iré",
+   "C": "lloviera/iría"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 43, pág. 160 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-044",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta No pensábamos que ___________ tanto.",
+  "opciones": {
+   "A": "comieran",
+   "B": "han comido",
+   "C": "coman"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 44, pág. 160 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-045",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Les hubiera hecho mucha ilusión que ______________ a su boda.",
+  "opciones": {
+   "A": "habrían ido",
+   "B": "habrán ido",
+   "C": "hubieran ido"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 45, pág. 160 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-046",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Gabriel: ¡Por fin! He terminado de limpiar mi habitación. Alberto: Oye, pues ________ has terminado, ¿por qué no me _______ con la cocina.",
+  "opciones": {
+   "A": "dado que / ayudarías",
+   "B": "ya que / ayudas",
+   "C": "porque / ayudas"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 46, pág. 161 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-047",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Desde que José dejó a Belén, hace ya seis meses, no ______________ a su hija.",
+  "opciones": {
+   "A": "ha vuelto a ver",
+   "B": "volvía a ver",
+   "C": "ha estado volviendo"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 47, pág. 161 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-048",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Tenéis que hacer esta redacción ______________ la semana que viene.",
+  "opciones": {
+   "A": "por",
+   "B": "hasta",
+   "C": "para"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 48, pág. 161 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-049",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "Selecciona la respuesta correcta Me dijo que te ____________ hoy y que te ______________ que no le __________ tú.",
+  "opciones": {
+   "A": "llamara/pediría/llamarías",
+   "B": "llamaría/pidiera/llamaras",
+   "C": "llamase/pidiera/llamara"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 49, pág. 161 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-071",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál de los siguientes es un problema generalmente asociado con la investigación de encuestas?",
+  "opciones": {
+   "A": "El problema de la objetividad",
+   "B": "El problema de la robustez",
+   "C": "El problema de la omisión",
+   "D": "El problema de \"volverse nativo\""
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 71, pág. 165 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-072",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Una ventaja clave de la observación estructurada sobre la investigación de encuestas es que:",
+  "opciones": {
+   "A": "no depende de la capacidad del investigador para tomar notas.",
+   "B": "no impone ninguna expectativa de comportamiento a los encuestados.",
+   "C": "el investigador está inmerso como participante en el campo que está estudiando.",
+   "D": "le permite observar el comportamiento de las personas directamente."
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 72, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-073",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué es un horario de observación?",
+  "opciones": {
+   "A": "Un conjunto de reglas explícitas para asignar comportamiento a las categorías.",
+   "B": "Un cronograma de días en los cuales planea llevar a cabo su observación.",
+   "C": "Una lista de preguntas para hacer a sus entrevistados.",
+   "D": "Una forma de probar la validez de la medición."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 73, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-074",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Mintzberg realizó un estudio de lo que los gerentes hacen en su trabajo diario. ¿Qué tipo de comportamiento de observación es esto?",
+  "opciones": {
+   "A": "Periodos de tiempo cortos",
+   "B": "Incidentes",
+   "C": "Individuos",
+   "D": "Largos períodos de tiempo"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 74, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-075",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Puede que no sea posible utilizar una muestra de probabilidad para observar el comportamiento en lugares públicos porque:",
+  "opciones": {
+   "A": "los hallazgos de tales estudios no tienen la intención de tener validez externa.",
+   "B": "no es factible construir un marco de muestreo de interacciones.",
+   "C": "es difícil obtener acceso a dichos entornos sociales.",
+   "D": "los investigadores prefieren no usar muestras aleatorias siempre que sea posible."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 75, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-076",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál de los siguientes no es un tipo de muestreo utilizado en la observación estructurada?",
+  "opciones": {
+   "A": "Muestreo focal",
+   "B": "Muestreo de escaneo",
+   "C": "Muestreo emocional",
+   "D": "Muestreo de comportamiento"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 76, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-077",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué es la consistencia intraobservador?",
+  "opciones": {
+   "A": "El grado de entrenamiento de observación que obtiene el observador.",
+   "B": "Las observaciones hechas sobre la constitución.",
+   "C": "El club de introvertidos y su estructura.",
+   "D": "el grado de coherencia de la aplicación del cronograma de observación a lo largo del tiempo"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 77, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-078",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Qué se entiende por el término \"efecto reactivo\"?",
+  "opciones": {
+   "A": "Si las personas saben que están siendo observadas, pueden cambiar su comportamiento.",
+   "B": "Los investigadores algunas veces reaccionan al comportamiento de sus informantes con horror.",
+   "C": "Los sujetos de investigación pueden tener una mala reacción a los medicamentos que se les administran.",
+   "D": "Los participantes pueden reaccionar al perfume del observador."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 78, pág. 167 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "sim4-079",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué quiso decir Salancik con \"estimulaciones de campo\"?",
+  "opciones": {
+   "A": "Los investigadores no intervienen en un entorno.",
+   "B": "Los investigadores pueden intervenir y manipular un entorno para observar los efectos.",
+   "C": "Algunos investigadores consideran que sus proyectos son tan estimulantes que tienen que acostarse.",
+   "D": "Las encuestas realizadas en el campo son más efectivas que la observación estructurada."
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 4.",
+  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 79, pág. 167 (estructura anterior del EXANI-III; no oficial vigente)",
+  "origen": "material",
+  "dificultad": "intermedia"
  }
 ]
