@@ -1,0 +1,36 @@
+# Preguntas de comprobación de Matemáticas (origen 'generada'). Cada respuesta se puede verificar con el cálculo de la explicación.
+# (tema, dificultad, enunciado, correcta, [3 distractores], explicación)
+F = 'FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf'
+AR, AL, GE, TR, GA, CA, CO, PR = ('Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones',
+                                  'Cálculo', 'Conjuntos y conteo', 'Probabilidad y estadística')
+Q = [
+ (AR, 'basica', 'El máximo común divisor de 24 y 36 es', '12', ['6', '24', '72'], '24 = 2³·3 y 36 = 2²·3². Los factores comunes con menor exponente son 2²·3 = 12.'),
+ (AR, 'basica', 'El mínimo común múltiplo de 6 y 8 es', '24', ['12', '48', '14'], '6 = 2·3 y 8 = 2³. Con los mayores exponentes: 2³·3 = 24.'),
+ (AL, 'basica', 'La factorización de x² − 16 es', '(x + 4)(x − 4)', ['(x − 4)²', '(x + 8)(x − 2)', '(x + 4)²'], 'Es una diferencia de cuadrados: a² − b² = (a + b)(a − b) con a = x y b = 4.'),
+ (AL, 'intermedia', 'La solución del sistema x + y = 10 y x − y = 4 es', 'x = 7, y = 3', ['x = 6, y = 4', 'x = 8, y = 2', 'x = 3, y = 7'], 'Al sumar las ecuaciones: 2x = 14, x = 7; luego y = 10 − 7 = 3. Verificación: 7 − 3 = 4.'),
+ (AL, 'intermedia', 'Las raíces de x² − 7x + 12 = 0 son', '3 y 4', ['2 y 6', '−3 y −4', '1 y 12'], 'Se buscan dos números que sumen 7 y multipliquen 12: 3 y 4. Así (x − 3)(x − 4) = 0.'),
+ (GE, 'basica', 'Un triángulo rectángulo tiene catetos de 6 y 8. Su hipotenusa mide', '10', ['14', '12', '48'], 'Pitágoras: c² = 6² + 8² = 36 + 64 = 100, c = 10 (terna 6-8-10).'),
+ (GE, 'basica', 'El área de un círculo de radio 3 es', '9π', ['6π', '3π', '18π'], 'A = πr² = π·3² = 9π.'),
+ (TR, 'basica', 'En un triángulo rectángulo de catetos 6 y 8, el seno del ángulo opuesto al cateto de 6 es', '3/5', ['4/5', '3/4', '5/3'], 'La hipotenusa es 10; sen = cateto opuesto / hipotenusa = 6/10 = 3/5.'),
+ (TR, 'basica', 'El valor de cos 60° es', '1/2', ['√3/2', '√2/2', '1'], 'Es un valor especial: cos 60° = 1/2 (igual que sen 30°).'),
+ (TR, 'intermedia', 'Si sen θ = 3/5 y θ está en el primer cuadrante, cos θ es', '4/5', ['3/4', '5/4', '2/5'], 'sen²θ + cos²θ = 1 → cos²θ = 1 − 9/25 = 16/25, y en el primer cuadrante cos θ = 4/5.'),
+ (TR, 'intermedia', 'En el tercer cuadrante la única razón trigonométrica positiva es', 'la tangente', ['el seno', 'el coseno', 'ninguna'], 'En el III cuadrante seno y coseno son negativos, y su cociente (la tangente) es positivo.'),
+ (GA, 'basica', 'La distancia entre los puntos (1, 2) y (4, 6) es', '5', ['7', '√7', '25'], 'd = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = 5.'),
+ (GA, 'basica', 'El punto medio entre (2, 8) y (6, 4) es', '(4, 6)', ['(8, 12)', '(2, 2)', '(4, 12)'], 'Se promedian las coordenadas: (2 + 6)/2 = 4 y (8 + 4)/2 = 6.'),
+ (GA, 'basica', 'La pendiente de la recta que pasa por (1, 3) y (5, 11) es', '2', ['1/2', '8', '4'], 'm = (11 − 3)/(5 − 1) = 8/4 = 2.'),
+ (GA, 'intermedia', 'Una recta perpendicular a y = 2x + 1 tiene pendiente', '−1/2', ['2', '−2', '1/2'], 'Perpendiculares cumplen m₁·m₂ = −1: 2·m₂ = −1, m₂ = −1/2.'),
+ (GA, 'intermedia', 'La recta paralela a y = 3x − 2 que pasa por (0, 5) es', 'y = 3x + 5', ['y = 3x − 5', 'y = −x/3 + 5', 'y = 5x + 3'], 'Paralelas tienen la misma pendiente (3); pasa por (0, 5), así que b = 5.'),
+ (CA, 'basica', 'La derivada de 3x⁴ es', '12x³', ['3x³', '12x⁴', '4x³'], 'd/dx xⁿ = n·xⁿ⁻¹, así que d/dx 3x⁴ = 3·4·x³ = 12x³.'),
+ (CA, 'intermedia', 'Si la posición es x(t) = t³, su velocidad en t = 2 es', '12', ['8', '6', '3'], 'v = x′(t) = 3t²; en t = 2: 3·4 = 12.'),
+ (CA, 'intermedia', 'La función y = x² − 6x tiene un mínimo en', 'x = 3', ['x = 6', 'x = −3', 'x = 0'], 'y′ = 2x − 6 = 0 → x = 3, y y″ = 2 > 0, por lo que es un mínimo.'),
+ (CA, 'intermedia', 'El valor de ∫₀² 3x² dx es', '8', ['6', '12', '4'], 'Una primitiva es x³; evaluada: 2³ − 0³ = 8.'),
+ (CO, 'basica', 'Si |A| = 12, |B| = 9 y |A ∩ B| = 4, entonces |A ∪ B| es', '17', ['21', '13', '25'], '|A ∪ B| = 12 + 9 − 4 = 17.'),
+ (CO, 'intermedia', 'Según la ley de De Morgan, (A ∪ B)′ es igual a', 'A′ ∩ B′', ['A′ ∪ B′', 'A ∩ B', 'A − B'], 'El complemento de la unión es la intersección de los complementos.'),
+ (CO, 'basica', 'Con 3 camisas y 4 pantalones distintos, ¿cuántos atuendos diferentes se pueden formar?', '12', ['7', '24', '81'], 'Principio multiplicativo: 3 × 4 = 12.'),
+ (CO, 'intermedia', '¿De cuántas formas distintas se pueden ordenar 4 personas en una fila?', '24', ['16', '12', '4'], 'Permutaciones: 4! = 4·3·2·1 = 24.'),
+ (CO, 'intermedia', '¿Cuántos comités de 2 personas se pueden formar con 5 candidatos?', '10', ['20', '25', '5'], 'No importa el orden: C(5, 2) = 5!/(2!·3!) = 10.'),
+ (PR, 'basica', 'Al lanzar una moneda dos veces, la probabilidad de obtener dos caras es', '1/4', ['1/2', '1/3', '2/4 + 1/4'], 'Hay 4 resultados igualmente probables (CC, CX, XC, XX) y uno favorable: 1/4.'),
+ (PR, 'basica', 'Una bolsa tiene 3 canicas rojas y 2 azules. La probabilidad de sacar una azul es', '2/5', ['3/5', '1/2', '2/3'], 'Casos favorables 2 entre 5 posibles: 2/5.'),
+ (PR, 'intermedia', 'La mediana de 8, 3, 5, 10 y 4 es', '5', ['6', '4', '8'], 'Ordenados: 3, 4, 5, 8, 10. El valor central es 5 (la media sería 6).'),
+ (PR, 'basica', 'Si P(A) = 0.3, la probabilidad del complemento de A es', '0.7', ['0.3', '0.03', '1.3'], 'P(A′) = 1 − P(A) = 1 − 0.3 = 0.7.'),
+]

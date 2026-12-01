@@ -25,8 +25,12 @@ def main():
         if cloze:
             c['cloze'] = cloze
         cards.append(c)
-    json.dump(cards, open(os.path.join(ROOT, 'data', 'tarjetas.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(L, open(os.path.join(ROOT, 'data', 'lecciones.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # Solo reemplaza lo de Metodología: respeta lo que otros scripts (build_content.py) generaron para otras áreas.
+    pt, pl = (os.path.join(ROOT, 'data', f) for f in ('tarjetas.json', 'lecciones.json'))
+    otras = [c for c in json.load(open(pt, encoding='utf-8')) if c['area'] != 'metodologia'] if os.path.exists(pt) else []
+    otras_l = {k: v for k, v in json.load(open(pl, encoding='utf-8')).items() if not k.startswith('metodologia|')} if os.path.exists(pl) else {}
+    json.dump(otras + cards, open(pt, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({**otras_l, **L}, open(pl, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(Q)} preguntas, {len(cards)} tarjetas, {len(L)} lecciones')
 
 main()

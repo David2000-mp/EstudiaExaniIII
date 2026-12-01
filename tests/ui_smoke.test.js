@@ -89,3 +89,18 @@ test('study_check_and_anki_download_do_not_throw', async () => {
   await render('#/anki');
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar .txt')[0].click();
 });
+
+test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
+  const { app, render } = await boot();
+  await render('#/aula');
+  const txt = textOf(app);
+  assert.ok(txt.includes('por materia') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
+  await render('#/aula/matematico/' + encodeURIComponent('Aritmética'));
+  assert.ok(textOf(app).includes('Divisibilidad, MCD y mcm'));
+  assert.ok(textOf(app).includes('Fuente:'), 'la lección debe citar su fuente');
+  await render('#/aula/redaccion/' + encodeURIComponent('Gramatical y semántica'));
+  assert.ok(textOf(app).includes('Uso del gerundio'));
+  await render('#/aula/matematico/' + encodeURIComponent('Cálculo') );
+  findAll(app, (n) => n.tag === 'button' && /Comprobar/.test(textOf(n)))[0].click(); await tick();
+  assert.ok(textOf(app).includes('Comenzar comprobación'), 'con ≥5 preguntas la comprobación debe estar disponible');
+});

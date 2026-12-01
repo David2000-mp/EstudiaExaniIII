@@ -1226,7 +1226,7 @@
   "id": "paep-III-01",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Álgebra",
   "enunciado": "¿Qué expresión sumada con x3 - x2 + 5 tiene como resultado 3x - 6?",
   "opciones": {
    "A": "-x3 + x2 + 3x + 11",
@@ -1246,7 +1246,7 @@
   "id": "paep-III-02",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Aritmética",
   "enunciado": "Si 48 es el 39 % de una cantidad, el 26 % de esa misma cantidad es",
   "opciones": {
    "A": "13",
@@ -1266,7 +1266,7 @@
   "id": "paep-III-03",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Geometría",
   "enunciado": "Se desea construir una rampa para subir a una plataforma de 5 metros de altura. Si la rampa debe empezar a una distancia de 12 metros de la orilla de la plataforma, su longitud en metros será",
   "opciones": {
    "A": "13",
@@ -1286,7 +1286,7 @@
   "id": "paep-III-04",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "(ver imagen)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1307,7 +1307,7 @@
   "id": "paep-III-05",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "−2 1− 3       = - -",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1328,7 +1328,7 @@
   "id": "paep-III-06",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Probabilidad y estadística",
   "enunciado": "La probabilidad de que se obtenga 7 en el lanzamiento de un par de dados bien balanceados es",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1349,7 +1349,7 @@
   "id": "paep-III-07",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Cálculo",
   "enunciado": "Si un objeto se mueve siguiendo un comportamiento de acuerdo con la función del tiempo que está definida por la ecuación x = - 4t3 + 20t2 + 80t + 100, ¿cuál es la velocidad en un tiempo t = 3 ? (La velocidad v, es la razón de cambio de la posición x, es decir, v = dx/dt )",
   "opciones": {
    "A": "92",
@@ -1369,7 +1369,7 @@
   "id": "paep-III-08",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "(ver imagen)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1390,7 +1390,7 @@
   "id": "paep-III-09",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Aritmética",
   "enunciado": "Al simplificar la expresión 12 + 27 + 27 se obtiene +",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1411,7 +1411,7 @@
   "id": "paep-III-10",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Geometría",
   "enunciado": "Se sabe que si dos triángulos son semejantes, entonces sus lados correspondientes son proporcionales y sus ángulos correspondientes son congruentes, y viceversa. En el dibujo, las rectas r y s son paralelas; por lo tanto las medidas de los lados a y b son:",
   "opciones": {
    "A": "a = 8.4, b = 4.8",
@@ -1432,7 +1432,7 @@
   "id": "paep-III-11",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Álgebra",
   "enunciado": "x ≠ ( ) 1 - x 1 - x x2 - 2x + 1",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1454,7 +1454,7 @@
   "id": "paep-III-12",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Aritmética",
   "enunciado": "(41) (1/53) (82) (83) (1/53) (41)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1476,7 +1476,7 @@
   "id": "paep-III-13",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "ángulo P ángulo Q La masa de una persona es de 80 kilogramos",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1496,9 +1496,9 @@
  },
  {
   "id": "paep-III-14",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "Su peso en la cima Su peso a nivel del monte Everest del mar La masa del objeto A es mayor que la del objeto B, entonces, si chocan frontalmente",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1518,9 +1518,9 @@
  },
  {
   "id": "paep-III-15",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "La fuerza que A La fuerza que B ejerce sobre B ejerce sobre A",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1542,7 +1542,7 @@
   "id": "paep-III-16",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "a2 a Instrucciones: Seleccione la única alternativa correcta en los siguientes ejercicios; luego marque el espacio de la letra correspondiente en la hoja de respuestas.",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1562,9 +1562,9 @@
  },
  {
   "id": "paep-III-17",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "Si usted tiene sobre su escritorio un bulto de hojas y necesita sacar una hoja que está en la parte inferior del bulto, sabe que con un tirón, es decir, aplicando una fuerza horizontal suficientemente grande sobre la hoja, puede conseguir sacarla sin mover los demás papeles. Este fenómeno se explica",
   "opciones": {
    "A": "por la atracción gravitacional entre los cuerpos.",
@@ -1583,9 +1583,9 @@
  },
  {
   "id": "paep-III-18",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "Un automóvil de 400 kilogramos viaja a 25 metros por segundo y empieza a frenar con desaceleración de 2 metros por segundo al cuadrado (m/s2). ¿Cuánto tiempo tarda en pararse y cuál es la magnitud de la fuerza frenadora?",
   "opciones": {
    "A": "6.25 seg. y 400 Newtons",
@@ -1605,9 +1605,9 @@
  },
  {
   "id": "paep-III-19",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "El sodio es un metal alcalino, brillante y blando, que se oxida fácilmente en contacto con el aire. El cloro es un gas amarillo verdoso, irritante y venenoso. Al combinarse el sodio con el cloro forman el cloruro de sodio o sal común, sólido, cristal iónico, blanco, soluble en agua. Se afirma que hay una reacción química porque, al comparar las moléculas de las sustancias, se encuentra un cambio de",
   "opciones": {
    "A": "gas a sólido.",
@@ -1628,7 +1628,7 @@
   "id": "paep-III-20",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "R P Q PR = QR 21. Los matrimonios consanguíneos han creado problemas sociales y personales, porque en estos casos se incrementa la (el)",
   "opciones": {
    "A": "H2 + O2 H2O",
@@ -1649,7 +1649,7 @@
   "id": "paep-IV-01",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Aritmética",
   "enunciado": "¿Qué porcentaje es 4 de 800?",
   "opciones": {
    "A": "32%",
@@ -1669,7 +1669,7 @@
   "id": "paep-IV-02",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Álgebra",
   "enunciado": "¿Cuántos términos tiene el desarrollo de (x + y)6 ?",
   "opciones": {
    "A": "5",
@@ -1689,7 +1689,7 @@
   "id": "paep-IV-03",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Geometría",
   "enunciado": "En un rectángulo cuyo perímetro es de 52 centímetros y su largo es 5 centímetros más que el doble de su altura, las dimensiones son",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1710,7 +1710,7 @@
   "id": "paep-IV-04",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "(ver imagen)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1731,7 +1731,7 @@
   "id": "paep-IV-05",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Los únicos resultados posibles de un experimento aleatorio son 1, 2, 3 y 4. Si P(1) = P(3) = 0.3 y P(4) = 0.25, la probabilidad de 2, P(2), es",
   "opciones": {
    "A": "0.1",
@@ -1751,7 +1751,7 @@
   "id": "paep-IV-06",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Aritmética",
   "enunciado": "¿Cuál es el número x que al ser dividido por 109, el cociente es el duplo del divisor?",
   "opciones": {
    "A": "23760",
@@ -1771,7 +1771,7 @@
   "id": "paep-IV-07",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Trigonometría",
   "enunciado": "Si sen 30o = 1 2 , entonces sen 330o será",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1792,7 +1792,7 @@
   "id": "paep-IV-08",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "(ver imagen)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1813,7 +1813,7 @@
   "id": "paep-IV-09",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Trigonometría",
   "enunciado": "Un terreno tiene un ángulo de elevación A constante, tal que Sen A = 3 5 . Si el terreno es de 15 metros de longitud, la longitud horizontal (AB) del terreno es",
   "opciones": {
    "A": "5 metros.",
@@ -1834,7 +1834,7 @@
   "id": "paep-IV-10",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Cálculo",
   "enunciado": "Si la tasa de crecimiento de una población de hongos es proporcional al tiempo t, entonces el crecimiento de la población es proporcional a",
   "opciones": {
    "A": "1",
@@ -1852,9 +1852,9 @@
  },
  {
   "id": "paep-IV-11",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "La fuerza con la que un La fuerza con la que el electrón de la primera núcleo del átomo de órbita del átomo de hidrógeno atrae al hidrógeno atrae al electrón de la primera núcleo atómico órbita",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1876,7 +1876,7 @@
   "id": "paep-IV-12",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "5",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1898,7 +1898,7 @@
   "id": "paep-IV-13",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Geometría",
   "enunciado": "El cuadrilátero ABCD es un rombo. ángulo r 90o",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1918,9 +1918,9 @@
  },
  {
   "id": "paep-IV-14",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "El número de átomos El número de átomos contenidos en un contenidos en un mol mol de hidrógeno de oro",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1942,7 +1942,7 @@
   "id": "paep-IV-15",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Geometría",
   "enunciado": "El volumen de un El volumen de un vaso cilíndrico de 10 vaso cónico de 30 centímetros de altura y centímetros de altura y 5 centímetros de radio 5 centímetros de radio",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1964,7 +1964,7 @@
   "id": "paep-IV-16",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "Valor absoluto de a a Instrucciones: Seleccione la única alternativa correcta en los siguientes ejercicios; luego marque el espacio de la letra correspondiente en la hoja de respuestas.",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -1984,9 +1984,9 @@
  },
  {
   "id": "paep-IV-17",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "Una persona, al recargarse en una pared de concreto, ejerce sobre ella una fuerza de 500 Newtons y la pared permanece inmóvil. La fuerza que ejerce la pared debido a esto es",
   "opciones": {
    "A": "500 N en la misma dirección y sentido que la fuerza de la persona.",
@@ -2005,9 +2005,9 @@
  },
  {
   "id": "paep-IV-18",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "El ácido sulfhídrico (H2S) reacciona con nitrato cúprico (Cu (NO3)2) produciendo sulfuro cúprico (CuS) y ácido nítrico (HNO3). Una representación cualitativa y cuantitativa de esta reacción es la ecuación:",
   "opciones": {
    "A": "H2S + Cu (NO3)2 CuS + HNO3",
@@ -2026,9 +2026,9 @@
  },
  {
   "id": "paep-IV-19",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "area": "extra",
+  "subarea": "Ciencias naturales (PAEP)",
+  "tema": "Ciencias naturales (PAEP)",
   "enunciado": "La falta o exceso de actividad del sistema endocrino o glandular puede producir efectos en el cuerpo llamados \"enfermedades funcionales\", una de ellas es la diabetes sacarina que se caracteriza porque en la sangre",
   "opciones": {
    "A": "disminuye el azúcar.",
@@ -2049,7 +2049,7 @@
   "id": "paep-IV-20",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Sentido numérico",
+  "tema": "Práctica mixta (PAEP)",
   "enunciado": "B C r D A 21. Dos cargas eléctricas se encuentran separadas a una distancia r (ver figura). ¿Cuál de las siguientes situaciones NO implica que la fuerza de interacción se cuadruplique?",
   "opciones": {
    "A": "Aluminio.",
@@ -2639,7 +2639,7 @@
   "id": "paep-VI-01",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "Tal _ _ _ _ _ sea oportuna tu compra, pero si no _ _ _ _ _ con cuidado la calidad del producto, una _ _ _ _ _ adquirido no podrás cambiarlo por otro.",
   "opciones": {
    "A": "vez . . . ves . . . vez",
@@ -2659,7 +2659,7 @@
   "id": "paep-VI-02",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "Los vendedores de _ _ _ _ _ venden los libros _ _ _ _ _ precio, incluso _ _ _ _ _ del costo.",
   "opciones": {
    "A": "abajo . . . a bajo . . . a bajo",
@@ -2679,7 +2679,7 @@
   "id": "paep-VI-03",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "Realmente es un _ _ _ _ _ que tengas ese _ _ _ _ _ hacia el director, pues aún no lo conoces y tu actitud puede ir en _ _ _ _ _ de tu tranquilidad laboral.",
   "opciones": {
    "A": "perjuicio . . . prejuicio . . . perjuicio",
@@ -2699,7 +2699,7 @@
   "id": "paep-VI-04",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "No resultó difícil _ _ _ _ _ al ladrón, pues entre todos los vecinos le tendieron la trampa que finalmente lo pudo _ _ _ _ _ ; con esto lograron _ _ _ _ _ que unidos tendrán un barrio seguro.",
   "opciones": {
    "A": "aprender aprender aprender",
@@ -2719,7 +2719,7 @@
   "id": "paep-VI-05",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "(ver imagen)",
   "opciones": {
    "A": "Opción A (ver imagen)",
@@ -2740,7 +2740,7 @@
   "id": "paep-VI-06",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Ortográfica",
   "enunciado": "Gracias al _ _ _ _ _ del Presidente del país, el _ _ _ _ _ Municipal pudo resolver el problema de los comerciantes, por lo que el _ _ _ _ _ de Industria y Comercio le otorgó un reconocimiento.",
   "opciones": {
    "A": "consejo . . . Concejo . . . consejo",
@@ -2760,7 +2760,7 @@
   "id": "paep-VI-07",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Comunicativa",
   "enunciado": "¿Cuál de las siguientes alternativas presenta el orden correcto de la oración anterior?",
   "opciones": {
    "A": "2, 5, 1, 4, 3",
@@ -2780,7 +2780,7 @@
   "id": "paep-VI-08",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Comunicativa",
   "enunciado": "¿Cuál de las siguientes alternativas presenta el orden correcto de la oración anterior?",
   "opciones": {
    "A": "7, 3, 4, 5, 2, 1, 6",
@@ -2800,7 +2800,7 @@
   "id": "paep-VI-09",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Comunicativa",
   "enunciado": "¿Cuál de las siguientes alternativas presenta el orden correcto de las oraciones anteriores para formar un párrafo coherente?",
   "opciones": {
    "A": "1, 3, 4, 6, 2, 5",
@@ -2820,7 +2820,7 @@
   "id": "paep-VI-10",
   "area": "redaccion",
   "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
+  "tema": "Comunicativa",
   "enunciado": "¿Cuál de las siguientes alternativas presenta el orden correcto de las oraciones anteriores para formar un párrafo coherente?",
   "opciones": {
    "A": "2, 4, 1, 3, 5",
@@ -6267,5 +6267,527 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 60, pág. 10 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-001",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "El máximo común divisor de 24 y 36 es",
+  "opciones": {
+   "A": "6",
+   "B": "12",
+   "C": "24",
+   "D": "72"
+  },
+  "clave": "B",
+  "explicacion": "24 = 2³·3 y 36 = 2²·3². Los factores comunes con menor exponente son 2²·3 = 12.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-002",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "El mínimo común múltiplo de 6 y 8 es",
+  "opciones": {
+   "A": "12",
+   "B": "48",
+   "C": "24",
+   "D": "14"
+  },
+  "clave": "C",
+  "explicacion": "6 = 2·3 y 8 = 2³. Con los mayores exponentes: 2³·3 = 24.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-003",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "La factorización de x² − 16 es",
+  "opciones": {
+   "A": "(x − 4)²",
+   "B": "(x + 8)(x − 2)",
+   "C": "(x + 4)²",
+   "D": "(x + 4)(x − 4)"
+  },
+  "clave": "D",
+  "explicacion": "Es una diferencia de cuadrados: a² − b² = (a + b)(a − b) con a = x y b = 4.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-004",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "La solución del sistema x + y = 10 y x − y = 4 es",
+  "opciones": {
+   "A": "x = 7, y = 3",
+   "B": "x = 6, y = 4",
+   "C": "x = 8, y = 2",
+   "D": "x = 3, y = 7"
+  },
+  "clave": "A",
+  "explicacion": "Al sumar las ecuaciones: 2x = 14, x = 7; luego y = 10 − 7 = 3. Verificación: 7 − 3 = 4.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-005",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Las raíces de x² − 7x + 12 = 0 son",
+  "opciones": {
+   "A": "2 y 6",
+   "B": "3 y 4",
+   "C": "−3 y −4",
+   "D": "1 y 12"
+  },
+  "clave": "B",
+  "explicacion": "Se buscan dos números que sumen 7 y multipliquen 12: 3 y 4. Así (x − 3)(x − 4) = 0.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-006",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un triángulo rectángulo tiene catetos de 6 y 8. Su hipotenusa mide",
+  "opciones": {
+   "A": "14",
+   "B": "12",
+   "C": "10",
+   "D": "48"
+  },
+  "clave": "C",
+  "explicacion": "Pitágoras: c² = 6² + 8² = 36 + 64 = 100, c = 10 (terna 6-8-10).",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-007",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "El área de un círculo de radio 3 es",
+  "opciones": {
+   "A": "6π",
+   "B": "3π",
+   "C": "18π",
+   "D": "9π"
+  },
+  "clave": "D",
+  "explicacion": "A = πr² = π·3² = 9π.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-008",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En un triángulo rectángulo de catetos 6 y 8, el seno del ángulo opuesto al cateto de 6 es",
+  "opciones": {
+   "A": "3/5",
+   "B": "4/5",
+   "C": "3/4",
+   "D": "5/3"
+  },
+  "clave": "A",
+  "explicacion": "La hipotenusa es 10; sen = cateto opuesto / hipotenusa = 6/10 = 3/5.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-009",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "El valor de cos 60° es",
+  "opciones": {
+   "A": "√3/2",
+   "B": "1/2",
+   "C": "√2/2",
+   "D": "1"
+  },
+  "clave": "B",
+  "explicacion": "Es un valor especial: cos 60° = 1/2 (igual que sen 30°).",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-010",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "Si sen θ = 3/5 y θ está en el primer cuadrante, cos θ es",
+  "opciones": {
+   "A": "3/4",
+   "B": "5/4",
+   "C": "4/5",
+   "D": "2/5"
+  },
+  "clave": "C",
+  "explicacion": "sen²θ + cos²θ = 1 → cos²θ = 1 − 9/25 = 16/25, y en el primer cuadrante cos θ = 4/5.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-011",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En el tercer cuadrante la única razón trigonométrica positiva es",
+  "opciones": {
+   "A": "el seno",
+   "B": "el coseno",
+   "C": "ninguna",
+   "D": "la tangente"
+  },
+  "clave": "D",
+  "explicacion": "En el III cuadrante seno y coseno son negativos, y su cociente (la tangente) es positivo.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-012",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "La distancia entre los puntos (1, 2) y (4, 6) es",
+  "opciones": {
+   "A": "5",
+   "B": "7",
+   "C": "√7",
+   "D": "25"
+  },
+  "clave": "A",
+  "explicacion": "d = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = 5.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-013",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "El punto medio entre (2, 8) y (6, 4) es",
+  "opciones": {
+   "A": "(8, 12)",
+   "B": "(4, 6)",
+   "C": "(2, 2)",
+   "D": "(4, 12)"
+  },
+  "clave": "B",
+  "explicacion": "Se promedian las coordenadas: (2 + 6)/2 = 4 y (8 + 4)/2 = 6.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-014",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "La pendiente de la recta que pasa por (1, 3) y (5, 11) es",
+  "opciones": {
+   "A": "1/2",
+   "B": "8",
+   "C": "2",
+   "D": "4"
+  },
+  "clave": "C",
+  "explicacion": "m = (11 − 3)/(5 − 1) = 8/4 = 2.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-015",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Una recta perpendicular a y = 2x + 1 tiene pendiente",
+  "opciones": {
+   "A": "2",
+   "B": "−2",
+   "C": "1/2",
+   "D": "−1/2"
+  },
+  "clave": "D",
+  "explicacion": "Perpendiculares cumplen m₁·m₂ = −1: 2·m₂ = −1, m₂ = −1/2.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-016",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "La recta paralela a y = 3x − 2 que pasa por (0, 5) es",
+  "opciones": {
+   "A": "y = 3x + 5",
+   "B": "y = 3x − 5",
+   "C": "y = −x/3 + 5",
+   "D": "y = 5x + 3"
+  },
+  "clave": "A",
+  "explicacion": "Paralelas tienen la misma pendiente (3); pasa por (0, 5), así que b = 5.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-017",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "La derivada de 3x⁴ es",
+  "opciones": {
+   "A": "3x³",
+   "B": "12x³",
+   "C": "12x⁴",
+   "D": "4x³"
+  },
+  "clave": "B",
+  "explicacion": "d/dx xⁿ = n·xⁿ⁻¹, así que d/dx 3x⁴ = 3·4·x³ = 12x³.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-018",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "Si la posición es x(t) = t³, su velocidad en t = 2 es",
+  "opciones": {
+   "A": "8",
+   "B": "6",
+   "C": "12",
+   "D": "3"
+  },
+  "clave": "C",
+  "explicacion": "v = x′(t) = 3t²; en t = 2: 3·4 = 12.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-019",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "La función y = x² − 6x tiene un mínimo en",
+  "opciones": {
+   "A": "x = 6",
+   "B": "x = −3",
+   "C": "x = 0",
+   "D": "x = 3"
+  },
+  "clave": "D",
+  "explicacion": "y′ = 2x − 6 = 0 → x = 3, y y″ = 2 > 0, por lo que es un mínimo.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-020",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "El valor de ∫₀² 3x² dx es",
+  "opciones": {
+   "A": "8",
+   "B": "6",
+   "C": "12",
+   "D": "4"
+  },
+  "clave": "A",
+  "explicacion": "Una primitiva es x³; evaluada: 2³ − 0³ = 8.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-021",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "Si |A| = 12, |B| = 9 y |A ∩ B| = 4, entonces |A ∪ B| es",
+  "opciones": {
+   "A": "21",
+   "B": "17",
+   "C": "13",
+   "D": "25"
+  },
+  "clave": "B",
+  "explicacion": "|A ∪ B| = 12 + 9 − 4 = 17.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-022",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "Según la ley de De Morgan, (A ∪ B)′ es igual a",
+  "opciones": {
+   "A": "A′ ∪ B′",
+   "B": "A ∩ B",
+   "C": "A′ ∩ B′",
+   "D": "A − B"
+  },
+  "clave": "C",
+  "explicacion": "El complemento de la unión es la intersección de los complementos.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-023",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "Con 3 camisas y 4 pantalones distintos, ¿cuántos atuendos diferentes se pueden formar?",
+  "opciones": {
+   "A": "7",
+   "B": "24",
+   "C": "81",
+   "D": "12"
+  },
+  "clave": "D",
+  "explicacion": "Principio multiplicativo: 3 × 4 = 12.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-024",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿De cuántas formas distintas se pueden ordenar 4 personas en una fila?",
+  "opciones": {
+   "A": "24",
+   "B": "16",
+   "C": "12",
+   "D": "4"
+  },
+  "clave": "A",
+  "explicacion": "Permutaciones: 4! = 4·3·2·1 = 24.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-025",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuántos comités de 2 personas se pueden formar con 5 candidatos?",
+  "opciones": {
+   "A": "20",
+   "B": "10",
+   "C": "25",
+   "D": "5"
+  },
+  "clave": "B",
+  "explicacion": "No importa el orden: C(5, 2) = 5!/(2!·3!) = 10.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-026",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Al lanzar una moneda dos veces, la probabilidad de obtener dos caras es",
+  "opciones": {
+   "A": "1/2",
+   "B": "1/3",
+   "C": "1/4",
+   "D": "2/4 + 1/4"
+  },
+  "clave": "C",
+  "explicacion": "Hay 4 resultados igualmente probables (CC, CX, XC, XX) y uno favorable: 1/4.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-027",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Una bolsa tiene 3 canicas rojas y 2 azules. La probabilidad de sacar una azul es",
+  "opciones": {
+   "A": "3/5",
+   "B": "1/2",
+   "C": "2/3",
+   "D": "2/5"
+  },
+  "clave": "D",
+  "explicacion": "Casos favorables 2 entre 5 posibles: 2/5.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
+ },
+ {
+  "id": "mat-028",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "La mediana de 8, 3, 5, 10 y 4 es",
+  "opciones": {
+   "A": "5",
+   "B": "6",
+   "C": "4",
+   "D": "8"
+  },
+  "clave": "A",
+  "explicacion": "Ordenados: 3, 4, 5, 8, 10. El valor central es 5 (la media sería 6).",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "mat-029",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Si P(A) = 0.3, la probabilidad del complemento de A es",
+  "opciones": {
+   "A": "0.3",
+   "B": "0.7",
+   "C": "0.03",
+   "D": "1.3"
+  },
+  "clave": "B",
+  "explicacion": "P(A′) = 1 − P(A) = 1 − 0.3 = 0.7.",
+  "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
+  "origen": "generada",
+  "dificultad": "basica"
  }
 ]

@@ -111,5 +111,375 @@
     "ejemplos": []
    }
   ]
+ },
+ "redaccion|Comunicativa": {
+  "secciones": [
+   {
+    "titulo": "La oración y sus partes",
+    "texto": "Una oración comunica algo acerca de una entidad. Tiene sujeto (de quién se dice algo) y predicado (lo que se dice), y el predicado necesita un verbo conjugado.\n\nLos verboides no son verbos conjugados: el participio (-ado, -ido, -to, -so, -cho), el gerundio (-ando, -iendo, -yendo) y el infinitivo (-ar, -er, -ir). Un enunciado que solo trae verboides es un fragmento, no una oración completa.\n\nHay oraciones simples (un solo verbo conjugado) y compuestas (varias). El sujeto puede estar implícito.",
+    "ejemplos": [
+     "«Lo dijimos muy claro»: oración completa (sujeto implícito «nosotros» + verbo conjugado «dijimos»).",
+     "«Permaneciendo callados»: fragmento (gerundio y participio, sin verbo conjugado).",
+     "«Tratar de atender a sus necesidades»: fragmento (infinitivos).",
+     "«Cuando transcurran cinco años»: fragmento; el verbo va introducido por «cuando» y falta la oración principal. Completa: «Cuando transcurran cinco años, podremos realizar un nuevo contrato»."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 34-41"
+   },
+   {
+    "titulo": "El párrafo",
+    "texto": "El párrafo es un conjunto de frases relacionadas que desarrollan un único tema. Está entre la oración y el apartado. Se distingue porque empieza con mayúscula en línea nueva y termina en punto y aparte; puede tener varios periodos separados por puntos, comas o punto y coma.\n\nPara ordenar oraciones (reactivo típico): busca la que introduce el tema sin depender de otra; sigue los conectores y pronombres que remiten a lo ya dicho; la conclusión suele ir al final.",
+    "ejemplos": [],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 61-66 (la parte de ordenar oraciones es consejo general)"
+   },
+   {
+    "titulo": "Enlaces entre oraciones y párrafos",
+    "texto": "Los enlaces guían al lector y dan orden al texto. Conviene ponerlos en posiciones importantes (inicio de frase o párrafo) y no abusar de ellos.\n\nTipos frecuentes: adición (además, también), contraste (sin embargo, no obstante), causa (porque, ya que), consecuencia (por lo tanto, en consecuencia), orden (primero, finalmente), ejemplo (por ejemplo) y conclusión (en resumen).",
+    "ejemplos": [],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 80-83 (la clasificación de enlaces es resumen general)"
+   },
+   {
+    "titulo": "Cómo escoger las palabras",
+    "texto": "Recomendaciones de tu PDF: 1) no repetir palabras: sustituye por sinónimos o pronombres; 2) evitar muletillas (expresiones que se repiten por costumbre); 3) eliminar comodines (palabras muy genéricas como «cosa» o «hacer»); 4) preferir palabras cortas y sencillas; 5) preferir las formas más populares; 6) evitar verbos fáciles; 7) usar enlaces.",
+    "ejemplos": [
+     "Evita: «hace cosas importantes». Mejor: «realiza investigaciones relevantes»."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, pág. 83"
+   },
+   {
+    "titulo": "Cualidades de la redacción y registro",
+    "texto": "El texto debe ser claro (sin dudas ni equívocos), concreto (abreviar a lo esencial, sin párrafos de relleno) y sencillo. En un contexto académico se usa un registro formal, sucinto e impersonal, sin exageraciones ni tono coloquial.\n\nEjemplo oficial de la guía Ceneval: para el objetivo de un proyecto de investigación es adecuada la versión formal y sucinta («En el presente trabajo, analizaremos…»); no el estilo pretencioso ni el informal descuidado.",
+    "ejemplos": [],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, pág. 84; Guía EXANI-III 2025, págs. 23-24"
+   },
+   {
+    "titulo": "La composición (PAEP)",
+    "texto": "La composición del PAEP pide unas 300 palabras (una cuartilla y media). Tres pasos: preescritura (preparar, planear, documentarse), escritura (organizar definitivamente las ideas y redactar) y revisión (lectura crítica y corrección).\n\nNota: el EXANI-III de Ceneval evalúa la redacción de forma indirecta (eliges fragmentos bien escritos); no pide escribir una composición.",
+    "ejemplos": [],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 70-80"
+   }
+  ]
+ },
+ "redaccion|Gramatical y semántica": {
+  "secciones": [
+   {
+    "titulo": "Concordancia",
+    "texto": "Concordancia verbal: el verbo coincide con su sujeto en número y persona (el sujeto puede ser implícito). Concordancia nominal: artículo, sustantivo y adjetivo coinciden en género y número. Los pronombres deben remitir sin duda a su referente.\n\nRegla de la guía oficial: dos sustantivos singulares de distinto género van en plural masculino y cada uno lleva su determinante.",
+    "ejemplos": [
+     "Correcto: «El vestido y la chamarra nuevos son regalos de mi madre».",
+     "Incorrecto: «Las autoridades y comerciantes se enfrentaron…» (falta el determinante «los» para «comerciantes»).",
+     "«Marcelo tomó la llave y el libro y se los llevó»: «los» remite a la llave y el libro, por eso es plural."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 40-45; Guía EXANI-III 2025, pág. 25"
+   },
+   {
+    "titulo": "Ambigüedad (anfibología)",
+    "texto": "Hay anfibología cuando la construcción permite dos interpretaciones, casi siempre por la colocación de un modificador o por un pronombre posesivo poco claro. Se corrige reordenando o nombrando al referente.",
+    "ejemplos": [
+     "«Rosario ofreció una fiesta a Carolina en su casa»: ¿de quién es la casa?",
+     "«Compró un juguete para el niño que estaba en oferta»: parece que el niño estaba en oferta. Mejor: «Compró el juguete que estaba en oferta para el niño».",
+     "«En esa tienda venden ropa a personas de segunda»: ¿quién es de segunda?"
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 44-46"
+   },
+   {
+    "titulo": "Redundancia",
+    "texto": "La redundancia es usar ideas o palabras inútiles porque ya están implicadas en el significado de otras. Algunas son obvias («subir para arriba») y otras se disfrazan de lenguaje técnico.",
+    "ejemplos": [
+     "«Dos especies diferentes»: «diferentes» sobra, dos especies no pueden ser iguales.",
+     "«Hasta el presente se conocen…»: «hasta el presente» es redundante.",
+     "«Resultados estadísticamente significativos»: «significativos» ya implica análisis estadístico."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 46-48"
+   },
+   {
+    "titulo": "Uso del gerundio",
+    "texto": "El gerundio expresa un complemento circunstancial, como un adverbio. Reglas de tu PDF:\n\n1) Referido a un verbo personal, su acción debe ser simultánea o anterior a la del verbo, nunca posterior (error típico: «gerundio de posterioridad»).\n\n2) Después de «estar», expresa acción continuada o durativa; no sirve para actos instantáneos.\n\n3) No debe usarse como adjetivo, por su carácter adverbial (excepciones: «hirviendo» y «ardiendo»).",
+    "ejemplos": [
+     "Correcto: «Estudia escuchando música» (simultáneo).",
+     "Incorrecto: «Salió de casa llegando a la escuela» (acción posterior).",
+     "Incorrecto: «Una caja conteniendo libros» (como adjetivo). Mejor: «una caja que contiene libros»."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 49-53"
+   },
+   {
+    "titulo": "Barbarismos y vocablos innecesarios",
+    "texto": "Importar palabras para sustituir otras bien conocidas no enriquece el idioma. En la escritura formal se prefieren las formas españolas.",
+    "ejemplos": [
+     "mouse → ratón; printer → impresora; email → correo electrónico; attachment → anexo.",
+     "accesar → acceder; data → datos; sobrelapar → sobreponer; monitorear → controlar, seguir o verificar."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 54-55"
+   },
+   {
+    "titulo": "Uso de preposiciones y sus errores",
+    "texto": "Tu PDF lista las preposiciones (a, ante, bajo, con, contra, de, desde, durante, en, entre, hacia, hasta, para, por, según, sin, sobre, tras…) y clasifica los errores: por sustitución (se usa una en lugar de otra), por aumento (sobra una), por omisión (falta una), por dislocación (mal colocada), aísmo y dequeísmo.\n\nDequeísmo: usar «de que» donde no corresponde. Queísmo: omitir «de» cuando sí corresponde. Truco: convierte la oración en pregunta. «Pienso que…» → ¿qué pienso? (sin «de»). «Me alegro de que…» → ¿de qué me alegro? (con «de»).\n\nLos ejemplos de aísmo y de los demás errores están como imagen en las págs. 57-59; revísalos ahí.",
+    "ejemplos": [
+     "Correcto: «Estoy seguro de que triunfará». Incorrecto: «Se puede tener confianza que esa proposición es buena» (queísmo: falta «de»)."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 55-61"
+   }
+  ]
+ },
+ "redaccion|Ortográfica": {
+  "secciones": [
+   {
+    "titulo": "Homófonos y parónimos",
+    "texto": "Homófonos: suenan igual pero se escriben distinto y significan distinto. Parónimos: son semejantes en casi todas sus letras pero tienen significados diferentes. Las grafías en juego son b/v, g/j, c/s/z/x y la h.\n\nElige la palabra según el sentido de la frase, no por cómo suena.",
+    "ejemplos": [
+     "vasto (amplio) / basto (tosco); bienes (posesiones) / vienes (de venir).",
+     "tuvo (de tener) / tubo (conducto); revelar (descubrir) / rebelar (sublevar).",
+     "gira (viaje) / jira (trozo de tela o merienda campestre); haber (verbo) / a ver (preposición + ver).",
+     "hecho (de hacer) / echo (de echar); honda (profunda) / onda; hatajo (grupo) / atajo (camino corto).",
+     "aprehender (capturar) / aprender; aprehensión (captura) / aprensión (temor); hayas (de haber) / hallas (de hallar).",
+     "consejo (recomendación) / concejo (ayuntamiento); perjuicio (daño) / prejuicio (juicio previo).",
+     "abajo (adverbio) / a bajo (preposición + adjetivo); vez (ocasión) / ves (de ver)."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 67-69; Guía EXANI-III 2025, pág. 26 (ejemplo de b/v)"
+   },
+   {
+    "titulo": "Acentuación",
+    "texto": "Palabras agudas (acento en la última sílaba) llevan tilde si terminan en n, s o vocal. Graves (penúltima) llevan tilde si NO terminan en n, s o vocal. Esdrújulas y sobresdrújulas siempre llevan tilde.\n\nTilde diacrítica en monosílabos: tú/tu, él/el, mí/mi, sí/si, té/te, dé/de, sé/se, más/mas. El hiato con vocal cerrada tónica lleva tilde (día, país).",
+    "ejemplos": [
+     "canción (aguda en n), árbol (grave que no termina en n, s ni vocal), cámara (esdrújula)."
+    ],
+    "fuente": "Conocimiento general (no está en tus PDFs); el temario oficial lo incluye (el PDF no desarrolla acentuación)"
+   },
+   {
+    "titulo": "Puntuación",
+    "texto": "La coma separa enumeraciones, vocativos, incisos y suele ir después de un conector inicial; nunca separa el sujeto de su verbo. El punto y coma separa elementos largos o con comas internas. Los dos puntos anuncian una enumeración, una cita o una explicación.",
+    "ejemplos": [
+     "Incorrecto: «Los alumnos de la escuela, aprobaron el examen» (coma entre sujeto y verbo)."
+    ],
+    "fuente": "Conocimiento general (no está en tus PDFs); el temario oficial lo incluye (el PDF no desarrolla puntuación)"
+   }
+  ]
+ },
+ "matematico|Aritmética": {
+  "secciones": [
+   {
+    "titulo": "Divisibilidad, MCD y mcm",
+    "texto": "Criterios: un número es divisible entre 2 si termina en cifra par, entre 5 si termina en 0 o 5, y entre 3 si la suma de sus cifras es múltiplo de 3.\n\nEl máximo común divisor (MCD) es el mayor número que divide a todos; el mínimo común múltiplo (mcm) es el menor múltiplo común. Se obtienen factorizando en primos: MCD con los factores comunes de menor exponente; mcm con todos los factores de mayor exponente. Con ambos se cumple a·b = MCD·mcm.",
+    "ejemplos": [
+     "MCD(12, 18) = 6 y mcm(12, 18) = 36.",
+     "¿231 es divisible entre 3? 2+3+1 = 6, sí."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, págs. 6-8"
+   },
+   {
+    "titulo": "Fracciones y razones",
+    "texto": "Suma y resta: denominador común (a/b ± c/d = (ad ± bc)/bd). Multiplicación: numerador por numerador y denominador por denominador. División: multiplica por el inverso (a/b ÷ c/d = ad/bc). Para comparar fracciones, multiplica en cruz.\n\nUna razón compara dos cantidades; una proporción iguala dos razones (a/b = c/d) y se resuelve con regla de tres.",
+    "ejemplos": [
+     "1/2 + 1/3 = 5/6.",
+     "Si 6 libros cuestan 90 pesos, 10 cuestan 150 (regla de tres)."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, págs. 9-12"
+   },
+   {
+    "titulo": "Porcentajes",
+    "texto": "La cantidad original es el 100 %. Equivalencias útiles: 50 % = 1/2, 25 % = 1/4, 20 % = 1/5, 10 % = 1/10. Para hallar el p % de una cantidad, multiplica por p/100. Para hallar la cantidad original, divide la parte entre su porcentaje.",
+    "ejemplos": [
+     "Si 48 es el 39 % de una cantidad, la cantidad es 48/0.39 ≈ 123.08 y su 26 % es ≈ 32.",
+     "¿Qué porcentaje es 4 de 800? 4/800 = 0.005 = 0.5 %."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, págs. 12-13"
+   },
+   {
+    "titulo": "Exponentes, radicales y jerarquía",
+    "texto": "Misma base: al multiplicar se suman exponentes, al dividir se restan, y una potencia de potencia multiplica exponentes. (xy)ⁿ = xⁿyⁿ. √(x^(2n)) = xⁿ.\n\nJerarquía de operaciones: 1.º potencias y raíces; 2.º multiplicación y división; 3.º suma y resta (de izquierda a derecha, respetando paréntesis).",
+    "ejemplos": [
+     "(3x²)(2x⁵) = 6x⁷; (2x³)² = 4x⁶; √(16x⁸) = 4x⁴; 9x⁷/3x² = 3x⁵.",
+     "2 + 3 × 4² = 2 + 3 × 16 = 50."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-3; CONSEJOSEXANIIII.pdf, págs. 13-15; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 18-20"
+   }
+  ]
+ },
+ "matematico|Álgebra": {
+  "secciones": [
+   {
+    "titulo": "Expresiones algebraicas y productos notables",
+    "texto": "Solo se suman o restan términos semejantes (misma parte literal). Productos notables: (a ± b)² = a² ± 2ab + b²; (a + b)(a − b) = a² − b².\n\nSimplificar: reduce términos semejantes y, si se puede, factoriza.",
+    "ejemplos": [
+     "2x² − 6y + 14x² − 3x² + 19y = 13x² + 13y = 13(x² + y) (ejemplo oficial de la guía Ceneval).",
+     "(x + 3)² = x² + 6x + 9."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, págs. 16-18; FORMULARIOEXANIIII.pdf, págs. 3-4; Guía EXANI-III 2025, pág. 30"
+   },
+   {
+    "titulo": "Factorización",
+    "texto": "Factor común; diferencia de cuadrados a² − b² = (a + b)(a − b); diferencia de cubos a³ − b³ = (a − b)(a² + ab + b²); suma de cubos a³ + b³ = (a + b)(a² − ab + b²).\n\nTrinomio x² + bx + c = (x + m)(x + n) donde m + n = b y m·n = c.",
+    "ejemplos": [
+     "x² + 5x + 6 = (x + 2)(x + 3).",
+     "x² − 9 = (x + 3)(x − 3)."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 4"
+   },
+   {
+    "titulo": "Ecuaciones lineales y cuadráticas",
+    "texto": "Lineal: despeja la incógnita aplicando la misma operación en ambos lados. Cuadrática ax² + bx + c = 0: factoriza o usa x = (−b ± √(b² − 4ac)) / 2a. El discriminante b² − 4ac indica cuántas soluciones reales hay (positivo: dos; cero: una; negativo: ninguna).",
+    "ejemplos": [
+     "3x + 5 = 103 → x = 98/3.",
+     "x² − 5x + 6 = 0 → x = 2 o x = 3."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, págs. 19-20; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 24-25"
+   },
+   {
+    "titulo": "Sistemas de ecuaciones lineales",
+    "texto": "Se resuelven por sustitución, igualación o reducción. Casos especiales: sin solución (rectas paralelas: mismas pendientes, distinto término independiente) e infinitas soluciones (una ecuación es múltiplo de la otra).",
+    "ejemplos": [
+     "2x + 3y = 1 y 4x + 6y = 2: la segunda es el doble de la primera → infinitas soluciones.",
+     "−3x + 2y = 5 y −6x + 4y = −1: mismas pendientes, distinto término → sin solución.",
+     "x − 3y = 0 y −2x + 5y = 0 → solución única x = 0, y = 0."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 21-24"
+   },
+   {
+    "titulo": "Polinomios y raíces",
+    "texto": "El grado de un polinomio es el mayor exponente. Las raíces son los valores de x donde P(x) = 0. Si r es raíz, (x − r) es factor del polinomio. Un polinomio de grado n tiene como máximo n raíces reales.",
+    "ejemplos": [
+     "P(x) = x² − 5x + 6 tiene raíces 2 y 3."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, pág. 20; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 24-25"
+   }
+  ]
+ },
+ "matematico|Geometría": {
+  "secciones": [
+   {
+    "titulo": "Ángulos y triángulos",
+    "texto": "Ángulos opuestos por el vértice son iguales. Entre dos paralelas cortadas por una transversal, los ángulos agudos son iguales entre sí, los obtusos también, y uno agudo + uno obtuso = 180°. Los ángulos de un triángulo suman 180°.\n\nTriángulos semejantes: ángulos iguales y lados proporcionales. Congruentes: iguales en forma y tamaño.",
+    "ejemplos": [
+     "Si dos triángulos son semejantes, sus lados correspondientes son proporcionales."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, pág. 22"
+   },
+   {
+    "titulo": "Teorema de Pitágoras",
+    "texto": "En un triángulo rectángulo, c² = a² + b² (c es la hipotenusa). Ternas pitagóricas comunes: 3-4-5, 6-8-10, 9-12-15, 12-16-20 y 5-12-13. En un triángulo rectángulo isósceles (45°), c = a√2.",
+    "ejemplos": [
+     "Una rampa sube 5 m y empieza a 12 m de distancia: longitud = √(5² + 12²) = 13 m."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, pág. 22"
+   },
+   {
+    "titulo": "Círculo, áreas y perímetros",
+    "texto": "Círculo: A = πr², P = 2πr. Un arco es una fracción de la circunferencia: 180° → 1/2, 90° → 1/4, 60° → 1/6, 45° → 1/8.\n\nTriángulo: A = bh/2. Cuadrado: A = l², P = 4l. Rectángulo: A = bh, P = 2b + 2h.",
+    "ejemplos": [
+     "Rectángulo de perímetro 52 cm con largo = 2·ancho + 5: 2(2a + 5) + 2a = 52 → a = 7, largo 19."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 2; CONSEJOSEXANIIII.pdf, págs. 23-24; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, pág. 27"
+   },
+   {
+    "titulo": "Volúmenes y superficies",
+    "texto": "Cilindro: V = πr²h. Cono: V = (1/3)πr²h. Esfera: V = (4/3)πr³ y superficie S = 4πr². Cilindro: superficie lateral 2πrh.",
+    "ejemplos": [
+     "Un cono tiene la tercera parte del volumen de un cilindro de la misma base y altura."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, pág. 25"
+   }
+  ]
+ },
+ "matematico|Trigonometría": {
+  "secciones": [
+   {
+    "titulo": "Razones trigonométricas",
+    "texto": "En un triángulo rectángulo: sen θ = cateto opuesto / hipotenusa; cos θ = cateto adyacente / hipotenusa; tan θ = cateto opuesto / cateto adyacente.\n\nSignos por cuadrante: en el I todas son positivas; en el II solo el seno; en el III solo la tangente; en el IV solo el coseno.",
+    "ejemplos": [
+     "Triángulo 3-4-5: sen = 3/5, cos = 4/5, tan = 3/4."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 4; CONSEJOSEXANIIII.pdf, págs. 26-28"
+   },
+   {
+    "titulo": "Ángulos especiales e identidades",
+    "texto": "sen 30° = 1/2, cos 30° = √3/2, tan 30° = √3/3. sen 45° = cos 45° = √2/2, tan 45° = 1. sen 60° = √3/2, cos 60° = 1/2, tan 60° = √3.\n\nIdentidades: sen²θ + cos²θ = 1; tan θ = sen θ / cos θ; csc θ = 1/sen θ; sec θ = 1/cos θ.",
+    "ejemplos": [
+     "sen 330° = −1/2: 330° está en el IV cuadrante (seno negativo) y su ángulo de referencia es 30°."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, págs. 28-29"
+   }
+  ]
+ },
+ "matematico|Geometría analítica y funciones": {
+  "secciones": [
+   {
+    "titulo": "Distancia, punto medio y pendiente",
+    "texto": "Distancia entre dos puntos: d = √((x₂ − x₁)² + (y₂ − y₁)²) (es Pitágoras). Punto medio: ((x₁ + x₂)/2, (y₁ + y₂)/2). Pendiente: m = (y₂ − y₁)/(x₂ − x₁) = cambio en y / cambio en x; si m > 0 la recta sube, si m < 0 baja.",
+    "ejemplos": [
+     "Entre (1, 2) y (4, 6): distancia = 5, pendiente = 4/3, punto medio = (2.5, 4)."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, pág. 26"
+   },
+   {
+    "titulo": "Rectas y funciones lineales",
+    "texto": "Rectas paralelas: m₁ = m₂. Perpendiculares: m₁·m₂ = −1 (se invierte la fracción y se cambia el signo). Ecuación de la recta: y = mx + b, donde b es la ordenada al origen. Una función lineal f(x) = mx + b tiene razón de cambio constante m.",
+    "ejemplos": [
+     "La perpendicular a una recta de pendiente 2 tiene pendiente −1/2."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; CONSEJOSEXANIIII.pdf, págs. 31-33"
+   }
+  ]
+ },
+ "matematico|Cálculo": {
+  "secciones": [
+   {
+    "titulo": "Derivadas y razones de cambio",
+    "texto": "Derivada de una potencia: d/dx xⁿ = n·xⁿ⁻¹ (el grado baja en uno); la derivada de una constante es 0. Si x(t) es la posición: x′ es la velocidad y x″ la aceleración. También sirve para razones de cambio: crecimiento de poblaciones, cambio de volumen o área, oferta y demanda.",
+    "ejemplos": [
+     "d/dx x⁴ = 4x³; d/dx x² = 2x; d/dx 5 = 0."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 4; CONSEJOSEXANIIII.pdf, págs. 30-33"
+   },
+   {
+    "titulo": "Máximos, mínimos e integrales",
+    "texto": "Para hallar máximos y mínimos: y′ = 0 da los puntos críticos; si y″ > 0 es mínimo y si y″ < 0 es máximo.\n\nIntegral de potencias: ∫uⁿ du = uⁿ⁺¹/(n + 1) + C. Teorema fundamental: ∫ₐᵇ f(x)dx = F(b) − F(a). El área entre curvas es ∫(f − g)dx, con f la de arriba.",
+    "ejemplos": [
+     "∫x² dx = x³/3 + C.",
+     "y = x² − 4x: y′ = 2x − 4 = 0 → x = 2; y″ = 2 > 0, es un mínimo."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 4; CONSEJOSEXANIIII.pdf, págs. 30-34"
+   }
+  ]
+ },
+ "matematico|Conjuntos y conteo": {
+  "secciones": [
+   {
+    "titulo": "Operaciones con conjuntos",
+    "texto": "Unión A ∪ B: elementos de A o de B. Intersección A ∩ B: elementos en ambos. Diferencia A − B: los de A que no están en B. Complemento A′: lo que le falta a A para llegar al universo.\n\nLeyes de De Morgan: (A ∪ B)′ = A′ ∩ B′ y (A ∩ B)′ = A′ ∪ B′. Conteo: |A ∪ B| = |A| + |B| − |A ∩ B|.",
+    "ejemplos": [
+     "Si |A| = 20, |B| = 15 y |A ∩ B| = 5, entonces |A ∪ B| = 30."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 4; CONSEJOSEXANIIII.pdf, pág. 35; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 13-17"
+   },
+   {
+    "titulo": "Técnicas de conteo",
+    "texto": "Principio multiplicativo: si un paso puede hacerse de m formas y otro de n, juntos se hacen de m·n formas. Permutaciones (importa el orden): n!. Combinaciones (no importa el orden): C(n, r) = n! / (r!(n − r)!).",
+    "ejemplos": [
+     "De A a B hay 3 carreteras y de B a C hay 5: 3 × 5 = 15 rutas.",
+     "Desarrollo de (x + y)⁶: tiene 7 términos."
+    ],
+    "fuente": "CONSEJOSEXANIIII.pdf, pág. 36"
+   }
+  ]
+ },
+ "matematico|Probabilidad y estadística": {
+  "secciones": [
+   {
+    "titulo": "Probabilidad",
+    "texto": "P(evento) = casos favorables / casos posibles. Complemento: P(A′) = 1 − P(A). Eventos mutuamente excluyentes: P(A ∪ B) = P(A) + P(B). Eventos independientes: P(A ∩ B) = P(A)·P(B). Todas las probabilidades de un espacio muestral suman 1.",
+    "ejemplos": [
+     "Dos dados: 36 resultados posibles; la suma 7 ocurre de 6 formas → P = 6/36 = 1/6.",
+     "Tres monedas: 8 resultados posibles; P(tres caras) = 1/8."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 27-33; CONSEJOSEXANIIII.pdf, pág. 36"
+   },
+   {
+    "titulo": "Estadística descriptiva",
+    "texto": "Media (promedio): suma de los valores entre su número. Mediana: el valor central de los datos ordenados de menor a mayor. Moda: el valor que más se repite. Rango: máximo − mínimo. Desviación estándar: dispersión de los datos alrededor de la media. El diagrama de cajas y bigotes resume mínimo, cuartiles, mediana y máximo.",
+    "ejemplos": [
+     "Datos 3, 5, 7, 9, 100: mediana 7 y media 24.8; con valores extremos la mediana representa mejor."
+    ],
+    "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; CONSEJOSEXANIIII.pdf, pág. 36; Guía EXANI-III 2025, pág. 28"
+   }
+  ]
  }
 }

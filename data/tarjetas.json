@@ -1294,5 +1294,2027 @@
    "Temario_guia"
   ],
   "origen": "generada"
+ },
+ {
+  "id": "card-red-001",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Oración",
+  "frente": "¿Qué elementos tiene una oración completa?",
+  "reverso": "Sujeto (puede ser implícito) y predicado con verbo conjugado.",
+  "dificultad": "basica",
+  "tags": [
+   "Oración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-002",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Oración",
+  "frente": "¿Cuáles son los verboides?",
+  "reverso": "Participio (-ado, -ido…), gerundio (-ando, -iendo) e infinitivo (-ar, -er, -ir). No son verbos conjugados.",
+  "dificultad": "basica",
+  "tags": [
+   "Oración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-003",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Oración",
+  "frente": "Una oración sin verbo conjugado es un fragmento.",
+  "reverso": "Una oración sin verbo conjugado es un fragmento.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Oración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "Una oración sin verbo {{c1::conjugado}} es un fragmento."
+ },
+ {
+  "id": "card-red-004",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Oración",
+  "frente": "¿Por qué «Cuando transcurran cinco años» no es una oración completa?",
+  "reverso": "Porque el verbo va introducido por «cuando» y falta la oración principal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Oración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-005",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Oración",
+  "frente": "¿Es «Lo dijimos muy claro» una oración completa?",
+  "reverso": "Sí: sujeto implícito «nosotros» y verbo conjugado «dijimos».",
+  "dificultad": "basica",
+  "tags": [
+   "Oración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-006",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Párrafo",
+  "frente": "¿Qué es un párrafo?",
+  "reverso": "Conjunto de frases relacionadas que desarrollan un único tema; empieza con mayúscula en línea nueva y termina en punto y aparte.",
+  "dificultad": "basica",
+  "tags": [
+   "Párrafo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-007",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Párrafo",
+  "frente": "Al ordenar oraciones, ¿cuál se busca primero?",
+  "reverso": "La que introduce el tema sin depender de otra oración.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Párrafo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-008",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Enlaces",
+  "frente": "¿Dónde conviene colocar los enlaces?",
+  "reverso": "En posiciones importantes: inicio de frase o de párrafo. Sin abusar de ellos.",
+  "dificultad": "basica",
+  "tags": [
+   "Enlaces",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-009",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Enlaces",
+  "frente": "¿Qué expresan «sin embargo» y «no obstante»?",
+  "reverso": "Contraste.",
+  "dificultad": "basica",
+  "tags": [
+   "Enlaces",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-010",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Enlaces",
+  "frente": "¿Qué expresan «por lo tanto» y «en consecuencia»?",
+  "reverso": "Consecuencia.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Enlaces",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-011",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Palabras",
+  "frente": "¿Qué es una muletilla?",
+  "reverso": "Expresión que se repite por costumbre y llena vacíos de contenido.",
+  "dificultad": "basica",
+  "tags": [
+   "Palabras",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-012",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Palabras",
+  "frente": "¿Qué es una palabra comodín?",
+  "reverso": "Un nombre, verbo o adjetivo muy genérico («cosa», «hacer») que conviene sustituir por una palabra precisa.",
+  "dificultad": "basica",
+  "tags": [
+   "Palabras",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-013",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Cualidades",
+  "frente": "El texto debe ser claro, concreto y sencillo.",
+  "reverso": "El texto debe ser claro, concreto y sencillo.",
+  "dificultad": "basica",
+  "tags": [
+   "Cualidades",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "El texto debe ser {{c1::claro}}, concreto y sencillo."
+ },
+ {
+  "id": "card-red-014",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Registro",
+  "frente": "¿Qué registro corresponde a un proyecto de investigación?",
+  "reverso": "Formal, sucinto e impersonal; sin exageración ni tono coloquial.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Registro",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-015",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Composición",
+  "frente": "¿Cuáles son los tres pasos de la escritura eficiente?",
+  "reverso": "Preescritura, escritura y revisión.",
+  "dificultad": "basica",
+  "tags": [
+   "Composición",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-016",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Composición",
+  "frente": "¿Cuántas palabras tiene la composición del PAEP?",
+  "reverso": "Unas 300 (cuartilla y media).",
+  "dificultad": "basica",
+  "tags": [
+   "Composición",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-017",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Concordancia",
+  "frente": "¿Cómo concuerdan dos sustantivos singulares de distinto género?",
+  "reverso": "En plural masculino, y cada uno lleva su determinante.",
+  "dificultad": "basica",
+  "tags": [
+   "Concordancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-018",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Concordancia",
+  "frente": "¿Con qué debe concordar el verbo?",
+  "reverso": "Con su sujeto, en número y persona (aunque sea implícito).",
+  "dificultad": "basica",
+  "tags": [
+   "Concordancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-019",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Ambigüedad",
+  "frente": "¿Qué es la anfibología?",
+  "reverso": "Construcción que permite dos interpretaciones, casi siempre por la colocación de un modificador.",
+  "dificultad": "basica",
+  "tags": [
+   "Ambigüedad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-020",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Ambigüedad",
+  "frente": "¿Cómo se corrige una oración ambigua?",
+  "reverso": "Reordenando los elementos o nombrando claramente al referente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Ambigüedad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-021",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Redundancia",
+  "frente": "¿Qué es la redundancia?",
+  "reverso": "Usar ideas o palabras inútiles porque ya están implicadas en otras.",
+  "dificultad": "basica",
+  "tags": [
+   "Redundancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-022",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Redundancia",
+  "frente": "¿Qué sobra en «dos especies diferentes»?",
+  "reverso": "La palabra «diferentes»: dos especies no pueden ser iguales.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Redundancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-023",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Redundancia",
+  "frente": "¿Por qué «resultados estadísticamente significativos» es redundante?",
+  "reverso": "«Significativos» ya implica un análisis estadístico.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Redundancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-024",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Gerundio",
+  "frente": "¿Qué tiempo debe tener la acción del gerundio respecto al verbo principal?",
+  "reverso": "Simultánea o anterior, nunca posterior.",
+  "dificultad": "basica",
+  "tags": [
+   "Gerundio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-025",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Gerundio",
+  "frente": "El gerundio no debe usarse como adjetivo; las excepciones son hirviendo y ardiendo.",
+  "reverso": "El gerundio no debe usarse como adjetivo; las excepciones son hirviendo y ardiendo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Gerundio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "El gerundio no debe usarse como {{c1::adjetivo}}; las excepciones son hirviendo y ardiendo."
+ },
+ {
+  "id": "card-red-026",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Gerundio",
+  "frente": "¿Qué expresa el gerundio después de «estar»?",
+  "reverso": "Acción continuada, repetida o durativa (no actos instantáneos).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Gerundio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-027",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Gerundio",
+  "frente": "¿Qué error es «Salió de casa llegando a la escuela»?",
+  "reverso": "Gerundio de posterioridad: la acción del gerundio es posterior a la del verbo.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Gerundio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-028",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Barbarismos",
+  "frente": "¿Cuál es la forma española de «mouse», «printer» y «email»?",
+  "reverso": "Ratón, impresora y correo electrónico.",
+  "dificultad": "basica",
+  "tags": [
+   "Barbarismos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-029",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Barbarismos",
+  "frente": "¿Qué se usa en lugar de «accesar» y «data»?",
+  "reverso": "Acceder y datos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Barbarismos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-030",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Preposiciones",
+  "frente": "¿Cuáles son los errores en el uso de preposiciones según tu PDF?",
+  "reverso": "Sustitución, aumento, omisión, dislocación, aísmo y dequeísmo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Preposiciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-031",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Preposiciones",
+  "frente": "¿Qué es el dequeísmo?",
+  "reverso": "Usar «de que» donde no corresponde («Pienso de que…»).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Preposiciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-032",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Preposiciones",
+  "frente": "¿Qué es el queísmo?",
+  "reverso": "Omitir «de» cuando corresponde («Tengo confianza que…» en lugar de «de que»).",
+  "dificultad": "avanzada",
+  "tags": [
+   "Preposiciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-033",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Preposiciones",
+  "frente": "¿Qué truco sirve para detectar el dequeísmo?",
+  "reverso": "Convertir la oración en pregunta: «¿qué pienso?» (sin «de»); «¿de qué me alegro?» (con «de»).",
+  "dificultad": "avanzada",
+  "tags": [
+   "Preposiciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-034",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Homófonos",
+  "frente": "¿Qué son los homófonos?",
+  "reverso": "Palabras que suenan igual pero se escriben distinto y significan algo diferente.",
+  "dificultad": "basica",
+  "tags": [
+   "Homófonos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-035",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Parónimos",
+  "frente": "¿Qué son los parónimos?",
+  "reverso": "Palabras casi iguales en su escritura pero con significados diferentes.",
+  "dificultad": "basica",
+  "tags": [
+   "Parónimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-036",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "vasto / basto",
+  "reverso": "vasto = amplio; basto = tosco.",
+  "dificultad": "basica",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-037",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "bienes / vienes",
+  "reverso": "bienes = posesiones; vienes = verbo venir.",
+  "dificultad": "basica",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-038",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "tuvo / tubo",
+  "reverso": "tuvo = verbo tener; tubo = conducto.",
+  "dificultad": "basica",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-039",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "revelar / rebelar",
+  "reverso": "revelar = descubrir; rebelar = sublevar.",
+  "dificultad": "basica",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-040",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "aprehender / aprender",
+  "reverso": "aprehender = capturar; aprender = adquirir conocimiento.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-041",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "aprehensión / aprensión",
+  "reverso": "aprehensión = captura; aprensión = temor o recelo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-042",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "hayas / hallas",
+  "reverso": "hayas = subjuntivo de haber; hallas = verbo hallar.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-043",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "consejo / concejo",
+  "reverso": "consejo = recomendación (u órgano); concejo = ayuntamiento.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-044",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "perjuicio / prejuicio",
+  "reverso": "perjuicio = daño; prejuicio = juicio previo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-045",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "hecho / echo",
+  "reverso": "hecho = verbo hacer; echo = verbo echar.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-046",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Pares",
+  "frente": "Abajo es adverbio; a bajo precio se escribe separado.",
+  "reverso": "Abajo es adverbio; a bajo precio se escribe separado.",
+  "dificultad": "basica",
+  "tags": [
+   "Pares",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "Se escribe {{c1::abajo}} (junto) como adverbio de lugar; «a bajo precio» va separado."
+ },
+ {
+  "id": "card-red-047",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Grafías",
+  "frente": "¿Qué grafías provocan más homófonos?",
+  "reverso": "b/v, g/j, c/s/z/x y la h.",
+  "dificultad": "basica",
+  "tags": [
+   "Grafías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-048",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación",
+  "frente": "¿Cuándo llevan tilde las palabras graves?",
+  "reverso": "Cuando NO terminan en n, s ni vocal (árbol, lápiz).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Acentuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-049",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación",
+  "frente": "¿Cuándo llevan tilde las palabras agudas?",
+  "reverso": "Cuando terminan en n, s o vocal (canción, café).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Acentuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-050",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación",
+  "frente": "¿Cuándo llevan tilde las esdrújulas?",
+  "reverso": "Siempre (cámara, teléfono).",
+  "dificultad": "basica",
+  "tags": [
+   "Acentuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-051",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación",
+  "frente": "tu / tú",
+  "reverso": "tu = posesivo; tú = pronombre personal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Acentuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-052",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación",
+  "frente": "¿Se puede poner coma entre el sujeto y el verbo?",
+  "reverso": "No: la coma no separa el sujeto de su verbo.",
+  "dificultad": "basica",
+  "tags": [
+   "Puntuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-red-053",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación",
+  "frente": "¿Para qué sirve el punto y coma?",
+  "reverso": "Para separar elementos largos o que ya llevan comas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Puntuación",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-001",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad",
+  "frente": "¿Cuándo un número es divisible entre 3?",
+  "reverso": "Cuando la suma de sus cifras es múltiplo de 3.",
+  "dificultad": "basica",
+  "tags": [
+   "Divisibilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-002",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad",
+  "frente": "¿Cuándo es divisible entre 5?",
+  "reverso": "Cuando termina en 0 o en 5.",
+  "dificultad": "basica",
+  "tags": [
+   "Divisibilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-003",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "MCD y mcm",
+  "frente": "¿Qué es el MCD?",
+  "reverso": "El mayor número que divide a todos los números dados.",
+  "dificultad": "basica",
+  "tags": [
+   "MCD y mcm",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-004",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "MCD y mcm",
+  "frente": "¿Qué es el mcm?",
+  "reverso": "El menor múltiplo común de los números dados.",
+  "dificultad": "basica",
+  "tags": [
+   "MCD y mcm",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-005",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "MCD y mcm",
+  "frente": "MCD y mcm de 12 y 18",
+  "reverso": "MCD = 6; mcm = 36.",
+  "dificultad": "intermedia",
+  "tags": [
+   "MCD y mcm",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-006",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones",
+  "frente": "¿Cómo se dividen dos fracciones?",
+  "reverso": "Se multiplica la primera por el inverso de la segunda: (a/b) ÷ (c/d) = ad/bc.",
+  "dificultad": "basica",
+  "tags": [
+   "Fracciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-007",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones",
+  "frente": "¿Cómo se suman fracciones de distinto denominador?",
+  "reverso": "Con denominador común: a/b + c/d = (ad + bc)/bd.",
+  "dificultad": "basica",
+  "tags": [
+   "Fracciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-008",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes",
+  "frente": "50 % equivale a 1/2, 25 % a 1/4 y 20 % a 1/5.",
+  "reverso": "50 % equivale a 1/2, 25 % a 1/4 y 20 % a 1/5.",
+  "dificultad": "basica",
+  "tags": [
+   "Porcentajes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "25 % equivale a la fracción {{c1::1/4}} y 20 % a {{c2::1/5}}."
+ },
+ {
+  "id": "card-mat-009",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes",
+  "frente": "Si 48 es el 39 % de una cantidad, ¿cuánto es el 26 %?",
+  "reverso": "La cantidad es 48/0.39 ≈ 123.08; su 26 % es ≈ 32.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Porcentajes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-010",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Exponentes",
+  "frente": "¿Qué se hace con los exponentes al multiplicar potencias de la misma base?",
+  "reverso": "Se suman: xᵃ·xᵇ = xᵃ⁺ᵇ.",
+  "dificultad": "basica",
+  "tags": [
+   "Exponentes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-011",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Exponentes",
+  "frente": "¿Y al dividir potencias de la misma base?",
+  "reverso": "Se restan: xᵃ/xᵇ = xᵃ⁻ᵇ.",
+  "dificultad": "basica",
+  "tags": [
+   "Exponentes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-012",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Exponentes",
+  "frente": "(2x³)²",
+  "reverso": "4x⁶",
+  "dificultad": "intermedia",
+  "tags": [
+   "Exponentes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-013",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía",
+  "frente": "¿Cuál es la jerarquía de las operaciones?",
+  "reverso": "Potencias y raíces; luego × y ÷; luego + y −.",
+  "dificultad": "basica",
+  "tags": [
+   "Jerarquía",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-014",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables",
+  "frente": "(a + b)²",
+  "reverso": "a² + 2ab + b²",
+  "dificultad": "basica",
+  "tags": [
+   "Productos notables",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-015",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables",
+  "frente": "(a + b)(a − b)",
+  "reverso": "a² − b²",
+  "dificultad": "basica",
+  "tags": [
+   "Productos notables",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-016",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Factorización",
+  "frente": "Factoriza x² − 9",
+  "reverso": "(x + 3)(x − 3)",
+  "dificultad": "basica",
+  "tags": [
+   "Factorización",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-017",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Factorización",
+  "frente": "Factoriza x² + 5x + 6",
+  "reverso": "(x + 2)(x + 3): dos números que suman 5 y multiplican 6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Factorización",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-018",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Factorización",
+  "frente": "Factoriza a³ − b³",
+  "reverso": "(a − b)(a² + ab + b²)",
+  "dificultad": "avanzada",
+  "tags": [
+   "Factorización",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-019",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones",
+  "frente": "¿Cuál es la fórmula general de la ecuación cuadrática?",
+  "reverso": "x = (−b ± √(b² − 4ac)) / 2a",
+  "dificultad": "intermedia",
+  "tags": [
+   "Ecuaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-020",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones",
+  "frente": "¿Qué indica el discriminante b² − 4ac?",
+  "reverso": "Positivo: dos soluciones reales; cero: una; negativo: ninguna real.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Ecuaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-021",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas",
+  "frente": "¿Cuándo un sistema de dos ecuaciones lineales tiene infinitas soluciones?",
+  "reverso": "Cuando una ecuación es múltiplo de la otra.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Sistemas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-022",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas",
+  "frente": "¿Cuándo no tiene solución?",
+  "reverso": "Cuando las rectas son paralelas: igual pendiente y distinto término independiente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Sistemas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-023",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Términos semejantes",
+  "frente": "Simplifica 2x² − 6y + 14x² − 3x² + 19y",
+  "reverso": "13x² + 13y = 13(x² + y)",
+  "dificultad": "basica",
+  "tags": [
+   "Términos semejantes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-024",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Polinomios",
+  "frente": "¿Qué son las raíces de un polinomio?",
+  "reverso": "Los valores de x para los que P(x) = 0.",
+  "dificultad": "basica",
+  "tags": [
+   "Polinomios",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-025",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Polinomios",
+  "frente": "Si r es raíz de P(x), ¿qué factor tiene el polinomio?",
+  "reverso": "(x − r).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Polinomios",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-026",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos",
+  "frente": "¿Cuánto suman los ángulos de un triángulo?",
+  "reverso": "180°.",
+  "dificultad": "basica",
+  "tags": [
+   "Ángulos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-027",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos",
+  "frente": "¿Cómo son los ángulos opuestos por el vértice?",
+  "reverso": "Iguales.",
+  "dificultad": "basica",
+  "tags": [
+   "Ángulos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-028",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos",
+  "frente": "Entre dos paralelas cortadas por una transversal, ¿cuánto suman un ángulo agudo y uno obtuso?",
+  "reverso": "180°.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Ángulos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-029",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Pitágoras",
+  "frente": "Teorema de Pitágoras",
+  "reverso": "c² = a² + b² (c es la hipotenusa).",
+  "dificultad": "basica",
+  "tags": [
+   "Pitágoras",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-030",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Pitágoras",
+  "frente": "Ternas pitagóricas comunes",
+  "reverso": "3-4-5, 6-8-10, 9-12-15, 12-16-20 y 5-12-13.",
+  "dificultad": "basica",
+  "tags": [
+   "Pitágoras",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-031",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Pitágoras",
+  "frente": "En un triángulo rectángulo de 45°, ¿cuánto vale la hipotenusa si el cateto es a?",
+  "reverso": "c = a√2.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Pitágoras",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-032",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Círculo",
+  "frente": "Área y perímetro del círculo",
+  "reverso": "A = πr²; P = 2πr.",
+  "dificultad": "basica",
+  "tags": [
+   "Círculo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-033",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Círculo",
+  "frente": "¿Qué fracción del círculo es un arco de 60°?",
+  "reverso": "1/6 (de 360°).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Círculo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-034",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Áreas",
+  "frente": "Área del triángulo",
+  "reverso": "bh/2",
+  "dificultad": "basica",
+  "tags": [
+   "Áreas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-035",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Áreas",
+  "frente": "Perímetro del rectángulo",
+  "reverso": "P = 2b + 2h",
+  "dificultad": "basica",
+  "tags": [
+   "Áreas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-036",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volúmenes",
+  "frente": "Volumen del cilindro y del cono",
+  "reverso": "Cilindro: πr²h; cono: (1/3)πr²h.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Volúmenes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-037",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volúmenes",
+  "frente": "Volumen y superficie de la esfera",
+  "reverso": "V = (4/3)πr³; S = 4πr².",
+  "dificultad": "intermedia",
+  "tags": [
+   "Volúmenes",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-038",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Semejanza",
+  "frente": "¿Qué cumplen los triángulos semejantes?",
+  "reverso": "Ángulos iguales y lados correspondientes proporcionales.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Semejanza",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-039",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Razones",
+  "frente": "sen θ",
+  "reverso": "cateto opuesto / hipotenusa",
+  "dificultad": "basica",
+  "tags": [
+   "Razones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-040",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Razones",
+  "frente": "cos θ",
+  "reverso": "cateto adyacente / hipotenusa",
+  "dificultad": "basica",
+  "tags": [
+   "Razones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-041",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Razones",
+  "frente": "tan θ",
+  "reverso": "cateto opuesto / cateto adyacente",
+  "dificultad": "basica",
+  "tags": [
+   "Razones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-042",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Signos",
+  "frente": "¿Qué razón es positiva en el segundo cuadrante?",
+  "reverso": "Solo el seno.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Signos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-043",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Signos",
+  "frente": "¿Qué razón es positiva en el tercer cuadrante?",
+  "reverso": "Solo la tangente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Signos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-044",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Signos",
+  "frente": "¿Qué razón es positiva en el cuarto cuadrante?",
+  "reverso": "Solo el coseno.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Signos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-045",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Especiales",
+  "frente": "sen 30° y cos 60°",
+  "reverso": "Ambos valen 1/2.",
+  "dificultad": "basica",
+  "tags": [
+   "Especiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-046",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Especiales",
+  "frente": "sen 45° y cos 45°",
+  "reverso": "√2/2.",
+  "dificultad": "basica",
+  "tags": [
+   "Especiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-047",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Especiales",
+  "frente": "sen 60° y cos 30°",
+  "reverso": "√3/2.",
+  "dificultad": "basica",
+  "tags": [
+   "Especiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-048",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Identidades",
+  "frente": "Identidad pitagórica",
+  "reverso": "sen²θ + cos²θ = 1",
+  "dificultad": "basica",
+  "tags": [
+   "Identidades",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-049",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Identidades",
+  "frente": "tan θ en función de sen y cos",
+  "reverso": "tan θ = sen θ / cos θ",
+  "dificultad": "intermedia",
+  "tags": [
+   "Identidades",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-050",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Especiales",
+  "frente": "sen 330°",
+  "reverso": "−1/2 (IV cuadrante, ángulo de referencia 30°).",
+  "dificultad": "avanzada",
+  "tags": [
+   "Especiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-051",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Distancia",
+  "frente": "Distancia entre dos puntos",
+  "reverso": "d = √((x₂ − x₁)² + (y₂ − y₁)²)",
+  "dificultad": "basica",
+  "tags": [
+   "Distancia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-052",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Punto medio",
+  "frente": "Punto medio de un segmento",
+  "reverso": "((x₁ + x₂)/2, (y₁ + y₂)/2)",
+  "dificultad": "basica",
+  "tags": [
+   "Punto medio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-053",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Pendiente",
+  "frente": "Pendiente de una recta",
+  "reverso": "m = (y₂ − y₁)/(x₂ − x₁)",
+  "dificultad": "basica",
+  "tags": [
+   "Pendiente",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-054",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Pendiente",
+  "frente": "¿Qué indica una pendiente negativa?",
+  "reverso": "Que la recta baja de izquierda a derecha.",
+  "dificultad": "basica",
+  "tags": [
+   "Pendiente",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-055",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Rectas",
+  "frente": "Pendientes de rectas paralelas",
+  "reverso": "Son iguales: m₁ = m₂.",
+  "dificultad": "basica",
+  "tags": [
+   "Rectas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-056",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Rectas",
+  "frente": "Pendientes de rectas perpendiculares",
+  "reverso": "m₁·m₂ = −1.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Rectas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-057",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Rectas",
+  "frente": "¿Pendiente de la perpendicular a una recta de pendiente 2?",
+  "reverso": "−1/2.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Rectas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-058",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Rectas",
+  "frente": "Ecuación de la recta",
+  "reverso": "y = mx + b (b es la ordenada al origen).",
+  "dificultad": "basica",
+  "tags": [
+   "Rectas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-059",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Funciones",
+  "frente": "¿Qué es la razón de cambio de una función lineal?",
+  "reverso": "Su pendiente m, que es constante.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Funciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-060",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Funciones",
+  "frente": "Una función lineal tiene la forma f(x) = mx + b.",
+  "reverso": "Una función lineal tiene la forma f(x) = mx + b.",
+  "dificultad": "basica",
+  "tags": [
+   "Funciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "Una función lineal tiene la forma f(x) = {{c1::mx + b}}."
+ },
+ {
+  "id": "card-mat-061",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas",
+  "frente": "Derivada de xⁿ",
+  "reverso": "n·xⁿ⁻¹ (el grado baja en uno).",
+  "dificultad": "basica",
+  "tags": [
+   "Derivadas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-062",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas",
+  "frente": "Derivada de x⁴",
+  "reverso": "4x³",
+  "dificultad": "basica",
+  "tags": [
+   "Derivadas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-063",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas",
+  "frente": "Derivada de una constante",
+  "reverso": "0",
+  "dificultad": "basica",
+  "tags": [
+   "Derivadas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-064",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Razones de cambio",
+  "frente": "Si x(t) es la posición, ¿qué es x′(t)?",
+  "reverso": "La velocidad.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Razones de cambio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-065",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Razones de cambio",
+  "frente": "¿Y x″(t)?",
+  "reverso": "La aceleración.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Razones de cambio",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-066",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos y mínimos",
+  "frente": "¿Cómo se hallan los puntos críticos?",
+  "reverso": "Resolviendo y′ = 0.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Máximos y mínimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-067",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos y mínimos",
+  "frente": "¿Qué indica y″ > 0 en un punto crítico?",
+  "reverso": "Que es un mínimo (y″ < 0: máximo).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Máximos y mínimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-068",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales",
+  "frente": "∫ uⁿ du",
+  "reverso": "uⁿ⁺¹/(n + 1) + C",
+  "dificultad": "basica",
+  "tags": [
+   "Integrales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-069",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales",
+  "frente": "Teorema fundamental del cálculo",
+  "reverso": "∫ₐᵇ f(x)dx = F(b) − F(a)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Integrales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-070",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales",
+  "frente": "Área entre dos curvas",
+  "reverso": "∫(f − g)dx, con f la curva de arriba.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Integrales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-071",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Operaciones",
+  "frente": "A ∪ B",
+  "reverso": "Elementos de A o de B (unión).",
+  "dificultad": "basica",
+  "tags": [
+   "Operaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-072",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Operaciones",
+  "frente": "A ∩ B",
+  "reverso": "Elementos que están en A y en B (intersección).",
+  "dificultad": "basica",
+  "tags": [
+   "Operaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-073",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Operaciones",
+  "frente": "A − B",
+  "reverso": "Elementos de A que no están en B.",
+  "dificultad": "basica",
+  "tags": [
+   "Operaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-074",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Operaciones",
+  "frente": "Complemento de A",
+  "reverso": "Lo que le falta a A para llegar al universo.",
+  "dificultad": "basica",
+  "tags": [
+   "Operaciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-075",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "De Morgan",
+  "frente": "(A ∪ B)′ =",
+  "reverso": "A′ ∩ B′",
+  "dificultad": "intermedia",
+  "tags": [
+   "De Morgan",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-076",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "De Morgan",
+  "frente": "(A ∩ B)′ =",
+  "reverso": "A′ ∪ B′",
+  "dificultad": "intermedia",
+  "tags": [
+   "De Morgan",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-077",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo",
+  "frente": "|A ∪ B| =",
+  "reverso": "|A| + |B| − |A ∩ B|",
+  "dificultad": "intermedia",
+  "tags": [
+   "Conteo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-078",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo",
+  "frente": "Principio multiplicativo",
+  "reverso": "Si un paso tiene m formas y otro n, juntos tienen m·n formas.",
+  "dificultad": "basica",
+  "tags": [
+   "Conteo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-079",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo",
+  "frente": "Combinaciones de n en r",
+  "reverso": "C(n, r) = n! / (r!(n − r)!)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Conteo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-080",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo",
+  "frente": "¿Cuántos términos tiene el desarrollo de (x + y)⁶?",
+  "reverso": "7.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Conteo",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-081",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Probabilidad de un evento",
+  "reverso": "Casos favorables / casos posibles.",
+  "dificultad": "basica",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-082",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Probabilidad del complemento",
+  "reverso": "P(A′) = 1 − P(A).",
+  "dificultad": "basica",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-083",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Eventos independientes: P(A ∩ B) =",
+  "reverso": "P(A)·P(B)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-084",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Dos dados: ¿cuántos resultados posibles hay?",
+  "reverso": "36.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-085",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Dos dados: P(suma 7)",
+  "reverso": "6/36 = 1/6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-086",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad",
+  "frente": "Tres monedas: ¿cuántos resultados posibles?",
+  "reverso": "8.",
+  "dificultad": "basica",
+  "tags": [
+   "Probabilidad",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-087",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística",
+  "frente": "¿Qué es la mediana?",
+  "reverso": "El valor central de los datos ordenados de menor a mayor.",
+  "dificultad": "basica",
+  "tags": [
+   "Estadística",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-088",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística",
+  "frente": "¿Qué es la moda?",
+  "reverso": "El valor que más se repite.",
+  "dificultad": "basica",
+  "tags": [
+   "Estadística",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-089",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística",
+  "frente": "¿Qué es la media?",
+  "reverso": "El promedio: suma de valores entre el número de valores.",
+  "dificultad": "basica",
+  "tags": [
+   "Estadística",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-090",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística",
+  "frente": "¿Qué mide la desviación estándar?",
+  "reverso": "La dispersión de los datos alrededor de la media.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Estadística",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mat-091",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística",
+  "frente": "¿Qué medida conviene si hay valores extremos?",
+  "reverso": "La mediana, porque casi no se afecta por ellos.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Estadística",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
  }
 ]

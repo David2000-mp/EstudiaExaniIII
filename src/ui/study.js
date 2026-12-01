@@ -11,8 +11,21 @@ function viewAula() {
         return h('li', {}, h('a', { href: `#/aula/${a.area}/${encodeURIComponent(t)}` }, t), ' ',
           h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]), h('span', { class: 'muted' }, ` · ${n} preguntas`));
       }))))));
+  // Lecciones por materia de tus PDFs cuyo tema no es uno de los temas oficiales (p. ej. Aritmética, Álgebra).
+  const oficiales = new Set(A.temario.flatMap((a) => a.subareas.flatMap((s) => s.temas.map((t) => a.area + '|' + t))));
+  const porMateria = {};
+  Object.keys(A.lecciones).filter((k) => !oficiales.has(k)).forEach((k) => { const [a, t] = k.split('|'); (porMateria[a] ||= []).push(t); });
+  const materias = Object.entries(porMateria).map(([a, temas]) => h('section', {},
+    h('h2', {}, `${AREA_NOMBRE[a]}: por materia (de tus PDFs)`),
+    h('p', { class: 'muted' }, 'Los temas oficiales de esta área son categorías de proceso; aquí estudias por materia y las preguntas se registran por materia.'),
+    h('ul', {}, temas.map((t) => {
+      const m = topicMastery(A.state, A.bank, a, t);
+      return h('li', {}, h('a', { href: `#/aula/${a}/${encodeURIComponent(t)}` }, t), ' ',
+        h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]),
+        h('span', { class: 'muted' }, ` · ${A.bank.filter((q) => q.area === a && q.tema === t).length} preguntas`));
+    }))));
   page('#/aula', h('h1', {}, 'Aula de estudio'),
-    h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'), bloques);
+    h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'), bloques, materias);
 }
 
 function viewLeccion(area, tema, paso = 'aprender') {
@@ -23,7 +36,8 @@ function viewLeccion(area, tema, paso = 'aprender') {
   const tabs = h('div', { class: 'tabs' }, pasos.map(([k, t]) => h('button', { class: 'btn ' + (k === paso ? '' : 'alt'), onclick: () => viewLeccion(area, tema, k) }, t)));
   const cuerpo = [];
   if (paso === 'aprender') {
-    if (lec) lec.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...s.texto.split('\n\n').map((p) => h('p', {}, p))));
+    if (lec) lec.secciones.forEach((s) => cuerpo.push(h('h3', {}, s.titulo), ...s.texto.split('\n\n').map((p) => h('p', {}, p)),
+      s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null));
     else cuerpo.push(h('p', {}, 'Este tema aún no tiene lección escrita. Estudia la teoría en la Biblioteca y practica abajo.'), h('a', { class: 'btn', href: '#/biblioteca' }, 'Abrir Biblioteca'));
   } else if (paso === 'comprender') {
     const ej = lec ? lec.secciones.flatMap((s) => (s.ejemplos || []).map((e) => [s.titulo, e])) : [];
