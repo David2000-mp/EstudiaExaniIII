@@ -19,6 +19,20 @@ function render() {
   viewDashboard();
 }
 
+// Instalable y con caché: el service worker solo existe en http(s); con doble clic (file://) la app funciona igual, sin caché.
+function registrarSw() {
+  if (typeof navigator === 'undefined' || !navigator.serviceWorker || !/^https?:/.test(location.protocol)) return;
+  const tenia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tenia) avisoActualizacion(); });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // evita que el móvil borre tu progreso
+}
+function avisoActualizacion() {
+  if (document.querySelector('.actualiza')) return;
+  document.body.append(h('div', { class: 'actualiza', role: 'status' }, 'Hay una versión nueva de Estudia Exani III. ',
+    h('button', { class: 'btn', onclick: () => location.reload() }, 'Actualizar'), h('button', { class: 'btn alt', onclick: (e) => e.target.parentNode.remove() }, 'Luego')));
+}
+
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
@@ -29,7 +43,9 @@ async function boot() {
     A.aviso = 'Tu navegador no permite guardar datos locales: el progreso se perderá al cerrar. Usa Chrome o Edge en una ventana normal.';
   }
   A.state = (await A.store.get('intentos', 'state')) || emptyState();
+  A.leidos = (await A.store.get('config', 'leidos')) || {};
   window.addEventListener('hashchange', render);
+  registrarSw();
   render();
 }
 boot();

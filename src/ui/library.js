@@ -20,17 +20,17 @@ function viewBiblioteca() {
       const secs = doc.secciones.filter((s) => !t || (s.titulo + ' ' + s.texto).toLowerCase().includes(t));
       if (!secs.length) return null;
       const d = h('details', { class: 'doccard area-' + doc.area }, h('summary', {},
-        h('span', { class: 'em' }, AREA_ICON[doc.area] || '📄'),
+        h('span', { class: 'em' }, AREA_ICON[doc.area] || ''),
         h('span', { class: 'tt' }, doc.titulo, h('small', {}, `${secs.length} ${secs.length === 1 ? 'sección' : 'secciones'} · ${doc.fuente}`))),
         h('div', { class: 'secs' }, secs.map((s) => h('details', { class: 'secrow' }, h('summary', {}, s.titulo),
           h('div', { class: 'reader' }, s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null, reflow(s.texto))))));
       if (t) d.setAttribute('open', '');
       return d;
     }).filter(Boolean);
-    lista.replaceChildren(...(tarjetas.length ? tarjetas : [h('p', { class: 'vacio' }, '🔎 No encontré nada con esa búsqueda. Prueba con otra palabra.')]));
+    lista.replaceChildren(...(tarjetas.length ? tarjetas : [h('p', { class: 'vacio' }, ' No encontré nada con esa búsqueda. Prueba con otra palabra.')]));
   };
   page('#/biblioteca', h('h1', {}, 'Biblioteca'),
     h('p', { class: 'muted' }, 'Tu teoría, apuntes y formularios, ya en texto. Abre un documento y elige una sección.'),
-    h('div', { class: 'lib-search' }, h('span', {}, '🔍'), buscar), lista);
+    h('div', { class: 'lib-search' }, h('span', {}, ''), buscar), lista);
   pinta();
 }

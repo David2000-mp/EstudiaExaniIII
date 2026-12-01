@@ -1,5 +1,6 @@
 // Empaqueta src/ + data/ + imágenes en un único index.html (abre con doble clic).
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -54,6 +55,15 @@ async function main() {
   const html = inline(rd('src/index.template.html'), {
     js: bundleModules(files.map(rd)), css: rd('src/styles.css'), json, images });
   fs.writeFileSync(path.join(root, 'index.html'), html);
+  const version = crypto.createHash('sha1').update(html).digest('hex').slice(0, 10);   // cada build distinto = caché nueva
+  fs.writeFileSync(path.join(root, 'sw.js'), rd('src/sw.template.js').replaceAll("__VERSION__", version));
+  if (process.argv.includes('--dist')) {          // salida mínima para publicar (Vercel): solo lo que la app necesita
+    const dist = path.join(root, 'dist');
+    fs.rmSync(dist, { recursive: true, force: true });
+    fs.mkdirSync(path.join(dist, 'icons'), { recursive: true });
+    for (const f of ['index.html', 'sw.js', 'manifest.webmanifest']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
+    for (const f of fs.readdirSync(path.join(root, 'icons'))) fs.copyFileSync(path.join(root, 'icons', f), path.join(dist, 'icons', f));
+  }
   console.log(`index.html: ${(html.length / 1024).toFixed(0)} KB, ${files.length} módulos`);
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

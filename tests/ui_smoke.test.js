@@ -155,14 +155,19 @@ test('aula_is_a_thematic_study_path_with_stages_numbering_next_step_and_lesson_n
   const tabs = findAll(app, (n) => n.tag === 'a' && n.className.includes('btn') && /^#\/aula(\/aprender|\/practicar)?$/.test(n.attrs.href || ''));
   assert.deepEqual([...new Set(tabs.map((n) => n.attrs.href))], ['#/aula', '#/aula/aprender', '#/aula/practicar']);
   assert.equal(findAll(app, (n) => n.tag === 'a' && /temarow/.test(n.className)).length, 0, 'ya no hay una ventana por tema');
-  // orden temático dentro de cada área (acordeón por tema)
-  const temas = async (area) => { await render('#/aula/aprender/' + area); return findAll(app, (n) => n.tag === 'details' && n.className.includes('tema')).map((n) => n.children[0].attrs['data-tema']); };
-  assert.deepEqual(await temas('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
-  assert.deepEqual(await temas('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
-  assert.deepEqual((await temas('metodologia')).slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
-  // un enlace antiguo a un tema abre su acordeón
+  // todos los temas en lista, en orden temático: un grupo por tema oficial y una fila por lección
+  const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(app, (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
+  const filas = () => findAll(app, (n) => n.tag === 'details' && n.className === 'tema').length;
+  assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
+  assert.ok(filas() >= 45, 'Matemáticas debe listar sus lecciones una por una: ' + filas());
+  assert.deepEqual(await grupos('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
+  assert.deepEqual((await grupos('metodologia')).slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
+  assert.ok(filas() >= 25, 'Metodología debe listar todos sus temas: ' + filas());
+  const nombres = findAll(app, (n) => n.tag === 'summary' && n.attrs['data-fino']).map((n) => n.attrs['data-fino']);
+  for (const t of ['muestreo', 'validez', 'consentimiento', 'hipótesis', 'cuestionarios']) assert.ok(nombres.some((x) => x.toLowerCase().includes(t)), 'falta un tema de metodología sobre ' + t);
+  // un enlace antiguo a un tema abre su lección
   await render('#/aula/matematico/' + encodeURIComponent('Cálculo'));
-  const abierto = findAll(app, (n) => n.tag === 'details' && n.className.includes('tema') && n.attrs.open !== undefined);
+  const abierto = findAll(app, (n) => n.tag === 'details' && n.className === 'tema' && n.attrs.open !== undefined);
   assert.ok(abierto.some((n) => n.children[0].attrs['data-tema'] === 'Cálculo'), 'el tema pedido llega abierto');
 });
 

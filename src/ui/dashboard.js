@@ -25,11 +25,11 @@ async function viewDashboard() {
       h('p', {}, h('b', {}, 'Hoy te sugiero: '), rec.motivo),
       h('a', { class: 'btn', href: rec.tipo === 'repaso' ? '#/errores' : '#/practica' }, 'Empezar')),
     h('div', { class: 'grid' },
-      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '🏆'), h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
-      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '✍️'), h('big', {}, total), 'preguntas contestadas'),
-      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '🎯'), h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
-      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '⏱️'), h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
-      h('div', { class: 'tile' }, h('span', { class: 'ic' }, '📅'), h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
+      h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
+      h('div', { class: 'tile' }, h('big', {}, total), 'preguntas contestadas'),
+      h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
+      h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
+      h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
     h('h2', {}, 'Tu avance por área'),
     h('div', { class: 'areas' }, Object.keys(AREA_NOMBRE).filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };

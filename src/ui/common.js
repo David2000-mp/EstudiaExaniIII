@@ -5,7 +5,7 @@ const AREA_NOMBRE = {
   matematico: 'Pensamiento matemático', ingles: 'Inglés (diagnóstico)', extra: 'Práctica extra (PAEP)',
 };
 const ORIGEN_ETIQUETA = { oficial: 'Oficial Ceneval', adaptada: 'Adaptada (PAEP)', material: 'De tus materiales · no oficial', generada: 'Generada · no oficial' };
-const AREA_ICON = { metodologia: '🔬', lectora: '📖', redaccion: '✍️', matematico: '🧮', ingles: '🌎', extra: '🧩' };
+const AREA_ICON = { metodologia: 'Me', lectora: 'Le', redaccion: 'Re', matematico: 'Ma', ingles: 'En', extra: 'Ex' }; // monograma, sin emojis
 const NO_OFICIAL = 'Esto no es una calificación oficial de Ceneval: solo cuenta tus aciertos por área.';
 
 function h(tag, attrs, ...kids) {
@@ -19,7 +19,13 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 // El DOM convierte null/undefined en el texto "null": se filtran antes de montar.
-const mount = (...nodes) => document.getElementById('app').replaceChildren(...nodes.filter(Boolean));
+// Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
+function mount(...nodes) {
+  const app = document.getElementById('app');
+  app.replaceChildren(...nodes.filter(Boolean));
+  const ruta = location.hash || '#/';
+  if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
+}
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 function fmtTime(ms) {
@@ -30,9 +36,9 @@ async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 
 function nav(active) {
-  const items = [['#/', '🏠 Inicio'], ['#/aula', '🎓 Estudiar'], ['#/practica', '✏️ Practicar'], ['#/simulacro', '⏱️ Simulacros'],
-    ['#/errores', '🔁 Errores'], ['#/anki', '🃏 Anki'], ['#/biblioteca', '📚 Biblioteca'], ['#/progreso', '📊 Progreso']];
-  return h('nav', {}, h('b', {}, '🧠 CENEVAL LAB'),
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'],
+    ['#/errores', 'Errores'], ['#/anki', 'Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Progreso']];
+  return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: active === href ? 'on' : '' }, t)));
 }
 function page(active, ...body) {
@@ -45,7 +51,7 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
   return h('section', { class: 'q' },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
-    q.contexto ? h('details', { open: true }, h('summary', {}, '📄 Texto / pasaje'),
+    q.contexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
       h('pre', { class: 'ctx' }, q.contexto)) : null,
     q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
@@ -57,7 +63,7 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
       return h('button', { class: cls, disabled: revelar ? true : null, onclick: () => onSelect && onSelect(l) },
         h('b', {}, l + ') '), q.opciones[l]);
     })),
-    revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? '✔ Correcto. ' : `✘ La correcta es ${q.clave}. `),
+    revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
       q.explicacion, h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
 }
 
