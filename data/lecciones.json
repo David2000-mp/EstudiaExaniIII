@@ -15,6 +15,35 @@
     "texto": "Pregunta clave: ¿qué busca el investigador? Explicar y generalizar con datos medibles → positivista. Comprender significados → interpretativo. Transformar la realidad con la comunidad → sociocrítico.\n\nCuidado: \"hipotético-deductivo\", \"experimental\" o \"fenomenológico\" no son paradigmas; son métodos o diseños.",
     "ejemplos": []
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Positivismo, interpretativismo, dialéctica y racionalismo crítico",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Los paradigmas son marcos de supuestos sobre qué es la realidad, cómo puede conocerse y qué cuenta como evidencia. El positivismo suele privilegiar medición y regularidades; el interpretativismo busca comprender significados situados; las perspectivas críticas/dialécticas analizan relaciones históricas, contradicciones y poder; el racionalismo crítico enfatiza la posibilidad de someter teorías a pruebas que podrían refutarlas. En la práctica hay diversidad interna y no deben reducirse a caricaturas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Pregunta qué idea de realidad sostiene el enfoque.\n2. Identifica el papel del investigador y de las personas estudiadas.\n3. Observa qué tipo de evidencia prioriza.\n4. Relaciona paradigma, pregunta, método y análisis sin asumir que una etiqueta determina todo."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Afirmar que toda investigación cualitativa es subjetiva y toda cuantitativa neutral.\n• Confundir paradigma con técnica: una entrevista no determina por sí sola un paradigma.\n• Presentar las corrientes como bloques homogéneos sin matices."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se busca comprender cómo docentes atribuyen sentido al uso de IA en su escuela mediante entrevistas y observación.\nSolución: Predomina una orientación interpretativa.\nPor qué: La pregunta se centra en significados y prácticas contextualizadas.\n\nEjemplo 2. Se quiere estimar asociación entre horas de uso de plataforma y calificación, con una muestra amplia.\nSolución: Predomina una estrategia cuantitativa; podría tener supuestos postpositivistas.\nPor qué: Busca medir variables y estimar relaciones."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué enfoque prioriza comprender significados desde la perspectiva de los actores?\nRespuesta: Interpretativo\nProcedimiento: Busca reconstruir sentidos y contextos.\n\nEjercicio 2. ¿Qué significa que una hipótesis sea falsable?\nRespuesta: Que se puede especificar evidencia posible que la contradiga\nProcedimiento: No significa que ya esté refutada, sino que puede someterse a prueba."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 35 (nivel Intermedio); material didáctico no oficial"
+   }
   ]
  },
  "metodologia|Construcción del conocimiento científico": {
@@ -44,6 +73,35 @@
     "texto": "Primarias: información original (artículo de un experimento, tesis). Secundarias: resumen o interpretan primarias (revisiones, libros de texto). Terciarias: compilan o indexan (catálogos, directorios, bases de datos).",
     "ejemplos": []
    }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Conocimiento, ciencia y método científico",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El conocimiento empírico surge de la experiencia cotidiana; el científico utiliza procedimientos sistemáticos, conceptos, evidencia y revisión crítica. La ciencia no es una lista de datos, sino una forma organizada de formular preguntas, construir explicaciones y contrastarlas con evidencia. Un método es una ruta razonada para alcanzar un propósito de conocimiento."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Distingue observación, pregunta, explicación y evidencia.\n2. Identifica qué se sabe y qué falta por explicar.\n3. Formula una pregunta investigable.\n4. Selecciona procedimientos coherentes con el objeto.\n5. Reúne y analiza evidencia, reconoce límites y comunica resultados."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir opinión con resultado de investigación.\n• Suponer que el método científico siempre sigue una receta lineal idéntica.\n• Tratar una conclusión como absoluta e inmune a nuevas evidencias."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Una docente observa más ausencias en un grupo y afirma que “es falta de interés”. ¿Qué debe hacer para investigar científicamente?\nSolución: Formular preguntas, operacionalizar asistencia e interés, recopilar evidencia y contrastar explicaciones alternativas.\nPor qué: Una intuición puede originar una investigación, pero no sustituye evidencia."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué vuelve científico un conocimiento?\nRespuesta: Su sistematicidad, contrastación y apoyo en evidencia\nProcedimiento: No basta con que una afirmación parezca razonable o se repita.\n\nEjercicio 2. ¿Qué diferencia una pregunta investigable de una pregunta de opinión?\nRespuesta: La investigable puede abordarse con evidencia y procedimientos explícitos\nProcedimiento: Debe delimitar un fenómeno que pueda observarse, documentarse o analizarse."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 34 (nivel Fundamental); material didáctico no oficial"
+   }
   ]
  },
  "metodologia|Planteamiento del problema": {
@@ -60,6 +118,62 @@
      "Bien: \"Analizar la relación entre el uso de redes sociales y el rendimiento de estudiantes de bachillerato de la escuela X en 2025\".",
      "Mal: \"Mejorar el mundo mediante la educación\"."
     ]
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Problema, pregunta, objetivos y justificación",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una investigación comienza con un problema delimitado, no solo con un tema amplio. El problema describe una situación que requiere explicación o comprensión y se expresa mediante preguntas. Los objetivos indican qué se hará; la justificación explica por qué importa, para quién y qué aporte puede producir. La viabilidad considera tiempo, acceso, recursos y ética."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Pasa del tema general a una situación concreta.\n2. Delimita población o actores, lugar, periodo y fenómeno.\n3. Formula una pregunta clara, específica y respondible.\n4. Redacta un objetivo general con verbo en infinitivo y objetivos específicos coherentes.\n5. Justifica relevancia, aporte, beneficiarios y viabilidad."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir tema con problema.\n• Plantear objetivos demasiado amplios para el tiempo disponible.\n• Justificar solo diciendo que el tema es “importante”."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Tema: uso de IA en educación.\nSolución: Pregunta delimitada: ¿Cómo incorporan docentes de dos secundarias públicas de CDMX herramientas de IA generativa en la preparación de actividades durante el ciclo 2026-2027?\nPor qué: Define actores, contexto, fenómeno y periodo."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué sección responde “para qué se hará el estudio”?\nRespuesta: Objetivos\nProcedimiento: Los objetivos expresan las acciones de investigación.\n\nEjercicio 2. ¿Qué sección responde “por qué vale la pena hacerlo”?\nRespuesta: Justificación\nProcedimiento: Explica pertinencia, aporte e implicaciones."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 36 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 2,
+    "titulo": "Marco teórico, hipótesis, variables e indicadores",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El marco teórico organiza conceptos y hallazgos previos para interpretar el problema. Una hipótesis es una proposición provisional que puede contrastarse; no todas las investigaciones cualitativas requieren hipótesis formales. Una variable cambia entre casos o a lo largo del tiempo. Operacionalizar significa precisar cómo se reconocerá o medirá un concepto mediante dimensiones e indicadores."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define cada concepto clave y sus límites.\n2. Revisa teorías y estudios relacionados.\n3. Formula hipótesis cuando el diseño lo requiera y expresa la relación esperada.\n4. Identifica variables o categorías.\n5. Desglosa conceptos en dimensiones e indicadores observables.\n6. Especifica fuente, instrumento y procedimiento de medición."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir indicador con variable.\n• Usar un indicador que no representa el concepto.\n• Tratar una hipótesis como una verdad ya demostrada."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Concepto: acceso digital.\nSolución: Dimensiones: disponibilidad, conectividad y habilidades. Indicadores: dispositivo disponible, calidad de conexión, frecuencia de interrupciones, puntaje de tarea digital.\nPor qué: El concepto abstracto se traduce en aspectos observables."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. En “a mayor conectividad, mayor frecuencia de uso”, ¿cuáles son las variables?\nRespuesta: Conectividad y frecuencia de uso\nProcedimiento: Ambas pueden tomar distintos valores y se relacionan en la hipótesis.\n\nEjercicio 2. ¿Qué aporta operacionalizar una variable?\nRespuesta: Establece cómo observarla o medirla\nProcedimiento: Conecta el concepto teórico con evidencia empírica."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 37 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -296,6 +410,253 @@
       "texto": "- Conserva una cita o fragmento que respalde cada código.\n- Define qué incluye y qué excluye cada código.\n- Compara casos semejantes y distintos.\n- Registra cambios en un memorando analítico.\n- No confundas frecuencia con importancia: un tema poco frecuente puede ser analíticamente decisivo.\n- Revisa casos que contradigan la interpretación dominante.\n- No presentes las categorías como si hubieran aparecido solas: explica cómo se construyeron y con qué evidencia."
      }
     ]
+   },
+   {
+    "n": 8,
+    "titulo": "Enfoques cuantitativo, cualitativo y mixto",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El enfoque cuantitativo representa fenómenos mediante variables y datos numéricos; puede estimar magnitudes, diferencias o asociaciones. El cualitativo explora significados, procesos, experiencias y contextos mediante materiales como entrevistas, observación y documentos. El enfoque mixto integra ambas estrategias de manera planificada para responder una pregunta que requiere más de un tipo de evidencia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Empieza por la pregunta, no por la técnica que te gusta.\n2. Si preguntas cuánto, con qué frecuencia o qué asociación existe, considera medición cuantitativa.\n3. Si preguntas cómo se vive, interpreta o construye una práctica, considera enfoque cualitativo.\n4. Si necesitas medir distribución y comprender mecanismos, diseña integración mixta.\n5. Explica en qué fase se conectan los datos."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir el método antes de definir el problema.\n• Llamar mixto a un estudio que solo usa dos técnicas sin integrarlas.\n• Suponer que lo cualitativo no puede ser sistemático."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Estimar qué proporción de estudiantes usa IA y comprender por qué algunos la evitan.\nSolución: Diseño mixto: encuesta para estimar la proporción y entrevistas para comprender motivos.\nPor qué: Los dos componentes responden preguntas complementarias."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué enfoque conviene para estimar prevalencia?\nRespuesta: Cuantitativo\nProcedimiento: La prevalencia es una proporción estimable mediante datos.\n\nEjercicio 2. ¿Qué enfoque conviene para reconstruir experiencias de participantes?\nRespuesta: Cualitativo\nProcedimiento: El interés central es comprender significados y procesos."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 38 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 9,
+    "titulo": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El alcance del estudio depende de qué se sabe y qué se busca. El exploratorio aborda problemas poco estudiados; el descriptivo caracteriza un fenómeno; el correlacional estima asociaciones; el explicativo busca razones o mecanismos y requiere justificar inferencias causales con un diseño adecuado."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el objetivo del estudio.\n2. “Conocer un tema poco explorado” orienta a exploratorio.\n3. “Describir cómo es o cuánto ocurre” orienta a descriptivo.\n4. “Estimar si dos variables se asocian” orienta a correlacional.\n5. “Explicar por qué o cómo ocurre” orienta a explicativo.\n6. No confundas alcance con temporalidad o intervención."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Pensar que correlación demuestra causalidad.\n• Confundir exploratorio con investigación sin método.\n• Creer que todo estudio descriptivo es cualitativo."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Estimar prevalencia de uso de IA en una fecha.\nSolución: Descriptivo y transversal.\nPor qué: Describe una distribución en un momento.\n\nEjemplo 2. Probar si una capacitación causa mejora de desempeño con asignación aleatoria.\nSolución: Explicativo/experimental.\nPor qué: Manipula la intervención y compara resultados."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué alcance busca medir asociación entre dos variables?\nRespuesta: Correlacional\nProcedimiento: La asociación es el objeto directo.\n\nEjercicio 2. ¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?\nRespuesta: Descriptivo\nProcedimiento: Busca describir características del grupo."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 39 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 10,
+    "titulo": "Diseños experimentales, cuasiexperimentales y no experimentales",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En un experimento se manipula una variable independiente y se observa su efecto, procurando asignación aleatoria y control de factores alternativos. En un cuasiexperimento existe intervención, pero falta aleatorización completa. En un diseño no experimental el investigador observa variables sin asignar tratamientos ni manipularlas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Pregunta si el investigador manipula una exposición o intervención.\n2. Revisa si hay grupo de comparación.\n3. Comprueba si la asignación a condiciones es aleatoria.\n4. Distingue la observación natural de una intervención.\n5. Considera amenazas a la validez interna, como selección, historia y maduración."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Llamar experimental a cualquier estudio que compara dos grupos.\n• Ignorar el problema de selección en un cuasiexperimento.\n• Suponer que la aleatorización elimina todos los sesgos."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.\nSolución: Cuasiexperimental.\nPor qué: Hay intervención, pero la asignación no es aleatoria.\n\nEjemplo 2. Una encuesta mide uso de redes y sueño sin intervención.\nSolución: No experimental, probablemente transversal.\nPor qué: Solo observa variables tal como ocurren."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 40 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 11,
+    "titulo": "Diseños transversales, longitudinales, cohorte y casos-controles",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un diseño transversal mide en un momento; uno longitudinal observa cambios o secuencias temporales. Una cohorte sigue a personas clasificadas por exposición para observar resultados. Un caso-control parte de personas con y sin un resultado y reconstruye exposiciones previas. La elección depende de la pregunta, temporalidad, rareza del evento y recursos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina si hay una sola medición o seguimiento.\n2. Identifica si el grupo se define por exposición o por resultado.\n3. Si se define por exposición y se observa el futuro, piensa en cohorte.\n4. Si se seleccionan casos con resultado y controles sin él, piensa en casos-controles.\n5. Si se mide distribución actual, piensa en transversal."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir cohorte con casos-controles.\n• Asumir que un transversal establece temporalidad causal.\n• Llamar longitudinal a un estudio que compara edades distintas una sola vez."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se sigue durante cinco años a estudiantes con y sin acceso a tutoría para comparar deserción.\nSolución: Cohorte longitudinal.\nPor qué: Se parte de exposición y se observa el desenlace con el tiempo.\n\nEjemplo 2. Se comparan jóvenes que desertaron con jóvenes que no y se reconstruyen antecedentes.\nSolución: Casos y controles.\nPor qué: La selección parte del desenlace."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Mismas personas medidas cada año durante cuatro años: ¿diseño?\nRespuesta: Longitudinal de panel\nProcedimiento: Se repiten mediciones sobre las mismas unidades.\n\nEjercicio 2. Prevalencia de hipertensión en una encuesta única: ¿diseño?\nRespuesta: Transversal\nProcedimiento: La medición es un corte temporal."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 41 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 12,
+    "titulo": "Población, muestra y técnicas de muestreo",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La población es el conjunto al que se refiere la investigación; la muestra es el subconjunto observado. En el muestreo probabilístico se conoce la probabilidad de selección de cada unidad y se puede estimar error muestral bajo condiciones adecuadas. En el no probabilístico la selección depende de accesibilidad, criterios o redes, por lo que la generalización estadística requiere cautela."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define población objetivo y población accesible.\n2. Establece unidad de análisis y marco muestral.\n3. Distingue muestreo aleatorio simple, estratificado, por conglomerados y sistemático.\n4. Si es no probabilístico, justifica conveniencia, cuotas, criterio o bola de nieve.\n5. Describe inclusión, exclusión y límites de representatividad."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir población con muestra.\n• Decir que una muestra grande es automáticamente representativa.\n• Afirmar que bola de nieve permite probabilidades conocidas de selección."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se necesita que cada nivel socioeconómico esté representado y luego se eligen estudiantes al azar dentro de cada grupo.\nSolución: Muestreo estratificado.\nPor qué: La población se divide en estratos y se selecciona en cada uno.\n\nEjemplo 2. Se recluta a participantes mediante recomendaciones de otros participantes de una población difícil de localizar.\nSolución: Bola de nieve.\nPor qué: La incorporación se hace a través de redes de participantes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?\nRespuesta: Muestreo por conglomerados\nProcedimiento: Las escuelas funcionan como grupos naturales.\n\nEjercicio 2. Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?\nRespuesta: Estratificado\nProcedimiento: Se garantiza representación por estrato."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 42 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 13,
+    "titulo": "Tamaño de muestra, error, confianza y saturación",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En estudios cuantitativos, el tamaño de muestra se relaciona con la precisión deseada, variabilidad, nivel de confianza, diseño y tamaño de población. El margen de error resume una parte de la incertidumbre muestral, bajo supuestos. En cualitativo, el tamaño no se determina con una fórmula única: se argumenta según pertinencia, diversidad y suficiencia de información, a menudo mediante saturación. Para estimar una proporción en una muestra aleatoria simple puede usarse n=z²p̂q̂/E². Si no se conoce una proporción previa, p̂=0.5 y q̂=0.5 producen el tamaño más conservador. El resultado se redondea hacia arriba y puede requerir corrección por población finita, conglomerados o no respuesta; no reemplaza el diseño muestral."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el parámetro y población que se desea estimar.\n2. Fija nivel de confianza y margen de error aceptable.\n3. Considera variabilidad y diseño muestral.\n4. Ajusta por no respuesta, conglomerados y población finita cuando corresponda.\n5. En cualitativo, justifica selección por riqueza informativa y seguimiento de saturación.\n6. Para una proporción, identifica z, p̂, q̂ y E; sustituye en n=z²p̂q̂/E² y redondea hacia arriba."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Tamaño muestral para estimar una proporción: n = z² p̂ q̂ / E²; q̂=1−p̂  (Muestreo aleatorio y condiciones de aproximación normal; E es el margen absoluto (por ejemplo, 0.05 para cinco puntos porcentuales). Si no hay estimación previa, p̂=q̂=0.5 es conservador; redondear n hacia arriba. Ajustar si la población es finita, hay conglomerados o no respuesta.)\nMargen de error de una proporción: E = z × √(p̂ q̂ / n)  (Bajo el modelo de muestreo y aproximación normal; no usar como garantía de precisión en muestras no probabilísticas.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar “10% de la población” como regla universal.\n• Confundir confianza con probabilidad de que una persona concreta esté bien medida.\n• Aplicar una fórmula de proporciones a una muestra no probabilística como si fuera aleatoria.\n• Usar E=5 en vez de E=0.05 cuando el margen es 5%.\n• Olvidar redondear el tamaño de muestra hacia arriba.\n• Tomar el cálculo simple como suficiente sin revisar población finita, diseño y no respuesta."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. En entrevistas se dejan de encontrar categorías nuevas y las siguientes entrevistas repiten patrones.\nSolución: Es evidencia posible de saturación, que debe argumentarse y no declararse automáticamente.\nPor qué: La saturación se evalúa en relación con categorías y objetivos.\n\nEjemplo 2. Estima el tamaño muestral para una proporción con 95% de confianza, margen E=0.05 y sin proporción previa. Usa z=1.96.\nSolución: n=(1.96²·0.5·0.5)/(0.05²)=384.16; se redondea hacia arriba: n=385.\nPor qué: Se usa p̂=q̂=0.5 porque maximiza p̂q̂ y da un tamaño conservador. La fórmula supone muestra aleatoria simple y no corrige por población finita.\n\nEjemplo 3. Con p̂=0.4, n=400 y z=1.96, calcula el margen de error aproximado.\nSolución: E=1.96·√(0.4·0.6/400)=1.96·0.024495≈0.048; margen aproximado 4.8 puntos porcentuales.\nPor qué: Primero calcula q̂=0.6; después sustituye y multiplica por z."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué criterio suele orientar el tamaño en una investigación cualitativa?\nRespuesta: Saturación y suficiencia de información\nProcedimiento: Se busca profundidad y cobertura conceptual, no representatividad estadística.\n\nEjercicio 2. ¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?\nRespuesta: Disminuye\nProcedimiento: Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.\n\nEjercicio 3. Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?\nRespuesta: p=0.5 y q=0.5\nProcedimiento: La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.\n\nEjercicio 4. ¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?\nRespuesta: Redondear hacia arriba a 153.\nProcedimiento: Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 43 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 14,
+    "titulo": "Cuestionarios, entrevistas, observación y escalas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un instrumento convierte una pregunta de investigación en datos registrables. El cuestionario estandariza respuestas; la entrevista permite profundizar; la observación registra prácticas y contexto; el análisis documental estudia registros existentes. La técnica debe corresponder al fenómeno y al tipo de evidencia que se necesita."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define qué información hace falta y de quién puede obtenerse.\n2. Elige técnica y formato de registro.\n3. Redacta preguntas claras, neutrales y de una sola idea.\n4. Realiza prueba piloto o revisión previa.\n5. Documenta aplicación, codificación y resguardo de datos."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Preguntas dobles (“¿te gusta y te sirve?”).\n• Preguntas inductivas que sugieren respuesta.\n• Suponer que un instrumento confiable es necesariamente válido."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se desea conocer cómo profesores resuelven interrupciones de clase.\nSolución: Entrevistas semiestructuradas y observación pueden complementarse.\nPor qué: Las entrevistas recuperan relatos y la observación registra prácticas situadas."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?\nRespuesta: Entrevista semiestructurada\nProcedimiento: Combina guía común con flexibilidad.\n\nEjercicio 2. ¿Qué técnica registra conductas en su contexto?\nRespuesta: Observación\nProcedimiento: El investigador registra eventos, interacciones y condiciones."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 44 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 15,
+    "titulo": "Validez, confiabilidad, consistencia interna y triangulación",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La validez pregunta si la evidencia y el instrumento permiten interpretar lo que se pretende medir. La confiabilidad se refiere a consistencia de mediciones bajo condiciones comparables. El alfa de Cronbach estima consistencia interna de conjuntos de ítems, pero no demuestra por sí solo validez ni unidimensionalidad. La triangulación contrasta métodos, fuentes, investigadores o perspectivas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el constructo y la interpretación de los puntajes.\n2. Revisa cobertura del contenido y claridad con especialistas.\n3. Realiza piloto y estudia consistencia y estabilidad.\n4. Obtén evidencia de validez adecuada al uso.\n5. Si triangulas, especifica qué fuentes o métodos se contrastan y para qué."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Interpretar alfa alto como prueba completa de validez.\n• Tratar validez como una propiedad permanente del cuestionario, sin considerar población y uso.\n• Confundir triangulación con repetir la misma encuesta tres veces."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.\nSolución: Puede ser confiable y aun así carecer de validez suficiente.\nPor qué: Consistencia no garantiza que se mida el constructo correcto.\n\nEjemplo 2. Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.\nSolución: Triangulación metodológica y de fuentes.\nPor qué: Las evidencias se contrastan para construir una interpretación más robusta."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 45 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 16,
+    "titulo": "Consentimiento, confidencialidad, riesgo y protección de datos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La ética de investigación exige respeto por las personas, participación voluntaria, información suficiente, minimización de riesgos, justicia en la selección y protección de datos. El consentimiento debe ser comprensible y libre de coerción. La confidencialidad requiere limitar acceso, identificar riesgos de reidentificación y definir conservación y eliminación de datos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica quién puede verse afectado y qué riesgos existen.\n2. Explica propósito, procedimientos, voluntariedad y derecho a retirarse.\n3. Recaba consentimiento adecuado; en poblaciones vulnerables añade salvaguardas.\n4. Minimiza datos personales y protege archivos.\n5. Define cómo anonimizar, citar y compartir resultados sin causar daño."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Pensar que borrar el nombre anonimiza automáticamente.\n• Confundir permiso institucional con consentimiento individual.\n• Prometer confidencialidad absoluta cuando hay límites legales o riesgos de identificación."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Una investigación escolar recoge relatos de menores sobre violencia y pretende publicar citas textuales.\nSolución: Debe contar con autorización ética, consentimiento/asentimiento pertinentes, protección de identidad y evaluación de riesgos.\nPor qué: Las citas pueden identificar indirectamente a participantes incluso sin nombres."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué significa participación voluntaria?\nRespuesta: La persona decide sin coerción y puede retirarse según las condiciones informadas\nProcedimiento: La participación no debe depender de presiones indebidas.\n\nEjercicio 2. ¿Qué principio orienta recolectar solo los datos necesarios?\nRespuesta: Minimización de datos\nProcedimiento: Reduce exposición y riesgo para participantes."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 48 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -312,6 +673,93 @@
     "titulo": "Caracterización de resultados",
     "texto": "Cuantitativos: tablas, gráficas, estadísticos descriptivos e inferenciales; si p < nivel de significancia (0.05) se rechaza la nula. Cualitativos: categorías y temas ilustrados con citas.",
     "ejemplos": []
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Descriptivos, tablas, porcentajes y correlación",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El análisis descriptivo organiza los datos mediante tablas, gráficas, frecuencias y medidas resumen. Una correlación resume la dirección y fuerza de una asociación entre variables, pero por sí misma no demuestra causalidad. La interpretación debe considerar escala, distribución, valores atípicos y diseño. El coeficiente de Pearson r resume asociación lineal entre dos variables cuantitativas y toma valores de −1 a +1. Su signo indica dirección y su magnitud indica intensidad lineal; conviene revisar el diagrama de dispersión y los valores atípicos. Una correlación alta no prueba causalidad ni descarta variables de confusión."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Revisa codificación, datos faltantes y valores extremos.\n2. Resume variables categóricas con frecuencias y porcentajes.\n3. Resume variables numéricas con media/mediana y dispersión según distribución.\n4. Usa tablas de doble entrada para comparar categorías.\n5. Interpreta correlaciones con signo, magnitud y contexto, sin hablar de causalidad automática.\n6. Si ambas variables son cuantitativas y la relación parece lineal, estima r de Pearson e interpreta signo, magnitud y contexto.\n7. No infieras causalidad a partir de correlación; considera temporalidad, diseño y variables alternativas."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Media aritmética: x̄=Σxᵢ/n  (Datos numéricos; distingue media muestral de poblacional.)\nMedia ponderada: x̄=Σ(wᵢxᵢ)/Σwᵢ  (Σwᵢ distinto de cero.)\nRango: Rango=max(x)−min(x)  (Requiere datos numéricos ordenados o extremos conocidos.)\nVarianza muestral: s²=Σ(xᵢ−x̄)²/(n−1)  (Muestra; n>1.)\nDesviación estándar muestral: s=√[Σ(xᵢ−x̄)²/(n−1)]  (Muestra; n>1.)\nCorrelación de Pearson: r = Σ[(xᵢ−x̄)(yᵢ−ȳ)] / √{Σ(xᵢ−x̄)² Σ(yᵢ−ȳ)²}  (−1≤r≤1. Sensible a valores atípicos y a relaciones no lineales; no demuestra causalidad.)\nCoeficiente de determinación: R² = r²  (No equivale a porcentaje de causalidad; en modelos más complejos, la interpretación depende del tipo de R².)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Interpretar un porcentaje sin indicar el denominador.\n• Confundir frecuencia con porcentaje.\n• Decir que r=0 implica ausencia de toda relación, incluso no lineal."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. r=0.75 entre horas de práctica y puntaje.\nSolución: Asociación lineal positiva relativamente fuerte en la muestra.\nPor qué: No prueba por sí sola que practicar cause el puntaje; pueden intervenir variables adicionales.\n\nEjemplo 2. Para los pares (1,2), (2,4), (3,6), ¿cuál es r de Pearson?\nSolución: r=+1.\nPor qué: Los puntos caen exactamente sobre una recta creciente; la asociación lineal es positiva perfecta.\n\nEjemplo 3. Un estudio obtiene r=−0.82 entre ausentismo y rendimiento. ¿Qué se puede afirmar?\nSolución: Hay una asociación lineal negativa fuerte en los datos; no se demuestra causalidad.\nPor qué: El signo negativo indica que valores mayores de una variable tienden a asociarse con menores valores de la otra. Se requiere diseño adicional para explicar causalidad."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. En una tabla, 30 de 120 personas eligieron opción A. ¿Porcentaje?\nRespuesta: 25%\nProcedimiento: 30/120×100=25%.\n\nEjercicio 2. Una correlación negativa indica que cuando una variable aumenta, la otra tiende a...\nRespuesta: Disminuir\nProcedimiento: La asociación lineal tiene dirección inversa.\n\nEjercicio 3. Si r=0.7, ¿qué indica el signo y qué indica la magnitud?\nRespuesta: Signo positivo: asociación directa; magnitud 0.7: asociación lineal relativamente fuerte.\nProcedimiento: El signo describe la dirección y el valor absoluto describe la fuerza lineal, siempre interpretados en contexto.\n\nEjercicio 4. ¿Es correcto afirmar que X causa Y porque r=0.9?\nRespuesta: No. Correlación no implica causalidad.\nProcedimiento: Puede existir causalidad inversa, variables de confusión, sesgo o una asociación no causal."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 46 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 2,
+    "titulo": "Codificación, categorías, temas y análisis de contenido",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El análisis cualitativo organiza materiales textuales, visuales o sonoros para interpretar significados y patrones. La codificación etiqueta segmentos relevantes; las categorías agrupan códigos relacionados; los temas articulan patrones más amplios. El análisis requiere trazabilidad, reflexividad y evidencia textual suficiente."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Familiarízate con el corpus mediante lecturas repetidas.\n2. Marca fragmentos relevantes y asigna códigos.\n3. Agrupa códigos en categorías y explora relaciones.\n4. Construye temas que respondan a la pregunta.\n5. Contrasta casos, excepciones y explicaciones alternativas.\n6. Conserva citas o registros que respalden cada interpretación."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir contar menciones con explicar significados.\n• Crear temas antes de revisar el corpus.\n• Usar citas ilustrativas sin analizar el contexto."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. En entrevistas sobre uso escolar de IA aparecen códigos “ahorro de tiempo”, “duda sobre autoría” y “temor a errores”.\nSolución: Pueden organizarse en categorías como utilidad percibida, integridad académica y confianza.\nPor qué: La categoría agrupa códigos sin borrar diferencias entre participantes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué es un código en análisis cualitativo?\nRespuesta: Una etiqueta analítica asignada a un fragmento relevante\nProcedimiento: Ayuda a ordenar los datos por significado.\n\nEjercicio 2. ¿Por qué revisar casos negativos o excepciones?\nRespuesta: Para refinar categorías y evitar una explicación simplista\nProcedimiento: Los casos discrepantes pueden revelar condiciones o límites del patrón."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 47 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 3,
+    "titulo": "Revisión de literatura, citas, referencias y resultados",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una revisión de literatura no es una lista de resúmenes: compara enfoques, resultados, métodos y vacíos. Las citas permiten rastrear afirmaciones y distinguir ideas propias de aportes ajenos. Los resultados presentan hallazgos; la discusión los interpreta frente a preguntas, teoría y literatura, reconociendo límites."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define términos de búsqueda y criterios de inclusión.\n2. Busca fuentes académicas pertinentes y registra datos bibliográficos.\n3. Compara argumentos, métodos, muestras y resultados.\n4. Sintetiza coincidencias, debates y vacíos.\n5. Cita cada afirmación específica y construye referencias consistentes.\n6. Separa resultados de interpretación y limita conclusiones al alcance de la evidencia."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar citas de segunda mano como si se hubiera leído la fuente original.\n• Confundir resumen con síntesis crítica.\n• Incluir referencias que nunca se citan o citas sin referencia."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Tres artículos encuentran asociación positiva, pero con muestras y medidas distintas.\nSolución: La síntesis debe comparar las condiciones de cada resultado y no presentar una conclusión universal.\nPor qué: Las diferencias metodológicas modifican la comparabilidad."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué diferencia resultados de discusión?\nRespuesta: Resultados reportan hallazgos; discusión los interpreta\nProcedimiento: La discusión los relaciona con teoría, literatura y límites.\n\nEjercicio 2. ¿Para qué sirve citar una fuente?\nRespuesta: Para atribuir ideas y permitir verificación\nProcedimiento: La trazabilidad es parte de la integridad académica."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 49 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -492,6 +940,33 @@
       "texto": "1. Busca prefijo, raíz y sufijo.\n2. Identifica si la palabra funciona como sustantivo, verbo, adjetivo o adverbio.\n3. Lee la oración completa y las frases cercanas.\n4. Sustituye mentalmente por una definición posible.\n5. Comprueba que la opción funcione gramatical y semánticamente.\n\nNo atribuyas una definición exacta solo por la raíz: el contexto y la historia de la palabra pueden modificar el significado."
      }
     ]
+   },
+   {
+    "n": 6,
+    "titulo": "English grammar: tense, agreement and connectors",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Grammar-in-context questions test whether tense, subject-verb agreement, articles, prepositions and connectors make a sentence coherent. Find the subject and time reference before choosing a verb form. In academic prose, pay attention to passive voice, conditionals and linking expressions."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Find the subject and determine singular/plural.\n2. Look for time markers and decide the tense.\n3. Check whether the sentence describes an active or passive action.\n4. Choose connectors by logical relation.\n5. Read the complete sentence to confirm grammar and meaning."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Choosing tense from one word without reading the full sentence.\n• Ignoring singular/plural agreement.\n• Confusing because (cause) with although (contrast)."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “The results ___ published last week.”\nSolución: were\nPor qué: Results is plural and the passive past form is were published."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Complete: “The researcher ___ the interviews yesterday.”\nRespuesta: conducted\nProcedimiento: Yesterday indicates simple past.\n\nEjercicio 2. Complete: “The data were limited; ___, the conclusion is tentative.”\nRespuesta: therefore\nProcedimiento: The second clause is a consequence of the limitation."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 51 (nivel Intermediate B1-B2); material didáctico no oficial"
    }
   ]
  },
@@ -540,6 +1015,60 @@
       "texto": "Passage: “Although online courses make education more flexible, students may struggle when they lack reliable internet access or academic support”.\n\nPregunta: What is the author's main point?\n\nA) Online courses are always better than classroom learning.\nB) Online courses offer flexibility, but access and support remain important challenges.\nC) Students do not need academic support when studying online.\n\nPaso 1. La oración reconoce una ventaja: flexibility.\nPaso 2. Introduce un contraste con “although”.\nPaso 3. La segunda parte menciona internet y apoyo académico.\nRespuesta: B. A y C exageran y contradicen el texto."
      }
     ]
+   },
+   {
+    "n": 2,
+    "titulo": "Academic reading: main idea, inference and evidence",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Academic reading questions ask you to locate the main claim, distinguish evidence from interpretation, infer meaning from context and identify the author’s purpose. Do not translate every word first. Use headings, paragraph roles, connectors and repeated concepts to map the argument."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Read the title and first sentence of each paragraph.\n2. Identify the topic and the claim about it.\n3. Use contrast and cause connectors to follow the argument.\n4. Infer unknown vocabulary from nearby examples and definitions.\n5. Return to the passage before selecting an answer."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Choosing an answer from outside knowledge rather than the passage.\n• Treating suggest as prove.\n• Ignoring qualifiers such as may, might, likely and limited."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “Although the sample was small, the findings suggest a possible association.” What does although signal?\nSolución: Contrast or concession.\nPor qué: The sentence acknowledges a limitation while presenting a finding."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. In academic writing, “therefore” introduces what relation?\nRespuesta: A conclusion or consequence\nProcedimiento: It signals that the next statement follows from prior evidence.\n\nEjercicio 2. What is the safest interpretation of “may indicate”?\nRespuesta: It possibly indicates; certainty is limited\nProcedimiento: May marks uncertainty."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 50 (nivel Intermediate B1-B2); material didáctico no oficial"
+   },
+   {
+    "n": 3,
+    "titulo": "Academic vocabulary and contextual meaning",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Academic vocabulary is often polysemous: the same word can change meaning by discipline and context. Guessing from cognates is useful but dangerous because false friends exist. Look at grammatical role, collocations, examples and contrast markers."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determine whether the unknown item is a noun, verb, adjective or adverb.\n2. Read the full sentence and adjacent sentences.\n3. Use examples, definitions and contrast to infer meaning.\n4. Check whether a similar Spanish word is a false cognate."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Translating word-for-word.\n• Assuming every cognate has the same meaning.\n• Ignoring the word’s grammatical function."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “The intervention was feasible given the available resources.”\nSolución: Feasible means possible or practicable under the circumstances.\nPor qué: The resource condition provides the clue."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. In “The findings are consistent with prior research”, consistent means…\nRespuesta: In agreement with\nProcedimiento: The phrase indicates compatibility with earlier findings.\n\nEjercicio 2. In “The authors address a limitation”, address most likely means…\nRespuesta: Deal with or discuss\nProcedimiento: In academic context, address means tratar o abordar."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 52 (nivel Intermediate B1-B2); material didáctico no oficial"
    }
   ]
  },
@@ -587,6 +1116,62 @@
     "texto": "La composición del PAEP pide unas 300 palabras (una cuartilla y media). Tres pasos: preescritura (preparar, planear, documentarse), escritura (organizar definitivamente las ideas y redactar) y revisión (lectura crítica y corrección).\n\nNota: el EXANI-III de Ceneval evalúa la redacción de forma indirecta (eliges fragmentos bien escritos); no pide escribir una composición.",
     "ejemplos": [],
     "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 70-80"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Conectores, cohesión y coherencia",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La cohesión conecta partes de un texto mediante pronombres, repeticiones controladas, referencias y conectores. La coherencia organiza las ideas para que tengan sentido global. El conector debe expresar la relación lógica correcta: causa, consecuencia, contraste, adición, condición o secuencia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina qué relación existe entre las dos ideas.\n2. Elige un conector que exprese esa relación.\n3. Revisa que los pronombres tengan un referente claro.\n4. Comprueba que el orden de las ideas forme un argumento coherente."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir conectores por estilo y no por sentido.\n• Usar “por lo tanto” para introducir una causa.\n• Referencias ambiguas con “esto”, “aquello” o “ellos”."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “El estudio tuvo una muestra pequeña; ___, sus resultados deben interpretarse con cautela”.\nSolución: por tanto / en consecuencia.\nPor qué: La segunda idea es consecuencia de la primera.\n\nEjemplo 2. “La estrategia parece costosa; ___, puede reducir gastos a largo plazo”.\nSolución: sin embargo.\nPor qué: Se establece contraste."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.\nRespuesta: por ello\nProcedimiento: La conclusión se presenta como consecuencia del resultado.\n\nEjercicio 2. Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.\nRespuesta: sin embargo\nProcedimiento: La segunda idea contrasta con la primera."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 32 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 2,
+    "titulo": "Orden lógico, precisión y economía expresiva",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La redacción indirecta evalúa la capacidad de reconocer cuál versión comunica mejor una idea. Una oración correcta mantiene concordancia, referencias claras, orden lógico, cohesión y registro apropiado. La economía expresiva elimina redundancias sin quitar información necesaria. En ejercicios de ordenamiento, reconstruye la secuencia: presentación del tema, desarrollo de razones o evidencias y cierre o consecuencia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica qué debe comunicar el fragmento.\n2. Localiza sujeto, verbo y complementos para verificar concordancia.\n3. Comprueba que pronombres y conectores tengan referentes claros.\n4. Ordena ideas de lo general a lo particular o de causa a consecuencia, según el texto.\n5. Elige la versión precisa, coherente y sin redundancias."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir una oración larga con una oración mejor redactada.\n• Aceptar pronombres sin antecedente claro.\n• Elegir conectores por costumbre y no por la relación lógica que expresan."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Ordena: (1) Por último, se compararon los resultados. (2) Primero se definieron las variables. (3) Después se recolectaron los datos.\nSolución: 2 → 3 → 1.\nPor qué: La secuencia respeta primero la preparación, después la recolección y al final el análisis/comparación.\n\nEjemplo 2. Corrige: “La mayoría de los estudiantes entregaron su tarea tarde”.\nSolución: La mayoría de los estudiantes entregó su tarea tarde.\nPor qué: El núcleo del sujeto es “mayoría”, singular. También puede aceptarse concordancia ad sensum en ciertos contextos; para el reactivo, atender el núcleo gramatical y la norma exigida."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.\nRespuesta: Como llovía, se canceló el evento.\nProcedimiento: En contexto neutro expresa la causa con menos rodeos, sin perder el sentido.\n\nEjercicio 2. Ordena: conclusión, evidencia, afirmación.\nRespuesta: Afirmación → evidencia → conclusión.\nProcedimiento: Primero se presenta la idea, luego el respaldo y finalmente lo que se deriva de ambos."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 60 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -734,6 +1319,33 @@
       "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
      }
     ]
+   },
+   {
+    "n": 5,
+    "titulo": "Concordancia, categorías gramaticales y estructura oracional",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La concordancia exige correspondencia entre sujeto y verbo, y entre sustantivo y adjetivo. Para resolver reactivos de corrección, localiza el núcleo del sujeto, no te dejes engañar por complementos intermedios y revisa número, persona y género."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Localiza el verbo conjugado.\n2. Pregunta quién realiza o experimenta la acción para hallar el sujeto.\n3. Identifica el núcleo del sujeto; un complemento largo no cambia su número.\n4. Verifica concordancia de verbo, determinantes y adjetivos.\n5. Comprueba que la oración sea completa y lógica."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Hacer concordar el verbo con el sustantivo más cercano aunque no sea el núcleo.\n• Confundir sujeto tácito con ausencia de sujeto.\n• Aceptar oraciones con fragmentos sin verbo principal."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “La lista de propuestas fueron aprobadas”.\nSolución: “La lista de propuestas fue aprobada”.\nPor qué: El núcleo del sujeto es “lista”, singular."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Corrige: “El grupo de investigadoras presentaron el informe”.\nRespuesta: El grupo de investigadoras presentó el informe.\nProcedimiento: El núcleo “grupo” es singular.\n\nEjercicio 2. ¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?\nRespuesta: fueron publicados\nProcedimiento: Es la forma verbal compuesta en voz pasiva."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -828,6 +1440,33 @@
       "texto": "1. Localiza el verbo principal.\n2. Identifica el sujeto y evita separarlos con coma.\n3. Comprueba dónde termina cada idea.\n4. Usa coma para incisos y enumeraciones, no como pausa respiratoria arbitraria.\n5. Revisa tildes después de corregir la estructura."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Puntuación, acentuación y ortografía",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La puntuación marca relaciones sintácticas y pausas lógicas; no se coloca solo donde la voz hace una pausa. La coma separa elementos o incisos, pero no debe separar sujeto y verbo. La tilde diacrítica distingue palabras como tú/tu, él/el, sí/si y más/mas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la estructura sujeto-verbo-complementos.\n2. Usa coma para enumeraciones, incisos y conectores cuando corresponde.\n3. Evita separar sujeto y predicado con coma.\n4. Revisa tildes en interrogativos, pronombres y palabras diacríticas.\n5. Lee la oración completa para comprobar el sentido."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Poner coma entre sujeto y verbo.\n• Confundir “aún” y “aun” sin revisar el sentido.\n• Omitir tildes en interrogativos indirectos: qué, cómo, cuándo, dónde."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “Los resultados del experimento, muestran una tendencia”.\nSolución: “Los resultados del experimento muestran una tendencia”.\nPor qué: No se separa el sujeto del verbo con coma.\n\nEjemplo 2. “No sé si él vendrá”.\nSolución: Acentúa “sé” (verbo saber) y “él” (pronombre); “si” condicional no lleva tilde.\nPor qué: La tilde diacrítica distingue funciones gramaticales."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Corrige: “María, y Carlos entregaron los datos”.\nRespuesta: María y Carlos entregaron los datos.\nProcedimiento: No se separan miembros de sujeto coordinado con coma en este caso.\n\nEjercicio 2. Elige: “No entiendo (que/qué) ocurrió”.\nRespuesta: qué\nProcedimiento: Es interrogativo indirecto y lleva tilde."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 33 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -971,6 +1610,161 @@
       "texto": "- Sumar exponentes cuando se tiene una potencia elevada a otra potencia.\n- Aplicar la regla del producto de potencias a bases diferentes.\n- Convertir √a + √b en √(a+b), operación que en general es incorrecta.\n- Olvidar que un exponente negativo produce el recíproco."
      }
     ]
+   },
+   {
+    "n": 4,
+    "titulo": "Jerarquía de operaciones y números enteros",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Para no obtener resultados distintos, las operaciones se resuelven en un orden fijo. Primero se atienden los paréntesis y agrupadores; después potencias y raíces; luego multiplicaciones y divisiones de izquierda a derecha; al final sumas y restas también de izquierda a derecha. Los signos negativos forman parte del número y deben distinguirse del signo de una operación."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Reescribe la expresión respetando paréntesis.\n2. Resuelve primero lo que está dentro de agrupadores.\n3. Calcula potencias y raíces.\n4. Haz multiplicaciones y divisiones en el orden en que aparecen.\n5. Termina con sumas y restas."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Jerarquía de operaciones: Agrupadores → potencias/raíces → multiplicación/división (izq. a der.) → suma/resta (izq. a der.)  (Respeta el orden de izquierda a derecha en niveles equivalentes.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Resolver estrictamente de izquierda a derecha sin respetar la jerarquía.\n• Confundir -3² con (-3)².\n• Cambiar signos al quitar paréntesis sin distribuir correctamente."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 18 - 2(3 + 4) + 6 ÷ 3\nSolución: 18 - 2(7) + 2 = 18 - 14 + 2 = 6.\nPor qué: El paréntesis va primero; después multiplicación y división; por último suma y resta.\n\nEjemplo 2. -3² + (-3)²\nSolución: -9 + 9 = 0.\nPor qué: Sin paréntesis, el exponente afecta al 3 y después se aplica el signo negativo. Con paréntesis, se eleva -3 completo."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula 24 ÷ 3 × 2 + 5.\nRespuesta: 21\nProcedimiento: 24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.\n\nEjercicio 2. Calcula 5 - 2(4 - 7)².\nRespuesta: -13\nProcedimiento: 4-7=-3; (-3)²=9; 2×9=18; 5-18=-13."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 1 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 5,
+    "titulo": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una fracción representa partes iguales de una unidad. El numerador cuenta las partes tomadas y el denominador en cuántas partes iguales se dividió la unidad. Para sumar o restar se necesitan denominadores iguales; para multiplicar se multiplican numeradores y denominadores; para dividir se multiplica por el recíproco de la segunda fracción."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Simplifica buscando un divisor común del numerador y denominador.\n2. Para sumar/restar, encuentra el mínimo común denominador y transforma fracciones equivalentes.\n3. Para multiplicar, multiplica arriba con arriba y abajo con abajo; simplifica.\n4. Para dividir, invierte la segunda fracción y multiplica.\n5. Comprueba que el denominador no sea cero."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Suma y resta de fracciones: a/b ± c/d = (ad ± bc)/(bd)  (Puede simplificarse usando un denominador común mínimo.)\nMultiplicación de fracciones: (a/b)(c/d)=ac/bd  (b y d distintos de cero.)\nDivisión de fracciones: (a/b) ÷ (c/d)=(a/b)(d/c)=ad/bc  (b,c,d distintos de cero.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar numeradores y denominadores directamente.\n• Invertir la primera fracción al dividir en vez de la segunda.\n• Olvidar simplificar el resultado."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 2/3 + 1/4\nSolución: 8/12 + 3/12 = 11/12.\nPor qué: El mínimo común denominador de 3 y 4 es 12.\n\nEjemplo 2. (3/5) ÷ (9/10)\nSolución: (3/5)(10/9)=30/45=2/3.\nPor qué: Dividir por una fracción equivale a multiplicar por su recíproco."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula 5/6 - 1/4.\nRespuesta: 7/12\nProcedimiento: MCDen=12; 10/12 - 3/12 = 7/12.\n\nEjercicio 2. Calcula (4/7)(14/3).\nRespuesta: 8/3\nProcedimiento: 56/21; dividir entre 7 da 8/3.\n\nEjercicio 3. Calcula 3/8 ÷ 9/16.\nRespuesta: 2/3\nProcedimiento: 3/8 × 16/9 = 48/72 = 2/3."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 2 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 6,
+    "titulo": "Razones, tasas y proporcionalidad",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una razón compara dos cantidades mediante una división. Una tasa compara magnitudes con unidades distintas, como kilómetros por hora o pesos por producto. Dos razones forman una proporción cuando representan la misma relación. En una proporción a/b=c/d, los productos cruzados son iguales: a·d=b·c."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica qué cantidades se comparan y sus unidades.\n2. Decide si la relación es directa (ambas suben o bajan juntas) o inversa (una sube mientras la otra baja, manteniendo el producto).\n3. Plantea una tabla o proporción.\n4. Despeja la incógnita y verifica unidades y sentido del resultado."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Proporción: a/b=c/d ⇔ ad=bc  (b≠0 y d≠0.)\nTasa unitaria: tasa = cantidad total / número de unidades  (Revisa las unidades.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Aplicar regla de tres directa en una relación inversa.\n• Mezclar unidades (minutos con horas, gramos con kilogramos).\n• Suponer proporcionalidad cuando la relación no es lineal."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 4 cuadernos cuestan $60. ¿Cuánto cuestan 7 al mismo precio unitario?\nSolución: x=60×7/4=$105.\nPor qué: Precio y cantidad son directamente proporcionales.\n\nEjemplo 2. 6 personas terminan un trabajo en 10 días. ¿Cuánto tardarían 12 personas al mismo ritmo?\nSolución: 6×10=12×x; x=5 días.\nPor qué: Más personas reducen el tiempo; es proporcionalidad inversa si la productividad individual es constante."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. 3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?\nRespuesta: $140\nProcedimiento: 84/3=28 por kg; 28×5=140.\n\nEjercicio 2. 8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?\nRespuesta: 4 horas\nProcedimiento: 8×6=12×t; t=4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 3 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 7,
+    "titulo": "Porcentajes y variaciones sucesivas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Porcentaje significa “por cada cien”. Para calcular p% de una cantidad B, convierte p a decimal y multiplica: parte=B(p/100). Para saber qué porcentaje representa una parte, divide parte entre total y multiplica por 100. Los aumentos y descuentos sucesivos se aplican uno después de otro: no se suman sus porcentajes, porque el segundo actúa sobre una base distinta."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la cantidad base, la tasa y qué se pregunta.\n2. Convierte el porcentaje a decimal dividiendo entre 100.\n3. Para un aumento, multiplica por 1+tasa; para una disminución, por 1-tasa.\n4. Con variaciones sucesivas, multiplica los factores en secuencia.\n5. Para la variación total, compara el valor final con el inicial."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Parte de un total: Parte = Base × (p/100)  (p puede expresarse como decimal o porcentaje.)\nVariación porcentual: ((Valor final − Valor inicial)/Valor inicial) × 100%  (Valor inicial distinto de cero.)\nVariaciones porcentuales sucesivas: Valor final = Valor inicial × (1+r₁) × (1+r₂) × ...  (Los porcentajes se aplican secuencialmente; no se suman en general.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir porcentaje con puntos porcentuales.\n• Sumar descuentos sucesivos.\n• Calcular el porcentaje de cambio usando como base el valor final, en vez del inicial."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. ¿Cuánto es 18% de 250?\nSolución: 250×0.18=45.\nPor qué: 18% equivale a 18/100=0.18.\n\nEjemplo 2. Un artículo sube 20% y luego baja 20%. ¿Regresa al precio inicial?\nSolución: No. Si inicia en 100, sube a 120 y después queda en 120×0.80=96; la variación neta es -4%.\nPor qué: El segundo 20% se calcula sobre 120, no sobre 100."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un precio de $800 recibe un descuento de 15%. ¿Precio final?\nRespuesta: $680\nProcedimiento: 800×0.85=680.\n\nEjercicio 2. Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?\nRespuesta: 25%\nProcedimiento: (300-240)/240×100=25%.\n\nEjercicio 3. Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?\nRespuesta: 1.155; aumento de 15.5%\nProcedimiento: 1.10×1.05=1.155."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 4 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 8,
+    "titulo": "Divisibilidad, números primos, MCD y MCM",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un divisor divide exactamente a un número. Un número primo tiene exactamente dos divisores positivos: 1 y él mismo. El máximo común divisor (MCD) es el mayor número que divide a todos los números dados. El mínimo común múltiplo (MCM) es el menor múltiplo positivo común. El MCD ayuda a repartir o cortar en partes iguales máximas; el MCM ayuda a encontrar cuándo coinciden ciclos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Descompón cada número en factores primos.\n2. Para el MCD, toma solo factores comunes con el menor exponente.\n3. Para el MCM, toma todos los factores presentes con el mayor exponente.\n4. Interpreta el contexto para decidir si el problema pide MCD o MCM."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Máximo común divisor: MCD: producto de factores primos comunes con menor exponente  (Usar factorización prima.)\nMínimo común múltiplo: MCM: producto de todos los factores primos con mayor exponente  (Usar factorización prima.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir la situación de reparto (MCD) con la de coincidencia (MCM).\n• Incluir el 1 como factor primo.\n• Tomar exponentes máximos para MCD."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. MCD y MCM de 12 y 18.\nSolución: 12=2²·3; 18=2·3². MCD=2·3=6; MCM=2²·3²=36.\nPor qué: MCD usa mínimos exponentes comunes; MCM, máximos exponentes de todos los factores.\n\nEjemplo 2. Dos autobuses salen cada 12 y 18 minutos. Si parten juntos, ¿cuándo coinciden?\nSolución: MCM(12,18)=36 minutos.\nPor qué: Buscamos el primer múltiplo común."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula MCD(24, 36).\nRespuesta: 12\nProcedimiento: 24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.\n\nEjercicio 2. Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?\nRespuesta: 56 minutos\nProcedimiento: MCM(8,14)=2³·7=56."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 5 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -1084,6 +1878,281 @@
       "texto": "- Olvidar que la fórmula general lleva ±.\n- Usar b como positivo cuando la ecuación tiene b negativo.\n- Dividir por 2a antes de sustituir todos los términos.\n- Concluir que dos ecuaciones son diferentes solo porque están escritas de manera distinta: primero simplifica y compara."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Potencias y leyes de exponentes",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una potencia expresa una multiplicación repetida: aⁿ es a multiplicado por sí mismo n veces. Cuando se multiplican potencias de la misma base, se suman exponentes; al dividirlas, se restan; una potencia elevada a otra potencia multiplica exponentes. Estas reglas dependen de que la base y denominadores cumplan las condiciones indicadas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la base y el exponente.\n2. Verifica si las bases son iguales.\n3. Aplica la regla adecuada sin cambiar la base.\n4. Simplifica exponentes negativos o cero cuando corresponda.\n5. No combines términos con bases diferentes como si fueran iguales."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Producto de potencias de igual base: aᵐ·aⁿ=aᵐ⁺ⁿ  (Misma base.)\nCociente de potencias de igual base: aᵐ/aⁿ=aᵐ⁻ⁿ  (a≠0.)\nPotencia de una potencia: (aᵐ)ⁿ=aᵐⁿ  (Bases reales dentro del dominio indicado.)\nExponente cero: a⁰=1  (a≠0.)\nExponente negativo: a⁻ⁿ=1/aⁿ  (a≠0.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar exponentes cuando las bases son diferentes.\n• Confundir (a+b)² con a²+b².\n• Usar a⁰=0; en realidad a⁰=1 si a≠0."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. (x³)(x⁵)/x²\nSolución: x^(3+5-2)=x⁶, para x≠0.\nPor qué: Producto suma exponentes y cociente resta exponentes.\n\nEjemplo 2. (2a³)²\nSolución: 2²·(a³)²=4a⁶.\nPor qué: La potencia se distribuye a cada factor y se multiplican exponentes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 4,
+    "titulo": "Radicales y exponentes fraccionarios",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Busca dentro del radical factores que sean potencias perfectas.\n2. Saca del radical la raíz de esos factores.\n3. Mantén dentro los factores que no sean potencias perfectas.\n4. Revisa el dominio: una raíz de índice par en números reales requiere radicando no negativo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Exponente fraccionario: a^(m/n)=ⁿ√(aᵐ)  (En reales, el radicando debe respetar el dominio de raíces pares.)\nProducto de radicales (mismo índice): ⁿ√a · ⁿ√b = ⁿ√(ab)  (En reales, respeta los dominios de los radicandos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Separar una suma dentro de la raíz.\n• Olvidar que √(x²)=|x| en los reales.\n• Perder el signo o el índice del radical."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Simplifica √72.\nSolución: √(36·2)=6√2.\nPor qué: 36 es el mayor cuadrado perfecto que divide a 72.\n\nEjemplo 2. Expresa 16^(3/4).\nSolución: (⁴√16)³=2³=8.\nPor qué: El denominador del exponente indica la raíz y el numerador la potencia."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 5,
+    "titulo": "Expresiones algebraicas y propiedad distributiva",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una expresión algebraica combina números, variables y operaciones. Los términos semejantes tienen las mismas variables elevadas a los mismos exponentes, por lo que pueden sumarse o restarse. La propiedad distributiva indica que a(b+c)=ab+ac: el factor exterior multiplica a cada término del paréntesis."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica términos y sus partes literales.\n2. Agrupa solo términos semejantes.\n3. Distribuye multiplicaciones sobre cada término dentro del paréntesis.\n4. Reduce y ordena el resultado."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Propiedad distributiva: a(b+c)=ab+ac  (Válida para números y expresiones algebraicas.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar términos no semejantes, por ejemplo x y x².\n• Multiplicar solo el primer término dentro del paréntesis.\n• Perder el signo negativo al distribuir."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 3x + 5 - 2x + 7\nSolución: x + 12.\nPor qué: 3x-2x=x y 5+7=12.\n\nEjemplo 2. -2(3x-4)+5x\nSolución: -6x+8+5x=-x+8.\nPor qué: El -2 se multiplica por ambos términos, cuidando signos."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Reduce 7a - 3a + 2 - 9.\nRespuesta: 4a - 7\nProcedimiento: 7a-3a=4a; 2-9=-7.\n\nEjercicio 2. Desarrolla 4(2x-3)-x.\nRespuesta: 7x - 12\nProcedimiento: 8x-12-x=7x-12."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 8 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 6,
+    "titulo": "Productos notables y factorización",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Los productos notables son multiplicaciones que siguen patrones recurrentes. El cuadrado de un binomio genera el cuadrado del primer término, más o menos el doble producto, más el cuadrado del segundo. La diferencia de cuadrados se factoriza como suma por diferencia. Factorizar consiste en reescribir una suma como producto."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica si hay un factor común o una identidad conocida.\n2. Para (a+b)², escribe a²+2ab+b².\n3. Para (a-b)², escribe a²-2ab+b².\n4. Para a²-b², escribe (a-b)(a+b).\n5. Comprueba multiplicando los factores."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Cuadrado de binomio: (a±b)²=a²±2ab+b²  (El signo central sigue al binomio.)\nDiferencia de cuadrados: a²−b²=(a−b)(a+b)  (No aplica a una suma de cuadrados en reales.)\nFórmula general de ecuación cuadrática: x = [−b ± √(b²−4ac)]/(2a)  (a ≠ 0. El discriminante Δ=b²−4ac determina si hay dos raíces reales, una raíz doble o raíces complejas.)\nDiscriminante: Δ = b² − 4ac  (Para ax²+bx+c=0 con a,b,c reales y a≠0: Δ>0 dos raíces reales distintas; Δ=0 una raíz real doble; Δ<0 no hay raíces reales.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Olvidar el término doble del binomio.\n• Escribir (a+b)²=a²+b².\n• Confundir suma de cuadrados con diferencia de cuadrados."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. (x+5)²\nSolución: x²+10x+25.\nPor qué: El término del medio es 2·x·5.\n\nEjemplo 2. 9y²-16\nSolución: (3y-4)(3y+4).\nPor qué: Es diferencia de cuadrados: (3y)²-4²."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Desarrolla (2x-3)².\nRespuesta: 4x²-12x+9\nProcedimiento: (2x)²-2(2x)(3)+3².\n\nEjercicio 2. Factoriza x²-49.\nRespuesta: (x-7)(x+7)\nProcedimiento: Diferencia de cuadrados."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 9 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 7,
+    "titulo": "Ecuaciones lineales de una incógnita",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una ecuación afirma que dos expresiones tienen el mismo valor. Resolverla significa encontrar los valores de la incógnita que hacen verdadera esa igualdad. Toda operación que se haga a un lado debe hacerse también al otro. El objetivo es dejar la variable sola."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Elimina paréntesis y reduce términos semejantes.\n2. Pasa términos de variable a un lado y constantes al otro usando operaciones equivalentes.\n3. Despeja dividiendo o multiplicando por el coeficiente correspondiente.\n4. Sustituye el resultado en la ecuación original para comprobar."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Ecuación lineal: ax+b=c ⇒ x=(c−b)/a  (a≠0.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Cambiar un término de lado sin cambiar su signo correctamente.\n• Dividir solo un término de una suma.\n• No verificar la solución."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 3x+5=20\nSolución: 3x=15; x=5.\nPor qué: Restamos 5 en ambos lados y dividimos entre 3.\n\nEjemplo 2. 2(x-3)=x+4\nSolución: 2x-6=x+4; x=10.\nPor qué: Distribuir primero y reunir las variables en el mismo lado."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Resuelve 5x-7=18.\nRespuesta: x=5\nProcedimiento: 5x=25; x=5.\n\nEjercicio 2. Resuelve 4(x+2)=2x+18.\nRespuesta: x=5\nProcedimiento: 4x+8=2x+18; 2x=10; x=5."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 10 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 8,
+    "titulo": "Sistemas de ecuaciones lineales 2×2",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un sistema reúne ecuaciones que deben cumplirse al mismo tiempo. Su solución es el par ordenado (x,y) que satisface ambas. Los métodos más comunes son sustitución, igualación y eliminación. Una sola solución corresponde a rectas que se cruzan; ninguna, a rectas paralelas distintas; infinitas, a la misma recta expresada de dos maneras."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Ordena cada ecuación en la forma ax+by=c.\n2. Elige sustitución si una variable ya está despejada; eliminación si puedes cancelar una variable sumando ecuaciones.\n3. Resuelve una variable.\n4. Sustituye el valor en una ecuación para hallar la otra.\n5. Comprueba el par en las dos ecuaciones."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Sistema 2×2 (regla de Cramer): x=(ed−bf)/(ad−bc); y=(af−ec)/(ad−bc) para ax+by=e, cx+dy=f  (Determinante ad−bc distinto de cero para solución única.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Resolver cada ecuación por separado y no comprobar ambas.\n• Cambiar un signo al multiplicar una ecuación.\n• Confundir una solución única con infinitas soluciones."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. x+y=10; x-y=2\nSolución: Sumando: 2x=12, x=6. Entonces y=4.\nPor qué: La y se cancela al sumar.\n\nEjemplo 2. y=2x+1; 3x+y=16\nSolución: 3x+2x+1=16; x=3; y=7.\nPor qué: Sustituimos la expresión de y en la segunda ecuación."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Resuelve x+y=9 y x-y=1.\nRespuesta: x=5, y=4\nProcedimiento: Suma: 2x=10; x=5; luego y=4.\n\nEjercicio 2. Resuelve y=x+2 y 2x+y=11.\nRespuesta: x=3, y=5\nProcedimiento: 2x+x+2=11; 3x=9; x=3 y y=5."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 11 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 9,
+    "titulo": "Sucesiones numéricas y término general",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una sucesión es una lista ordenada que sigue una regla. Para descubrirla, compara términos consecutivos: calcula diferencias; si las diferencias cambian, compara segundas diferencias o separa posiciones pares e impares. Una sucesión cuadrática suele tener segundas diferencias constantes."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Calcula diferencias entre términos consecutivos.\n2. Busca una regla constante: sumar, restar, multiplicar o alternar.\n3. Si las primeras diferencias cambian, calcula segundas diferencias.\n4. Propón un término general y comprueba con varios términos iniciales."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Sucesión aritmética: aₙ=a₁+(n−1)d  (Diferencia constante.)\nSucesión cuadrática: modelo frecuente: aₙ=an²+bn+c  (No confundir coeficiente a con primer término; requiere ajustar con datos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Mirar solo el primer salto y asumir que se repite.\n• Olvidar que el primer término corresponde a n=1.\n• No comprobar el término general con los datos dados."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 3, 6, 11, 18, ...\nSolución: Diferencias 3,5,7; la siguiente es 9, así que sigue 27. Término general: a_n=n²+2.\nPor qué: Para n=1,2,3,4 produce 3,6,11,18.\n\nEjemplo 2. 2, 5, 10, 17, ...\nSolución: Término general n²+1; sigue 26.\nPor qué: Las diferencias 3,5,7 muestran patrón impar."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Encuentra los siguientes dos términos: 4, 7, 10, 13, ...\nRespuesta: 16, 19\nProcedimiento: Se suma 3 cada vez.\n\nEjercicio 2. Encuentra el siguiente término: 1, 4, 9, 16, ...\nRespuesta: 25\nProcedimiento: Son cuadrados: 1², 2², 3², 4², 5²."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 12 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 10,
+    "titulo": "Ecuaciones cuadráticas y discriminante",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una ecuación cuadrática tiene la forma ax²+bx+c=0, con a distinto de cero. Puede resolverse por factorización, completando el cuadrado o usando la fórmula general. El discriminante Δ=b²−4ac indica la naturaleza de las raíces reales: positivo da dos raíces reales distintas, cero una raíz real doble y negativo ninguna raíz real. Antes de sustituir, ordena la ecuación y llévala a cero."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Ordena la ecuación como ax²+bx+c=0.\n2. Identifica a, b y c incluyendo sus signos.\n3. Calcula Δ=b²−4ac.\n4. Sustituye en la fórmula general o factoriza si es sencillo.\n5. Comprueba las soluciones en la ecuación original."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Fórmula general de ecuación cuadrática: x = [−b ± √(b²−4ac)]/(2a)  (a ≠ 0. El discriminante Δ=b²−4ac determina si hay dos raíces reales, una raíz doble o raíces complejas.)\nDiscriminante: Δ = b² − 4ac  (Para ax²+bx+c=0 con a,b,c reales y a≠0: Δ>0 dos raíces reales distintas; Δ=0 una raíz real doble; Δ<0 no hay raíces reales.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Omitir el signo de b o c.\n• Olvidar el ± de la fórmula.\n• Dividir entre 2 en lugar de 2a.\n• Confundir el discriminante con las raíces."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Resuelve x²−5x+6=0.\nSolución: a=1, b=−5, c=6. Δ=25−24=1. x=(5±1)/2: x=3 o x=2.\nPor qué: La fórmula general entrega dos raíces reales distintas porque el discriminante es positivo.\n\nEjemplo 2. Determina la naturaleza de las raíces de 2x²+4x+2=0.\nSolución: Δ=4²−4(2)(2)=16−16=0; existe una raíz real doble: x=−4/4=−1.\nPor qué: Un discriminante igual a cero indica que ambas soluciones coinciden."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Resuelve x²−9=0.\nRespuesta: x=−3 o x=3\nProcedimiento: Diferencia de cuadrados: (x−3)(x+3)=0.\n\nEjercicio 2. ¿Cuántas raíces reales tiene x²+2x+5=0?\nRespuesta: Ninguna raíz real\nProcedimiento: Δ=2²−4(1)(5)=−16<0."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 61 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 11,
+    "titulo": "Desigualdades e intervalos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una desigualdad compara dos expresiones mediante <, >, ≤ o ≥. Se resuelve con operaciones equivalentes, pero hay una regla crucial: al multiplicar o dividir ambos lados por un número negativo, el sentido del signo se invierte. La solución puede expresarse como desigualdad, intervalo o representación en la recta numérica."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Aísla la variable con operaciones equivalentes.\n2. Suma o resta la misma cantidad en ambos lados sin cambiar el signo.\n3. Multiplica o divide por un número negativo solo después de invertir la desigualdad.\n4. Expresa la solución como intervalo y compruébala con un valor de prueba."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• No invertir el signo al dividir entre un negativo.\n• Tratar una desigualdad como una ecuación sin considerar el conjunto de soluciones.\n• Confundir paréntesis y corchetes en intervalos abiertos y cerrados."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Resuelve 3x−5>7.\nSolución: 3x>12; x>4.\nPor qué: Se suma 5 a ambos lados y se divide entre 3, que es positivo; el signo no cambia.\n\nEjemplo 2. Resuelve −2x≤8.\nSolución: x≥−4.\nPor qué: Al dividir ambos lados entre −2, se invierte ≤ a ≥."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Resuelve 5−x<2.\nRespuesta: x>3\nProcedimiento: Restar 5 da −x<−3; dividir por −1 invierte el signo: x>3.\n\nEjercicio 2. Resuelve 2≤x+1<6.\nRespuesta: 1≤x<5\nProcedimiento: Resta 1 en los tres miembros de la desigualdad compuesta."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 62 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -1149,6 +2218,192 @@
       "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
      }
     ]
+   },
+   {
+    "n": 2,
+    "titulo": "Ángulos, rectas paralelas y polígonos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un ángulo mide la abertura entre dos semirrectas. Los ángulos complementarios suman 90° y los suplementarios 180°. En rectas paralelas cortadas por una transversal, los correspondientes y alternos internos son iguales; los colaterales internos suman 180°. La suma de ángulos interiores de un triángulo es 180°."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Dibuja y marca las rectas y el cruce.\n2. Identifica si los ángulos son opuestos por el vértice, correspondientes, alternos o colaterales.\n3. Aplica igualdad o suma de 180° según la relación.\n4. En polígonos, recuerda que la suma interior de un n-gono es (n-2)·180°."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Ángulos complementarios: α+β=90°  (Medidas en grados.)\nÁngulos suplementarios: α+β=180°  (Medidas en grados.)\nÁngulos opuestos por el vértice: α=β  (Se forman cuando dos rectas se cruzan.)\nÁngulos correspondientes: α=β  (Dos rectas paralelas cortadas por una transversal.)\nÁngulos alternos internos: α=β  (Dos rectas paralelas cortadas por una transversal.)\nÁngulos colaterales internos: α+β=180°  (Dos rectas paralelas cortadas por una transversal.)\nSuma de ángulos internos de un triángulo: α+β+γ=180°  (Geometría euclidiana plana.)\nSuma de ángulos interiores de un polígono: S=(n−2)·180°  (Polígono simple; n≥3.)\nSuma de ángulos exteriores de un polígono convexo: Σ ángulos exteriores = 360°  (Tomar un ángulo exterior en cada vértice, con la misma orientación.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir complementario con suplementario.\n• Asumir que todos los ángulos de un polígono son iguales.\n• Aplicar propiedades de paralelas cuando las rectas no están marcadas como paralelas."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un ángulo mide 127°. ¿Cuánto mide su suplementario?\nSolución: 180°-127°=53°.\nPor qué: Los suplementarios completan un ángulo llano.\n\nEjemplo 2. ¿Cuánto suman los ángulos interiores de un hexágono?\nSolución: (6-2)·180°=720°.\nPor qué: Un hexágono puede dividirse en cuatro triángulos desde un vértice.\n\nEjemplo 3. Dos rectas paralelas son cortadas por una transversal. Un ángulo alterno interno mide 68°. ¿Cuánto mide el otro?\nSolución: 68°.\nPor qué: Los ángulos alternos internos son congruentes cuando las rectas son paralelas."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un ángulo es 38°. ¿Cuál es su complementario?\nRespuesta: 52°\nProcedimiento: 90°-38°=52°.\n\nEjercicio 2. ¿Cuánto suman los ángulos interiores de un pentágono?\nRespuesta: 540°\nProcedimiento: (5-2)×180°=540°.\n\nEjercicio 3. Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?\nRespuesta: 56°\nProcedimiento: Los colaterales internos son suplementarios: 180°−124°=56°."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 14 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 3,
+    "titulo": "Teorema de Pitágoras y triángulos rectángulos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En un triángulo rectángulo, los lados que forman el ángulo de 90° son los catetos y el lado opuesto es la hipotenusa, siempre el más largo. El teorema establece que el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos: c²=a²+b²."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Confirma que el triángulo tiene un ángulo recto.\n2. Identifica la hipotenusa (frente al ángulo de 90°).\n3. Sustituye los dos lados conocidos en c²=a²+b².\n4. Despeja la incógnita y calcula la raíz si corresponde.\n5. Verifica que la hipotenusa resulte mayor que cada cateto."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Teorema de Pitágoras: c²=a²+b²  (Solo triángulos rectángulos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar la hipotenusa como si fuera un cateto.\n• Sumar lados en lugar de sus cuadrados.\n• Olvidar la raíz cuadrada al final."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Catetos 3 y 4.\nSolución: c=√(9+16)=5.\nPor qué: La terna 3-4-5 satisface el teorema.\n\nEjemplo 2. Hipotenusa 13 y cateto 5.\nSolución: a=√(169-25)=12.\nPor qué: Si falta un cateto, se resta su cuadrado al cuadrado de la hipotenusa."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Catetos 6 y 8. Encuentra la hipotenusa.\nRespuesta: 10\nProcedimiento: √(36+64)=10.\n\nEjercicio 2. Hipotenusa 10 y cateto 8. Encuentra el otro cateto.\nRespuesta: 6\nProcedimiento: √(100-64)=6."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 15 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 4,
+    "titulo": "Perímetros y áreas de figuras planas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El perímetro mide el contorno; se expresa en unidades lineales. El área mide la superficie; se expresa en unidades cuadradas. Las fórmulas dependen de la figura: rectángulo, triángulo, paralelogramo o trapecio. La altura siempre es perpendicular a la base correspondiente."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la figura y anota las medidas con unidades.\n2. Distingue perímetro de área.\n3. Usa la fórmula correspondiente.\n4. Sustituye valores, resuelve y escribe unidades correctas."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Área de rectángulo: A=bh  (b y h perpendiculares.)\nPerímetro de rectángulo: P=2(b+h)  (Lados opuestos iguales.)\nÁrea de triángulo: A=bh/2  (Altura perpendicular a la base.)\nÁrea de trapecio: A=((B+b)/2)h  (B y b bases; h perpendicular.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar perímetro donde piden superficie.\n• Olvidar dividir entre 2 en triángulo y trapecio.\n• Elevar unidades lineales al cuadrado incorrectamente."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Rectángulo de 8 cm por 5 cm.\nSolución: Área=8×5=40 cm²; perímetro=2(8+5)=26 cm.\nPor qué: El área multiplica largo por ancho; el perímetro suma los cuatro lados.\n\nEjemplo 2. Triángulo de base 10 cm y altura 6 cm.\nSolución: A=(10×6)/2=30 cm².\nPor qué: Es la mitad de un paralelogramo con misma base y altura."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Área de un paralelogramo con base 9 y altura 4.\nRespuesta: 36 unidades²\nProcedimiento: A=bh=9×4.\n\nEjercicio 2. Área de trapecio con bases 6 y 10 y altura 5.\nRespuesta: 40 unidades²\nProcedimiento: A=((6+10)/2)×5=40."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 16 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 5,
+    "titulo": "Circunferencia, círculo y sector circular",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La circunferencia es el borde y el círculo es la región interior. El radio va del centro al borde; el diámetro atraviesa el centro y mide dos radios. El perímetro de la circunferencia depende linealmente del radio, mientras que el área crece con el cuadrado del radio."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica si se pide longitud del borde o superficie interior.\n2. Si dan diámetro, divide entre dos para obtener el radio.\n3. Usa C=2πr o A=πr².\n4. Para un sector de ángulo central θ en grados, toma θ/360 de la circunferencia o del área total."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Longitud de circunferencia: C=2πr=πd  (r radio; d diámetro=2r.)\nÁrea de círculo: A=πr²  (r radio.)\nÁrea de sector circular: A_sector=(θ/360°)πr²  (θ expresado en grados.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir radio y diámetro.\n• Usar cm en vez de cm² para área.\n• Usar 360/θ en lugar de θ/360."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Radio 3 cm.\nSolución: C=6π cm; A=9π cm².\nPor qué: C=2π(3), A=π(3²).\n\nEjemplo 2. Sector de 90° en un círculo de radio 4 cm.\nSolución: Asector=(90/360)π(16)=4π cm².\nPor qué: 90° representa una cuarta parte de 360°."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Diámetro 10 cm. Calcula la circunferencia.\nRespuesta: 10π cm\nProcedimiento: Radio 5; C=2πr=10π.\n\nEjercicio 2. Radio 2. Calcula el área.\nRespuesta: 4π unidades²\nProcedimiento: πr²=π·4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 17 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 6,
+    "titulo": "Volumen y área superficial de sólidos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El volumen mide el espacio que ocupa un cuerpo y se expresa en unidades cúbicas. Un prisma o cilindro tiene volumen igual al área de la base por la altura. En figuras curvas como esfera y cono se utilizan fórmulas específicas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el sólido.\n2. Localiza radio, altura, largo, ancho o lado.\n3. Calcula primero el área de la base cuando la fórmula lo requiera.\n4. Multiplica por altura o usa la fórmula completa.\n5. Anota unidades cúbicas para volumen y cuadradas para superficie."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Volumen de prisma: V=A_base·h  (Prisma recto o volumen de prisma con sección constante.)\nVolumen de cilindro: V=πr²h  (r radio, h altura.)\nVolumen de esfera: V=(4/3)πr³  (r>0.)\nVolumen de cono: V=(1/3)πr²h  (r radio, h altura.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar diámetro como radio.\n• Confundir área superficial con volumen.\n• Usar unidades cuadradas para volumen."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Cilindro con radio 2 y altura 5.\nSolución: V=π(2²)(5)=20π unidades³.\nPor qué: Volumen de cilindro: área circular de la base por altura.\n\nEjemplo 2. Prisma rectangular 3×4×6.\nSolución: V=3·4·6=72 unidades³.\nPor qué: El volumen multiplica las tres dimensiones."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Volumen de cubo de lado 4.\nRespuesta: 64 unidades³\nProcedimiento: V=4³=64.\n\nEjercicio 2. Volumen de cilindro r=3, h=2.\nRespuesta: 18π unidades³\nProcedimiento: V=π·9·2=18π."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 18 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 7,
+    "titulo": "Semejanza de triángulos, escalas y proporciones",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Dos figuras son semejantes cuando conservan la forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una misma razón. En triángulos, basta comprobar criterios como dos ángulos iguales (AA), o proporciones de lados con el ángulo comprendido correspondiente. La razón de semejanza k multiplica longitudes; las áreas cambian por k². En mapas y planos, la escala expresa la relación entre distancia representada y distancia real."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica qué lados o ángulos son correspondientes.\n2. Comprueba que hay un criterio de semejanza (por ejemplo, dos ángulos iguales).\n3. Escribe la proporción en el mismo orden: lado pequeño/lado grande.\n4. Despeja la incógnita y conserva las unidades.\n5. Para áreas, eleva al cuadrado la razón lineal."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Razón de semejanza: Lado₁/Lado₂ = k; áreas₁/áreas₂ = k²  (Comparar lados correspondientes en el mismo orden; los ángulos correspondientes son iguales.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Cruzar lados que no corresponden.\n• Aplicar k a áreas en vez de k².\n• Mezclar centímetros con metros sin convertir."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un triángulo pequeño tiene lados 3, 4 y 5. Un triángulo semejante tiene el lado correspondiente a 3 igual a 9. ¿Cuánto miden los otros dos lados?\nSolución: La razón es k=9/3=3. Los otros lados son 4·3=12 y 5·3=15.\nPor qué: En figuras semejantes, todos los lados correspondientes se multiplican por el mismo factor.\n\nEjemplo 2. Un plano usa escala 1:200. Una pared mide 4.5 cm en el plano. ¿Cuánto mide en realidad?\nSolución: 4.5·200=900 cm=9 m.\nPor qué: La escala indica que 1 cm del plano representa 200 cm reales."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?\nRespuesta: 21 cm\nProcedimiento: k=15/5=3; 7·3=21 cm.\n\nEjercicio 2. La razón lineal de dos figuras semejantes es 2:5. ¿Cuál es la razón de sus áreas?\nRespuesta: 4:25\nProcedimiento: Las áreas cambian con el cuadrado del factor: 2²:5²=4:25."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 55 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -1198,6 +2453,37 @@
       "texto": "- Usar el ángulo original como si siempre fuera agudo.\n- Olvidar el signo del cuadrante.\n- Confundir cateto opuesto y adyacente: dependen del ángulo elegido.\n- Elevar solo una parte de la expresión al cuadrado; sin²θ significa (sin θ)²."
      }
     ]
+   },
+   {
+    "n": 2,
+    "titulo": "Seno, coseno, tangente y ángulos notables",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En un triángulo rectángulo, las razones trigonométricas relacionan un ángulo agudo con sus lados. Respecto al ángulo elegido, el seno es cateto opuesto/hipotenusa, el coseno es cateto adyacente/hipotenusa y la tangente es opuesto/adyacente. Las etiquetas “opuesto” y “adyacente” cambian según el ángulo; la hipotenusa no cambia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Marca el ángulo de referencia.\n2. Identifica cateto opuesto, cateto adyacente e hipotenusa respecto de ese ángulo.\n3. Selecciona seno, coseno o tangente según los lados disponibles.\n4. Despeja la longitud desconocida.\n5. Verifica que la calculadora esté en grados si el problema usa °."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Seno: sen θ = cateto opuesto / hipotenusa  (Ángulo agudo de un triángulo rectángulo.)\nCoseno: cos θ = cateto adyacente / hipotenusa  (Ángulo agudo de un triángulo rectángulo.)\nTangente: tan θ = cateto opuesto / cateto adyacente  (Cateto adyacente distinto de cero.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Definir opuesto y adyacente sin considerar el ángulo marcado.\n• Confundir coseno con tangente.\n• Usar grados cuando la calculadora está en radianes o viceversa."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Triángulo 3-4-5; ángulo frente al lado 3.\nSolución: sen=3/5; cos=4/5; tan=3/4.\nPor qué: El 3 es opuesto, el 4 adyacente y el 5 hipotenusa.\n\nEjemplo 2. En un triángulo 45°-45°-90°, cateto 5.\nSolución: El otro cateto es 5 y la hipotenusa es 5√2.\nPor qué: Los catetos son iguales y la hipotenusa es cateto por √2."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. En un triángulo 3-4-5, si el lado opuesto mide 4, ¿cuál es el seno?\nRespuesta: 4/5\nProcedimiento: Seno=opuesto/hipotenusa.\n\nEjercicio 2. Si opuesto=6 y adyacente=8, ¿cuál es la tangente?\nRespuesta: 3/4\nProcedimiento: tan=6/8=3/4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 19 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1218,6 +2504,39 @@
      "La perpendicular a una recta de pendiente 2 tiene pendiente −1/2."
     ],
     "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; CONSEJOSEXANIIII.pdf, págs. 31-33"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Plano cartesiano, pendiente y distancia",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El plano cartesiano ubica puntos mediante pares ordenados (x,y). La pendiente mide cuánto cambia y cuando x cambia una unidad. La distancia entre dos puntos se obtiene aplicando Pitágoras a los cambios horizontal y vertical."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica las coordenadas y el orden (x,y).\n2. Para pendiente, resta y entre sí y divide entre la resta de x en el mismo orden.\n3. Para distancia, calcula Δx y Δy; eleva al cuadrado, suma y saca raíz.\n4. Interpreta: pendiente positiva sube, negativa baja, cero es horizontal y una recta vertical tiene pendiente no definida."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Pendiente: m=(y₂−y₁)/(x₂−x₁)  (x₂≠x₁.)\nDistancia entre dos puntos: d=√[(x₂−x₁)²+(y₂−y₁)²]  (Puntos en plano cartesiano.)\nRecta punto-pendiente: y−y₁=m(x−x₁)  (La recta no es vertical.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Invertir el orden de las restas solo en el denominador.\n• Usar x e y intercambiados.\n• Llamar cero a la pendiente vertical."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Pendiente entre (1,2) y (4,8).\nSolución: m=(8-2)/(4-1)=6/3=2.\nPor qué: Por cada unidad horizontal, y aumenta dos.\n\nEjemplo 2. Distancia entre (1,2) y (4,6).\nSolución: d=√[(4-1)²+(6-2)²]=√25=5.\nPor qué: Los desplazamientos forman un triángulo rectángulo 3-4-5."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula la pendiente entre (2,1) y (5,10).\nRespuesta: 3\nProcedimiento: (10-1)/(5-2)=9/3=3.\n\nEjercicio 2. Calcula la distancia entre (0,0) y (6,8).\nRespuesta: 10\nProcedimiento: √(36+64)=10."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 13 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1276,6 +2595,130 @@
       "texto": "- Confundir f'(x) con f(x): la derivada es una función nueva.\n- Derivar una constante como si fuera la variable.\n- En la regla de la cadena, olvidar multiplicar por la derivada de la función interior.\n- En optimización, resolver f'(x)=0 sin revisar si el resultado pertenece al dominio del problema."
      }
     ]
+   },
+   {
+    "n": 2,
+    "titulo": "Derivadas: tasa de cambio y reglas básicas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La derivada mide la tasa de cambio instantánea de una función. Para una potencia xⁿ, la regla de la potencia indica que se multiplica por n y se resta uno al exponente. La derivada de una constante es cero; la derivada de una suma es la suma de derivadas. Este bloque amplía los apuntes manuscritos y no debe confundirse con el núcleo del temario vigente publicado para EXANI-III."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica cada término de la función.\n2. Deriva término por término.\n3. Para axⁿ, aplica a·n·xⁿ⁻¹.\n4. La constante desaparece porque su tasa de cambio es cero.\n5. Si se pide un extremo, resuelve f′(x)=0 y analiza el cambio de signo o la segunda derivada."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Regla de potencia para derivadas: d(xⁿ)/dx = n xⁿ⁻¹  (Para potencias en el dominio donde la función es derivable.)\nRegla del producto: (fg)′=f′g+fg′  (f y g diferenciables.)\nRegla del cociente: (f/g)′=(f′g−fg′)/g²  (g≠0 y funciones diferenciables.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Derivar xⁿ como xⁿ⁻¹ sin multiplicar por n.\n• Derivar una constante como si fuera la variable.\n• Creer que todo punto crítico es máximo o mínimo sin analizarlo."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. f(x)=3x⁴-2x²+7\nSolución: f′(x)=12x³-4x.\nPor qué: Deriva cada término: 3·4x³, -2·2x y 0.\n\nEjemplo 2. f(x)=x²-6x+5\nSolución: f′(x)=2x-6; punto crítico x=3.\nPor qué: Se iguala la derivada a cero para localizar candidatos a extremos."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Deriva f(x)=5x³+2x.\nRespuesta: 15x²+2\nProcedimiento: Aplica la regla de potencia a cada término.\n\nEjercicio 2. Deriva f(x)=9.\nRespuesta: 0\nProcedimiento: La derivada de una constante es cero."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 53 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+   },
+   {
+    "n": 3,
+    "titulo": "Integrales inmediatas y área bajo la curva",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La integral indefinida busca una familia de antiderivadas: funciones cuya derivada devuelve el integrando. Para potencias xⁿ, se aumenta el exponente en uno y se divide entre el nuevo exponente, siempre que n≠-1; se añade la constante C. La integral definida calcula acumulación neta en un intervalo y, bajo condiciones adecuadas, se obtiene con una antiderivada evaluada en los extremos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el integrando y su exponente.\n2. Para xⁿ con n≠-1, suma uno al exponente y divide entre ese nuevo valor.\n3. Añade +C en integrales indefinidas.\n4. En una integral definida, evalúa F(b)-F(a).\n5. Interpreta el signo: una integral definida es área neta con signo, no siempre área geométrica total."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Regla de potencia para integrales: ∫xⁿ dx=xⁿ⁺¹/(n+1)+C, n≠−1  (Exponente distinto de -1.)\nIntegral definida por antiderivada: ∫ₐᵇ f(x)dx=F(b)−F(a), donde F′=f  (f integrable y F antiderivada.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Olvidar +C en la integral indefinida.\n• Aplicar la regla de potencia cuando n=-1.\n• Confundir área neta con suma de áreas absolutas."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. ∫ 3x² dx\nSolución: x³+C.\nPor qué: ∫x²dx=x³/3; multiplicar por 3 deja x³.\n\nEjemplo 2. ∫₀² x dx\nSolución: [x²/2]₀²=2.\nPor qué: Se evalúa la antiderivada en 2 y se resta su valor en 0."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula ∫4x³ dx.\nRespuesta: x⁴+C\nProcedimiento: 4·x⁴/4=x⁴.\n\nEjercicio 2. Calcula ∫₁³ 2 dx.\nRespuesta: 4\nProcedimiento: Una antiderivada es 2x; 2(3)-2(1)=4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 54 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+   },
+   {
+    "n": 4,
+    "titulo": "Máximos, mínimos y puntos críticos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Para buscar máximos y mínimos de una función se identifican candidatos llamados puntos críticos: puntos interiores del dominio donde la derivada vale cero o no existe. Un punto crítico no garantiza un extremo. En un intervalo cerrado, también deben evaluarse los extremos del intervalo. Si f′(c)=0, el signo de f″(c) ayuda: positiva indica mínimo local y negativa máximo local; si es cero, la prueba es inconclusa."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina el dominio y el intervalo de interés.\n2. Calcula f′(x).\n3. Resuelve f′(x)=0 e identifica puntos donde f′ no existe, si pertenecen al dominio.\n4. Para intervalos cerrados evalúa también los extremos.\n5. Compara valores de f o usa una prueba de cambio de signo/segunda derivada."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Puntos críticos: f′(c)=0 o f′(c) no existe  (Solo son candidatos, no garantizan máximo ni mínimo. Revisar continuidad, dominio, cambio de signo o criterios adicionales.)\nPrueba de la segunda derivada: Si f′(c)=0: f″(c)>0 ⇒ mínimo local; f″(c)<0 ⇒ máximo local  (Si f″(c)=0, la prueba no concluye; usar otro método. El criterio exige las condiciones de derivabilidad pertinentes.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Afirmar que todo punto con f′=0 es máximo o mínimo.\n• Olvidar puntos donde la derivada no existe.\n• No comprobar extremos del intervalo cuando se pide máximo o mínimo absoluto.\n• Concluir algo cuando f″(c)=0."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Encuentra el mínimo de f(x)=x²−4x+5.\nSolución: f′(x)=2x−4=0 ⇒ x=2. f″(x)=2>0, por tanto hay mínimo local; f(2)=1.\nPor qué: El punto crítico es x=2 y la segunda derivada positiva confirma concavidad hacia arriba.\n\nEjemplo 2. Para f(x)=−x²+6x−2 en [0,5], encuentra máximo absoluto.\nSolución: f′(x)=−2x+6=0 ⇒ x=3. f(0)=−2, f(3)=7, f(5)=3. Máximo absoluto=7 en x=3.\nPor qué: En intervalo cerrado se comparan puntos críticos interiores y extremos del intervalo."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Para f(x)=x³, ¿x=0 es máximo o mínimo local?\nRespuesta: No es máximo ni mínimo local.\nProcedimiento: f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.\n\nEjercicio 2. En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?\nRespuesta: Puntos críticos interiores y los dos extremos −1 y 2.\nProcedimiento: El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 63 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+   },
+   {
+    "n": 5,
+    "titulo": "Área entre curvas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La integral definida puede calcular área neta bajo una función; el área geométrica entre dos curvas se obtiene integrando la función superior menos la inferior. Primero se identifican los puntos de intersección, que determinan límites naturales. Si las curvas cambian de posición, el intervalo debe dividirse para no restar al revés ni producir cancelaciones que oculten área."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Encuentra intersecciones resolviendo f(x)=g(x).\n2. Ordena los límites de integración.\n3. Determina qué función está arriba en cada tramo.\n4. Integra superior menos inferior en cada tramo.\n5. Suma las áreas parciales y verifica que el resultado sea no negativo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Área entre dos curvas: A = ∫ₐᵇ [f(x)−g(x)] dx  (En [a,b], f(x)≥g(x). Si se cruzan, divide en intervalos o integra |f−g|.)\nIntegral definida por antiderivada: ∫ₐᵇ f(x)dx=F(b)−F(a), donde F′=f  (f integrable y F antiderivada.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Integrar inferior menos superior y obtener signo negativo.\n• Olvidar dividir el intervalo cuando las curvas se cruzan.\n• Confundir integral neta con área geométrica."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Calcula el área entre f(x)=x+2 y g(x)=x en [0,3].\nSolución: A=∫₀³[(x+2)−x]dx=∫₀³2dx=2(3−0)=6 unidades².\nPor qué: La curva superior está dos unidades encima de la inferior en todo el intervalo.\n\nEjemplo 2. Calcula el área entre f(x)=4 y g(x)=x² en [0,2].\nSolución: A=∫₀²(4−x²)dx=[4x−x³/3]₀²=8−8/3=16/3 unidades².\nPor qué: En [0,2], 4 es superior a x²; se integra diferencia superior menos inferior."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula el área entre y=3 y y=1 en [2,5].\nRespuesta: 6 unidades²\nProcedimiento: A=∫₂⁵(3−1)dx=2·3=6.\n\nEjercicio 2. Si dos curvas se cruzan dentro del intervalo, ¿qué debe hacerse antes de calcular el área?\nRespuesta: Encontrar intersecciones y dividir el intervalo donde cambia cuál curva está arriba.\nProcedimiento: El área geométrica siempre integra superior menos inferior en cada tramo."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 64 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
    }
   ]
  },
@@ -1353,6 +2796,68 @@
       "texto": "- Elegir combinación cuando los cargos son distintos.\n- Elegir permutación cuando solo se está formando un grupo.\n- No considerar si se permite repetir elementos."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Unión, intersección, complemento y diagramas de Venn",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un conjunto reúne elementos que cumplen una condición. La unión A∪B contiene elementos que están en A, en B o en ambos. La intersección A∩B contiene solo los elementos compartidos. El complemento contiene los elementos del universo que no pertenecen al conjunto. En problemas con dos conjuntos, la inclusión-exclusión evita contar dos veces la intersección."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el universo y los conjuntos con claridad.\n2. Coloca primero la intersección en el centro del diagrama.\n3. Calcula “solo A” y “solo B” restando la intersección.\n4. Suma las regiones para comprobar el total.\n5. Para “ninguno”, resta la unión al universo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Unión de conjuntos: A ∪ B = {x : x ∈ A o x ∈ B}  (“O” inclusiva: los elementos comunes se cuentan una sola vez.)\nIntersección de conjuntos: A ∩ B = {x : x ∈ A y x ∈ B}  (Si no hay elementos comunes, la intersección es el conjunto vacío.)\nComplemento de un conjunto: Aᶜ = U \\ A  (Debe estar definido el conjunto universal U.)\nCardinalidad de la unión: |A ∪ B| = |A| + |B| − |A ∩ B|  (Para dos conjuntos finitos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar conjuntos sin restar la intersección.\n• Confundir unión con intersección.\n• Olvidar definir el universo."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 40 personas: 24 estudian inglés, 18 francés y 10 ambos. ¿Cuántas estudian al menos uno?\nSolución: 24+18-10=32.\nPor qué: La intersección se contaría dos veces si solo sumamos los tamaños.\n\nEjemplo 2. En un universo de 50, 32 están en A∪B. ¿Cuántos en ninguno?\nSolución: 50-32=18.\nPor qué: El complemento de la unión es la región fuera de ambos círculos."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. En un grupo de 30, 20 juegan fútbol, 12 básquet y 5 ambos. ¿Cuántos juegan al menos uno?\nRespuesta: 27\nProcedimiento: 20+12-5=27.\n\nEjercicio 2. En el mismo grupo, ¿cuántos no juegan ninguno?\nRespuesta: 3\nProcedimiento: 30-27=3."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 20 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 4,
+    "titulo": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El conteo evita enumerar todos los resultados. Si una tarea tiene etapas independientes con m, n y p opciones, el número total de resultados es m·n·p. El factorial n! cuenta ordenamientos de n objetos distintos. En permutaciones el orden importa; en combinaciones el orden no importa. Por eso una selección de dos personas para un comité es una combinación, mientras que asignar presidencia y secretaría es una permutación."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Dibuja las etapas del proceso y multiplica sus opciones cuando cada elección se combina con todas las siguientes.\n2. Decide si cambiar el orden genera un resultado diferente.\n3. Si el orden importa, usa permutaciones; si no, usa combinaciones.\n4. Comprueba que r no exceda n y que no haya repetición si la fórmula supone selección sin reemplazo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Factorial: n! = n(n−1)(n−2)…(1); 0! = 1  (n entero no negativo.)\nCombinaciones: C(n,r) = n!/[r!(n−r)!]  (0 ≤ r ≤ n; no se repiten elementos.)\nPermutaciones sin repetición: P(n,r) = n!/(n−r)!  (0 ≤ r ≤ n; el orden sí importa y no hay repetición.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar combinaciones en un problema donde los cargos son distintos.\n• Olvidar que 0!=1.\n• Multiplicar opciones cuando existen restricciones o dependencias entre etapas."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Una contraseña tiene 2 letras seguidas de un dígito. Se permiten 26 letras y 10 dígitos, con repetición. ¿Cuántas contraseñas hay?\nSolución: 26·26·10=6,760.\nPor qué: Hay tres posiciones independientes; por el principio multiplicativo se multiplican las opciones.\n\nEjemplo 2. ¿De cuántas maneras se puede elegir un comité de 2 personas entre 5?\nSolución: C(5,2)=5!/(2!·3!)=120/(2·6)=10.\nPor qué: El orden no importa: elegir a Ana y Luis es el mismo comité que elegir a Luis y Ana."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Cuántos arreglos distintos se pueden formar con 4 libros distintos en una fila?\nRespuesta: 24\nProcedimiento: Es permutación de los cuatro: 4!=4·3·2·1=24.\n\nEjercicio 2. ¿Cuántos grupos de 3 personas pueden elegirse entre 6?\nRespuesta: 20\nProcedimiento: C(6,3)=6!/(3!3!)=720/36=20."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 56 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1434,6 +2939,161 @@
       "texto": "- Confundir desviación estándar con rango.\n- Calcular la media de las desviaciones sin elevarlas al cuadrado; las desviaciones positivas y negativas se compensan.\n- No ordenar los datos antes de calcular cuartiles.\n- Creer que los bigotes siempre llegan al mínimo y máximo absolutos; depende de la regla para valores atípicos."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Media, mediana, moda y rango",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La media es el promedio: suma de valores dividida entre su cantidad. La mediana es el valor central tras ordenar los datos; si hay cantidad par, se promedian los dos centrales. La moda es el valor más frecuente y puede haber más de una. El rango es máximo menos mínimo."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Ordena los datos de menor a mayor.\n2. Para media, suma y divide entre el número de observaciones.\n3. Para mediana, encuentra la posición central.\n4. Para moda, identifica la frecuencia más alta.\n5. Para rango, resta mínimo al máximo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Media aritmética: x̄=Σxᵢ/n  (Datos numéricos; distingue media muestral de poblacional.)\nMedia ponderada: x̄=Σ(wᵢxᵢ)/Σwᵢ  (Σwᵢ distinto de cero.)\nPosición de mediana (datos ordenados): n impar: posición (n+1)/2; n par: promedio de posiciones n/2 y n/2+1  (Primero ordenar los datos.)\nRango: Rango=max(x)−min(x)  (Requiere datos numéricos ordenados o extremos conocidos.)\nPosición de percentil (convención n+1): Lₚ = (p/100)(n+1)  (Método de posición usado en este módulo; otros textos/software emplean convenciones de interpolación distintas. Si Lₚ no es entero, se interpola entre observaciones vecinas según la convención indicada.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Calcular mediana sin ordenar los datos.\n• Confundir moda con media.\n• Dividir la suma entre n-1 al calcular la media simple."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Datos 2, 3, 3, 8, 9.\nSolución: Media=25/5=5; mediana=3; moda=3; rango=7.\nPor qué: La mediana es el tercer valor porque hay cinco datos.\n\nEjemplo 2. Datos 1, 4, 7, 10.\nSolución: Mediana=(4+7)/2=5.5.\nPor qué: Hay cuatro valores, así que se promedian los dos centrales."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula media y mediana de 4, 6, 8, 10.\nRespuesta: Media=7; mediana=7\nProcedimiento: Media=(28/4)=7; mediana=(6+8)/2=7.\n\nEjercicio 2. Moda de 2, 2, 3, 5, 5, 5, 8.\nRespuesta: 5\nProcedimiento: Es el valor con mayor frecuencia."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 21 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 4,
+    "titulo": "Varianza y desviación estándar",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La media describe el centro, pero no muestra cuánto se dispersan los datos. La varianza promedia desviaciones cuadráticas respecto a la media. La desviación estándar es la raíz de la varianza y queda en las mismas unidades que los datos. Para población se divide entre N; para una muestra se suele dividir entre n-1."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Calcula la media del conjunto.\n2. Resta la media a cada dato.\n3. Eleva al cuadrado cada diferencia.\n4. Suma los cuadrados.\n5. Divide entre N (población) o n-1 (muestra).\n6. Saca raíz cuadrada para obtener desviación estándar."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Varianza poblacional: σ²=Σ(xᵢ−μ)²/N  (Se observa toda la población.)\nVarianza muestral: s²=Σ(xᵢ−x̄)²/(n−1)  (Muestra; n>1.)\nDesviación estándar poblacional: σ=√[Σ(xᵢ−μ)²/N]  (Se observa toda la población.)\nDesviación estándar muestral: s=√[Σ(xᵢ−x̄)²/(n−1)]  (Muestra; n>1.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar siempre n en vez de distinguir población y muestra.\n• Olvidar elevar al cuadrado las desviaciones.\n• Interpretar una desviación alta como un promedio alto; mide dispersión, no nivel."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Población 2, 4, 6.\nSolución: Media=4; varianza=(4+0+4)/3=8/3; desviación=√(8/3)≈1.63.\nPor qué: Se divide entre 3 porque tenemos toda la población.\n\nEjemplo 2. Muestra 2, 4, 6.\nSolución: Media=4; varianza muestral=(4+0+4)/(3-1)=4; s=2.\nPor qué: Para la muestra se usa n-1."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué conjunto tiene mayor dispersión: 4,5,6 o 1,5,9?\nRespuesta: 1,5,9\nProcedimiento: Ambos tienen media 5, pero el segundo se aleja más de la media.\n\nEjercicio 2. ¿Qué denominador usa la varianza muestral?\nRespuesta: n-1\nProcedimiento: La corrección muestral utiliza n-1 grados de libertad."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 22 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 5,
+    "titulo": "Probabilidad clásica, complemento y unión",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La probabilidad mide qué tan posible es un evento y toma valores entre 0 y 1. Si los resultados son equiprobables, P(A)=casos favorables/casos posibles. El complemento es 1-P(A). Para la unión de dos eventos se suma cada probabilidad y se resta la intersección para no contar dos veces los casos compartidos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el experimento y el espacio muestral.\n2. Comprueba si los resultados son equiprobables.\n3. Cuenta casos favorables y posibles.\n4. Aplica la regla de complemento o unión según la pregunta.\n5. Expresa el resultado como fracción, decimal o porcentaje."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Probabilidad clásica: P(A)=casos favorables/casos posibles  (Todos los resultados elementales deben ser equiprobables.)\nComplemento: P(Aᶜ)=1−P(A)  (A y su complemento son exhaustivos y disjuntos.)\nRegla de adición: P(A∪B)=P(A)+P(B)−P(A∩B)  (Si son mutuamente excluyentes, la intersección es cero.)\nFactorial: n! = n(n−1)(n−2)…(1); 0! = 1  (n entero no negativo.)\nCombinaciones: C(n,r) = n!/[r!(n−r)!]  (0 ≤ r ≤ n; no se repiten elementos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Suponer equiprobabilidad cuando los resultados no lo son.\n• Sumar P(A)+P(B) sin restar la intersección cuando se superponen.\n• Confundir “A y B” con “A o B”."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Probabilidad de sacar un número par en un dado justo.\nSolución: 3/6=1/2=0.5=50%.\nPor qué: Los favorables son 2,4,6.\n\nEjemplo 2. P(A)=0.4, P(B)=0.5, P(A∩B)=0.2.\nSolución: P(A∪B)=0.4+0.5-0.2=0.7.\nPor qué: Se resta la zona común una vez."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Probabilidad de no obtener 6 en un dado justo.\nRespuesta: 5/6\nProcedimiento: Complemento: 1-1/6=5/6.\n\nEjercicio 2. En una baraja de 52 cartas, probabilidad de sacar un as.\nRespuesta: 1/13\nProcedimiento: 4/52=1/13."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 23 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 6,
+    "titulo": "Probabilidad condicional e independencia",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La probabilidad condicional P(A|B) responde qué tan probable es A sabiendo que B ya ocurrió. Se calcula como P(A∩B)/P(B), siempre que P(B)>0. Dos eventos son independientes cuando conocer que ocurrió uno no cambia la probabilidad del otro; entonces P(A∩B)=P(A)P(B)."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica si hay información previa (“dado que”).\n2. Define el evento condicionante B.\n3. Usa P(A|B)=P(A∩B)/P(B).\n4. Para independencia, compara P(A|B) con P(A) o verifica el producto."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Probabilidad condicional: P(A|B)=P(A∩B)/P(B)  (P(B)>0.)\nRegla de multiplicación: P(A∩B)=P(A|B)P(B); si independientes=P(A)P(B)  (No usar producto simple si no se cumple independencia.)\nPermutaciones sin repetición: P(n,r) = n!/(n−r)!  (0 ≤ r ≤ n; el orden sí importa y no hay repetición.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Invertir el orden de la condición.\n• Multiplicar probabilidades sin confirmar independencia.\n• Tomar P(A∩B) como P(A|B)."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. De un grupo, 30% usa transporte público y 12% usa transporte público y bicicleta. ¿Qué proporción de quienes usan transporte público usa también bicicleta?\nSolución: 0.12/0.30=0.40=40%.\nPor qué: El denominador es el grupo condicionado a usar transporte público.\n\nEjemplo 2. Dos monedas justas. Probabilidad de dos caras.\nSolución: 1/2×1/2=1/4.\nPor qué: Los lanzamientos son independientes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).\nRespuesta: 0.5\nProcedimiento: 0.15/0.30=0.5.\n\nEjercicio 2. Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).\nRespuesta: 0.08\nProcedimiento: 0.2×0.4=0.08."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 24 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 7,
+    "titulo": "Cuartiles, percentiles y posición relativa",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Los cuartiles dividen los datos ordenados en cuatro partes; Q1 deja aproximadamente 25% de observaciones en o debajo, Q2 corresponde a la mediana y Q3 deja aproximadamente 75% debajo. Los percentiles dividen la distribución en cien partes. Estar en el percentil 90 no significa obtener 90% de aciertos: indica que el valor es igual o superior al de aproximadamente 90% de las observaciones. Existen algoritmos distintos para interpolar percentiles; en este módulo se presenta explícitamente la convención de posición Lp=(p/100)(n+1), sin asumir que sea la única."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Ordena los datos de menor a mayor.\n2. Identifica el percentil o cuartil solicitado.\n3. Aplica el método de posición que indique el problema o el material de referencia.\n4. Si la posición queda entre dos observaciones, interpola según la convención elegida.\n5. Interpreta el resultado como posición relativa, no como porcentaje de aciertos."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Posición de percentil (convención n+1): Lₚ = (p/100)(n+1)  (Método de posición usado en este módulo; otros textos/software emplean convenciones de interpolación distintas. Si Lₚ no es entero, se interpola entre observaciones vecinas según la convención indicada.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Calcular percentiles con datos desordenados.\n• Confundir percentil 90 con 90% de respuestas correctas.\n• Mezclar algoritmos de percentiles sin declarar cuál se usa."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. En los datos ordenados 2, 4, 5, 7, 9, 10, 12, interpreta Q2.\nSolución: Los datos ya están ordenados y hay 7 valores; el cuarto es 7. Por tanto, Q2=7.\nPor qué: Con una cantidad impar de datos, la mediana es la observación central después de ordenar la lista.\n\nEjemplo 2. En una prueba, una persona se ubica en el percentil 85. ¿Qué significa?\nSolución: Su resultado es igual o superior al de aproximadamente 85% del grupo de referencia.\nPor qué: El percentil expresa posición relativa, no el porcentaje de aciertos de la persona."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué representa el tercer cuartil Q3?\nRespuesta: El valor por debajo del cual queda aproximadamente 75% de los datos ordenados.\nProcedimiento: Los cuartiles dividen los datos en cuatro partes; Q3 es el límite del tercer cuarto.\n\nEjercicio 2. Una calificación está en el percentil 25. ¿Qué interpretación es correcta?\nRespuesta: Aproximadamente 25% del grupo obtuvo ese valor o uno menor.\nProcedimiento: El percentil indica posición relativa respecto del grupo de referencia."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 57 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1510,6 +3170,33 @@
       "texto": "Una tabla puede mostrar asociación o diferencia, pero no necesariamente causalidad. Si una categoría tiene un valor mayor, no inventes la razón si la tabla no la proporciona.\n\nTambién revisa si el total cambia entre columnas. Comparar porcentajes con denominadores distintos puede ser engañoso si no se identifica la base."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Idea principal, tema y estructura del texto",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El tema indica de qué trata un texto en pocas palabras; la idea principal expresa qué afirma el autor sobre ese tema. Los detalles, ejemplos y cifras suelen apoyar la idea central, pero no la sustituyen. La estructura puede organizarse por causa-efecto, comparación, problema-solución, secuencia o descripción."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Lee el texto completo antes de contestar.\n2. Resume cada párrafo en una oración breve.\n3. Distingue el tema (asunto) de la tesis o idea principal (afirmación).\n4. Identifica qué datos apoyan la idea y cuáles son ejemplos.\n5. Elimina opciones que generalizan demasiado o solo mencionan un detalle."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir el título con la idea principal.\n• Elegir un detalle llamativo como tesis.\n• Agregar información que el texto no afirma."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un texto explica que la música se manifiesta en todas las culturas y que influye en memoria, emoción y terapia. ¿Cuál podría ser su idea central?\nSolución: La música ocupa un lugar central en la experiencia humana y mantiene relaciones complejas con el cerebro.\nPor qué: Integra los distintos apartados sin reducir el texto a un solo caso clínico."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un texto presenta tres causas de la deserción y luego propone medidas. ¿Qué estructura predomina?\nRespuesta: Causa-problema y propuesta de solución\nProcedimiento: Primero explica factores causales y después plantea acciones.\n\nEjercicio 2. ¿Qué opción es más sólida como idea principal: repetir un ejemplo o sintetizar todos los párrafos?\nRespuesta: Sintetizar todos los párrafos\nProcedimiento: La idea central integra el desarrollo global."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 27 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  },
@@ -1589,6 +3276,60 @@
       "texto": "“Si bien la plataforma facilita el acceso a materiales, su diseño no resuelve las diferencias de conectividad y acompañamiento”.\n\nPostura: crítica o cautelosa, no totalmente negativa. El autor reconoce una ventaja, pero enfatiza limitaciones.\n\nNo concluyas que el autor “rechaza” la plataforma si el texto reconoce beneficios. Las respuestas absolutas —“siempre”, “nunca”, “completamente”— suelen exceder la evidencia."
      }
     ]
+   },
+   {
+    "n": 3,
+    "titulo": "Información explícita, inferencias y conclusiones",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La información explícita aparece directamente en el texto. Inferir significa construir una conclusión razonable a partir de pistas textuales, aunque no esté escrita literalmente. Una inferencia válida debe poder justificarse con evidencia; no debe depender de opiniones o conocimientos externos que el texto no respalda."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Subraya las afirmaciones que el texto dice de forma directa.\n2. Para inferir, combina dos o más pistas.\n3. Comprueba que la conclusión no contradiga el texto.\n4. Distingue una inferencia probable de una posibilidad no demostrada."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Responder desde la opinión personal.\n• Confundir una suposición plausible con una conclusión sustentada.\n• Elegir una opción más amplia que el texto."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. El texto dice que un estudio siguió a los mismos estudiantes cuatro años y midió cambios cada ciclo. ¿Qué se infiere sobre el diseño?\nSolución: Es longitudinal.\nPor qué: La repetición de mediciones en las mismas personas a lo largo del tiempo indica seguimiento longitudinal."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Si el autor afirma que el acceso aumentó, pero también que persisten brechas, ¿es correcto inferir que la desigualdad desapareció?\nRespuesta: No\nProcedimiento: El texto afirma explícitamente que persisten brechas.\n\nEjercicio 2. Si un argumento ofrece una cifra y después una interpretación, ¿qué parte es evidencia explícita?\nRespuesta: La cifra reportada\nProcedimiento: La interpretación es la conclusión que se construye a partir de ese dato."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 28 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 4,
+    "titulo": "Propósito, intención y postura del autor",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El propósito es lo que el autor intenta lograr: informar, explicar, argumentar, persuadir, reseñar o criticar. La postura es la posición que adopta ante el tema o la obra. Para identificarlos observa el tipo de texto, los verbos valorativos, los argumentos y la conclusión."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el género y el tema.\n2. Observa si el autor explica, narra, evalúa o defiende una postura.\n3. Localiza adjetivos y expresiones de valoración.\n4. No confundas la opinión citada de otra persona con la postura del autor del texto."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir el tema con la intención.\n• Atribuir al autor frases citadas de terceros.\n• Llamar “objetivo” a todo texto que contiene datos, aunque incluya valoraciones."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Una reseña resume una obra, explica sus aportaciones y concluye que es valiosa para lectores interesados en un tema.\nSolución: Propósito: reseñar y orientar al lector; postura: favorable.\nPor qué: La valoración final y la recomendación muestran una posición positiva."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué propósito predomina en un texto que compara dos teorías y explica sus diferencias sin defender una?\nRespuesta: Informar y comparar\nProcedimiento: El texto organiza información contrastiva.\n\nEjercicio 2. ¿Qué revela la frase “la propuesta resulta insuficiente”?\nRespuesta: Una postura crítica\nProcedimiento: El adjetivo evaluativo expresa una valoración."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 29 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1641,6 +3382,33 @@
       "texto": "1. Lee cada texto por separado y resume su postura en una oración.\n2. Identifica si el segundo texto confirma, amplía, matiza, ejemplifica o contradice al primero.\n3. Verifica que la opción elegida se apoye en los dos pasajes.\n4. Evita atribuir a un autor afirmaciones del otro."
      }
     ]
+   },
+   {
+    "n": 2,
+    "titulo": "Argumentación, evidencia y falacias básicas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un argumento reúne razones para sostener una conclusión. Una evidencia puede ser un dato, ejemplo, documento o resultado de investigación. La calidad depende de la pertinencia, suficiencia y fiabilidad de la evidencia. Una falacia es un razonamiento defectuoso que puede parecer convincente sin justificar la conclusión."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la conclusión principal.\n2. Separa razones, datos y ejemplos.\n3. Comprueba si las razones realmente apoyan la conclusión.\n4. Detecta generalizaciones apresuradas, falsas causas y ataques personales."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Tomar correlación como causalidad.\n• Generalizar desde pocos casos.\n• Creer que una fuente es válida solo por su tono seguro."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “Dos estudiantes reprobaron después de usar una aplicación; por tanto, la aplicación hace reprobar”.\nSolución: Es una inferencia causal injustificada.\nPor qué: Dos casos no aíslan otras causas ni prueban relación causal."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un texto afirma que dos variables se relacionan, pero no demuestra cuál causa a cuál. ¿Qué conclusión es prudente?\nRespuesta: Existe asociación, no causalidad demostrada\nProcedimiento: La correlación no basta para establecer una relación causal.\n\nEjercicio 2. “Todos lo creen, así que es verdadero” es un argumento válido?\nRespuesta: No\nProcedimiento: Apela a la popularidad en vez de aportar evidencia."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 30 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1672,6 +3440,121 @@
      "ratón : ratonera → conejo : madriguera (vive en)."
     ],
     "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 6-9"
+   }
+  ],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Sinónimos, antónimos y matices léxicos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un sinónimo comparte un significado cercano; un antónimo expresa oposición. Las palabras no son intercambiables en todos los contextos: importan el sentido específico, el registro, la categoría gramatical y la connotación. Antes de elegir, parafrasea la palabra del reactivo y comprueba cada opción en ese contexto."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la categoría gramatical de la palabra.\n2. Piensa en una definición breve o un antónimo antes de ver opciones.\n3. Sustituye cada opción en una frase de contexto.\n4. Elige la que conserva o invierte el sentido solicitado, sin dejarte llevar por una palabra familiar."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir una palabra de la misma familia pero no del mismo significado.\n• Ignorar si se pide sinónimo o antónimo.\n• No considerar el contexto polisémico."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Antónimo de “prolífico”.\nSolución: Estéril o poco productivo, según el contexto.\nPor qué: Prolífico significa que produce mucho.\n\nEjemplo 2. Sinónimo contextual de “lacónico”.\nSolución: Conciso o breve.\nPor qué: Se refiere a una forma de expresarse con pocas palabras."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Antónimo de “efímero”.\nRespuesta: Duradero\nProcedimiento: Efímero significa de muy corta duración.\n\nEjercicio 2. Sinónimo de “elocuente”.\nRespuesta: Expresivo\nProcedimiento: Elocuente es quien se expresa con claridad y eficacia."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 26 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 2,
+    "titulo": "Completamiento de oraciones y vocabulario en contexto",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En los reactivos de completamiento se eligen las palabras que hacen que la oración sea gramatical y semánticamente coherente. La pista no está solo en cada espacio: también está en conectores, contraste, causa, consecuencia, tono y concordancia. Para sinónimos o antónimos, atiende la acepción que exige el contexto, la categoría gramatical y los matices de intensidad."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Lee la oración completa sin mirar las opciones.\n2. Predice qué clase de palabra o relación necesita cada espacio.\n3. Detecta conectores de causa, contraste, concesión, consecuencia o condición.\n4. Prueba las alternativas y vuelve a leer la oración completa.\n5. Verifica concordancia, sentido global y matiz léxico."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir una palabra conocida que no encaja en el contexto.\n• Resolver cada espacio aislado y perder la relación entre ambos.\n• Confundir palabras parecidas o de la misma familia con sinónimos exactos."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Completa: “No asistió a la reunión, ____ avisó con anticipación”. Opciones: aunque / porque / sin embargo.\nSolución: sin embargo.\nPor qué: La segunda parte contrasta con la ausencia: no fue, pero sí avisó.\n\nEjemplo 2. Completa: “La evidencia era insuficiente; ____ , el equipo decidió ampliar la muestra”. Opciones: por consiguiente / a pesar de / en cambio.\nSolución: por consiguiente.\nPor qué: La ampliación es consecuencia de la insuficiencia de evidencia."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Completa: “El estudio fue exploratorio, ____ no existían antecedentes suficientes”.\nRespuesta: porque\nProcedimiento: La segunda parte ofrece la causa del carácter exploratorio.\n\nEjercicio 2. Elige el antónimo contextual de “precario” en “un servicio precario”: suficiente / frágil / escaso.\nRespuesta: suficiente\nProcedimiento: Precario significa limitado, insuficiente o poco estable; el opuesto contextual es suficiente."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 59 (nivel Fundamental); material didáctico no oficial"
+   }
+  ]
+ },
+ "extra|Pensamiento analítico": {
+  "secciones": [],
+  "profundizacion": [
+   {
+    "n": 1,
+    "titulo": "Series numéricas, alfanuméricas y de figuras",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Los reactivos de patrones piden detectar qué cambia y cómo cambia. No te fijes en toda la figura al mismo tiempo: separa atributos como posición, orientación, cantidad, tamaño, color o grosor. En números, revisa diferencias, cocientes, alternancias y subseries."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Observa cada atributo por separado.\n2. Describe el cambio entre una figura y la siguiente.\n3. Busca si el patrón rota, alterna, suma o resta elementos.\n4. Predice el siguiente paso antes de mirar las opciones.\n5. Elimina opciones que incumplen cualquiera de las reglas observadas."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Quedarse con la apariencia general y no aislar atributos.\n• Ignorar patrones alternos.\n• Elegir la primera opción que parece correcta sin verificar todos los atributos."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 2, 5, 8, 11, ...\nSolución: 14.\nPor qué: La diferencia constante es +3.\n\nEjemplo 2. Una barra oscura avanza por los lados de un cuadrado: izquierda, arriba, derecha.\nSolución: Sigue abajo si el giro es de 90° en cada paso.\nPor qué: Conviene seguir solo la barra y no distraerse con marcas accesorias."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Completa: 1, 3, 6, 10, 15, ...\nRespuesta: 21\nProcedimiento: Se suman 2,3,4,5 y después 6.\n\nEjercicio 2. Completa: A, C, F, J, O, ...\nRespuesta: U\nProcedimiento: Saltos de 2,3,4,5 letras; sigue salto de 6."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 25 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 2,
+    "titulo": "Analogías, relaciones lógicas, mensajes y códigos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una analogía compara dos relaciones, no solo dos palabras. En A:B :: C:D, primero expresa con precisión el vínculo de A con B (parte-todo, causa-efecto, herramienta-función, especie-género, oposición, secuencia) y después busca una relación equivalente entre C y D. En códigos, identifica la regla de transformación —desplazamiento, sustitución, orden, inversión o correspondencia— y verifica que se aplique de manera consistente a todos los ejemplos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Describe la relación del primer par con una frase breve.\n2. Determina si la relación es semántica, funcional, temporal, causal o de inclusión.\n3. Aplica exactamente el mismo vínculo al segundo par.\n4. En códigos, compara varios ejemplos antes de inferir una regla.\n5. Descarta opciones que solo comparten asociación temática, pero no la misma relación lógica."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir por asociación superficial.\n• Cambiar la dirección de la relación (continente/contenido frente a contenido/continente).\n• Inferir una regla a partir de un solo dato cuando hay varias posibilidades."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Libro es a leer como tenedor es a ____. Opciones: escribir, comer, cocina.\nSolución: Comer.\nPor qué: La relación herramienta-función es la misma: el libro se usa para leer; el tenedor para comer.\n\nEjemplo 2. Si un código sustituye cada letra por la siguiente del alfabeto, CASA se transforma en DBTB. ¿Cómo se codifica LUZ?\nSolución: MVA.\nPor qué: L→M, U→V y Z→A si se considera el alfabeto circular de 26 letras; por eso el resultado correcto es MVA."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Médico es a hospital como maestro es a ____.\nRespuesta: Escuela\nProcedimiento: Relación profesión-lugar habitual de trabajo.\n\nEjercicio 2. Si cada número se duplica y luego se suma 1, ¿en qué se transforma 4?\nRespuesta: 9\nProcedimiento: 4·2+1=9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 58 (nivel Fundamental); material didáctico no oficial"
    }
   ]
  }

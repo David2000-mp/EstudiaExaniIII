@@ -75,7 +75,7 @@ def main():
                      secciones=[dict(titulo=t, texto=x, fuente=f) for t, x, f in FORM.SECCIONES]))
     pb = os.path.join(ROOT, 'data', 'biblioteca.json')
     if os.path.exists(pb):  # conserva el documento de la guía didáctica (lo genera ingest_explicaciones.py)
-        docs += [d for d in json.load(open(pb, encoding='utf-8')) if 'explicaciones didácticas' in d['titulo'].lower()]
+        docs += [d for d in json.load(open(pb, encoding='utf-8')) if re.search('explicaciones didácticas|(maestro)', d['titulo'].lower())]
     json.dump(docs, open(pb, 'w', encoding='utf-8'), ensure_ascii=False)
     print({d['titulo'][:30]: len(d['secciones']) for d in docs})
 

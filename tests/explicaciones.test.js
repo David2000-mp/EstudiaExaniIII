@@ -6,7 +6,8 @@ const root = new URL('../', import.meta.url);
 const rd = (f) => JSON.parse(fs.readFileSync(new URL(f, root), 'utf8'));
 const L = rd('data/lecciones.json');
 const bank = rd('data/preguntas.json');
-const prof = Object.entries(L).flatMap(([k, l]) => (l.profundizacion || []).map((p) => ({ k, ...p })));
+const esGuia = (p) => p.fuente.includes('explicaciones_didacticas'); // el resto viene del Maestro (SQLite)
+const prof = Object.entries(L).flatMap(([k, l]) => (l.profundizacion || []).filter(esGuia).map((p) => ({ k, ...p })));
 
 test('all_36_topics_of_the_didactic_guide_are_imported_with_their_sections', () => {
   assert.deepEqual(prof.map((p) => p.n).sort((a, b) => a - b), Array.from({ length: 36 }, (_, i) => i + 1));
@@ -15,7 +16,7 @@ test('all_36_topics_of_the_didactic_guide_are_imported_with_their_sections', () 
   prof.forEach((p) => p.secciones.forEach((s) => assert.ok(s.titulo && s.texto.length > 30, `${p.n} / ${s.titulo}`)));
 });
 test('each_topic_lands_in_the_right_lesson', () => {
-  const ns = (k) => (L[k]?.profundizacion || []).map((p) => p.n);
+  const ns = (k) => (L[k]?.profundizacion || []).filter(esGuia).map((p) => p.n);
   assert.deepEqual(ns('matematico|Aritmética'), [1, 2, 3]);
   assert.deepEqual(ns('matematico|Álgebra'), [4, 5]);
   assert.deepEqual(ns('matematico|Geometría'), [6]);

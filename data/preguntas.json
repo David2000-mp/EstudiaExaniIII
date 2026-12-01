@@ -12014,5 +12014,404 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 160, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-012",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "La suma de dos números enteros impares consecutivos es 104, determina el impar mayor.",
+  "opciones": {
+   "A": "41",
+   "B": "49",
+   "C": "51",
+   "D": "53",
+   "E": "55"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 12 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-017",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "El largo de un rectángulo se incrementa 15% y el ancho del rectángulo se incrementa por 20%. Determina el porcentaje en que el área se incrementa.",
+  "opciones": {
+   "A": "10%",
+   "B": "15%",
+   "C": "20%",
+   "D": "38%",
+   "E": "40%"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 17 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-019",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Una secretaria puede hacer 3 escritos del mismo tamaño en 4 horas. ¿Qué tiempo le llevará a la misma secretaria realizar 5 trabajos de la misma longitud?",
+  "opciones": {
+   "A": "7h. 15 min.",
+   "B": "7h. 30 min.",
+   "C": "7h. 45 min.",
+   "D": "6h. 20 min.",
+   "E": "6h. 40 min."
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 19 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-020",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "El precio de un traje de caballero es de 3060 pesos una vez que se ha efectuado un descuento del 15 %. ¿Cuál es el precio original del traje?",
+  "opciones": {
+   "A": "2601",
+   "B": "3519",
+   "C": "3600",
+   "D": "3825",
+   "E": "4000"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 20 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-024",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Una costurera tiene dos listones de longitudes 75m y 175m y necesita cortar ambos en listones lo más largos posibles y de igual longitud sin que le sobre material.",
+  "opciones": {
+   "A": "5",
+   "B": "10",
+   "C": "15",
+   "D": "25",
+   "E": "75"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 24 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-031",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "En una clase de 40 estudiantes, 14 tienen ipod y 30 tienen celular. ¿Cuántos estudiantes tienen ambos aparatos, si se sabe que todos tienen al menos uno de los dos?",
+  "opciones": {
+   "A": "0",
+   "B": "4",
+   "C": "6",
+   "D": "7",
+   "E": "11"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 31 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-032",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "En una preparatoria el club de Matemáticas tiene 15 miembros y el club de Ciencias tiene 12 miembros. Si en total 13 estudiantes pertenecen ya sea solamente a Matemáticas o solamente a Ciencias, ¿cuántos estudiantes pertenecen a ambos clubes?",
+  "opciones": {
+   "A": "2",
+   "B": "6",
+   "C": "7",
+   "D": "12",
+   "E": "14"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 32 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-033",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "416 estudiantes tienen un ipod, un celular o ambos. Si 316 son dueños de celular, ¿cuántos son dueños de ipod pero no de celular?",
+  "opciones": {
+   "A": "36",
+   "B": "100",
+   "C": "136",
+   "D": "180",
+   "E": "316"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 33 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-036",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Si a la raíz cuadrada de la diferencia de x y 3 se le añade 5 y da como resultado 9. Determina el valor de x.",
+  "opciones": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "16",
+   "E": "19"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 36 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-038",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "En un número de tres dígitos, el dígito de las centenas es el triple de las decenas y el dígito de las decenas es la mitad del dígito de las unidades. Determina cual es el dígito de las unidades si la suma de los tres dígitos es 12.",
+  "opciones": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "6",
+   "E": "9"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 38 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-054",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "El perímetro de cuadrado es 5 veces el perímetro de otro, ¿cuántas veces el área del cuadrado mayor es el área del cuadrado menor?",
+  "opciones": {
+   "A": "25 veces.",
+   "B": "50 veces.",
+   "C": "12.5 veces.",
+   "D": "75 veces.",
+   "E": "100 veces."
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 54 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-066",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "En una clase de 10 alumnos las calificaciones en la materia de Arte finales fueron: 7,7,7,7,7,8,8,8,8,10 ¿Cuál es la mediana?",
+  "opciones": {
+   "A": "7",
+   "B": "8",
+   "C": "7.5",
+   "D": "8.5",
+   "E": "7 y 8"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 66 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-069",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Si el día primero de un mes es lunes y el mes tiene 31 días, ¿Cuáles son los días de la semana de moda en dicho mes?",
+  "opciones": {
+   "A": "Lunes, martes y miércoles",
+   "B": "Domingo, lunes y martes",
+   "C": "solo miércoles",
+   "D": "Sábado, domingo y lunes",
+   "E": "Jueves, viernes y sábado"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 69 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-076",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "El promedio de cuatro números es 30, tres de ellos son 45, 30, y 25. ¿Cuál es el número que falta?",
+  "opciones": {
+   "A": "100",
+   "B": "35",
+   "C": "120",
+   "D": "20",
+   "E": "40"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 76 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-077",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Si el promedio de dos números es 47 y uno de ellos es 24, ¿Cuál es el otro número?",
+  "opciones": {
+   "A": "94",
+   "B": "70",
+   "C": "117",
+   "D": "23",
+   "E": "80"
+  },
+  "clave": "B",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 77 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-078",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Las temperaturas durante una semana en determinada ciudad fueron de 32,28,25,20,25,25,27, ¿Cuál fue la media aritmética (promedio) de dichas temperaturas?",
+  "opciones": {
+   "A": "182",
+   "B": "25",
+   "C": "32",
+   "D": "26",
+   "E": "20"
+  },
+  "clave": "D",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 78 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-079",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "El promedio de 4 números es 9; el promedio de otros 5 números es 8. ¿Cuál es el promedio de los 9 números?",
+  "opciones": {
+   "A": "8.4",
+   "B": "7.6",
+   "C": "8",
+   "D": "9",
+   "E": "38"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 79 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-088",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "¿Cuál de las siguientes opciones representa en forma algebraica la siguiente expresión verbal? El doble de un número menos el cuadrado de otro.",
+  "opciones": {
+   "A": "2x - y2",
+   "B": "2x - 3 -y2",
+   "C": "2(x-3)-y2",
+   "D": "2x-(3-y)2",
+   "E": "2x-3(x-y)2"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 88 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-094",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "¿De cuantas maneras diferentes se pueden preparar pizzas si se tienen 8 ingredientes diferentes y cada pizza lleva 2 ingredientes?",
+  "opciones": {
+   "A": "28",
+   "B": "16",
+   "C": "56",
+   "D": "48",
+   "E": "4"
+  },
+  "clave": "A",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 94 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-095",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "En una fabrica hay 300 personas, 110 son católicos, 120 son hombres y 50 son hombres católicos. ¿Cuántas de estas personas son mujeres católicas?",
+  "opciones": {
+   "A": "190",
+   "B": "70",
+   "C": "120",
+   "D": "180",
+   "E": "60"
+  },
+  "clave": "E",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 95 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "paa-097",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Práctica mixta (PAA)",
+  "enunciado": "Los radios de los círculos A y B están en la razón 1:2 ¿Cuál de las siguientes afirmaciones es cierta con respecto al área de los círculos?",
+  "opciones": {
+   "A": "El área del círculo A es la mitad del área del círculo B",
+   "B": "El área del círculo B es el triple del área del círculo A",
+   "C": "Cuatro veces el área del círculo A es igual al área del círculo B",
+   "D": "El área de círculo A es una quinta parte del área de círculo B",
+   "E": "El área del círculo A es una sexta parte del área del círculo B"
+  },
+  "clave": "C",
+  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas del documento.",
+  "fuente": "EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivo 97 (práctica de razonamiento matemático rotulada PAA; no es guía oficial de estructura)",
+  "origen": "material",
+  "dificultad": "intermedia"
  }
 ]

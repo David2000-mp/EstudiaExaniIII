@@ -12,7 +12,7 @@ const ORDEN_ESTUDIO = {
     ['Datos y probabilidad', ['Conjuntos y conteo', 'Probabilidad y estadística']], ['Ampliación', ['Cálculo']]],
   ingles: [['Gramática en contexto', ['Redacción de reportes y ensayos']], ['Lectura', ['Leer en busca de información y argumento', 'Leer para orientarse']],
     ['Escritura', ['Escritura creativa']]],
-  extra: [['Vocabulario', ['Vocabulario']]],
+  extra: [['Vocabulario', ['Vocabulario']], ['Razonamiento', ['Pensamiento analítico']]],
 };
 
 // Temas de un área que existen de verdad: con lección o con preguntas suficientes (las categorías de proceso vacías se omiten).

@@ -1,0 +1,41 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const rd = (n) => JSON.parse(fs.readFileSync(new URL(`data/${n}.json`, root), 'utf8'));
+const L = rd('lecciones'), cards = rd('tarjetas'), bib = rd('biblioteca'), bank = rd('preguntas');
+const mae = Object.entries(L).flatMap(([k, l]) => (l.profundizacion || []).filter((p) => p.fuente.startsWith('MAESTRO_EXANI_III.sqlite')).map((p) => ({ k, ...p })));
+
+test('the_64_topics_of_the_maestro_are_in_the_deep_dive_tab_with_their_parts', () => {
+  assert.equal(mae.length, 64);
+  for (const p of mae) {
+    const t = p.secciones.map((s) => s.titulo);
+    assert.ok(t.includes('Explicación') && t.includes('Paso a paso') && t.includes('Ejemplos resueltos') && t.includes('Ejercicios con respuesta'), p.titulo);
+    assert.ok(!JSON.stringify(p).includes('\ufffd'), p.titulo);
+  }
+  assert.ok(mae.some((p) => p.k === 'matematico|Cálculo' && /complementario/.test(p.fuente)), 'el cálculo debe avisar que es complementario');
+  assert.ok(mae.some((p) => p.k === 'matematico|Aritmética' && p.titulo.startsWith('Porcentajes')));
+});
+test('maestro_examples_and_exercises_become_cards_labeled_generated', () => {
+  const m = cards.filter((c) => c.id.startsWith('card-mae-'));
+  assert.equal(m.length, 115 + 136);
+  m.forEach((c) => { assert.equal(c.origen, 'generada'); assert.ok(c.frente && c.reverso, c.id); assert.ok(L[`${c.area}|${c.tema}`], c.id + ' sin lección'); });
+});
+test('formulas_sources_structure_and_warnings_are_in_the_library', () => {
+  const f = bib.find((d) => /Fórmulas verificadas/.test(d.titulo)), e = bib.find((d) => /Estructura vigente/.test(d.titulo));
+  const txt = f.secciones.map((s) => s.texto).join('\n');
+  assert.equal((txt.match(/Verificación:/g) || []).length, 90);
+  assert.ok(txt.includes('a/b ± c/d = (ad ± bc)/(bd)') && txt.includes('openstax.org'));
+  const et = e.secciones.map((s) => s.texto).join('\n');
+  assert.ok(et.includes('150') && et.includes('162 preguntas') && /varianza/i.test(et) && et.includes('https://ceneval.edu.mx'));
+});
+test('paa_questions_are_labeled_material_have_keys_and_checked_answers', () => {
+  const paa = bank.filter((q) => q.id.startsWith('paa-'));
+  assert.ok(paa.length >= 20, 'hay ' + paa.length);
+  paa.forEach((q) => { assert.equal(q.origen, 'material'); assert.deepEqual(Object.keys(q.opciones), ['A', 'B', 'C', 'D', 'E']); assert.ok(q.opciones[q.clave], q.id); });
+  const k = (id) => paa.find((q) => q.id === id)?.clave;
+  // comprobadas a mano: 15 % de descuento (3060/0.85 = 3600), área +38 %, MCD(75,175) = 25, la unión de conjuntos (14+30-40 = 4) y el promedio faltante (120-100 = 20)
+  assert.deepEqual(['paa-020', 'paa-017', 'paa-024', 'paa-031', 'paa-076'].map(k), ['C', 'D', 'D', 'B', 'D']);
+  assert.ok(!paa.some((q) => /[√∑∫]/.test(q.enunciado + Object.values(q.opciones).join(' '))), 'sin símbolos perdidos');
+});

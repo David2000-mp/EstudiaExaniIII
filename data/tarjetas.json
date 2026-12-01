@@ -3963,5 +3963,3519 @@
    "Temario_tus_pdfs"
   ],
   "origen": "generada"
+ },
+ {
+  "id": "card-mae-01-e1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "frente": "18 - 2(3 + 4) + 6 ÷ 3",
+  "reverso": "18 - 2(7) + 2 = 18 - 14 + 2 = 6. (El paréntesis va primero; después multiplicación y división; por último suma y resta.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-01-e2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "frente": "-3² + (-3)²",
+  "reverso": "-9 + 9 = 0. (Sin paréntesis, el exponente afecta al 3 y después se aplica el signo negativo. Con paréntesis, se eleva -3 completo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-01-x1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "frente": "Calcula 24 ÷ 3 × 2 + 5.",
+  "reverso": "21. 24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-01-x2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "frente": "Calcula 5 - 2(4 - 7)².",
+  "reverso": "-13. 4-7=-3; (-3)²=9; 2×9=18; 5-18=-13.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-02-e1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "frente": "2/3 + 1/4",
+  "reverso": "8/12 + 3/12 = 11/12. (El mínimo común denominador de 3 y 4 es 12.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-02-e2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "frente": "(3/5) ÷ (9/10)",
+  "reverso": "(3/5)(10/9)=30/45=2/3. (Dividir por una fracción equivale a multiplicar por su recíproco.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-02-x1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "frente": "Calcula 5/6 - 1/4.",
+  "reverso": "7/12. MCDen=12; 10/12 - 3/12 = 7/12.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-02-x2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "frente": "Calcula (4/7)(14/3).",
+  "reverso": "8/3. 56/21; dividir entre 7 da 8/3.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-02-x3",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "frente": "Calcula 3/8 ÷ 9/16.",
+  "reverso": "2/3. 3/8 × 16/9 = 48/72 = 2/3.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-03-e1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "frente": "4 cuadernos cuestan $60. ¿Cuánto cuestan 7 al mismo precio unitario?",
+  "reverso": "x=60×7/4=$105. (Precio y cantidad son directamente proporcionales.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-03-e2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "frente": "6 personas terminan un trabajo en 10 días. ¿Cuánto tardarían 12 personas al mismo ritmo?",
+  "reverso": "6×10=12×x; x=5 días. (Más personas reducen el tiempo; es proporcionalidad inversa si la productividad individual es constante.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-03-x1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "frente": "3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?",
+  "reverso": "$140. 84/3=28 por kg; 28×5=140.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-03-x2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "frente": "8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?",
+  "reverso": "4 horas. 8×6=12×t; t=4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-04-e1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes y variaciones sucesivas",
+  "frente": "¿Cuánto es 18% de 250?",
+  "reverso": "250×0.18=45. (18% equivale a 18/100=0.18.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-04-e2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes y variaciones sucesivas",
+  "frente": "Un artículo sube 20% y luego baja 20%. ¿Regresa al precio inicial?",
+  "reverso": "No. Si inicia en 100, sube a 120 y después queda en 120×0.80=96; la variación neta es -4%. (El segundo 20% se calcula sobre 120, no sobre 100.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-04-x1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes y variaciones sucesivas",
+  "frente": "Un precio de $800 recibe un descuento de 15%. ¿Precio final?",
+  "reverso": "$680. 800×0.85=680.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-04-x2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes y variaciones sucesivas",
+  "frente": "Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?",
+  "reverso": "25%. (300-240)/240×100=25%.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-04-x3",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Porcentajes y variaciones sucesivas",
+  "frente": "Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?",
+  "reverso": "1.155; aumento de 15.5%. 1.10×1.05=1.155.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-05-e1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad, números primos, MCD y MCM",
+  "frente": "MCD y MCM de 12 y 18.",
+  "reverso": "12=2²·3; 18=2·3². MCD=2·3=6; MCM=2²·3²=36. (MCD usa mínimos exponentes comunes; MCM, máximos exponentes de todos los factores.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-05-e2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad, números primos, MCD y MCM",
+  "frente": "Dos autobuses salen cada 12 y 18 minutos. Si parten juntos, ¿cuándo coinciden?",
+  "reverso": "MCM(12,18)=36 minutos. (Buscamos el primer múltiplo común.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-05-x1",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad, números primos, MCD y MCM",
+  "frente": "Calcula MCD(24, 36).",
+  "reverso": "12. 24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-05-x2",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad, números primos, MCD y MCM",
+  "frente": "Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?",
+  "reverso": "56 minutos. MCM(8,14)=2³·7=56.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-06-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Potencias y leyes de exponentes",
+  "frente": "(x³)(x⁵)/x²",
+  "reverso": "x^(3+5-2)=x⁶, para x≠0. (Producto suma exponentes y cociente resta exponentes.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-06-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Potencias y leyes de exponentes",
+  "frente": "(2a³)²",
+  "reverso": "2²·(a³)²=4a⁶. (La potencia se distribuye a cada factor y se multiplican exponentes.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-06-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Potencias y leyes de exponentes",
+  "frente": "Simplifica y⁴·y⁻².",
+  "reverso": "y². 4+(-2)=2.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-06-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Potencias y leyes de exponentes",
+  "frente": "Simplifica (3x²)³.",
+  "reverso": "27x⁶. 3³x^(2·3)=27x⁶.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-06-x3",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Potencias y leyes de exponentes",
+  "frente": "Simplifica 5⁰ + 2³.",
+  "reverso": "9. 5⁰=1 y 2³=8; suma 9.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-07-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Radicales y exponentes fraccionarios",
+  "frente": "Simplifica √72.",
+  "reverso": "√(36·2)=6√2. (36 es el mayor cuadrado perfecto que divide a 72.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-07-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Radicales y exponentes fraccionarios",
+  "frente": "Expresa 16^(3/4).",
+  "reverso": "(⁴√16)³=2³=8. (El denominador del exponente indica la raíz y el numerador la potencia.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-07-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Radicales y exponentes fraccionarios",
+  "frente": "Simplifica √200.",
+  "reverso": "10√2. √(100·2)=10√2.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-07-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Radicales y exponentes fraccionarios",
+  "frente": "Calcula 27^(2/3).",
+  "reverso": "9. (∛27)²=3²=9.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-08-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Expresiones algebraicas y propiedad distributiva",
+  "frente": "3x + 5 - 2x + 7",
+  "reverso": "x + 12. (3x-2x=x y 5+7=12.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-08-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Expresiones algebraicas y propiedad distributiva",
+  "frente": "-2(3x-4)+5x",
+  "reverso": "-6x+8+5x=-x+8. (El -2 se multiplica por ambos términos, cuidando signos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-08-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Expresiones algebraicas y propiedad distributiva",
+  "frente": "Reduce 7a - 3a + 2 - 9.",
+  "reverso": "4a - 7. 7a-3a=4a; 2-9=-7.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-08-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Expresiones algebraicas y propiedad distributiva",
+  "frente": "Desarrolla 4(2x-3)-x.",
+  "reverso": "7x - 12. 8x-12-x=7x-12.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-09-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables y factorización",
+  "frente": "(x+5)²",
+  "reverso": "x²+10x+25. (El término del medio es 2·x·5.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-09-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables y factorización",
+  "frente": "9y²-16",
+  "reverso": "(3y-4)(3y+4). (Es diferencia de cuadrados: (3y)²-4².)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-09-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables y factorización",
+  "frente": "Desarrolla (2x-3)².",
+  "reverso": "4x²-12x+9. (2x)²-2(2x)(3)+3².",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-09-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Productos notables y factorización",
+  "frente": "Factoriza x²-49.",
+  "reverso": "(x-7)(x+7). Diferencia de cuadrados.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-10-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones lineales de una incógnita",
+  "frente": "3x+5=20",
+  "reverso": "3x=15; x=5. (Restamos 5 en ambos lados y dividimos entre 3.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-10-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones lineales de una incógnita",
+  "frente": "2(x-3)=x+4",
+  "reverso": "2x-6=x+4; x=10. (Distribuir primero y reunir las variables en el mismo lado.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-10-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones lineales de una incógnita",
+  "frente": "Resuelve 5x-7=18.",
+  "reverso": "x=5. 5x=25; x=5.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-10-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones lineales de una incógnita",
+  "frente": "Resuelve 4(x+2)=2x+18.",
+  "reverso": "x=5. 4x+8=2x+18; 2x=10; x=5.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-11-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "frente": "x+y=10; x-y=2",
+  "reverso": "Sumando: 2x=12, x=6. Entonces y=4. (La y se cancela al sumar.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-11-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "frente": "y=2x+1; 3x+y=16",
+  "reverso": "3x+2x+1=16; x=3; y=7. (Sustituimos la expresión de y en la segunda ecuación.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-11-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "frente": "Resuelve x+y=9 y x-y=1.",
+  "reverso": "x=5, y=4. Suma: 2x=10; x=5; luego y=4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-11-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "frente": "Resuelve y=x+2 y 2x+y=11.",
+  "reverso": "x=3, y=5. 2x+x+2=11; 3x=9; x=3 y y=5.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-12-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sucesiones numéricas y término general",
+  "frente": "3, 6, 11, 18, ...",
+  "reverso": "Diferencias 3,5,7; la siguiente es 9, así que sigue 27. Término general: a_n=n²+2. (Para n=1,2,3,4 produce 3,6,11,18.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-12-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sucesiones numéricas y término general",
+  "frente": "2, 5, 10, 17, ...",
+  "reverso": "Término general n²+1; sigue 26. (Las diferencias 3,5,7 muestran patrón impar.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-12-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sucesiones numéricas y término general",
+  "frente": "Encuentra los siguientes dos términos: 4, 7, 10, 13, ...",
+  "reverso": "16, 19. Se suma 3 cada vez.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-12-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sucesiones numéricas y término general",
+  "frente": "Encuentra el siguiente término: 1, 4, 9, 16, ...",
+  "reverso": "25. Son cuadrados: 1², 2², 3², 4², 5².",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-13-e1",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "frente": "Pendiente entre (1,2) y (4,8).",
+  "reverso": "m=(8-2)/(4-1)=6/3=2. (Por cada unidad horizontal, y aumenta dos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-13-e2",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "frente": "Distancia entre (1,2) y (4,6).",
+  "reverso": "d=√[(4-1)²+(6-2)²]=√25=5. (Los desplazamientos forman un triángulo rectángulo 3-4-5.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-13-x1",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "frente": "Calcula la pendiente entre (2,1) y (5,10).",
+  "reverso": "3. (10-1)/(5-2)=9/3=3.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-13-x2",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "frente": "Calcula la distancia entre (0,0) y (6,8).",
+  "reverso": "10. √(36+64)=10.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "Un ángulo mide 127°. ¿Cuánto mide su suplementario?",
+  "reverso": "180°-127°=53°. (Los suplementarios completan un ángulo llano.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "¿Cuánto suman los ángulos interiores de un hexágono?",
+  "reverso": "(6-2)·180°=720°. (Un hexágono puede dividirse en cuatro triángulos desde un vértice.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-e3",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "Dos rectas paralelas son cortadas por una transversal. Un ángulo alterno interno mide 68°. ¿Cuánto mide el otro?",
+  "reverso": "68°. (Los ángulos alternos internos son congruentes cuando las rectas son paralelas.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "Un ángulo es 38°. ¿Cuál es su complementario?",
+  "reverso": "52°. 90°-38°=52°.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "¿Cuánto suman los ángulos interiores de un pentágono?",
+  "reverso": "540°. (5-2)×180°=540°.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-14-x3",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Ángulos, rectas paralelas y polígonos",
+  "frente": "Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?",
+  "reverso": "56°. Los colaterales internos son suplementarios: 180°−124°=56°.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-15-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "frente": "Catetos 3 y 4.",
+  "reverso": "c=√(9+16)=5. (La terna 3-4-5 satisface el teorema.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-15-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "frente": "Hipotenusa 13 y cateto 5.",
+  "reverso": "a=√(169-25)=12. (Si falta un cateto, se resta su cuadrado al cuadrado de la hipotenusa.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-15-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "frente": "Catetos 6 y 8. Encuentra la hipotenusa.",
+  "reverso": "10. √(36+64)=10.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-15-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "frente": "Hipotenusa 10 y cateto 8. Encuentra el otro cateto.",
+  "reverso": "6. √(100-64)=6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-16-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Perímetros y áreas de figuras planas",
+  "frente": "Rectángulo de 8 cm por 5 cm.",
+  "reverso": "Área=8×5=40 cm²; perímetro=2(8+5)=26 cm. (El área multiplica largo por ancho; el perímetro suma los cuatro lados.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-16-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Perímetros y áreas de figuras planas",
+  "frente": "Triángulo de base 10 cm y altura 6 cm.",
+  "reverso": "A=(10×6)/2=30 cm². (Es la mitad de un paralelogramo con misma base y altura.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-16-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Perímetros y áreas de figuras planas",
+  "frente": "Área de un paralelogramo con base 9 y altura 4.",
+  "reverso": "36 unidades². A=bh=9×4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-16-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Perímetros y áreas de figuras planas",
+  "frente": "Área de trapecio con bases 6 y 10 y altura 5.",
+  "reverso": "40 unidades². A=((6+10)/2)×5=40.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-17-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Circunferencia, círculo y sector circular",
+  "frente": "Radio 3 cm.",
+  "reverso": "C=6π cm; A=9π cm². (C=2π(3), A=π(3²).)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-17-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Circunferencia, círculo y sector circular",
+  "frente": "Sector de 90° en un círculo de radio 4 cm.",
+  "reverso": "Asector=(90/360)π(16)=4π cm². (90° representa una cuarta parte de 360°.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-17-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Circunferencia, círculo y sector circular",
+  "frente": "Diámetro 10 cm. Calcula la circunferencia.",
+  "reverso": "10π cm. Radio 5; C=2πr=10π.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-17-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Circunferencia, círculo y sector circular",
+  "frente": "Radio 2. Calcula el área.",
+  "reverso": "4π unidades². πr²=π·4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-18-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volumen y área superficial de sólidos",
+  "frente": "Cilindro con radio 2 y altura 5.",
+  "reverso": "V=π(2²)(5)=20π unidades³. (Volumen de cilindro: área circular de la base por altura.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-18-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volumen y área superficial de sólidos",
+  "frente": "Prisma rectangular 3×4×6.",
+  "reverso": "V=3·4·6=72 unidades³. (El volumen multiplica las tres dimensiones.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-18-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volumen y área superficial de sólidos",
+  "frente": "Volumen de cubo de lado 4.",
+  "reverso": "64 unidades³. V=4³=64.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-18-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volumen y área superficial de sólidos",
+  "frente": "Volumen de cilindro r=3, h=2.",
+  "reverso": "18π unidades³. V=π·9·2=18π.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-19-e1",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Seno, coseno, tangente y ángulos notables",
+  "frente": "Triángulo 3-4-5; ángulo frente al lado 3.",
+  "reverso": "sen=3/5; cos=4/5; tan=3/4. (El 3 es opuesto, el 4 adyacente y el 5 hipotenusa.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-19-e2",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Seno, coseno, tangente y ángulos notables",
+  "frente": "En un triángulo 45°-45°-90°, cateto 5.",
+  "reverso": "El otro cateto es 5 y la hipotenusa es 5√2. (Los catetos son iguales y la hipotenusa es cateto por √2.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-19-x1",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Seno, coseno, tangente y ángulos notables",
+  "frente": "En un triángulo 3-4-5, si el lado opuesto mide 4, ¿cuál es el seno?",
+  "reverso": "4/5. Seno=opuesto/hipotenusa.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-19-x2",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Seno, coseno, tangente y ángulos notables",
+  "frente": "Si opuesto=6 y adyacente=8, ¿cuál es la tangente?",
+  "reverso": "3/4. tan=6/8=3/4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-20-e1",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Unión, intersección, complemento y diagramas de Venn",
+  "frente": "40 personas: 24 estudian inglés, 18 francés y 10 ambos. ¿Cuántas estudian al menos uno?",
+  "reverso": "24+18-10=32. (La intersección se contaría dos veces si solo sumamos los tamaños.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-20-e2",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Unión, intersección, complemento y diagramas de Venn",
+  "frente": "En un universo de 50, 32 están en A∪B. ¿Cuántos en ninguno?",
+  "reverso": "50-32=18. (El complemento de la unión es la región fuera de ambos círculos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-20-x1",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Unión, intersección, complemento y diagramas de Venn",
+  "frente": "En un grupo de 30, 20 juegan fútbol, 12 básquet y 5 ambos. ¿Cuántos juegan al menos uno?",
+  "reverso": "27. 20+12-5=27.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-20-x2",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Unión, intersección, complemento y diagramas de Venn",
+  "frente": "En el mismo grupo, ¿cuántos no juegan ninguno?",
+  "reverso": "3. 30-27=3.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-21-e1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Media, mediana, moda y rango",
+  "frente": "Datos 2, 3, 3, 8, 9.",
+  "reverso": "Media=25/5=5; mediana=3; moda=3; rango=7. (La mediana es el tercer valor porque hay cinco datos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-21-e2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Media, mediana, moda y rango",
+  "frente": "Datos 1, 4, 7, 10.",
+  "reverso": "Mediana=(4+7)/2=5.5. (Hay cuatro valores, así que se promedian los dos centrales.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-21-x1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Media, mediana, moda y rango",
+  "frente": "Calcula media y mediana de 4, 6, 8, 10.",
+  "reverso": "Media=7; mediana=7. Media=(28/4)=7; mediana=(6+8)/2=7.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-21-x2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Media, mediana, moda y rango",
+  "frente": "Moda de 2, 2, 3, 5, 5, 5, 8.",
+  "reverso": "5. Es el valor con mayor frecuencia.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-22-e1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "frente": "Población 2, 4, 6.",
+  "reverso": "Media=4; varianza=(4+0+4)/3=8/3; desviación=√(8/3)≈1.63. (Se divide entre 3 porque tenemos toda la población.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-22-e2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "frente": "Muestra 2, 4, 6.",
+  "reverso": "Media=4; varianza muestral=(4+0+4)/(3-1)=4; s=2. (Para la muestra se usa n-1.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-22-x1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "frente": "¿Qué conjunto tiene mayor dispersión: 4,5,6 o 1,5,9?",
+  "reverso": "1,5,9. Ambos tienen media 5, pero el segundo se aleja más de la media.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-22-x2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "frente": "¿Qué denominador usa la varianza muestral?",
+  "reverso": "n-1. La corrección muestral utiliza n-1 grados de libertad.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-23-e1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad clásica, complemento y unión",
+  "frente": "Probabilidad de sacar un número par en un dado justo.",
+  "reverso": "3/6=1/2=0.5=50%. (Los favorables son 2,4,6.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-23-e2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad clásica, complemento y unión",
+  "frente": "P(A)=0.4, P(B)=0.5, P(A∩B)=0.2.",
+  "reverso": "P(A∪B)=0.4+0.5-0.2=0.7. (Se resta la zona común una vez.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-23-x1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad clásica, complemento y unión",
+  "frente": "Probabilidad de no obtener 6 en un dado justo.",
+  "reverso": "5/6. Complemento: 1-1/6=5/6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-23-x2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad clásica, complemento y unión",
+  "frente": "En una baraja de 52 cartas, probabilidad de sacar un as.",
+  "reverso": "1/13. 4/52=1/13.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-24-e1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad condicional e independencia",
+  "frente": "De un grupo, 30% usa transporte público y 12% usa transporte público y bicicleta. ¿Qué proporción de quienes usan transporte público usa también bicicleta?",
+  "reverso": "0.12/0.30=0.40=40%. (El denominador es el grupo condicionado a usar transporte público.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-24-e2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad condicional e independencia",
+  "frente": "Dos monedas justas. Probabilidad de dos caras.",
+  "reverso": "1/2×1/2=1/4. (Los lanzamientos son independientes.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-24-x1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad condicional e independencia",
+  "frente": "P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).",
+  "reverso": "0.5. 0.15/0.30=0.5.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-24-x2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Probabilidad condicional e independencia",
+  "frente": "Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).",
+  "reverso": "0.08. 0.2×0.4=0.08.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-25-e1",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Series numéricas, alfanuméricas y de figuras",
+  "frente": "2, 5, 8, 11, ...",
+  "reverso": "14. (La diferencia constante es +3.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-25-e2",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Series numéricas, alfanuméricas y de figuras",
+  "frente": "Una barra oscura avanza por los lados de un cuadrado: izquierda, arriba, derecha.",
+  "reverso": "Sigue abajo si el giro es de 90° en cada paso. (Conviene seguir solo la barra y no distraerse con marcas accesorias.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-25-x1",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Series numéricas, alfanuméricas y de figuras",
+  "frente": "Completa: 1, 3, 6, 10, 15, ...",
+  "reverso": "21. Se suman 2,3,4,5 y después 6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-25-x2",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Series numéricas, alfanuméricas y de figuras",
+  "frente": "Completa: A, C, F, J, O, ...",
+  "reverso": "U. Saltos de 2,3,4,5 letras; sigue salto de 6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-26-e1",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Sinónimos, antónimos y matices léxicos",
+  "frente": "Antónimo de “prolífico”.",
+  "reverso": "Estéril o poco productivo, según el contexto. (Prolífico significa que produce mucho.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-26-e2",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Sinónimos, antónimos y matices léxicos",
+  "frente": "Sinónimo contextual de “lacónico”.",
+  "reverso": "Conciso o breve. (Se refiere a una forma de expresarse con pocas palabras.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-26-x1",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Sinónimos, antónimos y matices léxicos",
+  "frente": "Antónimo de “efímero”.",
+  "reverso": "Duradero. Efímero significa de muy corta duración.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-26-x2",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Sinónimos, antónimos y matices léxicos",
+  "frente": "Sinónimo de “elocuente”.",
+  "reverso": "Expresivo. Elocuente es quien se expresa con claridad y eficacia.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-27-e1",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Idea principal, tema y estructura del texto",
+  "frente": "Un texto explica que la música se manifiesta en todas las culturas y que influye en memoria, emoción y terapia. ¿Cuál podría ser su idea central?",
+  "reverso": "La música ocupa un lugar central en la experiencia humana y mantiene relaciones complejas con el cerebro. (Integra los distintos apartados sin reducir el texto a un solo caso clínico.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-27-x1",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Idea principal, tema y estructura del texto",
+  "frente": "Un texto presenta tres causas de la deserción y luego propone medidas. ¿Qué estructura predomina?",
+  "reverso": "Causa-problema y propuesta de solución. Primero explica factores causales y después plantea acciones.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-27-x2",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Idea principal, tema y estructura del texto",
+  "frente": "¿Qué opción es más sólida como idea principal: repetir un ejemplo o sintetizar todos los párrafos?",
+  "reverso": "Sintetizar todos los párrafos. La idea central integra el desarrollo global.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-28-e1",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Información explícita, inferencias y conclusiones",
+  "frente": "El texto dice que un estudio siguió a los mismos estudiantes cuatro años y midió cambios cada ciclo. ¿Qué se infiere sobre el diseño?",
+  "reverso": "Es longitudinal. (La repetición de mediciones en las mismas personas a lo largo del tiempo indica seguimiento longitudinal.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-28-x1",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Información explícita, inferencias y conclusiones",
+  "frente": "Si el autor afirma que el acceso aumentó, pero también que persisten brechas, ¿es correcto inferir que la desigualdad desapareció?",
+  "reverso": "No. El texto afirma explícitamente que persisten brechas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-28-x2",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Información explícita, inferencias y conclusiones",
+  "frente": "Si un argumento ofrece una cifra y después una interpretación, ¿qué parte es evidencia explícita?",
+  "reverso": "La cifra reportada. La interpretación es la conclusión que se construye a partir de ese dato.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-29-e1",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Propósito, intención y postura del autor",
+  "frente": "Una reseña resume una obra, explica sus aportaciones y concluye que es valiosa para lectores interesados en un tema.",
+  "reverso": "Propósito: reseñar y orientar al lector; postura: favorable. (La valoración final y la recomendación muestran una posición positiva.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-29-x1",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Propósito, intención y postura del autor",
+  "frente": "¿Qué propósito predomina en un texto que compara dos teorías y explica sus diferencias sin defender una?",
+  "reverso": "Informar y comparar. El texto organiza información contrastiva.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-29-x2",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Propósito, intención y postura del autor",
+  "frente": "¿Qué revela la frase “la propuesta resulta insuficiente”?",
+  "reverso": "Una postura crítica. El adjetivo evaluativo expresa una valoración.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-30-e1",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Argumentación, evidencia y falacias básicas",
+  "frente": "“Dos estudiantes reprobaron después de usar una aplicación; por tanto, la aplicación hace reprobar”.",
+  "reverso": "Es una inferencia causal injustificada. (Dos casos no aíslan otras causas ni prueban relación causal.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-30-x1",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Argumentación, evidencia y falacias básicas",
+  "frente": "Un texto afirma que dos variables se relacionan, pero no demuestra cuál causa a cuál. ¿Qué conclusión es prudente?",
+  "reverso": "Existe asociación, no causalidad demostrada. La correlación no basta para establecer una relación causal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-30-x2",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Argumentación, evidencia y falacias básicas",
+  "frente": "“Todos lo creen, así que es verdadero” es un argumento válido?",
+  "reverso": "No. Apela a la popularidad en vez de aportar evidencia.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-31-e1",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Concordancia, categorías gramaticales y estructura oracional",
+  "frente": "“La lista de propuestas fueron aprobadas”.",
+  "reverso": "“La lista de propuestas fue aprobada”. (El núcleo del sujeto es “lista”, singular.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-31-x1",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Concordancia, categorías gramaticales y estructura oracional",
+  "frente": "Corrige: “El grupo de investigadoras presentaron el informe”.",
+  "reverso": "El grupo de investigadoras presentó el informe.. El núcleo “grupo” es singular.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-31-x2",
+  "area": "redaccion",
+  "tema": "Gramatical y semántica",
+  "subtema": "Concordancia, categorías gramaticales y estructura oracional",
+  "frente": "¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?",
+  "reverso": "fueron publicados. Es la forma verbal compuesta en voz pasiva.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-32-e1",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Conectores, cohesión y coherencia",
+  "frente": "“El estudio tuvo una muestra pequeña; ___, sus resultados deben interpretarse con cautela”.",
+  "reverso": "por tanto / en consecuencia. (La segunda idea es consecuencia de la primera.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-32-e2",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Conectores, cohesión y coherencia",
+  "frente": "“La estrategia parece costosa; ___, puede reducir gastos a largo plazo”.",
+  "reverso": "sin embargo. (Se establece contraste.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-32-x1",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Conectores, cohesión y coherencia",
+  "frente": "Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.",
+  "reverso": "por ello. La conclusión se presenta como consecuencia del resultado.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-32-x2",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Conectores, cohesión y coherencia",
+  "frente": "Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.",
+  "reverso": "sin embargo. La segunda idea contrasta con la primera.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-33-e1",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación, acentuación y ortografía",
+  "frente": "“Los resultados del experimento, muestran una tendencia”.",
+  "reverso": "“Los resultados del experimento muestran una tendencia”. (No se separa el sujeto del verbo con coma.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-33-e2",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación, acentuación y ortografía",
+  "frente": "“No sé si él vendrá”.",
+  "reverso": "Acentúa “sé” (verbo saber) y “él” (pronombre); “si” condicional no lleva tilde. (La tilde diacrítica distingue funciones gramaticales.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-33-x1",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación, acentuación y ortografía",
+  "frente": "Corrige: “María, y Carlos entregaron los datos”.",
+  "reverso": "María y Carlos entregaron los datos.. No se separan miembros de sujeto coordinado con coma en este caso.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-33-x2",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Puntuación, acentuación y ortografía",
+  "frente": "Elige: “No entiendo (que/qué) ocurrió”.",
+  "reverso": "qué. Es interrogativo indirecto y lleva tilde.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-34-e1",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento, ciencia y método científico",
+  "frente": "Una docente observa más ausencias en un grupo y afirma que “es falta de interés”. ¿Qué debe hacer para investigar científicamente?",
+  "reverso": "Formular preguntas, operacionalizar asistencia e interés, recopilar evidencia y contrastar explicaciones alternativas. (Una intuición puede originar una investigación, pero no sustituye evidencia.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-34-x1",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento, ciencia y método científico",
+  "frente": "¿Qué vuelve científico un conocimiento?",
+  "reverso": "Su sistematicidad, contrastación y apoyo en evidencia. No basta con que una afirmación parezca razonable o se repita.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-34-x2",
+  "area": "metodologia",
+  "tema": "Construcción del conocimiento científico",
+  "subtema": "Conocimiento, ciencia y método científico",
+  "frente": "¿Qué diferencia una pregunta investigable de una pregunta de opinión?",
+  "reverso": "La investigable puede abordarse con evidencia y procedimientos explícitos. Debe delimitar un fenómeno que pueda observarse, documentarse o analizarse.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-35-e1",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivismo, interpretativismo, dialéctica y racionalismo crítico",
+  "frente": "Se busca comprender cómo docentes atribuyen sentido al uso de IA en su escuela mediante entrevistas y observación.",
+  "reverso": "Predomina una orientación interpretativa. (La pregunta se centra en significados y prácticas contextualizadas.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-35-e2",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivismo, interpretativismo, dialéctica y racionalismo crítico",
+  "frente": "Se quiere estimar asociación entre horas de uso de plataforma y calificación, con una muestra amplia.",
+  "reverso": "Predomina una estrategia cuantitativa; podría tener supuestos postpositivistas. (Busca medir variables y estimar relaciones.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-35-x1",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivismo, interpretativismo, dialéctica y racionalismo crítico",
+  "frente": "¿Qué enfoque prioriza comprender significados desde la perspectiva de los actores?",
+  "reverso": "Interpretativo. Busca reconstruir sentidos y contextos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-35-x2",
+  "area": "metodologia",
+  "tema": "Paradigmas de la investigación",
+  "subtema": "Positivismo, interpretativismo, dialéctica y racionalismo crítico",
+  "frente": "¿Qué significa que una hipótesis sea falsable?",
+  "reverso": "Que se puede especificar evidencia posible que la contradiga. No significa que ya esté refutada, sino que puede someterse a prueba.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-36-e1",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Problema, pregunta, objetivos y justificación",
+  "frente": "Tema: uso de IA en educación.",
+  "reverso": "Pregunta delimitada: ¿Cómo incorporan docentes de dos secundarias públicas de CDMX herramientas de IA generativa en la preparación de actividades durante el ciclo 2026-2027? (Define actores, contexto, fenómeno y periodo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-36-x1",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Problema, pregunta, objetivos y justificación",
+  "frente": "¿Qué sección responde “para qué se hará el estudio”?",
+  "reverso": "Objetivos. Los objetivos expresan las acciones de investigación.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-36-x2",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Problema, pregunta, objetivos y justificación",
+  "frente": "¿Qué sección responde “por qué vale la pena hacerlo”?",
+  "reverso": "Justificación. Explica pertinencia, aporte e implicaciones.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-37-e1",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Marco teórico, hipótesis, variables e indicadores",
+  "frente": "Concepto: acceso digital.",
+  "reverso": "Dimensiones: disponibilidad, conectividad y habilidades. Indicadores: dispositivo disponible, calidad de conexión, frecuencia de interrupciones, puntaje de tarea digital. (El concepto abstracto se traduce en aspectos observables.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-37-x1",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Marco teórico, hipótesis, variables e indicadores",
+  "frente": "En “a mayor conectividad, mayor frecuencia de uso”, ¿cuáles son las variables?",
+  "reverso": "Conectividad y frecuencia de uso. Ambas pueden tomar distintos valores y se relacionan en la hipótesis.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-37-x2",
+  "area": "metodologia",
+  "tema": "Planteamiento del problema",
+  "subtema": "Marco teórico, hipótesis, variables e indicadores",
+  "frente": "¿Qué aporta operacionalizar una variable?",
+  "reverso": "Establece cómo observarla o medirla. Conecta el concepto teórico con evidencia empírica.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-38-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques cuantitativo, cualitativo y mixto",
+  "frente": "Estimar qué proporción de estudiantes usa IA y comprender por qué algunos la evitan.",
+  "reverso": "Diseño mixto: encuesta para estimar la proporción y entrevistas para comprender motivos. (Los dos componentes responden preguntas complementarias.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-38-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques cuantitativo, cualitativo y mixto",
+  "frente": "¿Qué enfoque conviene para estimar prevalencia?",
+  "reverso": "Cuantitativo. La prevalencia es una proporción estimable mediante datos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-38-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques cuantitativo, cualitativo y mixto",
+  "frente": "¿Qué enfoque conviene para reconstruir experiencias de participantes?",
+  "reverso": "Cualitativo. El interés central es comprender significados y procesos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-39-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+  "frente": "Estimar prevalencia de uso de IA en una fecha.",
+  "reverso": "Descriptivo y transversal. (Describe una distribución en un momento.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-39-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+  "frente": "Probar si una capacitación causa mejora de desempeño con asignación aleatoria.",
+  "reverso": "Explicativo/experimental. (Manipula la intervención y compara resultados.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-39-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+  "frente": "¿Qué alcance busca medir asociación entre dos variables?",
+  "reverso": "Correlacional. La asociación es el objeto directo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-39-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+  "frente": "¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?",
+  "reverso": "Descriptivo. Busca describir características del grupo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-40-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños experimentales, cuasiexperimentales y no experimentales",
+  "frente": "Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.",
+  "reverso": "Cuasiexperimental. (Hay intervención, pero la asignación no es aleatoria.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-40-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños experimentales, cuasiexperimentales y no experimentales",
+  "frente": "Una encuesta mide uso de redes y sueño sin intervención.",
+  "reverso": "No experimental, probablemente transversal. (Solo observa variables tal como ocurren.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-40-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños experimentales, cuasiexperimentales y no experimentales",
+  "frente": "Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?",
+  "reverso": "Experimental aleatorizado. La manipulación y la asignación aleatoria lo caracterizan.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-40-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños experimentales, cuasiexperimentales y no experimentales",
+  "frente": "Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?",
+  "reverso": "No experimental transversal. No manipula variables y mide en un punto temporal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-41-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "frente": "Se sigue durante cinco años a estudiantes con y sin acceso a tutoría para comparar deserción.",
+  "reverso": "Cohorte longitudinal. (Se parte de exposición y se observa el desenlace con el tiempo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-41-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "frente": "Se comparan jóvenes que desertaron con jóvenes que no y se reconstruyen antecedentes.",
+  "reverso": "Casos y controles. (La selección parte del desenlace.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-41-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "frente": "Mismas personas medidas cada año durante cuatro años: ¿diseño?",
+  "reverso": "Longitudinal de panel. Se repiten mediciones sobre las mismas unidades.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-41-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "frente": "Prevalencia de hipertensión en una encuesta única: ¿diseño?",
+  "reverso": "Transversal. La medición es un corte temporal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-42-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y técnicas de muestreo",
+  "frente": "Se necesita que cada nivel socioeconómico esté representado y luego se eligen estudiantes al azar dentro de cada grupo.",
+  "reverso": "Muestreo estratificado. (La población se divide en estratos y se selecciona en cada uno.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-42-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y técnicas de muestreo",
+  "frente": "Se recluta a participantes mediante recomendaciones de otros participantes de una población difícil de localizar.",
+  "reverso": "Bola de nieve. (La incorporación se hace a través de redes de participantes.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-42-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y técnicas de muestreo",
+  "frente": "Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?",
+  "reverso": "Muestreo por conglomerados. Las escuelas funcionan como grupos naturales.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-42-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y técnicas de muestreo",
+  "frente": "Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?",
+  "reverso": "Estratificado. Se garantiza representación por estrato.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "En entrevistas se dejan de encontrar categorías nuevas y las siguientes entrevistas repiten patrones.",
+  "reverso": "Es evidencia posible de saturación, que debe argumentarse y no declararse automáticamente. (La saturación se evalúa en relación con categorías y objetivos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "Estima el tamaño muestral para una proporción con 95% de confianza, margen E=0.05 y sin proporción previa. Usa z=1.96.",
+  "reverso": "n=(1.96²·0.5·0.5)/(0.05²)=384.16; se redondea hacia arriba: n=385. (Se usa p̂=q̂=0.5 porque maximiza p̂q̂ y da un tamaño conservador. La fórmula supone muestra aleatoria simple y no corrige por población finita.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-e3",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "Con p̂=0.4, n=400 y z=1.96, calcula el margen de error aproximado.",
+  "reverso": "E=1.96·√(0.4·0.6/400)=1.96·0.024495≈0.048; margen aproximado 4.8 puntos porcentuales. (Primero calcula q̂=0.6; después sustituye y multiplica por z.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "¿Qué criterio suele orientar el tamaño en una investigación cualitativa?",
+  "reverso": "Saturación y suficiencia de información. Se busca profundidad y cobertura conceptual, no representatividad estadística.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?",
+  "reverso": "Disminuye. Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-x3",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?",
+  "reverso": "p=0.5 y q=0.5. La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-43-x4",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "frente": "¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?",
+  "reverso": "Redondear hacia arriba a 153.. Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-44-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Cuestionarios, entrevistas, observación y escalas",
+  "frente": "Se desea conocer cómo profesores resuelven interrupciones de clase.",
+  "reverso": "Entrevistas semiestructuradas y observación pueden complementarse. (Las entrevistas recuperan relatos y la observación registra prácticas situadas.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-44-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Cuestionarios, entrevistas, observación y escalas",
+  "frente": "¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?",
+  "reverso": "Entrevista semiestructurada. Combina guía común con flexibilidad.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-44-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Cuestionarios, entrevistas, observación y escalas",
+  "frente": "¿Qué técnica registra conductas en su contexto?",
+  "reverso": "Observación. El investigador registra eventos, interacciones y condiciones.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-45-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez, confiabilidad, consistencia interna y triangulación",
+  "frente": "Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.",
+  "reverso": "Puede ser confiable y aun así carecer de validez suficiente. (Consistencia no garantiza que se mida el constructo correcto.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-45-e2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez, confiabilidad, consistencia interna y triangulación",
+  "frente": "Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.",
+  "reverso": "Triangulación metodológica y de fuentes. (Las evidencias se contrastan para construir una interpretación más robusta.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-45-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez, confiabilidad, consistencia interna y triangulación",
+  "frente": "¿Qué evalúa principalmente alfa de Cronbach?",
+  "reverso": "Consistencia interna. Estima cuánto covarían los ítems de una escala.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-45-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Validez, confiabilidad, consistencia interna y triangulación",
+  "frente": "¿Qué busca la validez de contenido?",
+  "reverso": "Que los ítems representen adecuadamente el dominio del constructo. Se suele apoyar en revisión especializada y definición del dominio.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-e1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "r=0.75 entre horas de práctica y puntaje.",
+  "reverso": "Asociación lineal positiva relativamente fuerte en la muestra. (No prueba por sí sola que practicar cause el puntaje; pueden intervenir variables adicionales.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-e2",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "Para los pares (1,2), (2,4), (3,6), ¿cuál es r de Pearson?",
+  "reverso": "r=+1. (Los puntos caen exactamente sobre una recta creciente; la asociación lineal es positiva perfecta.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-e3",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "Un estudio obtiene r=−0.82 entre ausentismo y rendimiento. ¿Qué se puede afirmar?",
+  "reverso": "Hay una asociación lineal negativa fuerte en los datos; no se demuestra causalidad. (El signo negativo indica que valores mayores de una variable tienden a asociarse con menores valores de la otra. Se requiere diseño adicional para explicar causalidad.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-x1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "En una tabla, 30 de 120 personas eligieron opción A. ¿Porcentaje?",
+  "reverso": "25%. 30/120×100=25%.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-x2",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "Una correlación negativa indica que cuando una variable aumenta, la otra tiende a...",
+  "reverso": "Disminuir. La asociación lineal tiene dirección inversa.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-x3",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "Si r=0.7, ¿qué indica el signo y qué indica la magnitud?",
+  "reverso": "Signo positivo: asociación directa; magnitud 0.7: asociación lineal relativamente fuerte.. El signo describe la dirección y el valor absoluto describe la fuerza lineal, siempre interpretados en contexto.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-46-x4",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Descriptivos, tablas, porcentajes y correlación",
+  "frente": "¿Es correcto afirmar que X causa Y porque r=0.9?",
+  "reverso": "No. Correlación no implica causalidad.. Puede existir causalidad inversa, variables de confusión, sesgo o una asociación no causal.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-47-e1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "frente": "En entrevistas sobre uso escolar de IA aparecen códigos “ahorro de tiempo”, “duda sobre autoría” y “temor a errores”.",
+  "reverso": "Pueden organizarse en categorías como utilidad percibida, integridad académica y confianza. (La categoría agrupa códigos sin borrar diferencias entre participantes.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-47-x1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "frente": "¿Qué es un código en análisis cualitativo?",
+  "reverso": "Una etiqueta analítica asignada a un fragmento relevante. Ayuda a ordenar los datos por significado.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-47-x2",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "frente": "¿Por qué revisar casos negativos o excepciones?",
+  "reverso": "Para refinar categorías y evitar una explicación simplista. Los casos discrepantes pueden revelar condiciones o límites del patrón.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-48-e1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Consentimiento, confidencialidad, riesgo y protección de datos",
+  "frente": "Una investigación escolar recoge relatos de menores sobre violencia y pretende publicar citas textuales.",
+  "reverso": "Debe contar con autorización ética, consentimiento/asentimiento pertinentes, protección de identidad y evaluación de riesgos. (Las citas pueden identificar indirectamente a participantes incluso sin nombres.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-48-x1",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Consentimiento, confidencialidad, riesgo y protección de datos",
+  "frente": "¿Qué significa participación voluntaria?",
+  "reverso": "La persona decide sin coerción y puede retirarse según las condiciones informadas. La participación no debe depender de presiones indebidas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-48-x2",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Consentimiento, confidencialidad, riesgo y protección de datos",
+  "frente": "¿Qué principio orienta recolectar solo los datos necesarios?",
+  "reverso": "Minimización de datos. Reduce exposición y riesgo para participantes.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-49-e1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Revisión de literatura, citas, referencias y resultados",
+  "frente": "Tres artículos encuentran asociación positiva, pero con muestras y medidas distintas.",
+  "reverso": "La síntesis debe comparar las condiciones de cada resultado y no presentar una conclusión universal. (Las diferencias metodológicas modifican la comparabilidad.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-49-x1",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Revisión de literatura, citas, referencias y resultados",
+  "frente": "¿Qué diferencia resultados de discusión?",
+  "reverso": "Resultados reportan hallazgos; discusión los interpreta. La discusión los relaciona con teoría, literatura y límites.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-49-x2",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Revisión de literatura, citas, referencias y resultados",
+  "frente": "¿Para qué sirve citar una fuente?",
+  "reverso": "Para atribuir ideas y permitir verificación. La trazabilidad es parte de la integridad académica.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-50-e1",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic reading: main idea, inference and evidence",
+  "frente": "“Although the sample was small, the findings suggest a possible association.” What does although signal?",
+  "reverso": "Contrast or concession. (The sentence acknowledges a limitation while presenting a finding.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-50-x1",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic reading: main idea, inference and evidence",
+  "frente": "In academic writing, “therefore” introduces what relation?",
+  "reverso": "A conclusion or consequence. It signals that the next statement follows from prior evidence.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-50-x2",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic reading: main idea, inference and evidence",
+  "frente": "What is the safest interpretation of “may indicate”?",
+  "reverso": "It possibly indicates; certainty is limited. May marks uncertainty.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-51-e1",
+  "area": "ingles",
+  "tema": "Redacción de reportes y ensayos",
+  "subtema": "English grammar: tense, agreement and connectors",
+  "frente": "“The results ___ published last week.”",
+  "reverso": "were (Results is plural and the passive past form is were published.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-51-x1",
+  "area": "ingles",
+  "tema": "Redacción de reportes y ensayos",
+  "subtema": "English grammar: tense, agreement and connectors",
+  "frente": "Complete: “The researcher ___ the interviews yesterday.”",
+  "reverso": "conducted. Yesterday indicates simple past.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-51-x2",
+  "area": "ingles",
+  "tema": "Redacción de reportes y ensayos",
+  "subtema": "English grammar: tense, agreement and connectors",
+  "frente": "Complete: “The data were limited; ___, the conclusion is tentative.”",
+  "reverso": "therefore. The second clause is a consequence of the limitation.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-52-e1",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic vocabulary and contextual meaning",
+  "frente": "“The intervention was feasible given the available resources.”",
+  "reverso": "Feasible means possible or practicable under the circumstances. (The resource condition provides the clue.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-52-x1",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic vocabulary and contextual meaning",
+  "frente": "In “The findings are consistent with prior research”, consistent means…",
+  "reverso": "In agreement with. The phrase indicates compatibility with earlier findings.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-52-x2",
+  "area": "ingles",
+  "tema": "Leer en busca de información y argumento",
+  "subtema": "Academic vocabulary and contextual meaning",
+  "frente": "In “The authors address a limitation”, address most likely means…",
+  "reverso": "Deal with or discuss. In academic context, address means tratar o abordar.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-53-e1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "frente": "f(x)=3x⁴-2x²+7",
+  "reverso": "f′(x)=12x³-4x. (Deriva cada término: 3·4x³, -2·2x y 0.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-53-e2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "frente": "f(x)=x²-6x+5",
+  "reverso": "f′(x)=2x-6; punto crítico x=3. (Se iguala la derivada a cero para localizar candidatos a extremos.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-53-x1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "frente": "Deriva f(x)=5x³+2x.",
+  "reverso": "15x²+2. Aplica la regla de potencia a cada término.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-53-x2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "frente": "Deriva f(x)=9.",
+  "reverso": "0. La derivada de una constante es cero.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-54-e1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales inmediatas y área bajo la curva",
+  "frente": "∫ 3x² dx",
+  "reverso": "x³+C. (∫x²dx=x³/3; multiplicar por 3 deja x³.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-54-e2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales inmediatas y área bajo la curva",
+  "frente": "∫₀² x dx",
+  "reverso": "[x²/2]₀²=2. (Se evalúa la antiderivada en 2 y se resta su valor en 0.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-54-x1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales inmediatas y área bajo la curva",
+  "frente": "Calcula ∫4x³ dx.",
+  "reverso": "x⁴+C. 4·x⁴/4=x⁴.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-54-x2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Integrales inmediatas y área bajo la curva",
+  "frente": "Calcula ∫₁³ 2 dx.",
+  "reverso": "4. Una antiderivada es 2x; 2(3)-2(1)=4.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-55-e1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Semejanza de triángulos, escalas y proporciones",
+  "frente": "Un triángulo pequeño tiene lados 3, 4 y 5. Un triángulo semejante tiene el lado correspondiente a 3 igual a 9. ¿Cuánto miden los otros dos lados?",
+  "reverso": "La razón es k=9/3=3. Los otros lados son 4·3=12 y 5·3=15. (En figuras semejantes, todos los lados correspondientes se multiplican por el mismo factor.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-55-e2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Semejanza de triángulos, escalas y proporciones",
+  "frente": "Un plano usa escala 1:200. Una pared mide 4.5 cm en el plano. ¿Cuánto mide en realidad?",
+  "reverso": "4.5·200=900 cm=9 m. (La escala indica que 1 cm del plano representa 200 cm reales.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-55-x1",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Semejanza de triángulos, escalas y proporciones",
+  "frente": "Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?",
+  "reverso": "21 cm. k=15/5=3; 7·3=21 cm.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-55-x2",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Semejanza de triángulos, escalas y proporciones",
+  "frente": "La razón lineal de dos figuras semejantes es 2:5. ¿Cuál es la razón de sus áreas?",
+  "reverso": "4:25. Las áreas cambian con el cuadrado del factor: 2²:5²=4:25.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-56-e1",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "frente": "Una contraseña tiene 2 letras seguidas de un dígito. Se permiten 26 letras y 10 dígitos, con repetición. ¿Cuántas contraseñas hay?",
+  "reverso": "26·26·10=6,760. (Hay tres posiciones independientes; por el principio multiplicativo se multiplican las opciones.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-56-e2",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "frente": "¿De cuántas maneras se puede elegir un comité de 2 personas entre 5?",
+  "reverso": "C(5,2)=5!/(2!·3!)=120/(2·6)=10. (El orden no importa: elegir a Ana y Luis es el mismo comité que elegir a Luis y Ana.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-56-x1",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "frente": "¿Cuántos arreglos distintos se pueden formar con 4 libros distintos en una fila?",
+  "reverso": "24. Es permutación de los cuatro: 4!=4·3·2·1=24.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-56-x2",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Principio multiplicativo, factoriales, permutaciones y combinaciones",
+  "frente": "¿Cuántos grupos de 3 personas pueden elegirse entre 6?",
+  "reverso": "20. C(6,3)=6!/(3!3!)=720/36=20.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-57-e1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Cuartiles, percentiles y posición relativa",
+  "frente": "En los datos ordenados 2, 4, 5, 7, 9, 10, 12, interpreta Q2.",
+  "reverso": "Los datos ya están ordenados y hay 7 valores; el cuarto es 7. Por tanto, Q2=7. (Con una cantidad impar de datos, la mediana es la observación central después de ordenar la lista.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-57-e2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Cuartiles, percentiles y posición relativa",
+  "frente": "En una prueba, una persona se ubica en el percentil 85. ¿Qué significa?",
+  "reverso": "Su resultado es igual o superior al de aproximadamente 85% del grupo de referencia. (El percentil expresa posición relativa, no el porcentaje de aciertos de la persona.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-57-x1",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Cuartiles, percentiles y posición relativa",
+  "frente": "¿Qué representa el tercer cuartil Q3?",
+  "reverso": "El valor por debajo del cual queda aproximadamente 75% de los datos ordenados.. Los cuartiles dividen los datos en cuatro partes; Q3 es el límite del tercer cuarto.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-57-x2",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Cuartiles, percentiles y posición relativa",
+  "frente": "Una calificación está en el percentil 25. ¿Qué interpretación es correcta?",
+  "reverso": "Aproximadamente 25% del grupo obtuvo ese valor o uno menor.. El percentil indica posición relativa respecto del grupo de referencia.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-58-e1",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Analogías, relaciones lógicas, mensajes y códigos",
+  "frente": "Libro es a leer como tenedor es a ____. Opciones: escribir, comer, cocina.",
+  "reverso": "Comer. (La relación herramienta-función es la misma: el libro se usa para leer; el tenedor para comer.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-58-e2",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Analogías, relaciones lógicas, mensajes y códigos",
+  "frente": "Si un código sustituye cada letra por la siguiente del alfabeto, CASA se transforma en DBTB. ¿Cómo se codifica LUZ?",
+  "reverso": "MVA. (L→M, U→V y Z→A si se considera el alfabeto circular de 26 letras; por eso el resultado correcto es MVA.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-58-x1",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Analogías, relaciones lógicas, mensajes y códigos",
+  "frente": "Médico es a hospital como maestro es a ____.",
+  "reverso": "Escuela. Relación profesión-lugar habitual de trabajo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-58-x2",
+  "area": "extra",
+  "tema": "Pensamiento analítico",
+  "subtema": "Analogías, relaciones lógicas, mensajes y códigos",
+  "frente": "Si cada número se duplica y luego se suma 1, ¿en qué se transforma 4?",
+  "reverso": "9. 4·2+1=9.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-59-e1",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Completamiento de oraciones y vocabulario en contexto",
+  "frente": "Completa: “No asistió a la reunión, ____ avisó con anticipación”. Opciones: aunque / porque / sin embargo.",
+  "reverso": "sin embargo. (La segunda parte contrasta con la ausencia: no fue, pero sí avisó.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-59-e2",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Completamiento de oraciones y vocabulario en contexto",
+  "frente": "Completa: “La evidencia era insuficiente; ____ , el equipo decidió ampliar la muestra”. Opciones: por consiguiente / a pesar de / en cambio.",
+  "reverso": "por consiguiente. (La ampliación es consecuencia de la insuficiencia de evidencia.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-59-x1",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Completamiento de oraciones y vocabulario en contexto",
+  "frente": "Completa: “El estudio fue exploratorio, ____ no existían antecedentes suficientes”.",
+  "reverso": "porque. La segunda parte ofrece la causa del carácter exploratorio.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-59-x2",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Completamiento de oraciones y vocabulario en contexto",
+  "frente": "Elige el antónimo contextual de “precario” en “un servicio precario”: suficiente / frágil / escaso.",
+  "reverso": "suficiente. Precario significa limitado, insuficiente o poco estable; el opuesto contextual es suficiente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-60-e1",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Orden lógico, precisión y economía expresiva",
+  "frente": "Ordena: (1) Por último, se compararon los resultados. (2) Primero se definieron las variables. (3) Después se recolectaron los datos.",
+  "reverso": "2 → 3 → 1. (La secuencia respeta primero la preparación, después la recolección y al final el análisis/comparación.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-60-e2",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Orden lógico, precisión y economía expresiva",
+  "frente": "Corrige: “La mayoría de los estudiantes entregaron su tarea tarde”.",
+  "reverso": "La mayoría de los estudiantes entregó su tarea tarde. (El núcleo del sujeto es “mayoría”, singular. También puede aceptarse concordancia ad sensum en ciertos contextos; para el reactivo, atender el núcleo gramatical y la norma exigida.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-60-x1",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Orden lógico, precisión y economía expresiva",
+  "frente": "Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.",
+  "reverso": "Como llovía, se canceló el evento.. En contexto neutro expresa la causa con menos rodeos, sin perder el sentido.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-60-x2",
+  "area": "redaccion",
+  "tema": "Comunicativa",
+  "subtema": "Orden lógico, precisión y economía expresiva",
+  "frente": "Ordena: conclusión, evidencia, afirmación.",
+  "reverso": "Afirmación → evidencia → conclusión.. Primero se presenta la idea, luego el respaldo y finalmente lo que se deriva de ambos.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-61-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones cuadráticas y discriminante",
+  "frente": "Resuelve x²−5x+6=0.",
+  "reverso": "a=1, b=−5, c=6. Δ=25−24=1. x=(5±1)/2: x=3 o x=2. (La fórmula general entrega dos raíces reales distintas porque el discriminante es positivo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-61-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones cuadráticas y discriminante",
+  "frente": "Determina la naturaleza de las raíces de 2x²+4x+2=0.",
+  "reverso": "Δ=4²−4(2)(2)=16−16=0; existe una raíz real doble: x=−4/4=−1. (Un discriminante igual a cero indica que ambas soluciones coinciden.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-61-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones cuadráticas y discriminante",
+  "frente": "Resuelve x²−9=0.",
+  "reverso": "x=−3 o x=3. Diferencia de cuadrados: (x−3)(x+3)=0.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-61-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones cuadráticas y discriminante",
+  "frente": "¿Cuántas raíces reales tiene x²+2x+5=0?",
+  "reverso": "Ninguna raíz real. Δ=2²−4(1)(5)=−16<0.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-62-e1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Desigualdades e intervalos",
+  "frente": "Resuelve 3x−5>7.",
+  "reverso": "3x>12; x>4. (Se suma 5 a ambos lados y se divide entre 3, que es positivo; el signo no cambia.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-62-e2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Desigualdades e intervalos",
+  "frente": "Resuelve −2x≤8.",
+  "reverso": "x≥−4. (Al dividir ambos lados entre −2, se invierte ≤ a ≥.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-62-x1",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Desigualdades e intervalos",
+  "frente": "Resuelve 5−x<2.",
+  "reverso": "x>3. Restar 5 da −x<−3; dividir por −1 invierte el signo: x>3.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-62-x2",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Desigualdades e intervalos",
+  "frente": "Resuelve 2≤x+1<6.",
+  "reverso": "1≤x<5. Resta 1 en los tres miembros de la desigualdad compuesta.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-63-e1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos, mínimos y puntos críticos",
+  "frente": "Encuentra el mínimo de f(x)=x²−4x+5.",
+  "reverso": "f′(x)=2x−4=0 ⇒ x=2. f″(x)=2>0, por tanto hay mínimo local; f(2)=1. (El punto crítico es x=2 y la segunda derivada positiva confirma concavidad hacia arriba.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-63-e2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos, mínimos y puntos críticos",
+  "frente": "Para f(x)=−x²+6x−2 en [0,5], encuentra máximo absoluto.",
+  "reverso": "f′(x)=−2x+6=0 ⇒ x=3. f(0)=−2, f(3)=7, f(5)=3. Máximo absoluto=7 en x=3. (En intervalo cerrado se comparan puntos críticos interiores y extremos del intervalo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-63-x1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos, mínimos y puntos críticos",
+  "frente": "Para f(x)=x³, ¿x=0 es máximo o mínimo local?",
+  "reverso": "No es máximo ni mínimo local.. f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-63-x2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Máximos, mínimos y puntos críticos",
+  "frente": "En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?",
+  "reverso": "Puntos críticos interiores y los dos extremos −1 y 2.. El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-64-e1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Área entre curvas",
+  "frente": "Calcula el área entre f(x)=x+2 y g(x)=x en [0,3].",
+  "reverso": "A=∫₀³[(x+2)−x]dx=∫₀³2dx=2(3−0)=6 unidades². (La curva superior está dos unidades encima de la inferior en todo el intervalo.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-64-e2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Área entre curvas",
+  "frente": "Calcula el área entre f(x)=4 y g(x)=x² en [0,2].",
+  "reverso": "A=∫₀²(4−x²)dx=[4x−x³/3]₀²=8−8/3=16/3 unidades². (En [0,2], 4 es superior a x²; se integra diferencia superior menos inferior.)",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejemplo"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-64-x1",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Área entre curvas",
+  "frente": "Calcula el área entre y=3 y y=1 en [2,5].",
+  "reverso": "6 unidades². A=∫₂⁵(3−1)dx=2·3=6.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-mae-64-x2",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Área entre curvas",
+  "frente": "Si dos curvas se cruzan dentro del intervalo, ¿qué debe hacerse antes de calcular el área?",
+  "reverso": "Encontrar intersecciones y dividir el intervalo donde cambia cuál curva está arriba.. El área geométrica siempre integra superior menos inferior en cada tramo.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Maestro",
+   "ejercicio"
+  ],
+  "origen": "generada"
  }
 ]
