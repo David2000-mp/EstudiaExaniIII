@@ -481,5 +481,126 @@
     "fuente": "FORMULARIOEXANIIII.pdf, pág. 3; CONSEJOSEXANIIII.pdf, pág. 36; Guía EXANI-III 2025, pág. 28"
    }
   ]
+ },
+ "lectora|Identificación de información": {
+  "secciones": [
+   {
+    "titulo": "Información explícita e implícita",
+    "texto": "Identificar información es localizar un dato con distintos criterios de búsqueda, aunque el texto traiga elementos que dificulten la tarea (otros datos parecidos, cifras, nombres). La información explícita está escrita tal cual (un dato, una fecha, un requisito); la implícita se deduce de lo escrito.\n\nMétodo: lee la pregunta antes que el texto, subraya mentalmente las palabras clave y vuelve al texto a comprobar. Desconfía de las opciones verdaderas pero que no responden lo que se pregunta, y de las que cambian un detalle (una cifra, una condición, un sujeto).",
+    "ejemplos": [
+     "Ejemplo oficial: «De acuerdo con el párrafo III, ¿cuál es la actitud de Carlos durante la función?». El párrafo repite que «esperaba a los payasos», por eso la respuesta es expectación, no curiosidad ni aburrimiento."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20; EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 9-10"
+   },
+   {
+    "titulo": "Ideas principales y secundarias",
+    "texto": "La idea principal es lo que sostiene todo el texto; las secundarias la apoyan con ejemplos, datos o explicaciones. Distingue el tema (de qué trata) de la idea central (qué se afirma sobre ese tema).\n\nLa mejor respuesta a «¿cuál es la idea central?» abarca todo el texto: ni tan general que sirva para cualquier texto, ni tan particular que solo cubra un párrafo o un ejemplo.",
+    "ejemplos": [
+     "En el texto sobre el cáncer de mama, la idea central es que la resiliencia contribuye a una mejor evolución de la enfermedad; «el optimismo determina la evolución» exagera lo que el texto dice."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 4-8 (texto de práctica)"
+   },
+   {
+    "titulo": "Textos de participación social: convocatorias y notas informativas",
+    "texto": "La guía evalúa en este ámbito la convocatoria y la noticia. Una convocatoria se organiza en bloques: objetivo, perfil de quien puede participar, montos o plazos (a menudo en tabla), requisitos, forma de pago y datos de contacto. Una nota informativa combina cifras, comparaciones y gráficos.\n\nPara los reactivos con tablas: ubica la fila (etapa, vacuna, país) y la columna que pide la pregunta, y no mezcles datos de dos filas.",
+    "ejemplos": [
+     "En el programa «Morelos Contigo», la segunda etapa ofrece de $5,500 a $8,000; por eso el monto máximo de esa etapa es $8,000."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, págs. 14-16; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 15-21"
+   }
+  ]
+ },
+ "lectora|Interpretación": {
+  "secciones": [
+   {
+    "titulo": "Inferencias",
+    "texto": "Una inferencia es una conclusión que no está escrita, pero que se desprende de lo que el texto sí dice. Una inferencia válida se apoya en dos o más datos del texto y no necesita información de afuera.\n\nDescarta las opciones que generalizan («siempre», «todos»), que atribuyen al texto datos que no trae o que describen un método distinto al usado.",
+    "ejemplos": [
+     "En el estudio de las pacientes, la conclusión que se sostiene es la basada en autorreportes (cuestionarios): ayudan a sobrellevar la enfermedad. La opción que habla de «métodos de observación de comportamiento» describe algo que el estudio no hizo."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, págs. 14-15; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 4-8"
+   },
+   {
+    "titulo": "Tema, mensaje y relación con el título",
+    "texto": "El tema es de qué trata; el mensaje es lo que el autor quiere comunicar. En el cuento, el tema suele ser una idea sobre la experiencia humana (la frustración, la pérdida). El título cumple una función: puede nombrar el detonante de la historia, un símbolo o la tesis del ensayo.",
+    "ejemplos": [
+     "Ejemplo oficial: en el relato «Esa boca» el tema central es la frustración por las ilusiones rotas, no la curiosidad insatisfecha, porque Carlos sí llega a ver a los payasos.",
+     "En «La mancha de humedad», el título se relaciona con la imaginación de la niña porque la mancha detona sus fantasías."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, pág. 19; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 12-14"
+   },
+   {
+    "titulo": "Intención, propósito y postura del autor",
+    "texto": "El propósito es para qué escribe el autor: informar, explicar, convencer, narrar o convocar. La postura es su actitud hacia el asunto (favorable, crítica, neutral). Se infiere de los adjetivos valorativos, del orden de los argumentos y de lo que enfatiza.\n\nEn una reseña, los adjetivos de elogio («vasta panorámica», «extenso análisis») revelan una postura favorable aunque el texto sea expositivo. No confundas la postura del autor del texto con la del autor del libro reseñado.",
+    "ejemplos": [],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 9-12; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 1-3"
+   },
+   {
+    "titulo": "Significado contextual y causa-consecuencia",
+    "texto": "El significado de una palabra o frase depende del contexto, no solo del diccionario. Pregúntate qué quiere decir ahí, qué rasgo del personaje o la situación la explica.\n\nEn las relaciones causa-consecuencia, busca conectores («porque», «por eso», «de ahí que») y verifica que la causa sea anterior a la consecuencia en la historia.",
+    "ejemplos": [
+     "Ejemplo oficial: «pobre diablo» no significa carecer de recursos; aquí es el payaso que finge una alegría que no siente."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, pág. 20"
+   }
+  ]
+ },
+ "lectora|Evaluación de la forma y el contenido": {
+  "secciones": [
+   {
+    "titulo": "Valorar la explicación de una idea y su aplicación",
+    "texto": "En estos reactivos eliges la explicación adecuada de una idea del texto, o su valoración fuera del texto (extratextual): para qué sirve el contenido, a quién interesa, en qué ámbito se aplica. La respuesta debe estar justificada por lo que el texto dice, no solo ser razonable.",
+    "ejemplos": [
+     "Un texto sobre factores que ayudan a las pacientes a afrontar el cáncer tiene aplicación en el ámbito sanitario, porque considera lo emocional en el tratamiento de las enfermedades.",
+     "Una reseña de un libro sobre música y cerebro interesa sobre todo a personas que quieren conocer esa relación, no solo a especialistas."
+    ],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, pág. 15; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 1-8"
+   },
+   {
+    "titulo": "Función de elementos del texto",
+    "texto": "Evaluar la forma es explicar por qué el autor eligió un elemento: un ejemplo, una cifra, una metáfora, la voz del narrador, la ficción. Pregunta: ¿qué función cumple aquí? Por ejemplo, las fantasías de la niña hacen comprensible el relato porque la narradora recrea el mundo infantil a partir de ellas.",
+    "ejemplos": [],
+    "fuente": "Guía EXANI-III 2025 (Ceneval), págs. 14-20, págs. 15-16; COMPRENSIÓN LECTORA Sección Transversal.pdf, págs. 12-14"
+   },
+   {
+    "titulo": "Argumentos y textos comparados",
+    "texto": "Con dos pasajes (A y B), aplica a cada uno las estrategias anteriores y concéntrate en semejanzas y diferencias. Pregunta si son equivalentes, similares, complementarios o contrastantes.\n\nPara evaluar un argumento, identifica la tesis, las razones que la apoyan y si la conclusión se sigue de ellas. Las expresiones despectivas («ideas ridículas») muestran desacuerdo con una teoría o una mirada del pasado desde el presente, según el contexto.",
+    "ejemplos": [
+     "En el ejercicio de tu PDF, las líneas 21 a 28 del pasaje B buscan limitar la validez de la medida del cociente intelectual."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 10-12"
+   }
+  ]
+ },
+ "extra|Vocabulario": {
+  "secciones": [
+   {
+    "titulo": "Antónimos",
+    "texto": "Los antónimos expresan ideas opuestas. Estrategias de tu PDF: 1) piensa un antónimo antes de ver las opciones; 2) cuidado con las palabras familiares que atraen la vista y parecen correctas; 3) si no reconoces la palabra, piensa en una frase donde la hayas oído; 4) considera también los significados secundarios; 5) clasifica gramaticalmente la palabra y descarta las opciones de otra clase (verbo, adjetivo, sustantivo); 6) lee todas las opciones antes de decidir.",
+    "ejemplos": [
+     "LUMINOSIDAD → oscuridad. DERROTA → victoria (ganar es verbo y no sirve). EXAGERAR → reducir (de «ayuda exagerada», engrandecer)."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 1-3"
+   },
+   {
+    "titulo": "Completar oraciones",
+    "texto": "Busca claves de significado (el sentido lógico de la frase) y claves gramaticales (género, número, nexos como «del»). Las pistas del contexto, como lo que viene después del punto y coma o de una coma, suelen definir la palabra. Antes de ver las opciones, piensa una palabra que complete el sentido.\n\nEn oraciones de dos espacios: prueba la primera palabra de cada opción y descarta los pares que no tienen sentido; si hay un contraste («aún», «sin embargo»), el par debe contrastar.",
+    "ejemplos": [
+     "«Si alguien ______ sin gracia una anécdota jocosa, ______ a sus oyentes en lugar de divertirlos»: narra – aburrirá.",
+     "«…probar la ______ de la rata; qué tan bien se ajustaba…»: adaptabilidad."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 3-6"
+   },
+   {
+    "titulo": "Analogías",
+    "texto": "Identifica la relación entre el par inicial y busca el par con la misma relación, respetando el orden de los conceptos. Tipos: sinonimia, contraste (antónimos), categorización (misma categoría), predicación (A causa/hace/produce B), subordinación (A es un elemento de la clase B), parte-todo y todo-parte, y necesidad o función.",
+    "ejemplos": [
+     "penuria : prosperidad → miseria : abundancia (contraste).",
+     "diluvio : inundación → terremoto : desastre se invierte; la relación correcta conserva el orden causa-efecto.",
+     "ratón : ratonera → conejo : madriguera (vive en)."
+    ],
+    "fuente": "EXPLICACIONEEJEMPLOS TEMASEXANIIII.pdf, págs. 6-9"
+   }
+  ]
  }
 }

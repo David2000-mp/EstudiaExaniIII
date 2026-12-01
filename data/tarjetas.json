@@ -3316,5 +3316,652 @@
    "Temario_tus_pdfs"
   ],
   "origen": "generada"
+ },
+ {
+  "id": "card-lec-001",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Explícita",
+  "frente": "¿Qué es la información explícita?",
+  "reverso": "La que está escrita en el texto tal cual (dato, fecha, requisito).",
+  "dificultad": "basica",
+  "tags": [
+   "Explícita",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-002",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Implícita",
+  "frente": "¿Qué es la información implícita?",
+  "reverso": "La que no está escrita pero se deduce de lo que el texto dice.",
+  "dificultad": "basica",
+  "tags": [
+   "Implícita",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-003",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Método",
+  "frente": "¿Qué conviene hacer antes de leer el texto en un reactivo?",
+  "reverso": "Leer la pregunta y ubicar sus palabras clave.",
+  "dificultad": "basica",
+  "tags": [
+   "Método",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-004",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Método",
+  "frente": "¿Qué trampa tienen las opciones que cambian un detalle?",
+  "reverso": "Son parecidas a lo que dice el texto pero alteran una cifra, condición o sujeto.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Método",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-005",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Ideas",
+  "frente": "¿Qué diferencia hay entre tema e idea central?",
+  "reverso": "El tema es de qué trata; la idea central es lo que se afirma sobre ese tema.",
+  "dificultad": "basica",
+  "tags": [
+   "Ideas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-006",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Ideas",
+  "frente": "La idea principal sostiene el texto; las ideas secundarias la apoyan.",
+  "reverso": "La idea principal sostiene el texto; las ideas secundarias la apoyan.",
+  "dificultad": "basica",
+  "tags": [
+   "Ideas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "La idea {{c1::principal}} sostiene el texto; las ideas {{c2::secundarias}} la apoyan."
+ },
+ {
+  "id": "card-lec-007",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Ideas",
+  "frente": "¿Cómo debe ser la mejor opción de idea central?",
+  "reverso": "Que abarque todo el texto, sin ser demasiado general ni demasiado particular.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Ideas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-008",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Convocatoria",
+  "frente": "¿Qué bloques suele tener una convocatoria?",
+  "reverso": "Objetivo, perfil, montos o plazos, requisitos, forma de pago y contacto.",
+  "dificultad": "basica",
+  "tags": [
+   "Convocatoria",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-009",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Tablas",
+  "frente": "¿Cómo se lee un dato en una tabla?",
+  "reverso": "Ubicando la fila y la columna que pide la pregunta, sin mezclar filas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Tablas",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-010",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Textos oficiales",
+  "frente": "¿Qué textos del ámbito de participación social evalúa el EXANI-III?",
+  "reverso": "Convocatoria y noticia.",
+  "dificultad": "basica",
+  "tags": [
+   "Textos oficiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-011",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Textos oficiales",
+  "frente": "¿Qué textos del ámbito de estudio evalúa?",
+  "reverso": "Artículo de investigación y ensayo académico.",
+  "dificultad": "basica",
+  "tags": [
+   "Textos oficiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-012",
+  "area": "lectora",
+  "tema": "Identificación de información",
+  "subtema": "Textos oficiales",
+  "frente": "¿Qué textos del ámbito literario evalúa?",
+  "reverso": "Cuento y ensayo literario.",
+  "dificultad": "basica",
+  "tags": [
+   "Textos oficiales",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-013",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Inferencia",
+  "frente": "¿Qué es una inferencia?",
+  "reverso": "Una conclusión que no está escrita pero se desprende de lo que el texto dice.",
+  "dificultad": "basica",
+  "tags": [
+   "Inferencia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-014",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Inferencia",
+  "frente": "¿En qué debe apoyarse una inferencia válida?",
+  "reverso": "En dos o más datos del texto, sin información externa.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Inferencia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-015",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Inferencia",
+  "frente": "¿Qué opciones suelen ser incorrectas en una inferencia?",
+  "reverso": "Las que generalizan («siempre», «todos») o atribuyen al texto datos que no trae.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Inferencia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-016",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Propósito",
+  "frente": "¿Qué es el propósito del autor?",
+  "reverso": "Para qué escribe: informar, explicar, convencer, narrar o convocar.",
+  "dificultad": "basica",
+  "tags": [
+   "Propósito",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-017",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Postura",
+  "frente": "¿Cómo se reconoce la postura del autor?",
+  "reverso": "Por los adjetivos valorativos, el orden de los argumentos y lo que enfatiza.",
+  "dificultad": "basica",
+  "tags": [
+   "Postura",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-018",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Postura",
+  "frente": "¿Qué revelan adjetivos como «vasta panorámica» en una reseña?",
+  "reverso": "Una postura favorable del autor hacia el libro.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Postura",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-019",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Tema",
+  "frente": "El mensaje es lo que el autor quiere comunicar con el texto.",
+  "reverso": "El mensaje es lo que el autor quiere comunicar con el texto.",
+  "dificultad": "basica",
+  "tags": [
+   "Tema",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "El {{c1::mensaje}} es lo que el autor quiere comunicar con el texto."
+ },
+ {
+  "id": "card-lec-020",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Tema",
+  "frente": "¿Cuál es el tema del relato «Esa boca» (guía oficial)?",
+  "reverso": "La frustración por las ilusiones rotas.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Tema",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-021",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Título",
+  "frente": "¿Qué funciones puede cumplir el título?",
+  "reverso": "Nombrar el detonante de la historia, ser un símbolo o expresar la tesis.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Título",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-022",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Contexto",
+  "frente": "¿Qué significa «pobre diablo» en «Esa boca»?",
+  "reverso": "El payaso que finge una felicidad que no siente.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Contexto",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-023",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Contexto",
+  "frente": "¿De qué depende el significado de una palabra en un texto?",
+  "reverso": "Del contexto en que aparece.",
+  "dificultad": "basica",
+  "tags": [
+   "Contexto",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-024",
+  "area": "lectora",
+  "tema": "Interpretación",
+  "subtema": "Causa-consecuencia",
+  "frente": "¿Qué conectores señalan causa-consecuencia?",
+  "reverso": "«Porque», «por eso», «de ahí que».",
+  "dificultad": "intermedia",
+  "tags": [
+   "Causa-consecuencia",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-025",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Valoración",
+  "frente": "¿Qué es una valoración extratextual?",
+  "reverso": "Juzgar el texto fuera de él: su utilidad, a quién interesa o en qué ámbito se aplica.",
+  "dificultad": "basica",
+  "tags": [
+   "Valoración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-026",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Valoración",
+  "frente": "Si un texto considera lo emocional en el tratamiento de enfermedades, ¿en qué ámbito se aplica?",
+  "reverso": "En el ámbito sanitario.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Valoración",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-027",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Forma",
+  "frente": "¿Qué se evalúa en la forma de un texto?",
+  "reverso": "Por qué el autor eligió un recurso (ejemplo, cifra, metáfora, narrador).",
+  "dificultad": "basica",
+  "tags": [
+   "Forma",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-028",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Forma",
+  "frente": "¿Para qué sirven las fantasías de la niña en «La mancha de humedad»?",
+  "reverso": "Para que la narradora recree el mundo infantil y se entienda el relato.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Forma",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-029",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Textos comparados",
+  "frente": "¿Qué relaciones se buscan entre los pasajes A y B?",
+  "reverso": "Equivalencia, similitud, complemento o contraste.",
+  "dificultad": "basica",
+  "tags": [
+   "Textos comparados",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-030",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Textos comparados",
+  "frente": "¿En qué debes concentrarte al comparar dos pasajes?",
+  "reverso": "En sus semejanzas y diferencias.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Textos comparados",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-031",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Argumentos",
+  "frente": "¿Cuáles son las partes de un argumento?",
+  "reverso": "Tesis, razones que la apoyan y conclusión.",
+  "dificultad": "basica",
+  "tags": [
+   "Argumentos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-032",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Argumentos",
+  "frente": "¿Qué indican expresiones como «ideas ridículas» sobre el autor?",
+  "reverso": "Su desacuerdo con una teoría o una mirada del pasado desde el presente, según el contexto.",
+  "dificultad": "avanzada",
+  "tags": [
+   "Argumentos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-033",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Método",
+  "frente": "¿Qué debe cumplir la respuesta a una pregunta de valoración?",
+  "reverso": "Estar justificada por lo que dice el texto, no solo ser razonable.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Método",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-034",
+  "area": "lectora",
+  "tema": "Evaluación de la forma y el contenido",
+  "subtema": "Método",
+  "frente": "¿Qué pregunta ayuda a evaluar un elemento del texto?",
+  "reverso": "¿Qué función cumple aquí?",
+  "dificultad": "basica",
+  "tags": [
+   "Método",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-035",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Antónimos",
+  "frente": "¿Qué conviene hacer antes de ver las opciones de un antónimo?",
+  "reverso": "Pensar un antónimo propio de la palabra.",
+  "dificultad": "basica",
+  "tags": [
+   "Antónimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-036",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Antónimos",
+  "frente": "Antónimo de LUMINOSIDAD",
+  "reverso": "Oscuridad.",
+  "dificultad": "basica",
+  "tags": [
+   "Antónimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-037",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Antónimos",
+  "frente": "¿Por qué conviene clasificar gramaticalmente la palabra?",
+  "reverso": "Para descartar opciones de otra clase (verbos, adjetivos, sustantivos).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Antónimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-038",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Antónimos",
+  "frente": "¿Qué trampa tienen las palabras familiares entre las opciones?",
+  "reverso": "Atraen la atención y parecen correctas, pero con una segunda mirada no lo son.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Antónimos",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-039",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Oraciones",
+  "frente": "¿Qué dos tipos de claves ayudan a completar oraciones?",
+  "reverso": "De significado (sentido lógico) y gramaticales (género, número, nexos).",
+  "dificultad": "basica",
+  "tags": [
+   "Oraciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-040",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Oraciones",
+  "frente": "En oraciones de dos espacios, ¿qué se hace primero?",
+  "reverso": "Probar la primera palabra de cada opción y descartar los pares sin sentido.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Oraciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-041",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Oraciones",
+  "frente": "Si la oración tiene un contraste («aún»), ¿cómo debe ser el par de palabras?",
+  "reverso": "Debe contrastar también.",
+  "dificultad": "intermedia",
+  "tags": [
+   "Oraciones",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-042",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Analogías",
+  "frente": "¿Qué se hace primero en una analogía?",
+  "reverso": "Identificar la relación entre el par inicial.",
+  "dificultad": "basica",
+  "tags": [
+   "Analogías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-043",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Analogías",
+  "frente": "penuria : prosperidad →",
+  "reverso": "miseria : abundancia (relación de contraste).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Analogías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-044",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Analogías",
+  "frente": "¿Por qué importa el orden de los conceptos?",
+  "reverso": "Invertirlo cambia la relación (A causa B no es B causa A).",
+  "dificultad": "intermedia",
+  "tags": [
+   "Analogías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
+ },
+ {
+  "id": "card-lec-045",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Analogías",
+  "frente": "Tipos de analogía: sinonimia, contraste, categorización, predicación, subordinación y parte-todo.",
+  "reverso": "Tipos de analogía: sinonimia, contraste, categorización, predicación, subordinación y parte-todo.",
+  "dificultad": "basica",
+  "tags": [
+   "Analogías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada",
+  "cloze": "Tipos de analogía: sinonimia, {{c1::contraste}}, categorización, predicación, subordinación y parte-todo."
+ },
+ {
+  "id": "card-lec-046",
+  "area": "extra",
+  "tema": "Vocabulario",
+  "subtema": "Analogías",
+  "frente": "ratón : ratonera →",
+  "reverso": "conejo : madriguera (vive en).",
+  "dificultad": "avanzada",
+  "tags": [
+   "Analogías",
+   "Temario_tus_pdfs"
+  ],
+  "origen": "generada"
  }
 ]

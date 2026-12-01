@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_redaccion as RED
 import content_matematicas as MAT
 import content_mat_preguntas as MQ
+import content_lectora as LEC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda f: os.path.join(ROOT, 'data', f)
@@ -32,11 +33,19 @@ def cards(area, prefix, src):
 
 
 def main():
-    L = {k: v for k, v in load('lecciones.json').items() if not k.startswith(('redaccion|', 'matematico|'))}
+    L = {k: v for k, v in load('lecciones.json').items() if not k.startswith(('redaccion|', 'matematico|', 'lectora|', 'extra|Vocabulario'))}
     L.update(lessons('redaccion', RED.LESSONS)); L.update(lessons('matematico', MAT.LESSONS))
+    L.update({k: {'secciones': [dict(titulo=t, texto=x, ejemplos=e, fuente=f) for t, x, e, f in secs]} for k, secs in LEC.LESSONS.items()})
     save('lecciones.json', L)
-    C = [c for c in load('tarjetas.json') if c['area'] not in ('redaccion', 'matematico')]
+    C = [c for c in load('tarjetas.json') if c['area'] not in ('redaccion', 'matematico', 'lectora') and not (c['area'] == 'extra' and c['tema'] == 'Vocabulario')]
     C += cards('redaccion', 'red', RED.CARDS) + cards('matematico', 'mat', MAT.CARDS)
+    for n, (clave, sub, dif, frente, reverso, cloze) in enumerate(LEC.CARDS, 1):  # la clave es 'area|tema'
+        a, t = clave.split('|')
+        c = dict(id=f'card-lec-{n:03d}', area=a, tema=t, subtema=sub, frente=frente or reverso, reverso=reverso, dificultad=dif,
+                 tags=[sub, 'Temario_tus_pdfs'], origen='generada')
+        if cloze:
+            c['cloze'] = cloze
+        C.append(c)
     save('tarjetas.json', C)
     bank = [q for q in load('preguntas.json') if not q['id'].startswith('mat-')]
     for n, (tema, dif, enun, ok, malas, expl) in enumerate(MQ.Q, 1):

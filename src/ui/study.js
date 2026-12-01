@@ -17,7 +17,9 @@ function viewAula() {
   Object.keys(A.lecciones).filter((k) => !oficiales.has(k)).forEach((k) => { const [a, t] = k.split('|'); (porMateria[a] ||= []).push(t); });
   const materias = Object.entries(porMateria).map(([a, temas]) => h('section', {},
     h('h2', {}, `${AREA_NOMBRE[a]}: por materia (de tus PDFs)`),
-    h('p', { class: 'muted' }, 'Los temas oficiales de esta área son categorías de proceso; aquí estudias por materia y las preguntas se registran por materia.'),
+    h('p', { class: 'muted' }, a === 'matematico'
+      ? 'Los temas oficiales de esta área son categorías de proceso; aquí estudias por materia y las preguntas se registran por materia.'
+      : 'Lecciones de tus PDFs que no corresponden a un tema oficial del examen.'),
     h('ul', {}, temas.map((t) => {
       const m = topicMastery(A.state, A.bank, a, t);
       return h('li', {}, h('a', { href: `#/aula/${a}/${encodeURIComponent(t)}` }, t), ' ',
