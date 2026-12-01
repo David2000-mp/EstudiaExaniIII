@@ -72,9 +72,11 @@ def page_lines(i):
     return out
 
 
-def parse_part(lines):
-    """Todas las etiquetas impresas en secuencia (sin límite). -> lista de dicts {etiqueta, enun, ops, ctx, pages}"""
-    qs, cur, expected, carry, buf, state = [], None, 1, '', [], 'between'
+def parse_part(lines, modo=''):
+    """Todas las etiquetas impresas en secuencia (sin límite). -> lista de dicts {etiqueta, enun, ops, ctx, pages, items}
+    modo 'items' (parte VI): las frases numeradas 1., 2.… a ordenar pertenecen a la pregunta siguiente.
+    modo 'pasajes' (parte VII): tras 2 líneas de continuación, el texto ya no es parte de la opción sino de un pasaje nuevo."""
+    qs, cur, expected, carry, buf, state, pend, cont, pending_n = [], None, 1, '', [], 'between', [], 0, None
     for pg, s in lines:
         m = re.match(r'^(\d{1,2})\.\s*(.*)$', s)
         if m and int(m.group(1)) == expected:
@@ -85,18 +87,36 @@ def parse_part(lines):
                 carry = txt
             elif 'Instrucciones' in txt:
                 carry = ''
-            cur = dict(etiqueta=expected, enun=[m.group(2)] if m.group(2) else [], ops={}, last=None, ctx=carry, pages={pg})
-            buf, expected, state = [], expected + 1, 'enun'
+            cur = dict(etiqueta=expected, enun=[m.group(2)] if m.group(2) else [], ops={}, last=None, ctx=carry, pages={pg}, items=pend)
+            buf, expected, state, pend = [], expected + 1, 'enun', []
             continue
         if cur is None:
             buf.append(s)
             continue
+        if modo == 'items' and state in ('ops', 'between'):
+            mi = re.match(r'^([1-9])\.$', s)          # el número de la frase y su texto vienen en líneas separadas
+            if mi and int(mi.group(1)) != expected:
+                pending_n = mi.group(1)
+                continue
+            if re.match(r'^[1-9]\.\s+\S', s) and int(s[0]) != expected:  # número y texto en la misma línea
+                pend.append(s)
+                continue
+            if pending_n:
+                pend.append(f'{pending_n}. {s}')
+                pending_n = None
+                continue
         mo = re.match(r'^\(([A-E])\)\s*(.*)$', s)
         if mo and state in ('enun', 'ops'):
             cur['ops'][mo.group(1)] = [mo.group(2)] if mo.group(2) else []
-            cur['last'], state = mo.group(1), 'ops'
+            cur['last'], state, cont = mo.group(1), 'ops', 0
             cur['pages'].add(pg)
             continue
+        if modo == 'pasajes' and state == 'ops' and not s.startswith('(') and ((s[:1].isupper() and len(s) >= 40) or cont >= 4):  # empieza un pasaje nuevo
+            buf.append(s)
+            state = 'between'
+            continue
+        if state == 'ops':
+            cont += 1
         if state == 'enun':
             cur['enun'].append(s)
             cur['pages'].add(pg)
@@ -115,6 +135,29 @@ def parse_part(lines):
 
 
 clean = lambda parts: re.sub(r'\s*DET.NGASE.*$', '', ' '.join(' '.join(parts).split()))  # corta el aviso «DETÉNGASE» del final de la sección
+
+def number_lines(ctx):
+    """Numera las líneas de cada pasaje (reinicia en «Pasaje A/B» y tras el aviso de responsabilidad del autor), como en el examen
+    impreso, para que las referencias «línea N» de las preguntas se puedan seguir. Se cuenta cada línea impresa; las vacías no.
+    Los fragmentos sueltos (p. ej. «9-» del margen derecho) se pegan a la línea anterior. Si el bloque no trae aviso ni encabezado
+    (pasajes 2 y 3 de la parte VII), todo el texto es el pasaje."""
+    lines = ctx.split('\n')
+    es_inicio = lambda s: re.match(r'^Pasaje [AB]$', s) or re.search(r'exclusiva de (su|cada) autor\)?\.?$', s)
+    marcado = any(es_inicio(l.strip()) for l in lines)
+    out, n, on = [], 0, not marcado and not any(l.startswith('Instrucciones') for l in lines)
+    for ln in lines:
+        s = ln.strip()
+        if es_inicio(s):
+            out.append(ln); n, on = 0, True
+        elif on and s and re.fullmatch(r'[\d\-–*]{1,4}', s) and out:
+            out[-1] += ' ' + s
+        elif on and s:
+            n += 1
+            out.append(f'{n:>3}  {ln}')
+        else:
+            out.append(ln)
+    return '\n'.join(out)
+
 
 MAP = {  # parte -> (área, subárea, tema) aproximados; retag_paep.py los afina
     'I': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'), 'II': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'),
@@ -138,7 +181,7 @@ def main():
         lines = []
         for i in range(a, b):
             lines += page_lines(i)
-        raw = parse_part(lines)
+        raw = parse_part(lines, {'VI': 'items', 'VII': 'pasajes'}.get(name, ''))
         real = [q for q in raw if (q['enun'] or q['ops']) and (name, q['etiqueta']) not in ARTEFACTOS]  # sin contenido o artefacto: no es pregunta
         blank = [q['etiqueta'] for q in raw if not (q['enun'] or q['ops']) or (name, q['etiqueta']) in ARTEFACTOS]
         if len(real) != PARTES[name]:
@@ -150,7 +193,9 @@ def main():
                 continue
             ops = {l: clean(v) for l, v in q['ops'].items()}
             enun = clean(q['enun'])
-            ctx = q['ctx'] if len(q['ctx']) > 900 else ''
+            if q['items']:  # frases a ordenar (parte VI)
+                enun = 'Ordene estas frases:' + chr(10) + chr(10).join(clean([x]) for x in q['items']) + chr(10) + enun
+            ctx = number_lines(q['ctx']) if len(q['ctx']) > 900 else ''
             over = TRANS.get((name, q['etiqueta']))
             good = (len(ops) >= 4 and all(ops.values()) and enun and len(set(ops.values())) == len(ops))
             item = dict(id=f'paep-{name}-{seq:02d}', etiqueta=q['etiqueta'], parte=name)

@@ -74,7 +74,7 @@ test('practice_flow_records_answers_and_origin_badge_is_shown', async () => {
 test('exam_flow_completes_and_never_shows_an_official_score', async () => {
   const { app, render, A } = await boot();
   await render('#/simulacro');
-  assert.ok(textOf(app).includes('El banco no alcanza'), 'debe avisar que el banco no alcanza para el simulacro oficial');
+  assert.ok(!textOf(app).includes('El banco no alcanza'), 'con el simulacro 2026 importado ya alcanza para las 5 secciones de 30 preguntas');
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar simulacro')[0].click();
   await tick();
   findAll(app, (n) => n.className === 'op')[0].click(); // responde la primera

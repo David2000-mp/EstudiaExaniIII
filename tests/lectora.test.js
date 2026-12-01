@@ -56,3 +56,16 @@ test('earlier_areas_are_untouched_and_bank_is_valid', () => {
 test('reading_passages_do_not_start_with_the_pdf_page_header', () => {
   lec.forEach((q) => assert.ok(!/^COMPRENSIÓN LECTORA/.test(q.contexto), q.id));
 });
+
+test('official_story_questions_carry_the_full_story_text_not_a_pointer_to_a_pdf', () => {
+  const of = bank.filter((q) => ['of-lec-01', 'of-lec-02', 'of-lec-03'].includes(q.id));
+  assert.equal(of.length, 3);
+  of.forEach((q) => {
+    assert.ok(q.contexto.length > 3000, q.id + ': el relato debe ir completo');
+    assert.ok(q.contexto.includes('Su entusiasmo por el circo') && q.contexto.includes('pobre diablo'), q.id);
+    assert.ok(!/Ábrelo en|documents\/referencias/.test(q.contexto), q.id + ' aún remite al PDF');
+  });
+});
+test('no_question_context_tells_the_student_to_open_a_file', () => {
+  bank.filter((q) => q.contexto).forEach((q) => assert.ok(!/Ábrelo en|documents\/referencias/.test(q.contexto), q.id));
+});

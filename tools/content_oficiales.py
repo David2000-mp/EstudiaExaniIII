@@ -1,11 +1,23 @@
 """Reactivos de ejemplo de la guía oficial EXANI-III (Ceneval, 2025) -> data/preguntas.json con origen 'oficial'.
 Las explicaciones son síntesis de la argumentación de la guía. El relato de lectura se consulta en el PDF de referencia."""
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = 'Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. '
-CTX = ('Texto: relato «Esa boca». Ábrelo en documents/referencias/Guia_EXANI-III_2025.pdf, págs. 16-17 '
-       '(un niño de siete años quiere ir al circo para ver a los payasos).')
+def _relato():
+    """Texto completo del relato «Esa boca» (guía oficial, págs. 16-18), para que la pregunta no dependa de abrir el PDF."""
+    import pymupdf
+    d = pymupdf.open(os.path.join(ROOT, 'documents', 'referencias', 'Guia_EXANI-III_2025.pdf'))
+    t = ' '.join(' '.join(d[i].get_text('text').split()) for i in (15, 16, 17))
+    t = t[t.index('Esa boca'):t.index('Subárea o Ámbito: Literario')]
+    t = re.sub(r'\s*\d+ Guía para el sustentante · Examen Nacional de Ingreso al Posgrado · EXANI-III\s*', ' ', t)
+    NL = chr(10)
+    t = re.sub(r'\s*(\[(?:I|II|III|IV|V|VI|VII)\])\s*', NL * 2 + r'\1 ', t).replace('Esa boca' + NL * 2, 'Esa boca' + NL)
+    t = re.sub(r'\s*(Mario Benedetti \(2016\))', NL * 2 + r'\1', t)
+    return t.strip()
+
+
+CTX = _relato()
 
 
 def q(id, area, sub, tema, enun, ops, clave, expl, pag, ctx=None, dif='intermedia'):
