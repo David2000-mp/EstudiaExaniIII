@@ -1,5 +1,144 @@
 [
  {
+  "id": "of-met-01",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "El objetivo de la investigación es analizar la relación entre el estilo de liderazgo de los directores de empresas y el ambiente laboral de estas. Con la información obtenida a través de cuestionarios se construyó una matriz para realizar análisis estadísticos desde una perspectiva multifactorial y determinar si la relación entre las variables de estudio es positiva y significativa. De acuerdo con la situación planteada, la técnica de análisis de datos que se utilizó fue el modelo...",
+  "opciones": {
+   "A": "correlacional",
+   "B": "de regresión lineal simple",
+   "C": "de regresión lineal múltiple"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A: la correlación mide la fuerza y el sentido de la asociación entre variables y no es predictiva. B es incorrecta: la regresión simple describe, explica y predice la relación de una dependiente con una sola independiente. C es incorrecta: la regresión múltiple usa dos o más variables independientes.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 12-13",
+  "origen": "oficial",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "of-lec-01",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Identificación de información",
+  "enunciado": "De acuerdo con el párrafo III, ¿cuál es la actitud de Carlos durante la función?",
+  "opciones": {
+   "A": "Expectación, pues espera con impaciencia a los payasos",
+   "B": "Curiosidad, porque sigue atento a los diferentes números",
+   "C": "Aburrimiento, debido a que bosteza con el espectáculo"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A: en el párrafo III se insiste en que Carlos «esperaba a los payasos». B es incorrecta: los números anteriores no le entusiasman, incluso bosteza. C es incorrecta: su actitud es de expectación, no de aburrimiento general.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 18",
+  "origen": "oficial",
+  "dificultad": "intermedia",
+  "contexto": "Texto: relato «Esa boca». Ábrelo en documents/referencias/Guia_EXANI-III_2025.pdf, págs. 16-17 (un niño de siete años quiere ir al circo para ver a los payasos)."
+ },
+ {
+  "id": "of-lec-02",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Interpretación",
+  "enunciado": "¿Cuál es el tema central del relato?",
+  "opciones": {
+   "A": "La curiosidad insatisfecha de un niño",
+   "B": "La simulación como práctica social",
+   "C": "La frustración por las ilusiones rotas"
+  },
+  "clave": "C",
+  "explicacion": "Correcta C: Carlos esperaba un espectáculo divertido y encontró payasos cansados y rutinarios; el choque entre expectativa y realidad lo frustra. A es incorrecta: su curiosidad sí se satisfizo. B es incorrecta: la simulación aparece, pero no como práctica social común.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 19",
+  "origen": "oficial",
+  "dificultad": "intermedia",
+  "contexto": "Texto: relato «Esa boca». Ábrelo en documents/referencias/Guia_EXANI-III_2025.pdf, págs. 16-17 (un niño de siete años quiere ir al circo para ver a los payasos)."
+ },
+ {
+  "id": "of-lec-03",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Evaluación de la forma y el contenido",
+  "enunciado": "¿Qué sentido adquiere la expresión «pobre diablo» en el texto?",
+  "opciones": {
+   "A": "Carecer de lo necesario para vivir",
+   "B": "Fingir la felicidad que no se tiene",
+   "C": "Mostrar una conducta reprobable"
+  },
+  "clave": "B",
+  "explicacion": "Correcta B: se refiere al payaso que oculta bajo el maquillaje su cansancio y debe aparentar alegría. A es incorrecta: no alude a carencias materiales. C es incorrecta: nada sugiere una conducta reprobable.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 20",
+  "origen": "oficial",
+  "dificultad": "intermedia",
+  "contexto": "Texto: relato «Esa boca». Ábrelo en documents/referencias/Guia_EXANI-III_2025.pdf, págs. 16-17 (un niño de siete años quiere ir al circo para ver a los payasos)."
+ },
+ {
+  "id": "of-red-01",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Comunicativa",
+  "enunciado": "Un grupo de alumnos entregará el objetivo general de su proyecto al profesor; cada miembro elabora una propuesta. ¿Qué versión deben entregarle?",
+  "opciones": {
+   "A": "Es de nuestro agrado informarle que ponemos en las mientes un estudio concienzudísimo de la obra cumbre del laurel mantuano, para vislumbrar su influencia en la conformación de la romanidad imperial bajo la égida del áureo, del Optimus Maximus, del excelso Augusto. Tampoco deleznaremos fuentes alternas, desde el laberíntico Livio hasta los ínfimos vestigios que nos legó la humildad del vulgo que rindió pleitesía al prínceps",
+   "B": "En el presente trabajo, analizaremos las maneras en la que la Eneida, de Virgilio, contribuyó a la formación de la identidad nacional del pueblo romano, a través del análisis sistemático del poema virgiliano, de las fuentes históricas contemporáneas (y algunas posteriores) al poeta, y de registros epigráficos diseminados a lo largo del territorio que abarcó el imperio romano bajo Augusto",
+   "C": "Tenemos la intención de investigar la Eneida del poeta Virgilio porque creemos que ayudó a formar la identidad nacional de los romanos y vamos a analizar la Eneida con mucho cuidado además de lo que escribieron los escritores de historia de su época y las cosas que quedaron grabadas en paredes, tumbas etc. en lo que venía siendo el imperio cuando estaba gobernando el emperador Augusto"
+  },
+  "clave": "B",
+  "explicacion": "Correcta B: registro formal, sucinto e impersonal, adecuado a un proyecto de investigación. A es incorrecta: estilo pretencioso y exagerado. C es incorrecta: tono informal y descuidado.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 23-24",
+  "origen": "oficial",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "of-red-02",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cuál enunciado está escrito correctamente?",
+  "opciones": {
+   "A": "El vestido y la chamarra nuevos son regalos de mi madre",
+   "B": "Últimamente se llevan como el perro y gato",
+   "C": "Las autoridades y comerciantes se enfrentaron en la plaza principal"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A: dos sustantivos singulares de distinto género concuerdan en plural masculino y cada uno lleva su determinante. B es incorrecta: cada sustantivo requiere su determinante. C es incorrecta: falta el determinante «los» para «comerciantes».",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 25",
+  "origen": "oficial",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "of-red-03",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "Elija el enunciado correcto.",
+  "opciones": {
+   "A": "Es obvia la grandeza de la bóveda celeste, tan vasta es que a los vates más famosos los ha hecho vibrar",
+   "B": "Es ovia la grandeza de la vóbeda celeste, tan basta es que a los vates más famosos los ha hecho vivrar",
+   "C": "Es ovbia la grandeza de la bóbeda celeste, tan vasta es que a los bates más famosos los ha hecho vibrar"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A: se escribe «v» tras «b» (obvia), «bóveda» lleva b inicial y v intermedia, y «vasta», «vate» y «vibrar» conservan su grafía de origen. B y C contienen errores como «ovia», «vóbeda», «ovbia», «bóbeda» o «bates».",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 26",
+  "origen": "oficial",
+  "dificultad": "intermedia"
+ },
+ {
+  "id": "of-mat-01",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Sentido numérico",
+  "enunciado": "Simplifique la expresión algebraica: 2x² − 6y + 14x² − 3x² + 19y",
+  "opciones": {
+   "A": "13(x⁶ + y²)",
+   "B": "26x²y",
+   "C": "13(x² + y)"
+  },
+  "clave": "C",
+  "explicacion": "Correcta C: se reducen términos semejantes: 2x² + 14x² − 3x² = 13x² y −6y + 19y = 13y, de modo que resulta 13x² + 13y = 13(x² + y). A es incorrecta: confunde las leyes de los exponentes. B es incorrecta: suma términos que no son semejantes.",
+  "fuente": "Guía EXANI-III 2025 (Ceneval), reactivo de ejemplo, pág. 30",
+  "origen": "oficial",
+  "dificultad": "intermedia"
+ },
+ {
   "id": "paep-I-01",
   "area": "extra",
   "subarea": "Vocabulario (PAEP)",

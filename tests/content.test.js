@@ -11,8 +11,9 @@ const temario = rd('data/temario.json').find((a) => a.area === 'metodologia');
 const temas = temario.subareas.flatMap((s) => s.temas);
 
 test('metodologia_has_at_least_60_generated_questions_all_valid', () => {
-  assert.ok(met.length >= 60, 'hay ' + met.length);
-  met.forEach((q) => assert.equal(q.origen, 'generada', q.id));
+  const gen = met.filter((q) => q.origen === 'generada');
+  assert.ok(gen.length >= 60, 'hay ' + gen.length);
+  met.filter((q) => q.id.startsWith('met-')).forEach((q) => assert.equal(q.origen, 'generada', q.id));
   assert.deepEqual(validateBank(bank, { imageExists: (p) => fs.existsSync(new URL(p, root)) }), []);
 });
 test('every_metodologia_tema_has_at_least_6_questions', () => {
@@ -31,4 +32,16 @@ test('tarjetas_at_least_15_per_tema_and_cloze_well_formed', () => {
 test('lecciones_exist_for_every_metodologia_tema', () => {
   const L = rd('data/lecciones.json');
   temas.forEach((t) => assert.ok(L['metodologia|' + t]?.secciones.length > 0, t));
+});
+
+test('official_guide_examples_are_labeled_oficial_with_page_source', () => {
+  const of = bank.filter((q) => q.origen === 'oficial');
+  assert.ok(of.length >= 6, 'hay ' + of.length);
+  of.forEach((q) => assert.match(q.fuente, /Guía EXANI-III 2025.*pág/, q.id));
+  ['metodologia', 'lectora', 'redaccion', 'matematico'].forEach((a) => assert.ok(of.some((q) => q.area === a), a));
+  assert.equal(bank.find((q) => q.id === 'of-met-01').clave, 'A');
+  assert.equal(bank.find((q) => q.id === 'of-mat-01').clave, 'C');
+});
+test('reference_guide_pdf_is_in_documents', () => {
+  assert.ok(fs.existsSync(new URL('documents/referencias/Guia_EXANI-III_2025.pdf', root)));
 });

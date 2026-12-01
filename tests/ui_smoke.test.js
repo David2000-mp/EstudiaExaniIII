@@ -1,0 +1,91 @@
+// Prueba de humo: ejecuta el bundle real (index.html) con un DOM simulado y recorre las pantallas.
+// No sustituye una prueba en navegador real (estilos, IndexedDB, descargas), pero detecta errores de ejecución.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../', import.meta.url);
+
+class Node_ {
+  constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.className = ''; this.nodeType = 1; }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  getAttribute(k) { return this.attrs[k]; }
+  addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
+  append(...k) { k.forEach((c) => this.children.push(typeof c === 'string' ? { nodeType: 3, text: c } : c)); }
+  replaceChildren(...k) { this.children = []; this.append(...k); }
+  click() { (this.listeners.click || []).forEach((f) => f({ target: this })); }
+  set value(v) { this.attrs.value = v; }
+  // <select> sin selección explícita devuelve el valor de su primera <option>, como un navegador real.
+  get value() { return this.attrs.value ?? (this.tag === 'select' && this.children[0] ? (this.children[0].attrs.value ?? '') : ''); }
+  get text() { return this.children.map((c) => (c.nodeType === 3 ? c.text : c.text)).join(''); }
+}
+const textOf = (n) => (n.nodeType === 3 ? n.text : n.children.map(textOf).join(' '));
+const findAll = (n, pred, out = []) => { if (n.nodeType === 1 && pred(n)) out.push(n); (n.children || []).forEach((c) => findAll(c, pred, out)); return out; };
+const tick = () => new Promise((r) => setTimeout(r, 5));
+
+let built = false;
+async function boot() {
+  if (!built) { execFileSync(process.execPath, ['build.js'], { cwd: fileURLToPath(root) }); built = true; }
+  const html = fs.readFileSync(new URL('index.html', root), 'utf8');
+  const code = html.match(/<script>([\s\S]*)<\/script>/)[1];
+  const app = new Node_('div');
+  const win = { addEventListener() {} };
+  const location = { hash: '' };
+  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app },
+    location, setInterval: () => 1, clearInterval() {}, setTimeout, Blob: class { constructor(p) { this.p = p; } },
+    URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise });
+  win.window = win;
+  ctx.window = win;
+  vm.runInContext(code, ctx);
+  await tick();
+  const render = async (hash) => { location.hash = hash; vm.runInContext('render()', ctx); await tick(); };
+  return { app, ctx, render, A: (e) => vm.runInContext(e, ctx) };
+}
+
+test('every_route_renders_with_its_heading', async () => {
+  const { app, render } = await boot();
+  const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacro EXANI-III'],
+    ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'],
+    ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
+  for (const [h, titulo] of rutas) { await render(h); assert.ok(textOf(app).includes(titulo), `${h} → ${titulo}`); }
+});
+
+test('practice_flow_records_answers_and_origin_badge_is_shown', async () => {
+  const { app, render, A } = await boot();
+  await render('#/practica');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Empezar')[0].click();
+  await tick();
+  assert.ok(findAll(app, (n) => n.className.startsWith('badge')).length > 0, 'falta etiqueta de origen');
+  findAll(app, (n) => n.className === 'op')[0].click();
+  await tick();
+  assert.equal(A('A.state.log.length'), 1);
+  assert.ok(textOf(app).includes('Fuente:'));
+});
+
+test('exam_flow_completes_and_never_shows_an_official_score', async () => {
+  const { app, render, A } = await boot();
+  await render('#/simulacro');
+  assert.ok(textOf(app).includes('El banco no alcanza'), 'debe avisar que el banco no alcanza para el simulacro oficial');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar simulacro')[0].click();
+  await tick();
+  findAll(app, (n) => n.className === 'op')[0].click(); // responde la primera
+  await tick();
+  for (let i = 0; i < 5; i++) { findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Terminar sección')[0]?.click(); await tick(); }
+  assert.ok(textOf(app).includes('Resultado del simulacro'));
+  assert.ok(textOf(app).includes('no es una calificación oficial'));
+  assert.ok(!/puntaje|escala/i.test(textOf(app)));
+  assert.equal(A('A.state.log.length') >= 1, true);
+});
+
+test('study_check_and_anki_download_do_not_throw', async () => {
+  const { app, render } = await boot();
+  await render('#/aula/metodologia/' + encodeURIComponent('Método'));
+  const tabs = findAll(app, (n) => n.tag === 'button' && /Comprobar/.test(textOf(n)));
+  tabs[0].click(); await tick();
+  assert.ok(textOf(app).includes('Comenzar comprobación'));
+  await render('#/anki');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar .txt')[0].click();
+});
