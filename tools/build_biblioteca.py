@@ -4,6 +4,8 @@ Uso: python -I tools/build_biblioteca.py <carpeta MASEXAMENES>
 import json, os, re, sys
 import pymupdf
 import pypdf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content_formularios as FORM
 
 SRC = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +70,9 @@ def main():
         dict(titulo='Guía de razonamiento lógico', area='extra', fuente='logicomatematics.pdf (Grupo CNVL)',
              secciones=keep(chunks(pages_mupdf('logicomatematics.pdf'), 'Lógica', 5))),
     ]
+    docs.append(dict(titulo='Formularios (transcritos a texto)', area='matematico',
+                     fuente='FORMULARIOEXANIIII.pdf y FORMUALRIO2.pdf (manuscritos; ya no se muestran como imagen)',
+                     secciones=[dict(titulo=t, texto=x, fuente=f) for t, x, f in FORM.SECCIONES]))
     json.dump(docs, open(os.path.join(ROOT, 'data', 'biblioteca.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print({d['titulo'][:30]: len(d['secciones']) for d in docs})
 

@@ -110,3 +110,15 @@ test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   findAll(app, (n) => n.tag === 'button' && /Comprobar/.test(textOf(n)))[0].click(); await tick();
   assert.ok(textOf(app).includes('Comenzar comprobación'), 'con ≥5 preguntas la comprobación debe estar disponible');
 });
+
+test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
+  const { app, A } = await boot();
+  A('A.aviso = ""');
+  A("runPractice([A.bank.find((q) => q.id.startsWith('paep-III-') && q.figura && /paralelas/.test(q.figura))], { titulo: 'fig' })");
+  await tick();
+  assert.ok(textOf(app).includes('Figura:') && textOf(app).includes('rectas paralelas'), 'la figura debe verse como texto');
+  assert.equal(findAll(app, (n) => n.tag === 'img').length, 0, 'no debe haber imágenes');
+  A("runPractice([A.bank.find((q) => q.contexto && /l[ií]neas? \\d/.test(q.enunciado))], { titulo: 'lin' })");
+  await tick();
+  assert.ok(textOf(app).includes('números de línea'), 'debe avisar que el texto no conserva la numeración de líneas');
+});

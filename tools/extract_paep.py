@@ -1,24 +1,25 @@
 """Extrae las preguntas del examen PAEP a data/preguntas.json (origen 'adaptada').
 
 Uso: python -I tools/extract_paep.py <examen.pdf>
-Las preguntas que no se pueden separar limpiamente conservan la imagen de su página.
+
+IMPORTANTE (corrige un error anterior): el PDF imprime números de pregunta sin contenido ("4.", "8."…), artefactos de la
+maquetación. El Anexo 1 NO cuenta esas filas: la clave n-ésima corresponde a la n-ésima pregunta CON contenido. Por eso las
+preguntas se numeran por orden de aparición real y la etiqueta impresa se conserva en `etiqueta`.
+Solo reemplaza las preguntas 'paep-*'; el resto de data/preguntas.json se conserva.
+Las que no se separan limpiamente quedan con `pendiente: true` y se completan en tools/content_transcripciones.py.
 """
 import json, os, re, sys
 import pymupdf
 
 PDF = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG_DIR = os.path.join(ROOT, 'assets', 'images')
-os.makedirs(IMG_DIR, exist_ok=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 doc = pymupdf.open(PDF)
 
-# Longitud de cada parte (derivada del Anexo 1; ver ledger) y área/tema EXANI-III asignados.
-PARTES = {
-    'I': dict(n=26), 'II': dict(n=26), 'III': dict(n=20), 'IV': dict(n=20),
-    'V': dict(n=28), 'VI': dict(n=25), 'VII': dict(n=25),
-}
+# Preguntas reales por parte (filas del Anexo 1) y orden de las partes.
+PARTES = {'I': 26, 'II': 26, 'III': 20, 'IV': 20, 'V': 28, 'VI': 25, 'VII': 25}
 ORDEN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
-# Columnas de la tabla de claves: filas 1-20 -> 7 partes; 21-25 -> I,II,V,VI,VII; 26 -> I,II,V; 27-28 -> V.
+# Tabla de claves: filas 1-20 -> 7 partes; 21-25 -> I,II,V,VI,VII; 26 -> I,II,V; 27-28 -> V.
 COLS = {r: ORDEN for r in range(1, 21)}
 COLS.update({r: ['I', 'II', 'V', 'VI', 'VII'] for r in range(21, 26)})
 COLS[26] = ['I', 'II', 'V']
@@ -27,15 +28,11 @@ COLS[28] = ['V']
 
 
 def read_key(page_idx):
-    txt = doc[page_idx].get_text('text')
-    toks = txt.split()
+    toks = doc[page_idx].get_text('text').split()
     key = {p: {} for p in ORDEN}
-    # Ubicar la tabla de filas: secuencias "n LETRA" consecutivas.
     pairs = [(int(toks[i]), toks[i + 1]) for i in range(len(toks) - 1)
              if toks[i].isdigit() and toks[i + 1] in 'ABCDE' and len(toks[i + 1]) == 1]
-    row, idx = 1, 0
-    # Los pares vienen en orden de fila; en cada fila hay len(COLS[row]) pares con el mismo número.
-    i = 0
+    row, i = 1, 0
     while i < len(pairs) and row <= 28:
         cols = COLS[row]
         chunk = pairs[i:i + len(cols)]
@@ -62,8 +59,7 @@ NOISE = re.compile(r'^(\(\d+\)|O-PAEP|PAEP\s*\d*|PAEP|CONTIN.E EN LA P.GINA SIGU
 
 
 def page_lines(i):
-    out = []
-    prev = ''
+    out, prev = [], ''
     for ln in doc[i].get_text('text').split('\n'):
         s = ln.strip()
         if not s or NOISE.match(s) or re.match(r'^Parte\s+[IVX]+$', s) or s.startswith('Tiempo l'):
@@ -76,26 +72,21 @@ def page_lines(i):
     return out
 
 
-def parse_part(name, lines, limit):
-    """-> lista de dicts {num, enun, ops, ctx, pages}"""
-    qs, cur, expected, carry = [], None, 1, ''
-    buf = []  # texto entre preguntas (instrucciones / pasajes)
-    state = 'between'
+def parse_part(lines):
+    """Todas las etiquetas impresas en secuencia (sin límite). -> lista de dicts {etiqueta, enun, ops, ctx, pages}"""
+    qs, cur, expected, carry, buf, state = [], None, 1, '', [], 'between'
     for pg, s in lines:
         m = re.match(r'^(\d{1,2})\.\s*(.*)$', s)
-        if m and int(m.group(1)) == expected and expected <= limit:
+        if m and int(m.group(1)) == expected:
             if cur:
                 qs.append(cur)
             txt = '\n'.join(buf).strip()
             if len(txt) > 900:
-                carry = txt          # pasaje nuevo
+                carry = txt
             elif 'Instrucciones' in txt:
-                carry = ''           # sección nueva sin pasaje
-            cur = dict(num=expected, enun=[m.group(2)] if m.group(2) else [], ops={}, last=None,
-                       ctx=carry, pages={pg})
-            buf = []
-            expected += 1
-            state = 'enun'
+                carry = ''
+            cur = dict(etiqueta=expected, enun=[m.group(2)] if m.group(2) else [], ops={}, last=None, ctx=carry, pages={pg})
+            buf, expected, state = [], expected + 1, 'enun'
             continue
         if cur is None:
             buf.append(s)
@@ -103,8 +94,7 @@ def parse_part(name, lines, limit):
         mo = re.match(r'^\(([A-E])\)\s*(.*)$', s)
         if mo and state in ('enun', 'ops'):
             cur['ops'][mo.group(1)] = [mo.group(2)] if mo.group(2) else []
-            cur['last'] = mo.group(1)
-            state = 'ops'
+            cur['last'], state = mo.group(1), 'ops'
             cur['pages'].add(pg)
             continue
         if state == 'enun':
@@ -124,85 +114,74 @@ def parse_part(name, lines, limit):
     return qs
 
 
-FIG = re.compile(r'figura|ángulo|triángulo|gráfic|círculo|circunferencia|rectángulo|diagrama|plano|Columna|cuadrado|recta|punto', re.I)
+clean = lambda parts: re.sub(r'\s*DET.NGASE.*$', '', ' '.join(' '.join(parts).split()))  # corta el aviso «DETÉNGASE» del final de la sección
 
-
-def page_png(i):
-    name = f'paep-p{i + 1:02d}.png'
-    path = os.path.join(IMG_DIR, name)
-    if not os.path.exists(path):
-        doc[i].get_pixmap(dpi=100).save(path)
-    return 'assets/images/' + name
-
-
-def clean(parts):
-    return ' '.join(' '.join(parts).split())
-
-
-MAP = {
-    'I': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'),
-    'II': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'),
-    'III': ('matematico', 'Comprensión de lo matemático', 'Sentido numérico'),
-    'IV': ('matematico', 'Comprensión de lo matemático', 'Sentido numérico'),
+MAP = {  # parte -> (área, subárea, tema) aproximados; retag_paep.py los afina
+    'I': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'), 'II': ('extra', 'Vocabulario (PAEP)', 'Vocabulario'),
+    'III': ('matematico', 'Comprensión de lo matemático', 'Práctica mixta (PAEP)'),
+    'IV': ('matematico', 'Comprensión de lo matemático', 'Práctica mixta (PAEP)'),
     'V': ('extra', 'Habilidad cognitiva (PAEP)', 'Habilidad cognitiva'),
     'VI': ('redaccion', 'Estudio', 'Gramatical y semántica'),
     'VII': ('ingles', 'Comprensión lectora', 'Leer en busca de información y argumento'),
 }
-QC_OPS = {'A': 'La cantidad de la Columna A es mayor', 'B': 'La cantidad de la Columna B es mayor',
-          'C': 'Las dos cantidades son iguales', 'D': 'No se puede determinar la relación',
-          'E': 'Ninguna de las anteriores'}
 
 
 def main():
+    from content_transcripciones import T as TRANS, ARTEFACTOS, OMITIDAS  # {(parte, etiqueta): {...}}
     starts = find_part_pages()
     key_page = next(i for i, pg in enumerate(doc) if 'PARTE VII' in pg.get_text('text'))
     key = read_key(key_page)
-    bank, report = [], []
+    new, report = [], []
     for k, name in enumerate(ORDEN):
         a = starts[name]
         b = starts[ORDEN[k + 1]] if k + 1 < len(ORDEN) else starts['VIII']
         lines = []
         for i in range(a, b):
             lines += page_lines(i)
-        qs = parse_part(name, lines, PARTES[name]['n'])
-        n_ok = 0
-        for q in qs:
-            n = q['num']
-            letra = key[name].get(n)
+        raw = parse_part(lines)
+        real = [q for q in raw if (q['enun'] or q['ops']) and (name, q['etiqueta']) not in ARTEFACTOS]  # sin contenido o artefacto: no es pregunta
+        blank = [q['etiqueta'] for q in raw if not (q['enun'] or q['ops']) or (name, q['etiqueta']) in ARTEFACTOS]
+        if len(real) != PARTES[name]:
+            report.append(f'!! Parte {name}: {len(real)} con contenido, el Anexo tiene {PARTES[name]}')
+        pend = 0
+        for seq, q in enumerate(real, 1):
+            letra = key[name].get(seq)
+            if (name, q['etiqueta']) in OMITIDAS:  # consume su clave pero no entra al banco
+                continue
             ops = {l: clean(v) for l, v in q['ops'].items()}
             enun = clean(q['enun'])
             ctx = q['ctx'] if len(q['ctx']) > 900 else ''
-            pages = sorted(q['pages'])
-            good = (len(ops) >= 4 and all(ops.values()) and letra in ops and len(enun) > 0
-                    and len(set(ops.values())) == len(ops))
-            if not good:
-                # figura / formato no separable: dejar imagen de la página y opciones genéricas
-                ops = {l: f'Opción {l} (ver imagen)' for l in 'ABCDE'}
-                if 'Columna' in ' '.join(q['enun']) or name in ('III', 'IV'):
-                    ops = dict(QC_OPS) if 'Columna' in ' '.join(q['enun']) else ops
-                enun = enun or f'(ver imagen: Parte {name}, pregunta {n})'
+            over = TRANS.get((name, q['etiqueta']))
+            good = (len(ops) >= 4 and all(ops.values()) and enun and len(set(ops.values())) == len(ops))
+            item = dict(id=f'paep-{name}-{seq:02d}', etiqueta=q['etiqueta'], parte=name)
             area, sub, tema = MAP[name]
             if name in ('I', 'II') and ctx:
                 area, sub, tema = 'lectora', 'Ámbito de estudio', 'Interpretación'
-            needs_img = (not good) or (name in ('III', 'IV') and FIG.search(enun)) or bool(ctx and len(ctx) > 5000)
-            item = dict(id=f'paep-{name}-{n:02d}', area=area, subarea=sub, tema=tema, enunciado=enun,
-                        opciones=ops, clave=letra or 'A', explicacion='Sin explicación en el examen original; '
-                        'clave tomada del Anexo 1 del examen PAEP.', fuente=f'EXAMENEXANNI-III.pdf, Parte {name}, '
-                        f'pregunta {n}, pág. {pages[0] + 1} (mapeo aproximado al temario EXANI-III)',
-                        origen='adaptada', dificultad='intermedia', parte=name)
+            if over:
+                enun, ops = over.get('enunciado', enun), over.get('opciones', ops)
+                ctx = over.get('contexto', ctx)
+                if over.get('figura'):
+                    item['figura'] = over['figura']
+            elif not good:
+                item['pendiente'] = True
+                pend += 1
+            item.update(area=area, subarea=sub, tema=tema, enunciado=enun or '(pendiente de transcribir)',
+                        opciones=ops if len(ops) >= 2 else {l: '(pendiente)' for l in 'ABCDE'}, clave=letra or 'A',
+                        explicacion='Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.',
+                        fuente=f'EXAMENEXANNI-III.pdf, Parte {name}, pregunta {q["etiqueta"]} del PDF (n.º {seq} del Anexo 1), '
+                               f'pág. {sorted(q["pages"])[0] + 1} (mapeo aproximado al temario EXANI-III)',
+                        origen='adaptada', dificultad='intermedia')
             if ctx:
                 item['contexto'] = ctx
-            if needs_img:
-                item['imagen'] = page_png(pages[0])
             if letra is None:
                 item['sinClave'] = True
-            n_ok += good
-            bank.append(item)
-        report.append(f'Parte {name}: {len(qs)} parseadas de {PARTES[name]["n"]} esperadas; limpias {n_ok}; claves {len(key[name])}')
-    out = os.path.join(ROOT, 'data', 'preguntas.json')
-    json.dump(bank, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            new.append(item)
+        report.append(f'Parte {name}: etiquetas {len(raw)}, en blanco {blank}, reales {len(real)}/{PARTES[name]}, pendientes {pend}')
+    bank_p = os.path.join(ROOT, 'data', 'preguntas.json')
+    bank = [q for q in json.load(open(bank_p, encoding='utf-8')) if not q['id'].startswith('paep-')]
+    json.dump(new + bank, open(bank_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('\n'.join(report))
-    print('total', len(bank))
+    print('PAEP', len(new), '| banco total', len(new) + len(bank))
 
 
 if __name__ == '__main__':

@@ -13,7 +13,7 @@ Leyenda: ✅ comprobado con pruebas automáticas · 🟡 comprobado solo con DOM
 | 5 | Guarda automáticamente el progreso | 🟡 | Se guarda tras cada respuesta (`persist`). El almacén en memoria está probado; **IndexedDB real no** (Node no lo tiene). Prueba: contesta 3 preguntas, cierra y reabre; el Inicio debe seguir mostrando las 3. |
 | 6 | Permite repetir preguntas incorrectas | ✅ | `srs.test.js` y la pantalla Errores en `ui_smoke.test.js`. |
 | 7 | Diferencia material oficial y adaptado | ✅ | Cada pregunta muestra su etiqueta (Oficial / Adaptada / Generada); `schema.test.js`, `ui_smoke.test.js`. |
-| 8 | Conserva imágenes de los reactivos | 🟡 | 54 preguntas llevan imagen de su página (`inventory.test.js`). Falta confirmar que se ven bien en pantalla. |
+| 8 | Todo el contenido está en texto (sin imágenes) | ✅ | Ninguna pregunta ni formulario usa imagen (`inventory.test.js`, `biblioteca.test.js`); las figuras de 4 preguntas se describen en texto. Verificado en Chrome real. |
 | 9 | Estadísticas por área | ✅ | `mastery.test.js` (`areaStats`) y las pantallas Inicio/Progreso renderizan (`ui_smoke.test.js`). |
 | 10 | Respaldar y recuperar el progreso | ✅/🟡 | La lógica está probada (`backup.test.js`, incluye archivos corruptos). Falta probar la descarga y la carga del archivo en el navegador. |
 
@@ -25,9 +25,11 @@ Leyenda: ✅ comprobado con pruebas automáticas · 🟡 comprobado solo con DOM
 
 ## Límites conocidos
 
-- Con el banco actual (258 preguntas) el simulacro oficial de 150 no se completa: Comprensión lectora tiene 31 (30 necesarias, ok pero casi todas adaptadas del PAEP), Redacción 28 de 30, Inglés 25 de 30; Metodología (81) y Pensamiento matemático (41) sí alcanzan. La pantalla avisa de los faltantes antes de empezar.
-- 42 preguntas del PAEP (sobre todo matemáticas con figuras) se responden viendo la imagen de la página original; su texto no se pudo separar.
+- El simulacro oficial de 150 no se completa con el banco actual; la pantalla lo avisa antes de empezar con el detalle de faltantes por área (ver docs/inventario.md).
+- 3 preguntas del PAEP se omiten porque dependen de diagramas que no se pueden describir con fiabilidad en texto (IV #21, V #18 y V #25). Hay 7 grupos de números impresos sin contenido en el PDF original (artefactos): no son preguntas.
 - Los minutos por sección son una propuesta (la guía no los fija) y se pueden editar.
 - "Tiempo respondiendo" del Inicio suma el tiempo de las respuestas, no el tiempo de estudio total.
 - Si dejas un simulacro abandonado varias horas, cada vez que lo reabres se vence la sección en curso y pasa a la siguiente.
-- Inglés no tiene reactivos oficiales de ejemplo cargados (requieren el pasaje completo de la guía).
+- Inglés no tiene reactivos oficiales de ejemplo ni lecciones todavía.
+- El cuaderno FORMUALRIO2.pdf trae ejercicios resueltos a mano SIN enunciados: en la Biblioteca está como guía de métodos y fórmulas legibles, no como ejercicios completos.
+- Las preguntas de pasajes con «líneas N-M» (PAEP) avisan que el texto no conserva la numeración de líneas del examen impreso.

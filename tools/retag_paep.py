@@ -1,41 +1,42 @@
-"""Reclasifica preguntas PAEP en data/preguntas.json (idempotente).
-- Parte VI (Redacción) por tipo de reactivo: 01-06 léxico/homófonos -> Ortográfica; 07-10 ordenar oraciones -> Comunicativa; 11-25 -> Gramatical y semántica.
-- Matemáticas por materia, solo las claramente identificables por su enunciado; las de ciencias naturales pasan a 'extra'
-  (el EXANI-III vigente no evalúa física, química ni biología). El resto queda como 'Práctica mixta (PAEP)'."""
+"""Reclasifica las preguntas PAEP en data/preguntas.json (idempotente). Se identifica cada una por (parte, etiqueta impresa).
+- Parte VI (Redacción) por tipo: etiquetas 1-6 léxico/homófonos -> Ortográfica; 7-10 ordenar oraciones -> Comunicativa; resto -> Gramatical y semántica.
+- Partes III y IV (Cuantitativo) por materia, según el enunciado. Las de ciencias naturales pasan a 'extra' (el EXANI-III vigente no
+  evalúa física, química ni biología)."""
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'data', 'preguntas.json')
+AR, AL, GE, TR, PR, CA, CI = ('Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Probabilidad y estadística', 'Cálculo', 'CIENCIAS')
 
-MAT = {  # id -> tema por contenido
-    'paep-III-01': 'Álgebra', 'paep-III-02': 'Aritmética', 'paep-III-03': 'Geometría', 'paep-III-06': 'Probabilidad y estadística',
-    'paep-III-07': 'Cálculo', 'paep-III-09': 'Aritmética', 'paep-III-10': 'Geometría', 'paep-III-11': 'Álgebra', 'paep-III-12': 'Aritmética',
-    'paep-IV-01': 'Aritmética', 'paep-IV-02': 'Álgebra', 'paep-IV-03': 'Geometría', 'paep-IV-05': 'Probabilidad y estadística',
-    'paep-IV-06': 'Aritmética', 'paep-IV-07': 'Trigonometría', 'paep-IV-09': 'Trigonometría', 'paep-IV-10': 'Cálculo',
-    'paep-IV-13': 'Geometría', 'paep-IV-15': 'Geometría',
+MAT = {
+    ('III', 1): AL, ('III', 2): AR, ('III', 3): GE, ('III', 5): AR, ('III', 6): PR, ('III', 7): CA, ('III', 9): AR, ('III', 10): GE,
+    ('III', 11): AL, ('III', 12): AR, ('III', 13): GE, ('III', 14): CI, ('III', 15): CI, ('III', 16): AL, ('III', 17): CI, ('III', 18): CI,
+    ('III', 19): CI, ('III', 21): CI, ('III', 22): CI, ('III', 23): CI,
+    ('IV', 1): AR, ('IV', 2): AL, ('IV', 3): GE, ('IV', 5): PR, ('IV', 6): AR, ('IV', 7): TR, ('IV', 9): TR, ('IV', 10): CA,
+    ('IV', 11): CI, ('IV', 12): AR, ('IV', 13): GE, ('IV', 14): CI, ('IV', 15): GE, ('IV', 16): AL, ('IV', 17): CI, ('IV', 18): CI,
+    ('IV', 19): CI, ('IV', 23): CI, ('IV', 24): CI,
 }
-CIENCIAS = ['paep-III-14', 'paep-III-15', 'paep-III-17', 'paep-III-18', 'paep-III-19', 'paep-IV-11', 'paep-IV-14', 'paep-IV-17',
-            'paep-IV-18', 'paep-IV-19']
 
 
 def main():
     bank = json.load(open(P, encoding='utf-8'))
+    sin = []
     for q in bank:
-        i = q['id']
-        if q.get('parte') and q['enunciado'].startswith('(ver imagen'):  # la imagen es la página entera: decir cuál es la pregunta
-            q['enunciado'] = f"(ver imagen: Parte {q['parte']}, pregunta {int(i[-2:])})"
-        if q.get('parte') == 'VI':
-            n = int(i[-2:])
-            q['tema'] = 'Ortográfica' if n <= 6 else 'Comunicativa' if n <= 10 else 'Gramatical y semántica'
-        elif q.get('parte') in ('III', 'IV'):
-            if i in MAT:
-                q['area'], q['tema'] = 'matematico', MAT[i]
-            elif i in CIENCIAS:
+        parte, et = q.get('parte'), q.get('etiqueta')
+        if not parte or not q['id'].startswith('paep-'):
+            continue
+        if parte == 'VI':
+            q['tema'] = 'Ortográfica' if et <= 6 else 'Comunicativa' if et <= 10 else 'Gramatical y semántica'
+        elif parte in ('III', 'IV'):
+            t = MAT.get((parte, et))
+            if t is None:
+                sin.append((parte, et))
+            elif t == CI:
                 q['area'], q['subarea'], q['tema'] = 'extra', 'Ciencias naturales (PAEP)', 'Ciencias naturales (PAEP)'
             else:
-                q['area'], q['tema'] = 'matematico', 'Práctica mixta (PAEP)'
+                q['area'], q['tema'] = 'matematico', t
     json.dump(bank, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('reclasificadas; matematico =', sum(q['area'] == 'matematico' for q in bank))
+    print('reclasificadas; sin materia asignada:', sin)
 
 
 main()

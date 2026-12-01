@@ -44,8 +44,11 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
   return h('section', { class: 'q' },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
-    q.contexto ? h('details', {}, h('summary', {}, 'Ver texto / pasaje'), h('pre', { class: 'ctx' }, q.contexto)) : null,
-    q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Figura o página de la pregunta' }) : null,
+    q.contexto ? h('details', {}, h('summary', {}, 'Ver texto / pasaje'),
+      /l[ií]neas? \d/.test(q.enunciado) ? h('p', { class: 'muted' }, 'Nota: la pregunta cita números de línea del examen impreso; este texto no conserva esa numeración.') : null,
+      h('pre', { class: 'ctx' }, q.contexto)) : null,
+    q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
+    q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
     h('p', { class: 'enun' }, q.enunciado),
     h('div', { class: 'ops' }, letras.map((l) => {
       let cls = 'op';

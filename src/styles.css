@@ -50,3 +50,4 @@ th,td{border:1px solid #dde;padding:6px 8px;text-align:left}
 .ejemplo{background:#fff;padding:10px;border-left:4px solid #3550b8;margin:8px 0;border-radius:6px}
 .card{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:6px 0}
 @media(max-width:700px){.barra{grid-template-columns:1fr}}
+.figura{background:#f1f3f9;border-left:4px solid #3550b8;padding:8px 12px;margin:8px 0;border-radius:6px}
