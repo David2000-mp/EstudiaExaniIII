@@ -274,3 +274,6 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 @media(max-width:720px){.simrow{grid-template-columns:1fr auto}.simrow .bar{grid-column:1/-1}}
 
 @media (max-width:720px){.card{grid-template-columns:1fr}}
+details.profundizar{margin:10px 0 4px;border:1px dashed var(--line,#c9c9e6);border-radius:12px;padding:2px 10px}
+details.profundizar>summary{cursor:pointer;font-weight:600;padding:10px 2px;color:#4a4a8a}
+details.grupo>.row{margin:6px 0 10px}

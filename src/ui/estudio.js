@@ -73,13 +73,10 @@ function viewAprender(areaPedida, tema, leccion) {
   const ts = rutaPlana(area);
   const todas = ts.flatMap((t) => filasDeTema(area, t).map((f) => claveLeido(area, t, f.titulo)));
   const dom = ts.filter((t) => estadoTema(area, t).estado === 'dominado').length;
-  const titulosMaestro = ts.flatMap((x) => filasDeTema(area, x)).filter((f) => /MAESTRO/.test(f.fuente || '')).map((f) => f.titulo);
-  const leccionesDominadas = titulosMaestro.filter((ti) => poolMastery(A.state, A.bank, (q) => q.area === area && q.leccion === ti).estado === 'dominado').length;
   const cuentaLeidos = (claves) => claves.filter((k) => A.leidos[k]).length;
   const refrescos = [];
   const refrescar = () => refrescos.forEach((f) => f());
-  const aviso = h('p', { class: 'aviso-compl' }, 'Las lecciones «Guía didáctica» y «Maestro» son material complementario: no son material oficial de Ceneval ni son reactivos oficiales; '
-    + 'algunos contenidos amplían el temario y no están garantizados en el EXANI-III vigente.');
+  const aviso = () => h('p', { class: 'aviso-compl' }, 'Material complementario (Guía didáctica y Maestro): no es oficial de Ceneval y algunos contenidos amplían el temario.');
 
   const fila = (t, f, num, abierta) => {
     const k = claveLeido(area, t, f.titulo);
@@ -108,31 +105,37 @@ function viewAprender(areaPedida, tema, leccion) {
     return d;
   };
 
+  // Cada tema es un grupo cerrado salvo el que toca estudiar. Dentro: primero el resumen del tema y, plegado aparte, «Profundizar».
   const grupo = (t) => {
     const m = estadoTema(area, t), filas = filasDeTema(area, t), claves = filas.map((f) => claveLeido(area, t, f.titulo));
+    const base = filas.filter((f) => !f.prof), prof = filas.filter((f) => f.prof);
     const cuenta = h('span', { class: 'ct' });
-    refrescos.push(() => { cuenta.textContent = `${cuentaLeidos(claves)} de ${claves.length} leídos`; });
+    refrescos.push(() => { cuenta.textContent = `${cuentaLeidos(claves)} de ${claves.length} leídas`; });
     let n = 0, primera = true;
-    const cuerpo = filas.length ? filas.map((f) => { const abierta = leccion ? (t === tema && f.titulo === leccion) : (primera && t === abrir); primera = false; return fila(t, f, ++n, abierta); })
-      : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
-    return h('details', { class: 'grupo', open: true },
-      h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'ct' }, `${nPreguntas(area, t)} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),
-      nPreguntas(area, t) >= TEMA_MIN ? h('div', { class: 'row' }, h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen de este tema (${Math.min(TEMA_MAX, nPreguntas(area, t))} preguntas)`)) : null,
-      ...cuerpo);
+    const fila1 = (f) => { const abierta = leccion ? (t === tema && f.titulo === leccion) : (primera && t === abrir); primera = false; return fila(t, f, ++n, abierta); };
+    const filasBase = base.map(fila1);
+    const profAbierta = (leccion && t === tema && prof.some((f) => f.titulo === leccion)) || (!base.length && t === abrir);
+    const bloqueProf = prof.length ? h('details', { class: 'profundizar', open: profAbierta },
+      h('summary', {}, `Profundizar · ${prof.length} lecciones`), aviso(), ...prof.map(fila1)) : null;
+    const sinLeccion = filas.length ? null : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
+    return h('details', { class: 'grupo', open: t === abrir || (leccion && t === tema) },
+      h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),
+      nPreguntas(area, t) >= TEMA_MIN ? h('div', { class: 'row' }, h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nPreguntas(area, t))})`)) : null,
+      ...filasBase, bloqueProf, ...(sinLeccion || []));
   };
 
   const resumen = h('div', { class: 'muted' });
   const barra = h('i', {});
   refrescos.push(() => {
     const l = cuentaLeidos(todas);
-    resumen.textContent = `${ts.length} temas · ${todas.length} lecciones · ${l} leídas · ${dom} temas dominados · ${leccionesDominadas} lecciones dominadas`;
+    resumen.textContent = `${l} de ${todas.length} lecciones leídas · ${dom} de ${ts.length} temas dominados`;
     barra.setAttribute('style', `width:${todas.length ? Math.round(l / todas.length * 100) : 0}%`);
   });
   const etapas = rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`), ...temas.map(grupo)));
   paginaEstudio('aprender', chipsArea('aprender', area),
     h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
       h('div', { class: 'grow' }, h('h2', {}, AREA_NOMBRE[area]), resumen, h('div', { class: 'bar' }, barra))),
-    aviso, ...etapas);
+    ...etapas);
   refrescar();
   if (tema && document.querySelector) setTimeout(() => { const el = document.querySelector('details.tema[open]'); if (el && el.scrollIntoView) el.scrollIntoView(); }, 0);
 }
