@@ -117,6 +117,7 @@ function viewAprender(areaPedida, tema, leccion) {
       : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
     return h('details', { class: 'grupo', open: true },
       h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'ct' }, `${nPreguntas(area, t)} preguntas`), h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),
+      nPreguntas(area, t) >= TEMA_MIN ? h('div', { class: 'row' }, h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen de este tema (${Math.min(TEMA_MAX, nPreguntas(area, t))} preguntas)`)) : null,
       ...cuerpo);
   };
 
@@ -151,6 +152,7 @@ function viewPracticarTemas(areaPedida) {
       h('div', { class: 'row' },
         pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, 'Practicar 10') : null,
         pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Comprobar: ' + t, volver }) }, 'Comprobar 5') : h('span', { class: 'muted' }, 'faltan preguntas para comprobar'),
+        pool.length >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen (${Math.min(TEMA_MAX, pool.length)})`) : null,
         dueT.length ? h('button', { class: 'btn alt', onclick: () => runPractice(dueT.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + t, volver }) }, `Repasar ${dueT.length} error(es)`) : null));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),

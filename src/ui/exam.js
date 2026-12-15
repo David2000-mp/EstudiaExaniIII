@@ -2,8 +2,47 @@
 let EX = null; // { sess, exam, timer }
 
 function buildFromSess(sess) {
+  if (sess.tema) {  // examen de un tema: las preguntas quedan fijas por id para poder revisarlo igual después
+    const byId = new Map(A.bank.map((q) => [q.id, q])), { area, ids } = sess.tema;
+    const preguntas = ids.map((id) => byId.get(id)).filter(Boolean), mezcla = {};
+    preguntas.forEach((q) => { mezcla[q.origen] = (mezcla[q.origen] || 0) + 1; });
+    return { seed: sess.seed, secciones: [{ area, preguntas, minutos: sess.minutos[area] }], faltantes: {}, mezcla };
+  }
   const bp = OFFICIAL_BLUEPRINT.filter((b) => !sess.solo || b.area === sess.solo).map((b) => ({ ...b, minutos: sess.minutos[b.area] }));  // sess.solo: examen de una sola sección
   return buildExam(A.bank, bp, sess.seed);
+}
+
+const TEMA_MIN = 5, TEMA_MAX = 20;  // un examen de tema necesita al menos 5 preguntas; con más se toman hasta 20 al azar
+
+// Examen cronometrado de un solo tema: sin ayuda hasta el final, con resultado, revisión e historial como el simulacro.
+async function examenTema(area, tema, n = TEMA_MAX) {
+  const pool = A.bank.filter((q) => q.area === area && q.tema === tema);
+  if (pool.length < TEMA_MIN) return;
+  const actual = await A.store.get('sesiones', 'actual');
+  if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
+  const ids = sample(pool, Math.min(n, pool.length)).map((q) => q.id);
+  const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
+  const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
+  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids }, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  await A.store.put('sesiones', 'actual', sess);
+  if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
+}
+
+// Selector «Examen por tema» del Simulacro.
+function selectorExamenTema() {
+  const temas = temasConPreguntas().filter(([a, t]) => nPreguntas(a, t) >= TEMA_MIN);
+  const areas = ORDEN_AREAS.filter((a) => temas.some(([x]) => x === a));
+  const areaSel = h('select', {}, areas.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
+  const temaSel = h('select', {});
+  const info = h('small', { class: 'muted' });
+  const pinta = () => {
+    temaSel.replaceChildren(...temas.filter(([a]) => a === areaSel.value).map(([a, t]) => h('option', { value: t }, `${t} (${nPreguntas(a, t)})`)));
+    const n = Math.min(TEMA_MAX, nPreguntas(areaSel.value, temaSel.value || ''));
+    info.textContent = n ? `${n} preguntas al azar de este tema.` : '';
+  };
+  areaSel.onchange = pinta; temaSel.onchange = pinta;
+  pinta();
+  return h('div', { class: 'form' }, areaSel, temaSel, h('button', { class: 'btn', onclick: () => examenTema(areaSel.value, temaSel.value) }, 'Iniciar examen del tema'), info);
 }
 
 async function viewSimulacro() {
@@ -29,7 +68,10 @@ async function viewSimulacro() {
     Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
       '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
     h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
-    h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'));
+    h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
+    h('h2', {}, 'Examen por tema'),
+    h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
+    selectorExamenTema());
 }
 
 function resumeExam(sess) {
@@ -50,7 +92,7 @@ function paintExam() {
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   const clock = h('span', { class: 'clock' }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
-  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
     h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
       class: 'qn' + (sess.resp[x.id] ? ' done' : '') + (sess.marc[x.id] ? ' flag' : '') + (k === sess.qIdx ? ' cur' : ''),
@@ -85,13 +127,13 @@ async function finishExam() {
   }
   await persist();
   await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
-    solo: sess.solo || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
+    solo: sess.solo || null, tema: sess.tema || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
-  page('#/simulacro', h('h1', {}, sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
+  page('#/simulacro', h('h1', {}, sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
     h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
-      sess.solo ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
+      sess.solo || sess.tema ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
@@ -109,7 +151,7 @@ async function viewRevision(id, filtro = 'todas') {
     return page('#/simulacro', h('h1', {}, 'Revisión del simulacro'), h('p', { class: 'aviso' }, 'Este simulacro se presentó antes de que se guardaran las respuestas para revisarlas.'),
       h('a', { class: 'btn', href: '#/progreso' }, 'Volver a Progreso'));
   }
-  const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo });
+  const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema });
   const pasa = (q) => {
     const r = reg.resp[q.id];
     return filtro === 'falladas' ? !!r && r !== q.clave : filtro === 'blanco' ? !r : filtro === 'marcadas' ? !!(reg.marc && reg.marc[q.id]) : true;
@@ -129,7 +171,8 @@ async function viewRevision(id, filtro = 'todas') {
   }
   const g = reg.resultado;
   page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
-    h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`),
+    h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.tema ? ` · tema: ${reg.tema.tema} · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
+      : (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`)),
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
     h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Progreso')));

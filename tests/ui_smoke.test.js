@@ -232,3 +232,26 @@ test('finished_exam_can_be_reviewed_question_by_question_with_filters_and_appear
   await render('#/progreso'); await tick(); await tick();
   assert.ok(textOf(app).includes('Solo Metodología de la investigación') && findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Revisar').length === 1);
 });
+
+test('exam_per_topic_runs_from_simulacro_and_from_study_screens_with_review_and_history', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/aula/practicar/matematico');
+  assert.ok(findAll(app, (n) => n.tag === 'button' && n.attrs['data-examen']).length > 0, 'Practicar ofrece un examen por tema');
+  await render('#/aula/aprender/matematico');
+  assert.ok(findAll(app, (n) => n.tag === 'button' && n.attrs['data-examen']).length > 0, 'Aprender ofrece un examen por tema');
+  await render('#/simulacro');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar examen del tema')[0].click(); await tick(); await tick(); await tick();
+  const tema = A('EX.sess.tema.tema'), n = A('EX.exam.secciones[0].preguntas.length');
+  assert.ok(n >= 5 && n <= 20, 'entre 5 y 20 preguntas');
+  assert.ok(A('EX.exam.secciones[0].preguntas.every((q) => q.tema === EX.sess.tema.tema)'), 'todas del tema elegido');
+  assert.ok(textOf(app).includes('Examen del tema: ' + tema));
+  findAll(app, (n2) => n2.className === 'op')[0].click(); await tick();
+  findAll(app, (n2) => n2.tag === 'button' && textOf(n2) === 'Terminar sección')[0].click(); await tick(); await tick();
+  assert.ok(textOf(app).includes('Resultado del tema: ' + tema) && !textOf(app).includes('Global (4 áreas)'));
+  const rev = findAll(app, (n2) => n2.tag === 'a' && textOf(n2) === 'Revisar mis respuestas')[0];
+  await render(rev.attrs.href); await tick();
+  assert.equal(findAll(app, (n2) => n2.className.startsWith('rev ')).length, n, 'la revisión trae las mismas preguntas');
+  await render('#/progreso'); await tick(); await tick();
+  assert.ok(textOf(app).includes('Tema: ' + tema), 'aparece en el historial');
+});
