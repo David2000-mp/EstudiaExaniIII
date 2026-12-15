@@ -8,7 +8,7 @@ const ankiHtml = (s) => String(s ?? '')
 const tagWord = (s) => String(s).trim().replace(/\s+/g, '_');
 
 function tagsOf(c) {
-  const sub = c.subtema && c.subtema.length < 90 ? `Sub_${c.subtema}` : null;
+  const ls = c.leccion || c.subtema, sub = ls && ls.length < 90 ? `Sub_${ls}` : null;
   const fuente = c.origen === 'oficial' ? 'Fuente_guia_oficial' : 'Fuente_apuntes';
   return ['EXANI-III', c.area, c.tema, `Nivel_${c.dificultad}`, fuente, c.tipo && `Tipo_${c.tipo}`, sub, ...(c.tags || [])]
     .filter(Boolean).map(tagWord).filter((t, i, a) => a.indexOf(t) === i).join(' ');

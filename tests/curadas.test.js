@@ -67,3 +67,11 @@ test('metodo_has_no_duplicate_lessons_and_every_deep_dive_lesson_belongs_to_a_bl
   for (const viejo of ['Tipos de muestreo', 'Población, muestra y técnicas de muestreo', 'Tipos de validez y confiabilidad', 'Experimental, cuasiexperimental y no experimental']) assert.ok(!tit.includes(viejo), viejo);
   assert.ok(banco.filter((q) => q.leccion).every((q) => Object.values(lecciones).some((l) => (l.profundizacion || []).some((p) => p.titulo === q.leccion))), 'toda etiqueta apunta a una lección existente');
 });
+
+test('old_cards_get_a_lesson_of_their_own_tema_and_most_cards_belong_to_one', () => {
+  const tit = (c) => new Set((lecciones[c.area + '|' + c.tema]?.profundizacion || []).map((p) => p.titulo));
+  const conL = tarjetas.filter((c) => lecciones[c.area + '|' + c.tema]);
+  for (const c of conL.filter((x) => x.leccion)) assert.ok(tit(c).has(c.leccion), `${c.id}: «${c.leccion}» no es lección de ${c.tema}`);
+  const ubicadas = conL.filter((c) => c.leccion || tit(c).has(c.subtema)).length;
+  assert.ok(ubicadas / conL.length > 0.7, `solo ${ubicadas} de ${conL.length} tarjetas tienen lección`);
+});
