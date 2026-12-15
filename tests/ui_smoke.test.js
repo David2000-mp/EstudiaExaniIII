@@ -281,4 +281,5 @@ test('mapa_shows_the_temario_tree_with_metodo_subtopics_and_practice_buttons', a
   const txt = textOf(app);
   for (const t of ['Metodología de la investigación', 'Método', 'Diseño y ética', 'Instrumentos', 'Pensamiento matemático']) assert.ok(txt.includes(t), t);
   assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Practicar').length > 5, 'cada rama con preguntas ofrece Practicar');
+  for (const a of ['Comprensión lectora', 'Redacción indirecta', 'Inglés (diagnóstico)', 'Práctica extra (PAEP)']) assert.ok(txt.includes(a), 'el mapa cubre ' + a);
 });

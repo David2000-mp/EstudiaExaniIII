@@ -184,18 +184,29 @@ function viewMapa() {
     const pa = A.bank.filter((q) => q.area === a), ta = A.tarjetas.filter((c) => c.area === a);
     const ramas = temas.map((t) => {
       const lec = A.lecciones[a + '|' + t] || {}, prof = lec.profundizacion || [];
-      const preg = A.bank.filter((q) => q.area === a && q.tema === t), tarj = A.tarjetas.filter((c) => c.area === a && c.tema === t).length;
+      const titulos = prof.map((p) => p.titulo);
+      // Las preguntas y tarjetas se agrupan por la lección con que están etiquetadas, aunque vengan de una práctica mixta.
+      const preg = A.bank.filter((q) => q.area === a && (q.tema === t || titulos.includes(q.leccion))), tarj = A.tarjetas.filter((c) => c.area === a && c.tema === t).length;
       const delTitulo = (ts) => A.bank.filter((q) => q.area === a && ts.includes(q.leccion));
+      const tarjDe = (ts) => A.tarjetas.filter((c) => c.area === a && ts.includes(c.subtema)).length;
       const grupos = prof.some((p) => p.grupo) ? [...new Set(prof.map((p) => p.grupo).filter(Boolean))] : [];
       const hojas = grupos.length
         ? grupos.map((g) => { const ls = prof.filter((p) => p.grupo === g), pg = delTitulo(ls.map((p) => p.titulo));
-          return h('details', { class: 'mnodo' }, h('summary', {}, fila(3, g, { lec: ls.length, preg: pg, accion: practicar(pg, g) })),
-            ...ls.map((p) => fila(4, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }))); })
-        : prof.map((p) => fila(3, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }));
-      return h('details', { class: 'mnodo' }, h('summary', {}, fila(2, t, { lec: (lec.secciones || []).length ? 1 + prof.length : prof.length, preg, tarj, enlace: enlaceTema(a, t), accion: practicar(preg, t) })), ...hojas);
+          return h('details', { class: 'mnodo' }, h('summary', {}, fila(3, g, { lec: ls.length, preg: pg, tarj: tarjDe(ls.map((p) => p.titulo)), accion: practicar(pg, g) })),
+            ...ls.map((p) => fila(4, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), tarj: tarjDe([p.titulo]), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }))); })
+        : prof.map((p) => fila(3, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), tarj: tarjDe([p.titulo]), accion: practicar(delTitulo([p.titulo]), p.titulo), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }));
+      const mazo = A.tarjetas.filter((c) => c.area === a && c.tema === t && c.curada && c.tipo !== 'problema').length;   // teoría, tips y fórmulas del tema
+      const sueltasQ = A.bank.filter((q) => q.area === a && q.tema === t && !titulos.includes(q.leccion));   // sin lección asignada
+      const sueltasC = A.tarjetas.filter((c) => c.area === a && c.tema === t && !c.curada && !titulos.includes(c.subtema)).length;
+      const filaSueltas = sueltasQ.length || sueltasC ? fila(3, 'Sin lección asignada', { preg: sueltasQ, tarj: sueltasC, accion: practicar(sueltasQ, t + ' (sin lección)') }) : null;
+      const filaMazo = mazo ? fila(3, 'Mazo del tema: teoría, tips y fórmulas', { tarj: mazo, enlace: '#/anki' }) : null;
+      return h('details', { class: 'mnodo' }, h('summary', {}, fila(2, t, { lec: (lec.secciones || []).length ? 1 + prof.length : prof.length, preg, tarj, enlace: enlaceTema(a, t), accion: practicar(preg, t) })), filaMazo, filaSueltas, ...hojas);
     });
+    const titArea = new Set(temas.flatMap((t) => ((A.lecciones[a + '|' + t] || {}).profundizacion || []).map((p) => p.titulo)));
+    const mixtas = A.bank.filter((q) => q.area === a && !temas.includes(q.tema) && !titArea.has(q.leccion));
+    const filaMixta = mixtas.length ? fila(2, 'Práctica mixta o sin lección', { preg: mixtas, accion: practicar(mixtas, 'mixta') }) : null;
     return h('details', { class: 'mnodo', open: a === (areasConRuta()[0]) },
-      h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + ((l.secciones || []).length ? 1 : 0) + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas);
+      h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + ((l.secciones || []).length ? 1 : 0) + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas, filaMixta);
   });
   paginaEstudio('mapa', h('p', { class: 'muted' }, 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
     h('div', { class: 'mhead' }, h('span', {}), h('span', {}, 'Lec.'), h('span', {}, 'Preg.'), h('span', {}, 'Tarj.'), h('span', {}, 'Hechas'), h('span', {})), h('div', { class: 'mapa' }, arbol));
