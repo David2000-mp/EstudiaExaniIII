@@ -24,7 +24,7 @@ test('each_topic_lands_in_the_right_lesson', () => {
   assert.deepEqual(ns('matematico|Cálculo'), [8]);
   assert.deepEqual(ns('matematico|Conjuntos y conteo'), [9, 10]);
   assert.deepEqual(ns('matematico|Probabilidad y estadística'), [11, 12]);
-  assert.deepEqual(ns('metodologia|Método'), [13, 14, 15, 16, 17, 18, 19]);
+  assert.deepEqual(ns('metodologia|Método').sort((a, b) => a - b), [13, 14, 15, 16, 17, 18, 19]);  // el orden de la lista ahora sigue los bloques de Profundizar
   assert.deepEqual(ns('redaccion|Gramatical y semántica'), [20, 21, 22, 25]);
   assert.deepEqual(ns('redaccion|Ortográfica'), [23, 24]);
   assert.deepEqual(ns('lectora|Interpretación'), [26, 29]);

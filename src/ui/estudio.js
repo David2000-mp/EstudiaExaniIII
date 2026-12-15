@@ -61,9 +61,12 @@ function filasDeTema(area, t) {
   const lec = A.lecciones[area + '|' + t] || {};
   const filas = [];
   if ((lec.secciones || []).length) filas.push({ titulo: 'Resumen del tema', origen: 'Resumen', secciones: lec.secciones, fuente: null, prof: false });
-  (lec.profundizacion || []).forEach((p) => filas.push({ titulo: p.titulo, origen: origenLeccion(p.fuente), secciones: p.secciones, fuente: p.fuente, prof: true }));
+  (lec.profundizacion || []).forEach((p) => filas.push({ titulo: p.titulo, origen: origenLeccion(p.fuente), secciones: p.secciones, fuente: p.fuente, grupo: p.grupo, prof: true }));
   return filas;
 }
+
+// Agrupa las lecciones de profundización por su campo «grupo» (si lo tienen), respetando el orden.
+const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
 function viewAprender(areaPedida, tema, leccion) {
   const paso = siguientePaso();
@@ -116,7 +119,7 @@ function viewAprender(areaPedida, tema, leccion) {
     const filasBase = base.map(fila1);
     const profAbierta = (leccion && t === tema && prof.some((f) => f.titulo === leccion)) || (!base.length && t === abrir);
     const bloqueProf = prof.length ? h('details', { class: 'profundizar', open: profAbierta },
-      h('summary', {}, `Profundizar · ${prof.length} lecciones`), aviso(), ...prof.map(fila1)) : null;
+      h('summary', {}, `Profundizar · ${prof.length} lecciones`), aviso(), ...porGrupo(prof).flatMap(([g, fs]) => [g ? h('h4', { class: 'grupo-prof' }, g) : null, ...fs.map(fila1)])) : null;
     const sinLeccion = filas.length ? null : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
     return h('details', { class: 'grupo', open: t === abrir || (leccion && t === tema) },
       h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),

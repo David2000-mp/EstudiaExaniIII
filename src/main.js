@@ -45,6 +45,13 @@ async function boot() {
   }
   A.state = (await A.store.get('intentos', 'state')) || emptyState();
   A.leidos = (await A.store.get('config', 'leidos')) || {};
+  // Lecciones de «Método» que se fusionaron: lo que ya estaba leído sigue leído con el título nuevo.
+  const FUSION = { 'Experimental, cuasiexperimental y no experimental': 'Diseños de investigación: experimental, cuasiexperimental y no experimental', 'Diseños experimentales, cuasiexperimentales y no experimentales': 'Diseños de investigación: experimental, cuasiexperimental y no experimental',
+    'Tipos de muestreo': 'Población, muestra y tipos de muestreo', 'Población, muestra y técnicas de muestreo': 'Población, muestra y tipos de muestreo',
+    'Tipos de validez y confiabilidad': 'Validez y confiabilidad: tipos, consistencia interna y triangulación', 'Validez, confiabilidad, consistencia interna y triangulación': 'Validez y confiabilidad: tipos, consistencia interna y triangulación' };
+  let migrado = false;
+  for (const [viejo, nuevo] of Object.entries(FUSION)) { const kv = 'metodologia|Método|' + viejo; if (A.leidos[kv]) { A.leidos['metodologia|Método|' + nuevo] = A.leidos[kv]; delete A.leidos[kv]; migrado = true; } }
+  if (migrado) await A.store.put('config', 'leidos', A.leidos);
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   window.addEventListener('hashchange', render);

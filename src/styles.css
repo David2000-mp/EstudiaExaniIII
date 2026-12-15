@@ -277,3 +277,4 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 details.profundizar{margin:10px 0 4px;border:1px dashed var(--line,#c9c9e6);border-radius:12px;padding:2px 10px}
 details.profundizar>summary{cursor:pointer;font-weight:600;padding:10px 2px;color:#4a4a8a}
 details.grupo>.row{margin:6px 0 10px}
+h4.grupo-prof{margin:14px 0 4px;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:#667}

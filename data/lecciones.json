@@ -211,6 +211,338 @@
   ],
   "profundizacion": [
    {
+    "n": 15,
+    "titulo": "Diseños de investigación: experimental, cuasiexperimental y no experimental",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 15: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 40 (nivel Intermedio); material didáctico no oficial",
+    "secciones": [
+     {
+      "titulo": "Diseño experimental",
+      "texto": "El investigador introduce o manipula una intervención o variable independiente y observa su efecto sobre una variable resultado. En un experimento verdadero, la asignación aleatoria a condiciones fortalece la comparabilidad inicial de los grupos.\n\nEjemplo: se asigna aleatoriamente a estudiantes elegibles a un grupo que recibe una tutoría nueva y a otro que continúa con el método habitual. Después se comparan los resultados.\n\nFortaleza: permite una inferencia causal más defendible cuando la aleatorización, la implementación, la medición y el seguimiento son adecuados.\n\nLimitaciones: puede ser costoso, inviable o poco ético; la situación experimental también puede diferir de la vida cotidiana."
+     },
+     {
+      "titulo": "Diseño cuasiexperimental",
+      "texto": "Existe una intervención, pero no hay asignación aleatoria de los participantes a los grupos. Pueden utilizarse grupos ya formados, como dos salones o dos escuelas.\n\nEjemplo: una escuela aplica un nuevo programa de lectura a un grupo existente y otra escuela mantiene el programa anterior. Se comparan resultados antes y después.\n\nRiesgo principal: los grupos pueden diferir desde antes. La diferencia final podría deberse al programa, pero también a composición, docentes, recursos u otros factores. Se necesita medir condiciones iniciales y justificar la estrategia de comparación."
+     },
+     {
+      "titulo": "Diseño no experimental u observacional",
+      "texto": "El investigador no asigna una intervención ni manipula deliberadamente la variable explicativa; observa los fenómenos tal como ocurren.\n\nEjemplo transversal: aplicar una encuesta una sola vez para estudiar la relación entre horas de estudio y promedio.\nEjemplo longitudinal: observar a los mismos estudiantes durante cuatro años.\n\nFortaleza: permite estudiar fenómenos reales y variables que no pueden manipularse. Limitación: suele ser más difícil identificar causas porque pueden existir confusores y problemas de temporalidad."
+     },
+     {
+      "titulo": "Cómo distinguirlos en un reactivo",
+      "texto": "Pregunta 1: ¿El investigador introduce una intervención?\n- Sí: experimental o cuasiexperimental.\n- No: no experimental.\n\nPregunta 2: si hay intervención, ¿asigna al azar a las personas o unidades?\n- Sí: diseño experimental verdadero, si además existe control y comparación adecuados.\n- No: diseño cuasiexperimental.\n\nPregunta 3: ¿se mide una vez o en varios momentos?\n- Una vez: transversal.\n- Varios momentos: longitudinal.\n\nNo confundas “transversal” con “no experimental” como si fueran sinónimos universales: transversal describe el momento de observación; no experimental describe ausencia de manipulación."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Explicación",
+      "texto": "En un experimento se manipula una variable independiente y se observa su efecto, procurando asignación aleatoria y control de factores alternativos. En un cuasiexperimento existe intervención, pero falta aleatorización completa. En un diseño no experimental el investigador observa variables sin asignar tratamientos ni manipularlas."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Paso a paso",
+      "texto": "1. Pregunta si el investigador manipula una exposición o intervención.\n2. Revisa si hay grupo de comparación.\n3. Comprueba si la asignación a condiciones es aleatoria.\n4. Distingue la observación natural de una intervención.\n5. Considera amenazas a la validez interna, como selección, historia y maduración."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Errores frecuentes",
+      "texto": "• Llamar experimental a cualquier estudio que compara dos grupos.\n• Ignorar el problema de selección en un cuasiexperimento.\n• Suponer que la aleatorización elimina todos los sesgos."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
+      "texto": "Ejemplo 1. Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.\nSolución: Cuasiexperimental.\nPor qué: Hay intervención, pero la asignación no es aleatoria.\n\nEjemplo 2. Una encuesta mide uso de redes y sueño sin intervención.\nSolución: No experimental, probablemente transversal.\nPor qué: Solo observa variables tal como ocurren."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
+     }
+    ],
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 8,
+    "titulo": "Enfoques cuantitativo, cualitativo y mixto",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El enfoque cuantitativo representa fenómenos mediante variables y datos numéricos; puede estimar magnitudes, diferencias o asociaciones. El cualitativo explora significados, procesos, experiencias y contextos mediante materiales como entrevistas, observación y documentos. El enfoque mixto integra ambas estrategias de manera planificada para responder una pregunta que requiere más de un tipo de evidencia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Empieza por la pregunta, no por la técnica que te gusta.\n2. Si preguntas cuánto, con qué frecuencia o qué asociación existe, considera medición cuantitativa.\n3. Si preguntas cómo se vive, interpreta o construye una práctica, considera enfoque cualitativo.\n4. Si necesitas medir distribución y comprender mecanismos, diseña integración mixta.\n5. Explica en qué fase se conectan los datos."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir el método antes de definir el problema.\n• Llamar mixto a un estudio que solo usa dos técnicas sin integrarlas.\n• Suponer que lo cualitativo no puede ser sistemático."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Estimar qué proporción de estudiantes usa IA y comprender por qué algunos la evitan.\nSolución: Diseño mixto: encuesta para estimar la proporción y entrevistas para comprender motivos.\nPor qué: Los dos componentes responden preguntas complementarias."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué enfoque conviene para estimar prevalencia?\nRespuesta: Cuantitativo\nProcedimiento: La prevalencia es una proporción estimable mediante datos.\n\nEjercicio 2. ¿Qué enfoque conviene para reconstruir experiencias de participantes?\nRespuesta: Cualitativo\nProcedimiento: El interés central es comprender significados y procesos."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 38 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 9,
+    "titulo": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El alcance del estudio depende de qué se sabe y qué se busca. El exploratorio aborda problemas poco estudiados; el descriptivo caracteriza un fenómeno; el correlacional estima asociaciones; el explicativo busca razones o mecanismos y requiere justificar inferencias causales con un diseño adecuado."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el objetivo del estudio.\n2. “Conocer un tema poco explorado” orienta a exploratorio.\n3. “Describir cómo es o cuánto ocurre” orienta a descriptivo.\n4. “Estimar si dos variables se asocian” orienta a correlacional.\n5. “Explicar por qué o cómo ocurre” orienta a explicativo.\n6. No confundas alcance con temporalidad o intervención."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Pensar que correlación demuestra causalidad.\n• Confundir exploratorio con investigación sin método.\n• Creer que todo estudio descriptivo es cualitativo."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Estimar prevalencia de uso de IA en una fecha.\nSolución: Descriptivo y transversal.\nPor qué: Describe una distribución en un momento.\n\nEjemplo 2. Probar si una capacitación causa mejora de desempeño con asignación aleatoria.\nSolución: Explicativo/experimental.\nPor qué: Manipula la intervención y compara resultados."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué alcance busca medir asociación entre dos variables?\nRespuesta: Correlacional\nProcedimiento: La asociación es el objeto directo.\n\nEjercicio 2. ¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?\nRespuesta: Descriptivo\nProcedimiento: Busca describir características del grupo."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 39 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 11,
+    "titulo": "Diseños transversales, longitudinales, cohorte y casos-controles",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un diseño transversal mide en un momento; uno longitudinal observa cambios o secuencias temporales. Una cohorte sigue a personas clasificadas por exposición para observar resultados. Un caso-control parte de personas con y sin un resultado y reconstruye exposiciones previas. La elección depende de la pregunta, temporalidad, rareza del evento y recursos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina si hay una sola medición o seguimiento.\n2. Identifica si el grupo se define por exposición o por resultado.\n3. Si se define por exposición y se observa el futuro, piensa en cohorte.\n4. Si se seleccionan casos con resultado y controles sin él, piensa en casos-controles.\n5. Si se mide distribución actual, piensa en transversal."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir cohorte con casos-controles.\n• Asumir que un transversal establece temporalidad causal.\n• Llamar longitudinal a un estudio que compara edades distintas una sola vez."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se sigue durante cinco años a estudiantes con y sin acceso a tutoría para comparar deserción.\nSolución: Cohorte longitudinal.\nPor qué: Se parte de exposición y se observa el desenlace con el tiempo.\n\nEjemplo 2. Se comparan jóvenes que desertaron con jóvenes que no y se reconstruyen antecedentes.\nSolución: Casos y controles.\nPor qué: La selección parte del desenlace."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Mismas personas medidas cada año durante cuatro años: ¿diseño?\nRespuesta: Longitudinal de panel\nProcedimiento: Se repiten mediciones sobre las mismas unidades.\n\nEjercicio 2. Prevalencia de hipertensión en una encuesta única: ¿diseño?\nRespuesta: Transversal\nProcedimiento: La medición es un corte temporal."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 41 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 16,
+    "titulo": "Consentimiento, confidencialidad, riesgo y protección de datos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La ética de investigación exige respeto por las personas, participación voluntaria, información suficiente, minimización de riesgos, justicia en la selección y protección de datos. El consentimiento debe ser comprensible y libre de coerción. La confidencialidad requiere limitar acceso, identificar riesgos de reidentificación y definir conservación y eliminación de datos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica quién puede verse afectado y qué riesgos existen.\n2. Explica propósito, procedimientos, voluntariedad y derecho a retirarse.\n3. Recaba consentimiento adecuado; en poblaciones vulnerables añade salvaguardas.\n4. Minimiza datos personales y protege archivos.\n5. Define cómo anonimizar, citar y compartir resultados sin causar daño."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Pensar que borrar el nombre anonimiza automáticamente.\n• Confundir permiso institucional con consentimiento individual.\n• Prometer confidencialidad absoluta cuando hay límites legales o riesgos de identificación."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Una investigación escolar recoge relatos de menores sobre violencia y pretende publicar citas textuales.\nSolución: Debe contar con autorización ética, consentimiento/asentimiento pertinentes, protección de identidad y evaluación de riesgos.\nPor qué: Las citas pueden identificar indirectamente a participantes incluso sin nombres."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué significa participación voluntaria?\nRespuesta: La persona decide sin coerción y puede retirarse según las condiciones informadas\nProcedimiento: La participación no debe depender de presiones indebidas.\n\nEjercicio 2. ¿Qué principio orienta recolectar solo los datos necesarios?\nRespuesta: Minimización de datos\nProcedimiento: Reduce exposición y riesgo para participantes."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 48 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 16,
+    "titulo": "Población, muestra y tipos de muestreo",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 16: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 42 (nivel Fundamental); material didáctico no oficial",
+    "secciones": [
+     {
+      "titulo": "Población, muestra y marco muestral",
+      "texto": "Población: conjunto de unidades sobre las que se quiere concluir.\nMuestra: subconjunto observado.\nMarco muestral: lista o procedimiento que permite identificar las unidades elegibles.\n\nEjemplo: población = todos los estudiantes inscritos en una universidad en 2026; muestra = 400 estudiantes seleccionados; marco = padrón institucional de inscritos."
+     },
+     {
+      "titulo": "Muestreo probabilístico",
+      "texto": "Cada unidad tiene una probabilidad conocida y no nula de ser seleccionada, según el diseño.\n\nA) Aleatorio simple: selección al azar desde un marco completo. Cada unidad tiene la misma probabilidad si el diseño es equiprobable.\nB) Sistemático: se elige un punto de inicio aleatorio y luego cada k-ésimo elemento de una lista. Debe revisarse que el orden de la lista no introduzca periodicidad relacionada con la variable.\nC) Estratificado: se divide la población en estratos relevantes —por ejemplo, campus o nivel escolar— y se selecciona una muestra dentro de cada estrato.\nD) Por conglomerados o racimos: se seleccionan grupos naturales —por ejemplo, escuelas o salones— y después se estudian todos sus integrantes o una submuestra dentro de ellos.\n\nDiferencia entre estratos y conglomerados:\n- Estratificado: se busca representación de cada estrato; se toma muestra de todos los estratos relevantes.\n- Conglomerados: se eligen algunos grupos, porque seleccionar individuos dispersos puede ser costoso."
+     },
+     {
+      "titulo": "Muestreo no probabilístico",
+      "texto": "La probabilidad de inclusión no es conocida para todas las unidades. Es útil en muchos estudios exploratorios o cualitativos, pero no permite aplicar automáticamente la inferencia de una muestra probabilística.\n\nA) Conveniencia: se eligen personas accesibles.\nB) Intencional o por criterio: se eligen casos que cumplen características relevantes para la pregunta.\nC) Por cuotas: se fijan cantidades por categorías y se reclutan casos hasta cubrirlas, sin selección aleatoria necesariamente.\nD) Bola de nieve: participantes iniciales remiten a otros; puede ayudar a acceder a poblaciones difíciles de localizar.\nE) Teórico: en teoría fundamentada, se seleccionan nuevos casos para desarrollar o contrastar categorías emergentes."
+     },
+     {
+      "titulo": "Cómo elegir",
+      "texto": "Si deseas estimar proporciones poblacionales y tienes un marco adecuado, un muestreo probabilístico suele ser preferible.\nSi buscas comprender experiencias específicas o acceder a una población difícil, un muestreo intencional o bola de nieve puede ser más pertinente.\n\nUn tamaño grande no corrige por sí solo un sesgo de selección. Mil respuestas reclutadas solo entre voluntarios de una red social no se convierten automáticamente en una muestra representativa."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Explicación",
+      "texto": "La población es el conjunto al que se refiere la investigación; la muestra es el subconjunto observado. En el muestreo probabilístico se conoce la probabilidad de selección de cada unidad y se puede estimar error muestral bajo condiciones adecuadas. En el no probabilístico la selección depende de accesibilidad, criterios o redes, por lo que la generalización estadística requiere cautela."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Paso a paso",
+      "texto": "1. Define población objetivo y población accesible.\n2. Establece unidad de análisis y marco muestral.\n3. Distingue muestreo aleatorio simple, estratificado, por conglomerados y sistemático.\n4. Si es no probabilístico, justifica conveniencia, cuotas, criterio o bola de nieve.\n5. Describe inclusión, exclusión y límites de representatividad."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Errores frecuentes",
+      "texto": "• Confundir población con muestra.\n• Decir que una muestra grande es automáticamente representativa.\n• Afirmar que bola de nieve permite probabilidades conocidas de selección."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se necesita que cada nivel socioeconómico esté representado y luego se eligen estudiantes al azar dentro de cada grupo.\nSolución: Muestreo estratificado.\nPor qué: La población se divide en estratos y se selecciona en cada uno.\n\nEjemplo 2. Se recluta a participantes mediante recomendaciones de otros participantes de una población difícil de localizar.\nSolución: Bola de nieve.\nPor qué: La incorporación se hace a través de redes de participantes."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?\nRespuesta: Muestreo por conglomerados\nProcedimiento: Las escuelas funcionan como grupos naturales.\n\nEjercicio 2. Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?\nRespuesta: Estratificado\nProcedimiento: Se garantiza representación por estrato."
+     }
+    ],
+    "grupo": "Muestra"
+   },
+   {
+    "n": 13,
+    "titulo": "Tamaño de muestra, error, confianza y saturación",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "En estudios cuantitativos, el tamaño de muestra se relaciona con la precisión deseada, variabilidad, nivel de confianza, diseño y tamaño de población. El margen de error resume una parte de la incertidumbre muestral, bajo supuestos. En cualitativo, el tamaño no se determina con una fórmula única: se argumenta según pertinencia, diversidad y suficiencia de información, a menudo mediante saturación. Para estimar una proporción en una muestra aleatoria simple puede usarse n=z²p̂q̂/E². Si no se conoce una proporción previa, p̂=0.5 y q̂=0.5 producen el tamaño más conservador. El resultado se redondea hacia arriba y puede requerir corrección por población finita, conglomerados o no respuesta; no reemplaza el diseño muestral."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el parámetro y población que se desea estimar.\n2. Fija nivel de confianza y margen de error aceptable.\n3. Considera variabilidad y diseño muestral.\n4. Ajusta por no respuesta, conglomerados y población finita cuando corresponda.\n5. En cualitativo, justifica selección por riqueza informativa y seguimiento de saturación.\n6. Para una proporción, identifica z, p̂, q̂ y E; sustituye en n=z²p̂q̂/E² y redondea hacia arriba."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Tamaño muestral para estimar una proporción: n = z² p̂ q̂ / E²; q̂=1−p̂  (Muestreo aleatorio y condiciones de aproximación normal; E es el margen absoluto (por ejemplo, 0.05 para cinco puntos porcentuales). Si no hay estimación previa, p̂=q̂=0.5 es conservador; redondear n hacia arriba. Ajustar si la población es finita, hay conglomerados o no respuesta.)\nMargen de error de una proporción: E = z × √(p̂ q̂ / n)  (Bajo el modelo de muestreo y aproximación normal; no usar como garantía de precisión en muestras no probabilísticas.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar “10% de la población” como regla universal.\n• Confundir confianza con probabilidad de que una persona concreta esté bien medida.\n• Aplicar una fórmula de proporciones a una muestra no probabilística como si fuera aleatoria.\n• Usar E=5 en vez de E=0.05 cuando el margen es 5%.\n• Olvidar redondear el tamaño de muestra hacia arriba.\n• Tomar el cálculo simple como suficiente sin revisar población finita, diseño y no respuesta."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. En entrevistas se dejan de encontrar categorías nuevas y las siguientes entrevistas repiten patrones.\nSolución: Es evidencia posible de saturación, que debe argumentarse y no declararse automáticamente.\nPor qué: La saturación se evalúa en relación con categorías y objetivos.\n\nEjemplo 2. Estima el tamaño muestral para una proporción con 95% de confianza, margen E=0.05 y sin proporción previa. Usa z=1.96.\nSolución: n=(1.96²·0.5·0.5)/(0.05²)=384.16; se redondea hacia arriba: n=385.\nPor qué: Se usa p̂=q̂=0.5 porque maximiza p̂q̂ y da un tamaño conservador. La fórmula supone muestra aleatoria simple y no corrige por población finita.\n\nEjemplo 3. Con p̂=0.4, n=400 y z=1.96, calcula el margen de error aproximado.\nSolución: E=1.96·√(0.4·0.6/400)=1.96·0.024495≈0.048; margen aproximado 4.8 puntos porcentuales.\nPor qué: Primero calcula q̂=0.6; después sustituye y multiplica por z."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué criterio suele orientar el tamaño en una investigación cualitativa?\nRespuesta: Saturación y suficiencia de información\nProcedimiento: Se busca profundidad y cobertura conceptual, no representatividad estadística.\n\nEjercicio 2. ¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?\nRespuesta: Disminuye\nProcedimiento: Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.\n\nEjercicio 3. Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?\nRespuesta: p=0.5 y q=0.5\nProcedimiento: La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.\n\nEjercicio 4. ¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?\nRespuesta: Redondear hacia arriba a 153.\nProcedimiento: Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 43 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Muestra"
+   },
+   {
+    "n": 17,
+    "titulo": "Validez y confiabilidad: tipos, consistencia interna y triangulación",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 17: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 45 (nivel Intermedio); material didáctico no oficial",
+    "secciones": [
+     {
+      "titulo": "Validez: ¿el instrumento mide lo que pretende medir?",
+      "texto": "La validez se refiere a la calidad de la interpretación de las puntuaciones para un propósito y población concretos. Tres evidencias comunes son:\n\nA) Validez de contenido: los ítems cubren adecuadamente el dominio del concepto. Se puede revisar con especialistas y una tabla que vincule contenidos con reactivos.\nEjemplo: un examen que pretende medir comprensión lectora debe incluir distintas habilidades de lectura y no solo vocabulario.\n\nB) Validez de constructo: la evidencia respalda que el instrumento representa el concepto teórico que se desea medir.\nEjemplo: una escala de ansiedad debería relacionarse con variables con las que teóricamente debe relacionarse y distinguirse de conceptos distintos.\n\nC) Validez de criterio: las puntuaciones se comparan con un criterio externo pertinente.\n- Concurrente: criterio medido aproximadamente al mismo tiempo.\n- Predictiva: el instrumento anticipa un resultado posterior.\n\nLa validez aparente o de cara es que el instrumento parezca medir lo que dice medir; puede ayudar a la aceptación, pero por sí sola no constituye evidencia suficiente."
+     },
+     {
+      "titulo": "Validez interna y externa de un diseño",
+      "texto": "Validez interna: confianza en que el efecto observado se debe a la intervención y no a explicaciones alternativas. Puede amenazarse por diferencias iniciales, acontecimientos externos, maduración, abandono diferencial o cambios en los instrumentos.\n\nValidez externa: posibilidad de extender los resultados a otras personas, contextos, tiempos o condiciones. No se garantiza por tener un experimento aleatorio; depende de a quiénes se estudió, dónde y cómo."
+     },
+     {
+      "titulo": "Confiabilidad: ¿la medición es consistente?",
+      "texto": "Confiabilidad significa estabilidad o consistencia de las mediciones.\n\nMétodos frecuentes:\n- Test-retest: aplicar el instrumento dos veces y observar estabilidad cuando el constructo debería permanecer.\n- Formas paralelas: comparar dos versiones equivalentes.\n- Mitades partidas: comparar partes del instrumento.\n- Alfa de Cronbach: estima consistencia interna de ítems bajo determinados supuestos.\n- Acuerdo entre evaluadores: examina si distintos codificadores o jueces llegan a resultados consistentes; puede usarse, según el tipo de dato, un índice como kappa."
+     },
+     {
+      "titulo": "Relación entre validez y confiabilidad",
+      "texto": "Un instrumento puede ser confiable pero medir lo equivocado. Por ejemplo, una báscula que siempre marca 3 kg de más podría ser consistente, pero no exacta para medir el peso real.\n\nLa consistencia es necesaria para una medición sólida, pero no basta para demostrar validez.\n\nNo interpretes alfa de Cronbach como prueba automática de validez, ni como garantía de que la escala sea unidimensional. Su evaluación depende del tipo de ítems y del modelo de medición."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Explicación",
+      "texto": "La validez pregunta si la evidencia y el instrumento permiten interpretar lo que se pretende medir. La confiabilidad se refiere a consistencia de mediciones bajo condiciones comparables. El alfa de Cronbach estima consistencia interna de conjuntos de ítems, pero no demuestra por sí solo validez ni unidimensionalidad. La triangulación contrasta métodos, fuentes, investigadores o perspectivas."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Paso a paso",
+      "texto": "1. Define el constructo y la interpretación de los puntajes.\n2. Revisa cobertura del contenido y claridad con especialistas.\n3. Realiza piloto y estudia consistencia y estabilidad.\n4. Obtén evidencia de validez adecuada al uso.\n5. Si triangulas, especifica qué fuentes o métodos se contrastan y para qué."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Errores frecuentes",
+      "texto": "• Interpretar alfa alto como prueba completa de validez.\n• Tratar validez como una propiedad permanente del cuestionario, sin considerar población y uso.\n• Confundir triangulación con repetir la misma encuesta tres veces."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.\nSolución: Puede ser confiable y aun así carecer de validez suficiente.\nPor qué: Consistencia no garantiza que se mida el constructo correcto.\n\nEjemplo 2. Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.\nSolución: Triangulación metodológica y de fuentes.\nPor qué: Las evidencias se contrastan para construir una interpretación más robusta."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
+     }
+    ],
+    "grupo": "Instrumentos"
+   },
+   {
+    "n": 18,
+    "titulo": "Niveles de medición",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 18: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Nominal",
+      "texto": "Clasifica en categorías sin orden inherente.\nEjemplos: carrera, tipo de escuela, estado civil, turno.\nSe pueden contar frecuencias y porcentajes. No tiene sentido decir que una categoría es “mayor” que otra ni calcular una media de códigos arbitrarios."
+     },
+     {
+      "titulo": "Ordinal",
+      "texto": "Las categorías tienen orden, pero la distancia entre ellas no necesariamente es igual.\nEjemplos: satisfacción baja/media/alta; nivel de acuerdo; lugar en una competencia.\nSe pueden ordenar y calcular frecuencias, medianas o rangos. No se debe asumir que la distancia entre “bajo” y “medio” es idéntica a la distancia entre “medio” y “alto”."
+     },
+     {
+      "titulo": "Intervalo",
+      "texto": "Tiene orden e intervalos iguales, pero no un cero absoluto que represente ausencia de la magnitud.\nEjemplo clásico: temperatura en grados Celsius. La diferencia entre 10 °C y 20 °C es igual a la diferencia entre 20 °C y 30 °C, pero 20 °C no significa “el doble de calor” que 10 °C."
+     },
+     {
+      "titulo": "Razón",
+      "texto": "Tiene orden, intervalos iguales y cero absoluto significativo.\nEjemplos: edad, tiempo transcurrido, distancia, peso o número de libros.\nSe pueden interpretar razones: 20 minutos es el doble de 10 minutos."
+     },
+     {
+      "titulo": "Ejemplo de clasificación",
+      "texto": "- Código postal: nominal, aunque contenga números.\n- Nivel educativo ordenado: ordinal.\n- Temperatura Celsius: intervalo.\n- Número de horas de estudio: razón.\n- Ítem individual Likert de “totalmente en desacuerdo” a “totalmente de acuerdo”: ordinal. Una puntuación sumada de varios ítems a veces se analiza como aproximadamente intervalar, pero requiere justificación y revisión de la escala.\n\nError frecuente: creer que cualquier variable escrita con números es de razón. El número puede ser solo una etiqueta."
+     }
+    ],
+    "grupo": "Instrumentos"
+   },
+   {
+    "n": 14,
+    "titulo": "Cuestionarios, entrevistas, observación y escalas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un instrumento convierte una pregunta de investigación en datos registrables. El cuestionario estandariza respuestas; la entrevista permite profundizar; la observación registra prácticas y contexto; el análisis documental estudia registros existentes. La técnica debe corresponder al fenómeno y al tipo de evidencia que se necesita."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define qué información hace falta y de quién puede obtenerse.\n2. Elige técnica y formato de registro.\n3. Redacta preguntas claras, neutrales y de una sola idea.\n4. Realiza prueba piloto o revisión previa.\n5. Documenta aplicación, codificación y resguardo de datos."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Preguntas dobles (“¿te gusta y te sirve?”).\n• Preguntas inductivas que sugieren respuesta.\n• Suponer que un instrumento confiable es necesariamente válido."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Se desea conocer cómo profesores resuelven interrupciones de clase.\nSolución: Entrevistas semiestructuradas y observación pueden complementarse.\nPor qué: Las entrevistas recuperan relatos y la observación registra prácticas situadas."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?\nRespuesta: Entrevista semiestructurada\nProcedimiento: Combina guía común con flexibilidad.\n\nEjercicio 2. ¿Qué técnica registra conductas en su contexto?\nRespuesta: Observación\nProcedimiento: El investigador registra eventos, interacciones y condiciones."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 44 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Instrumentos"
+   },
+   {
     "n": 13,
     "titulo": "Hipótesis, valor p y tipos de relación",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 13: material didáctico complementario, no oficial",
@@ -239,7 +571,8 @@
       "titulo": "Ejemplo integrado",
       "texto": "Una universidad compara el promedio de dos grupos de estudiantes. H0 sostiene que las medias son iguales; Ha sostiene que son distintas. La prueba produce p=0.02 con α=0.05.\n\nConclusión apropiada: “Se encontró evidencia estadística de una diferencia entre las medias de los grupos”.\nNo se puede concluir automáticamente que el programa causó la diferencia si los grupos no fueron asignados o comparados de manera que permita sostener causalidad."
      }
-    ]
+    ],
+    "grupo": "Análisis"
    },
    {
     "n": 14,
@@ -282,103 +615,8 @@
       "titulo": "Errores frecuentes",
       "texto": "- Elegir la prueba solo por el número de grupos, sin revisar el tipo de variable.\n- Usar Pearson para categorías nominales.\n- Decir que ANOVA identifica por sí solo qué grupos son diferentes.\n- Interpretar correlación o regresión como causalidad sin diseño que lo sustente.\n- Reportar solo el valor p y omitir tamaño del efecto e intervalos de confianza."
      }
-    ]
-   },
-   {
-    "n": 15,
-    "titulo": "Experimental, cuasiexperimental y no experimental",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 15: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Diseño experimental",
-      "texto": "El investigador introduce o manipula una intervención o variable independiente y observa su efecto sobre una variable resultado. En un experimento verdadero, la asignación aleatoria a condiciones fortalece la comparabilidad inicial de los grupos.\n\nEjemplo: se asigna aleatoriamente a estudiantes elegibles a un grupo que recibe una tutoría nueva y a otro que continúa con el método habitual. Después se comparan los resultados.\n\nFortaleza: permite una inferencia causal más defendible cuando la aleatorización, la implementación, la medición y el seguimiento son adecuados.\n\nLimitaciones: puede ser costoso, inviable o poco ético; la situación experimental también puede diferir de la vida cotidiana."
-     },
-     {
-      "titulo": "Diseño cuasiexperimental",
-      "texto": "Existe una intervención, pero no hay asignación aleatoria de los participantes a los grupos. Pueden utilizarse grupos ya formados, como dos salones o dos escuelas.\n\nEjemplo: una escuela aplica un nuevo programa de lectura a un grupo existente y otra escuela mantiene el programa anterior. Se comparan resultados antes y después.\n\nRiesgo principal: los grupos pueden diferir desde antes. La diferencia final podría deberse al programa, pero también a composición, docentes, recursos u otros factores. Se necesita medir condiciones iniciales y justificar la estrategia de comparación."
-     },
-     {
-      "titulo": "Diseño no experimental u observacional",
-      "texto": "El investigador no asigna una intervención ni manipula deliberadamente la variable explicativa; observa los fenómenos tal como ocurren.\n\nEjemplo transversal: aplicar una encuesta una sola vez para estudiar la relación entre horas de estudio y promedio.\nEjemplo longitudinal: observar a los mismos estudiantes durante cuatro años.\n\nFortaleza: permite estudiar fenómenos reales y variables que no pueden manipularse. Limitación: suele ser más difícil identificar causas porque pueden existir confusores y problemas de temporalidad."
-     },
-     {
-      "titulo": "Cómo distinguirlos en un reactivo",
-      "texto": "Pregunta 1: ¿El investigador introduce una intervención?\n- Sí: experimental o cuasiexperimental.\n- No: no experimental.\n\nPregunta 2: si hay intervención, ¿asigna al azar a las personas o unidades?\n- Sí: diseño experimental verdadero, si además existe control y comparación adecuados.\n- No: diseño cuasiexperimental.\n\nPregunta 3: ¿se mide una vez o en varios momentos?\n- Una vez: transversal.\n- Varios momentos: longitudinal.\n\nNo confundas “transversal” con “no experimental” como si fueran sinónimos universales: transversal describe el momento de observación; no experimental describe ausencia de manipulación."
-     }
-    ]
-   },
-   {
-    "n": 16,
-    "titulo": "Tipos de muestreo",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 16: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Población, muestra y marco muestral",
-      "texto": "Población: conjunto de unidades sobre las que se quiere concluir.\nMuestra: subconjunto observado.\nMarco muestral: lista o procedimiento que permite identificar las unidades elegibles.\n\nEjemplo: población = todos los estudiantes inscritos en una universidad en 2026; muestra = 400 estudiantes seleccionados; marco = padrón institucional de inscritos."
-     },
-     {
-      "titulo": "Muestreo probabilístico",
-      "texto": "Cada unidad tiene una probabilidad conocida y no nula de ser seleccionada, según el diseño.\n\nA) Aleatorio simple: selección al azar desde un marco completo. Cada unidad tiene la misma probabilidad si el diseño es equiprobable.\nB) Sistemático: se elige un punto de inicio aleatorio y luego cada k-ésimo elemento de una lista. Debe revisarse que el orden de la lista no introduzca periodicidad relacionada con la variable.\nC) Estratificado: se divide la población en estratos relevantes —por ejemplo, campus o nivel escolar— y se selecciona una muestra dentro de cada estrato.\nD) Por conglomerados o racimos: se seleccionan grupos naturales —por ejemplo, escuelas o salones— y después se estudian todos sus integrantes o una submuestra dentro de ellos.\n\nDiferencia entre estratos y conglomerados:\n- Estratificado: se busca representación de cada estrato; se toma muestra de todos los estratos relevantes.\n- Conglomerados: se eligen algunos grupos, porque seleccionar individuos dispersos puede ser costoso."
-     },
-     {
-      "titulo": "Muestreo no probabilístico",
-      "texto": "La probabilidad de inclusión no es conocida para todas las unidades. Es útil en muchos estudios exploratorios o cualitativos, pero no permite aplicar automáticamente la inferencia de una muestra probabilística.\n\nA) Conveniencia: se eligen personas accesibles.\nB) Intencional o por criterio: se eligen casos que cumplen características relevantes para la pregunta.\nC) Por cuotas: se fijan cantidades por categorías y se reclutan casos hasta cubrirlas, sin selección aleatoria necesariamente.\nD) Bola de nieve: participantes iniciales remiten a otros; puede ayudar a acceder a poblaciones difíciles de localizar.\nE) Teórico: en teoría fundamentada, se seleccionan nuevos casos para desarrollar o contrastar categorías emergentes."
-     },
-     {
-      "titulo": "Cómo elegir",
-      "texto": "Si deseas estimar proporciones poblacionales y tienes un marco adecuado, un muestreo probabilístico suele ser preferible.\nSi buscas comprender experiencias específicas o acceder a una población difícil, un muestreo intencional o bola de nieve puede ser más pertinente.\n\nUn tamaño grande no corrige por sí solo un sesgo de selección. Mil respuestas reclutadas solo entre voluntarios de una red social no se convierten automáticamente en una muestra representativa."
-     }
-    ]
-   },
-   {
-    "n": 17,
-    "titulo": "Tipos de validez y confiabilidad",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 17: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Validez: ¿el instrumento mide lo que pretende medir?",
-      "texto": "La validez se refiere a la calidad de la interpretación de las puntuaciones para un propósito y población concretos. Tres evidencias comunes son:\n\nA) Validez de contenido: los ítems cubren adecuadamente el dominio del concepto. Se puede revisar con especialistas y una tabla que vincule contenidos con reactivos.\nEjemplo: un examen que pretende medir comprensión lectora debe incluir distintas habilidades de lectura y no solo vocabulario.\n\nB) Validez de constructo: la evidencia respalda que el instrumento representa el concepto teórico que se desea medir.\nEjemplo: una escala de ansiedad debería relacionarse con variables con las que teóricamente debe relacionarse y distinguirse de conceptos distintos.\n\nC) Validez de criterio: las puntuaciones se comparan con un criterio externo pertinente.\n- Concurrente: criterio medido aproximadamente al mismo tiempo.\n- Predictiva: el instrumento anticipa un resultado posterior.\n\nLa validez aparente o de cara es que el instrumento parezca medir lo que dice medir; puede ayudar a la aceptación, pero por sí sola no constituye evidencia suficiente."
-     },
-     {
-      "titulo": "Validez interna y externa de un diseño",
-      "texto": "Validez interna: confianza en que el efecto observado se debe a la intervención y no a explicaciones alternativas. Puede amenazarse por diferencias iniciales, acontecimientos externos, maduración, abandono diferencial o cambios en los instrumentos.\n\nValidez externa: posibilidad de extender los resultados a otras personas, contextos, tiempos o condiciones. No se garantiza por tener un experimento aleatorio; depende de a quiénes se estudió, dónde y cómo."
-     },
-     {
-      "titulo": "Confiabilidad: ¿la medición es consistente?",
-      "texto": "Confiabilidad significa estabilidad o consistencia de las mediciones.\n\nMétodos frecuentes:\n- Test-retest: aplicar el instrumento dos veces y observar estabilidad cuando el constructo debería permanecer.\n- Formas paralelas: comparar dos versiones equivalentes.\n- Mitades partidas: comparar partes del instrumento.\n- Alfa de Cronbach: estima consistencia interna de ítems bajo determinados supuestos.\n- Acuerdo entre evaluadores: examina si distintos codificadores o jueces llegan a resultados consistentes; puede usarse, según el tipo de dato, un índice como kappa."
-     },
-     {
-      "titulo": "Relación entre validez y confiabilidad",
-      "texto": "Un instrumento puede ser confiable pero medir lo equivocado. Por ejemplo, una báscula que siempre marca 3 kg de más podría ser consistente, pero no exacta para medir el peso real.\n\nLa consistencia es necesaria para una medición sólida, pero no basta para demostrar validez.\n\nNo interpretes alfa de Cronbach como prueba automática de validez, ni como garantía de que la escala sea unidimensional. Su evaluación depende del tipo de ítems y del modelo de medición."
-     }
-    ]
-   },
-   {
-    "n": 18,
-    "titulo": "Niveles de medición",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 18: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Nominal",
-      "texto": "Clasifica en categorías sin orden inherente.\nEjemplos: carrera, tipo de escuela, estado civil, turno.\nSe pueden contar frecuencias y porcentajes. No tiene sentido decir que una categoría es “mayor” que otra ni calcular una media de códigos arbitrarios."
-     },
-     {
-      "titulo": "Ordinal",
-      "texto": "Las categorías tienen orden, pero la distancia entre ellas no necesariamente es igual.\nEjemplos: satisfacción baja/media/alta; nivel de acuerdo; lugar en una competencia.\nSe pueden ordenar y calcular frecuencias, medianas o rangos. No se debe asumir que la distancia entre “bajo” y “medio” es idéntica a la distancia entre “medio” y “alto”."
-     },
-     {
-      "titulo": "Intervalo",
-      "texto": "Tiene orden e intervalos iguales, pero no un cero absoluto que represente ausencia de la magnitud.\nEjemplo clásico: temperatura en grados Celsius. La diferencia entre 10 °C y 20 °C es igual a la diferencia entre 20 °C y 30 °C, pero 20 °C no significa “el doble de calor” que 10 °C."
-     },
-     {
-      "titulo": "Razón",
-      "texto": "Tiene orden, intervalos iguales y cero absoluto significativo.\nEjemplos: edad, tiempo transcurrido, distancia, peso o número de libros.\nSe pueden interpretar razones: 20 minutos es el doble de 10 minutos."
-     },
-     {
-      "titulo": "Ejemplo de clasificación",
-      "texto": "- Código postal: nominal, aunque contenga números.\n- Nivel educativo ordenado: ordinal.\n- Temperatura Celsius: intervalo.\n- Número de horas de estudio: razón.\n- Ítem individual Likert de “totalmente en desacuerdo” a “totalmente de acuerdo”: ordinal. Una puntuación sumada de varios ítems a veces se analiza como aproximadamente intervalar, pero requiere justificación y revisión de la escala.\n\nError frecuente: creer que cualquier variable escrita con números es de razón. El número puede ser solo una etiqueta."
-     }
-    ]
+    ],
+    "grupo": "Análisis"
    },
    {
     "n": 19,
@@ -409,254 +647,8 @@
       "titulo": "Recomendaciones para codificar con rigor",
       "texto": "- Conserva una cita o fragmento que respalde cada código.\n- Define qué incluye y qué excluye cada código.\n- Compara casos semejantes y distintos.\n- Registra cambios en un memorando analítico.\n- No confundas frecuencia con importancia: un tema poco frecuente puede ser analíticamente decisivo.\n- Revisa casos que contradigan la interpretación dominante.\n- No presentes las categorías como si hubieran aparecido solas: explica cómo se construyeron y con qué evidencia."
      }
-    ]
-   },
-   {
-    "n": 8,
-    "titulo": "Enfoques cuantitativo, cualitativo y mixto",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "El enfoque cuantitativo representa fenómenos mediante variables y datos numéricos; puede estimar magnitudes, diferencias o asociaciones. El cualitativo explora significados, procesos, experiencias y contextos mediante materiales como entrevistas, observación y documentos. El enfoque mixto integra ambas estrategias de manera planificada para responder una pregunta que requiere más de un tipo de evidencia."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Empieza por la pregunta, no por la técnica que te gusta.\n2. Si preguntas cuánto, con qué frecuencia o qué asociación existe, considera medición cuantitativa.\n3. Si preguntas cómo se vive, interpreta o construye una práctica, considera enfoque cualitativo.\n4. Si necesitas medir distribución y comprender mecanismos, diseña integración mixta.\n5. Explica en qué fase se conectan los datos."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Elegir el método antes de definir el problema.\n• Llamar mixto a un estudio que solo usa dos técnicas sin integrarlas.\n• Suponer que lo cualitativo no puede ser sistemático."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Estimar qué proporción de estudiantes usa IA y comprender por qué algunos la evitan.\nSolución: Diseño mixto: encuesta para estimar la proporción y entrevistas para comprender motivos.\nPor qué: Los dos componentes responden preguntas complementarias."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué enfoque conviene para estimar prevalencia?\nRespuesta: Cuantitativo\nProcedimiento: La prevalencia es una proporción estimable mediante datos.\n\nEjercicio 2. ¿Qué enfoque conviene para reconstruir experiencias de participantes?\nRespuesta: Cualitativo\nProcedimiento: El interés central es comprender significados y procesos."
-     }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 38 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 9,
-    "titulo": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "El alcance del estudio depende de qué se sabe y qué se busca. El exploratorio aborda problemas poco estudiados; el descriptivo caracteriza un fenómeno; el correlacional estima asociaciones; el explicativo busca razones o mecanismos y requiere justificar inferencias causales con un diseño adecuado."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica el objetivo del estudio.\n2. “Conocer un tema poco explorado” orienta a exploratorio.\n3. “Describir cómo es o cuánto ocurre” orienta a descriptivo.\n4. “Estimar si dos variables se asocian” orienta a correlacional.\n5. “Explicar por qué o cómo ocurre” orienta a explicativo.\n6. No confundas alcance con temporalidad o intervención."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Pensar que correlación demuestra causalidad.\n• Confundir exploratorio con investigación sin método.\n• Creer que todo estudio descriptivo es cualitativo."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Estimar prevalencia de uso de IA en una fecha.\nSolución: Descriptivo y transversal.\nPor qué: Describe una distribución en un momento.\n\nEjemplo 2. Probar si una capacitación causa mejora de desempeño con asignación aleatoria.\nSolución: Explicativo/experimental.\nPor qué: Manipula la intervención y compara resultados."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué alcance busca medir asociación entre dos variables?\nRespuesta: Correlacional\nProcedimiento: La asociación es el objeto directo.\n\nEjercicio 2. ¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?\nRespuesta: Descriptivo\nProcedimiento: Busca describir características del grupo."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 39 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 10,
-    "titulo": "Diseños experimentales, cuasiexperimentales y no experimentales",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "En un experimento se manipula una variable independiente y se observa su efecto, procurando asignación aleatoria y control de factores alternativos. En un cuasiexperimento existe intervención, pero falta aleatorización completa. En un diseño no experimental el investigador observa variables sin asignar tratamientos ni manipularlas."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Pregunta si el investigador manipula una exposición o intervención.\n2. Revisa si hay grupo de comparación.\n3. Comprueba si la asignación a condiciones es aleatoria.\n4. Distingue la observación natural de una intervención.\n5. Considera amenazas a la validez interna, como selección, historia y maduración."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Llamar experimental a cualquier estudio que compara dos grupos.\n• Ignorar el problema de selección en un cuasiexperimento.\n• Suponer que la aleatorización elimina todos los sesgos."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.\nSolución: Cuasiexperimental.\nPor qué: Hay intervención, pero la asignación no es aleatoria.\n\nEjemplo 2. Una encuesta mide uso de redes y sueño sin intervención.\nSolución: No experimental, probablemente transversal.\nPor qué: Solo observa variables tal como ocurren."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 40 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 11,
-    "titulo": "Diseños transversales, longitudinales, cohorte y casos-controles",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Un diseño transversal mide en un momento; uno longitudinal observa cambios o secuencias temporales. Una cohorte sigue a personas clasificadas por exposición para observar resultados. Un caso-control parte de personas con y sin un resultado y reconstruye exposiciones previas. La elección depende de la pregunta, temporalidad, rareza del evento y recursos."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Determina si hay una sola medición o seguimiento.\n2. Identifica si el grupo se define por exposición o por resultado.\n3. Si se define por exposición y se observa el futuro, piensa en cohorte.\n4. Si se seleccionan casos con resultado y controles sin él, piensa en casos-controles.\n5. Si se mide distribución actual, piensa en transversal."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Confundir cohorte con casos-controles.\n• Asumir que un transversal establece temporalidad causal.\n• Llamar longitudinal a un estudio que compara edades distintas una sola vez."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Se sigue durante cinco años a estudiantes con y sin acceso a tutoría para comparar deserción.\nSolución: Cohorte longitudinal.\nPor qué: Se parte de exposición y se observa el desenlace con el tiempo.\n\nEjemplo 2. Se comparan jóvenes que desertaron con jóvenes que no y se reconstruyen antecedentes.\nSolución: Casos y controles.\nPor qué: La selección parte del desenlace."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Mismas personas medidas cada año durante cuatro años: ¿diseño?\nRespuesta: Longitudinal de panel\nProcedimiento: Se repiten mediciones sobre las mismas unidades.\n\nEjercicio 2. Prevalencia de hipertensión en una encuesta única: ¿diseño?\nRespuesta: Transversal\nProcedimiento: La medición es un corte temporal."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 41 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 12,
-    "titulo": "Población, muestra y técnicas de muestreo",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La población es el conjunto al que se refiere la investigación; la muestra es el subconjunto observado. En el muestreo probabilístico se conoce la probabilidad de selección de cada unidad y se puede estimar error muestral bajo condiciones adecuadas. En el no probabilístico la selección depende de accesibilidad, criterios o redes, por lo que la generalización estadística requiere cautela."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Define población objetivo y población accesible.\n2. Establece unidad de análisis y marco muestral.\n3. Distingue muestreo aleatorio simple, estratificado, por conglomerados y sistemático.\n4. Si es no probabilístico, justifica conveniencia, cuotas, criterio o bola de nieve.\n5. Describe inclusión, exclusión y límites de representatividad."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Confundir población con muestra.\n• Decir que una muestra grande es automáticamente representativa.\n• Afirmar que bola de nieve permite probabilidades conocidas de selección."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Se necesita que cada nivel socioeconómico esté representado y luego se eligen estudiantes al azar dentro de cada grupo.\nSolución: Muestreo estratificado.\nPor qué: La población se divide en estratos y se selecciona en cada uno.\n\nEjemplo 2. Se recluta a participantes mediante recomendaciones de otros participantes de una población difícil de localizar.\nSolución: Bola de nieve.\nPor qué: La incorporación se hace a través de redes de participantes."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?\nRespuesta: Muestreo por conglomerados\nProcedimiento: Las escuelas funcionan como grupos naturales.\n\nEjercicio 2. Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?\nRespuesta: Estratificado\nProcedimiento: Se garantiza representación por estrato."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 42 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 13,
-    "titulo": "Tamaño de muestra, error, confianza y saturación",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "En estudios cuantitativos, el tamaño de muestra se relaciona con la precisión deseada, variabilidad, nivel de confianza, diseño y tamaño de población. El margen de error resume una parte de la incertidumbre muestral, bajo supuestos. En cualitativo, el tamaño no se determina con una fórmula única: se argumenta según pertinencia, diversidad y suficiencia de información, a menudo mediante saturación. Para estimar una proporción en una muestra aleatoria simple puede usarse n=z²p̂q̂/E². Si no se conoce una proporción previa, p̂=0.5 y q̂=0.5 producen el tamaño más conservador. El resultado se redondea hacia arriba y puede requerir corrección por población finita, conglomerados o no respuesta; no reemplaza el diseño muestral."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Define el parámetro y población que se desea estimar.\n2. Fija nivel de confianza y margen de error aceptable.\n3. Considera variabilidad y diseño muestral.\n4. Ajusta por no respuesta, conglomerados y población finita cuando corresponda.\n5. En cualitativo, justifica selección por riqueza informativa y seguimiento de saturación.\n6. Para una proporción, identifica z, p̂, q̂ y E; sustituye en n=z²p̂q̂/E² y redondea hacia arriba."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Tamaño muestral para estimar una proporción: n = z² p̂ q̂ / E²; q̂=1−p̂  (Muestreo aleatorio y condiciones de aproximación normal; E es el margen absoluto (por ejemplo, 0.05 para cinco puntos porcentuales). Si no hay estimación previa, p̂=q̂=0.5 es conservador; redondear n hacia arriba. Ajustar si la población es finita, hay conglomerados o no respuesta.)\nMargen de error de una proporción: E = z × √(p̂ q̂ / n)  (Bajo el modelo de muestreo y aproximación normal; no usar como garantía de precisión en muestras no probabilísticas.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Usar “10% de la población” como regla universal.\n• Confundir confianza con probabilidad de que una persona concreta esté bien medida.\n• Aplicar una fórmula de proporciones a una muestra no probabilística como si fuera aleatoria.\n• Usar E=5 en vez de E=0.05 cuando el margen es 5%.\n• Olvidar redondear el tamaño de muestra hacia arriba.\n• Tomar el cálculo simple como suficiente sin revisar población finita, diseño y no respuesta."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. En entrevistas se dejan de encontrar categorías nuevas y las siguientes entrevistas repiten patrones.\nSolución: Es evidencia posible de saturación, que debe argumentarse y no declararse automáticamente.\nPor qué: La saturación se evalúa en relación con categorías y objetivos.\n\nEjemplo 2. Estima el tamaño muestral para una proporción con 95% de confianza, margen E=0.05 y sin proporción previa. Usa z=1.96.\nSolución: n=(1.96²·0.5·0.5)/(0.05²)=384.16; se redondea hacia arriba: n=385.\nPor qué: Se usa p̂=q̂=0.5 porque maximiza p̂q̂ y da un tamaño conservador. La fórmula supone muestra aleatoria simple y no corrige por población finita.\n\nEjemplo 3. Con p̂=0.4, n=400 y z=1.96, calcula el margen de error aproximado.\nSolución: E=1.96·√(0.4·0.6/400)=1.96·0.024495≈0.048; margen aproximado 4.8 puntos porcentuales.\nPor qué: Primero calcula q̂=0.6; después sustituye y multiplica por z."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué criterio suele orientar el tamaño en una investigación cualitativa?\nRespuesta: Saturación y suficiencia de información\nProcedimiento: Se busca profundidad y cobertura conceptual, no representatividad estadística.\n\nEjercicio 2. ¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?\nRespuesta: Disminuye\nProcedimiento: Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.\n\nEjercicio 3. Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?\nRespuesta: p=0.5 y q=0.5\nProcedimiento: La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.\n\nEjercicio 4. ¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?\nRespuesta: Redondear hacia arriba a 153.\nProcedimiento: Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 43 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 14,
-    "titulo": "Cuestionarios, entrevistas, observación y escalas",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Un instrumento convierte una pregunta de investigación en datos registrables. El cuestionario estandariza respuestas; la entrevista permite profundizar; la observación registra prácticas y contexto; el análisis documental estudia registros existentes. La técnica debe corresponder al fenómeno y al tipo de evidencia que se necesita."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Define qué información hace falta y de quién puede obtenerse.\n2. Elige técnica y formato de registro.\n3. Redacta preguntas claras, neutrales y de una sola idea.\n4. Realiza prueba piloto o revisión previa.\n5. Documenta aplicación, codificación y resguardo de datos."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Preguntas dobles (“¿te gusta y te sirve?”).\n• Preguntas inductivas que sugieren respuesta.\n• Suponer que un instrumento confiable es necesariamente válido."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Se desea conocer cómo profesores resuelven interrupciones de clase.\nSolución: Entrevistas semiestructuradas y observación pueden complementarse.\nPor qué: Las entrevistas recuperan relatos y la observación registra prácticas situadas."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?\nRespuesta: Entrevista semiestructurada\nProcedimiento: Combina guía común con flexibilidad.\n\nEjercicio 2. ¿Qué técnica registra conductas en su contexto?\nRespuesta: Observación\nProcedimiento: El investigador registra eventos, interacciones y condiciones."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 44 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 15,
-    "titulo": "Validez, confiabilidad, consistencia interna y triangulación",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La validez pregunta si la evidencia y el instrumento permiten interpretar lo que se pretende medir. La confiabilidad se refiere a consistencia de mediciones bajo condiciones comparables. El alfa de Cronbach estima consistencia interna de conjuntos de ítems, pero no demuestra por sí solo validez ni unidimensionalidad. La triangulación contrasta métodos, fuentes, investigadores o perspectivas."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Define el constructo y la interpretación de los puntajes.\n2. Revisa cobertura del contenido y claridad con especialistas.\n3. Realiza piloto y estudia consistencia y estabilidad.\n4. Obtén evidencia de validez adecuada al uso.\n5. Si triangulas, especifica qué fuentes o métodos se contrastan y para qué."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Interpretar alfa alto como prueba completa de validez.\n• Tratar validez como una propiedad permanente del cuestionario, sin considerar población y uso.\n• Confundir triangulación con repetir la misma encuesta tres veces."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.\nSolución: Puede ser confiable y aun así carecer de validez suficiente.\nPor qué: Consistencia no garantiza que se mida el constructo correcto.\n\nEjemplo 2. Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.\nSolución: Triangulación metodológica y de fuentes.\nPor qué: Las evidencias se contrastan para construir una interpretación más robusta."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 45 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 16,
-    "titulo": "Consentimiento, confidencialidad, riesgo y protección de datos",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La ética de investigación exige respeto por las personas, participación voluntaria, información suficiente, minimización de riesgos, justicia en la selección y protección de datos. El consentimiento debe ser comprensible y libre de coerción. La confidencialidad requiere limitar acceso, identificar riesgos de reidentificación y definir conservación y eliminación de datos."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica quién puede verse afectado y qué riesgos existen.\n2. Explica propósito, procedimientos, voluntariedad y derecho a retirarse.\n3. Recaba consentimiento adecuado; en poblaciones vulnerables añade salvaguardas.\n4. Minimiza datos personales y protege archivos.\n5. Define cómo anonimizar, citar y compartir resultados sin causar daño."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Pensar que borrar el nombre anonimiza automáticamente.\n• Confundir permiso institucional con consentimiento individual.\n• Prometer confidencialidad absoluta cuando hay límites legales o riesgos de identificación."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Una investigación escolar recoge relatos de menores sobre violencia y pretende publicar citas textuales.\nSolución: Debe contar con autorización ética, consentimiento/asentimiento pertinentes, protección de identidad y evaluación de riesgos.\nPor qué: Las citas pueden identificar indirectamente a participantes incluso sin nombres."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué significa participación voluntaria?\nRespuesta: La persona decide sin coerción y puede retirarse según las condiciones informadas\nProcedimiento: La participación no debe depender de presiones indebidas.\n\nEjercicio 2. ¿Qué principio orienta recolectar solo los datos necesarios?\nRespuesta: Minimización de datos\nProcedimiento: Reduce exposición y riesgo para participantes."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 48 (nivel Fundamental); material didáctico no oficial"
+    "grupo": "Análisis"
    }
   ]
  },

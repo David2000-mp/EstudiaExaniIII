@@ -59,3 +59,11 @@ test('anki_export_adds_context_line_why_label_and_card_type_tag', () => {
   const sin = toAnkiTxt([c], { tipo: 'qa', incluirExplicacion: false });
   assert.ok(!sin.includes('Por qué'), 'sin explicación no hay etiqueta');
 });
+
+test('metodo_has_no_duplicate_lessons_and_every_deep_dive_lesson_belongs_to_a_block', () => {
+  const prof = lecciones['metodologia|Método'].profundizacion, tit = prof.map((p) => p.titulo);
+  assert.equal(new Set(tit).size, tit.length);
+  assert.ok(prof.every((p) => ['Diseño y ética', 'Muestra', 'Instrumentos', 'Análisis'].includes(p.grupo)), 'cada lección tiene su bloque');
+  for (const viejo of ['Tipos de muestreo', 'Población, muestra y técnicas de muestreo', 'Tipos de validez y confiabilidad', 'Experimental, cuasiexperimental y no experimental']) assert.ok(!tit.includes(viejo), viejo);
+  assert.ok(banco.filter((q) => q.leccion).every((q) => Object.values(lecciones).some((l) => (l.profundizacion || []).some((p) => p.titulo === q.leccion))), 'toda etiqueta apunta a una lección existente');
+});

@@ -5,13 +5,14 @@ import fs from 'node:fs';
 const root = new URL('../', import.meta.url);
 const rd = (n) => JSON.parse(fs.readFileSync(new URL(`data/${n}.json`, root), 'utf8'));
 const L = rd('lecciones'), cards = rd('tarjetas'), bib = rd('biblioteca'), bank = rd('preguntas');
-const mae = Object.entries(L).flatMap(([k, l]) => (l.profundizacion || []).filter((p) => p.fuente.startsWith('MAESTRO_EXANI_III.sqlite')).map((p) => ({ k, ...p })));
+const mae = Object.entries(L).flatMap(([k, l]) => (l.profundizacion || []).filter((p) => p.fuente.includes('MAESTRO_EXANI_III.sqlite')).map((p) => ({ k, ...p })));
 
 test('the_64_topics_of_the_maestro_are_in_the_deep_dive_tab_with_their_parts', () => {
   assert.equal(mae.length, 64);
   for (const p of mae) {
     const t = p.secciones.map((s) => s.titulo);
-    assert.ok(t.includes('Explicación') && t.includes('Paso a paso') && t.includes('Ejemplos resueltos') && t.includes('Ejercicios con respuesta'), p.titulo);
+    const tiene = (x) => t.some((n) => n === x || n.endsWith(': ' + x));  // las lecciones fusionadas con la guía llevan el prefijo «Para practicar (Maestro): »
+    assert.ok(tiene('Explicación') && tiene('Paso a paso') && tiene('Ejemplos resueltos') && tiene('Ejercicios con respuesta'), p.titulo);
     assert.ok(!JSON.stringify(p).includes('\ufffd'), p.titulo);
   }
   assert.ok(mae.some((p) => p.k === 'matematico|Cálculo' && /complementario/.test(p.fuente)), 'el cálculo debe avisar que es complementario');

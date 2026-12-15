@@ -4910,7 +4910,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 18-20",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-051",
@@ -4930,7 +4930,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 20",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-052",
@@ -4950,7 +4950,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-053",
@@ -4970,7 +4970,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 18; investigacion2.pdf pág. 10",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-054",
@@ -4990,7 +4990,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 3, 6",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-055",
@@ -5010,7 +5010,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf pág. 3",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "met-056",
@@ -5030,7 +5030,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 21-22; investigacion2.pdf pág. 22",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "met-057",
@@ -5050,7 +5050,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 21",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "met-058",
@@ -5070,7 +5070,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 28",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "met-059",
@@ -5090,7 +5090,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "met-060",
@@ -5110,7 +5110,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "met-061",
@@ -5190,7 +5190,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 19-23",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "met-065",
@@ -5210,7 +5210,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 19, 22-23; investigacion2.pdf pág. 24",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "met-066",
@@ -5230,7 +5230,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "met-067",
@@ -5250,7 +5250,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "met-068",
@@ -5270,7 +5270,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "met-069",
@@ -5604,7 +5604,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 5, pág. 2 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-06",
@@ -5642,7 +5642,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 7, pág. 2 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "mi60-08",
@@ -5680,7 +5680,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 9, pág. 3 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mi60-10",
@@ -5718,7 +5718,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 11, pág. 3 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "mi60-12",
@@ -5794,7 +5794,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 15, pág. 4 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "mi60-16",
@@ -5984,7 +5984,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 25, pág. 5 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mi60-26",
@@ -6003,7 +6003,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 26, pág. 5 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mi60-27",
@@ -6022,7 +6022,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 27, pág. 5 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mi60-28",
@@ -6098,7 +6098,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 31, pág. 6 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-32",
@@ -6117,7 +6117,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 32, pág. 6 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-33",
@@ -6174,7 +6174,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 35, pág. 6 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-36",
@@ -6231,7 +6231,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 38, pág. 6 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-39",
@@ -6307,7 +6307,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 42, pág. 7 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mi60-43",
@@ -6440,7 +6440,7 @@
   "fuente": "EXANI-III_Metodos_Investigacion_60_Preguntas.pdf, reactivo 49, pág. 8 (banco de práctica no oficial)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mi60-50",
@@ -9366,7 +9366,7 @@
   "dificultad": "intermedia",
   "contexto": "Cifras del Instituto Federal Electoral, (IFE) [ahora INE] y de la Facultad de Derecho de la UNAM advierten que en 1997 se registró un abstencionismo de 42.31%; tres años después, alcanzó el 36.03%; aumentó la no participación a 58.32% en 2003 y en el proceso electoral federal de 2006 se colocó en 41%. El Universal Elija los enunciados que justifican el problema de investigación. 1. El sistema político mexicano se dirige a una crisis de legitimidad que lo separa de la sociedad 2. En México, el sistema político se organiza bajo una democracia representativa 3. El IFE (ahora INE) ha dejado de representar los intereses de la ciudadanía 4. La abstención sugiere una falta de legitimidad en la democracia representativa 5. La sociedad ha decidido otras formas de organización y participación política 6. Se requiere estudiar la abstención para fortalecer al sistema político mexicano",
   "explicacion_manual": true,
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "sim1-108",
@@ -9466,7 +9466,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "sim1-114",
@@ -11846,7 +11846,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "sim2-100",
@@ -12042,7 +12042,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "sim2-116",
@@ -15760,7 +15760,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "sim4-076",
@@ -17416,7 +17416,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 40 «Diseños experimentales, cuasiexperimentales y no experimentales» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "mae-40-2",
@@ -17435,7 +17435,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 40 «Diseños experimentales, cuasiexperimentales y no experimentales» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Diseños experimentales, cuasiexperimentales y no experimentales"
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
  },
  {
   "id": "mae-41-1",
@@ -17492,7 +17492,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 42 «Población, muestra y técnicas de muestreo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mae-42-2",
@@ -17511,7 +17511,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 42 «Población, muestra y técnicas de muestreo» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Población, muestra y técnicas de muestreo"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "mae-43-1",
@@ -17644,7 +17644,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 1 del tema 45 «Validez, confiabilidad, consistencia interna y triangulación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mae-45-2",
@@ -17663,7 +17663,7 @@
   "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, ejercicio 2 del tema 45 «Validez, confiabilidad, consistencia interna y triangulación» (respuesta y procedimiento del Maestro; opciones incorrectas añadidas; no oficial)",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Validez, confiabilidad, consistencia interna y triangulación"
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
  },
  {
   "id": "mae-46-1",
