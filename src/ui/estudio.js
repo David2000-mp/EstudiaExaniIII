@@ -110,7 +110,7 @@ function viewAprender(areaPedida, tema, leccion) {
     return d;
   };
 
-  // Cada tema es un grupo cerrado salvo el que toca estudiar. Dentro: primero el resumen del tema y, plegado aparte, «Profundizar».
+  // Cada tema es un grupo cerrado salvo el que toca estudiar. Dentro: el resumen del tema y sus subtemas plegados (como en el Mapa).
   const grupo = (t) => {
     const m = estadoTema(area, t), filas = filasDeTema(area, t), claves = filas.map((f) => claveLeido(area, t, f.titulo));
     const base = filas.filter((f) => !f.prof), prof = filas.filter((f) => f.prof);
@@ -119,14 +119,21 @@ function viewAprender(areaPedida, tema, leccion) {
     let n = 0, primera = true;
     const fila1 = (f) => { const abierta = leccion ? (t === tema && f.titulo === leccion) : (primera && t === abrir); primera = false; return fila(t, f, ++n, abierta); };
     const filasBase = base.map(fila1);
-    const profAbierta = (leccion && t === tema && prof.some((f) => f.titulo === leccion)) || (!base.length && t === abrir);
-    const bloqueProf = prof.length ? h('details', { class: 'profundizar', open: profAbierta },
-      h('summary', {}, `Profundizar · ${prof.length} lecciones`), aviso(), ...porGrupo(prof).flatMap(([g, fs]) => [g ? h('h4', { class: 'grupo-prof' }, g) : null, ...fs.map(fila1)])) : null;
+    // Mismo árbol que el Mapa: Tema › Subtema › lecciones. Sin subtema definido, cada lección es su propio subtema.
+    const delSubtema = (fs) => { const ts = fs.map((f) => f.titulo); return { preg: A.bank.filter((q) => q.area === area && ts.includes(q.leccion)).length, tarj: A.tarjetas.filter((c) => c.area === area && ts.includes(c.leccion || c.subtema)).length }; };
+    const subtemas = porGrupo(prof).map(([g, fs], i) => {
+      if (!g) return fs.map(fila1);
+      const n2 = delSubtema(fs);
+      const abierto = (leccion && t === tema && fs.some((f) => f.titulo === leccion)) || (!base.length && t === abrir && i === 0);
+      return h('details', { class: 'subtema', open: abierto },
+        h('summary', {}, h('span', { class: 'nm' }, g), h('span', { class: 'ct' }, `${fs.length} ${fs.length === 1 ? 'lección' : 'lecciones'} · ${n2.preg} preguntas · ${n2.tarj} tarjetas`)),
+        ...fs.map(fila1));
+    });
     const sinLeccion = filas.length ? null : [h('p', { class: 'muted' }, 'Este tema aún no tiene lección escrita: estudia la teoría en la Biblioteca y practica.'), h('a', { class: 'btn alt', href: '#/biblioteca' }, 'Abrir Biblioteca')];
     return h('details', { class: 'grupo', open: t === abrir || (leccion && t === tema) },
       h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),
       nPreguntas(area, t) >= TEMA_MIN ? h('div', { class: 'row' }, h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nPreguntas(area, t))})`)) : null,
-      cajaPorQue(area, t), ...filasBase, bloqueProf, ...(sinLeccion || []));
+      cajaPorQue(area, t), ...filasBase, prof.length ? aviso() : null, ...subtemas.flat(), ...(sinLeccion || []));
   };
 
   const resumen = h('div', { class: 'muted' });

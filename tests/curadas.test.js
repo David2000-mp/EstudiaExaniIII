@@ -75,3 +75,7 @@ test('old_cards_get_a_lesson_of_their_own_tema_and_most_cards_belong_to_one', ()
   const ubicadas = conL.filter((c) => c.leccion || tit(c).has(c.subtema)).length;
   assert.ok(ubicadas / conL.length > 0.7, `solo ${ubicadas} de ${conL.length} tarjetas tienen lección`);
 });
+
+test('every_tema_with_many_lessons_is_organised_in_subtemas_like_the_map', () => {
+  for (const [k, v] of Object.entries(lecciones)) if (v.profundizacion.length >= 4) assert.ok(v.profundizacion.every((p) => p.grupo), k + ' sin subtemas');
+});

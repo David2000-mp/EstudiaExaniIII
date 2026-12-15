@@ -803,7 +803,8 @@
       "titulo": "Ruta para identificar el tiempo",
       "texto": "- Every day, usually, always: suele indicar hábito; considera present simple.\n- Now, at the moment: acción en curso; considera present continuous.\n- Yesterday, last year, ago: tiempo pasado terminado; considera past simple.\n- Since, for, already, yet, ever: pueden apuntar a present perfect, según la estructura.\n- By the time + evento pasado: puede requerir past perfect para la acción anterior."
      }
-    ]
+    ],
+    "grupo": "Verbos y tiempos"
    },
    {
     "n": 32,
@@ -838,7 +839,8 @@
       "titulo": "Modales en pasado",
       "texto": "Modal + have + participio pasado:\n- must have + participio: deducción fuerte sobre el pasado.\n- may/might/could have + participio: posibilidad pasada.\n- should have + participio: algo que habría sido aconsejable.\n\nEjemplos:\n“She must have forgotten the meeting”.\n“You should have called me”.\n\nNo confundas “must have” con obligación en pasado. Para obligación pasada ordinaria suele usarse had to."
      }
-    ]
+    ],
+    "grupo": "Verbos y tiempos"
    },
    {
     "n": 33,
@@ -873,7 +875,8 @@
       "titulo": "Unless",
       "texto": "Unless significa “a menos que” y suele introducir una condición negativa equivalente.\n“Unless you hurry, you will miss the bus” ≈ “If you don't hurry, you will miss the bus”.\n\nEvita duplicar la negación sin necesidad: “Unless you don't hurry…” cambia el sentido y suele ser incorrecto para la intención común."
      }
-    ]
+    ],
+    "grupo": "Verbos y tiempos"
    },
    {
     "n": 34,
@@ -900,7 +903,8 @@
       "titulo": "Orden de palabras en cláusulas subordinadas",
       "texto": "En una cláusula adverbial se usa el orden normal sujeto + verbo. No inviertas el orden como si fuera pregunta directa.\n\nCorrecto: “I don't know when she arrives”.\nIncorrecto: “I don't know when does she arrive”."
      }
-    ]
+    ],
+    "grupo": "Oraciones y conectores"
    },
    {
     "n": 35,
@@ -931,7 +935,8 @@
       "titulo": "Cómo deducir una palabra desconocida",
       "texto": "1. Busca prefijo, raíz y sufijo.\n2. Identifica si la palabra funciona como sustantivo, verbo, adjetivo o adverbio.\n3. Lee la oración completa y las frases cercanas.\n4. Sustituye mentalmente por una definición posible.\n5. Comprueba que la opción funcione gramatical y semánticamente.\n\nNo atribuyas una definición exacta solo por la raíz: el contexto y la historia de la palabra pueden modificar el significado."
      }
-    ]
+    ],
+    "grupo": "Oraciones y conectores"
    },
    {
     "n": 6,
@@ -958,7 +963,8 @@
       "texto": "Ejercicio 1. Complete: “The researcher ___ the interviews yesterday.”\nRespuesta: conducted\nProcedimiento: Yesterday indicates simple past.\n\nEjercicio 2. Complete: “The data were limited; ___, the conclusion is tentative.”\nRespuesta: therefore\nProcedimiento: The second clause is a consequence of the limitation."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 51 (nivel Intermediate B1-B2); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 51 (nivel Intermediate B1-B2); material didáctico no oficial",
+    "grupo": "Oraciones y conectores"
    }
   ]
  },
@@ -1245,7 +1251,8 @@
       "titulo": "Tres cuidados prácticos",
       "texto": "1. Simultaneidad: el gerundio puede expresar una acción que acompaña al verbo principal.\n2. Posterioridad: si el gerundio introduce un hecho posterior, sobre todo si hay distancia temporal o una nueva acción, suele ser mejor coordinar con “y”, “después” o una oración independiente.\n3. Función adjetiva: evita usarlo como si describiera directamente a un sustantivo cuando no expresa una circunstancia verbal.\n\nEjemplo:\nPoco recomendable: “Se publicó una resolución regulando los horarios”.\nMás claro: “Se publicó una resolución que regula los horarios”.\n\nHay usos de resultado inmediato o consecuencia que pueden aceptarse según el contexto y la norma; por eso no conviene memorizar que todo gerundio posterior es siempre incorrecto. Para el examen y la escritura cuidada, identifica si el gerundio está funcionando como una segunda acción autónoma y, en caso de duda, reescribe.\n\nEl PDF de redacción trabaja el gerundio en las páginas 49–53 y subraya que la acción del gerundio debe ser simultánea o anterior en los usos que explica."
      }
-    ]
+    ],
+    "grupo": "Errores frecuentes"
    },
    {
     "n": 21,
@@ -1264,7 +1271,8 @@
       "titulo": "Prueba práctica: sustituir la subordinada por “eso”",
       "texto": "Pregunta: “¿Qué pienso?”\nRespuesta: “Pienso eso”. No aparece “de”; por tanto: “Pienso que…”.\n\nPregunta: “¿De qué me di cuenta?”\nRespuesta: “Me di cuenta de eso”. La preposición permanece; por tanto: “Me di cuenta de que…”.\n\nOtros ejemplos:\n- “Estoy seguro de que vendrá”: “Estoy seguro de eso”.\n- “Me alegra que hayas venido”: “Me alegra eso”.\n- “Insistió en que lo escucharan”: “Insistió en eso”.\n- “Tengo la impresión de que falta información”: “Tengo la impresión de eso”.\n\nNo todas las expresiones se resuelven por intuición. Aprende qué preposición exige cada verbo o locución: confiar en, depender de, insistir en, acordarse de, darse cuenta de, estar convencido de."
      }
-    ]
+    ],
+    "grupo": "Errores frecuentes"
    },
    {
     "n": 22,
@@ -1287,30 +1295,8 @@
       "titulo": "Errores por sustitución, aumento, omisión o dislocación",
       "texto": "- Sustitución: usar una preposición en lugar de la requerida.\n- Aumento: introducir una preposición innecesaria.\n- Omisión: quitar una preposición requerida.\n- Dislocación: colocar la preposición o complemento en una relación incorrecta.\n\nEjemplo de sustitución:\nPoco recomendable: “Insistió de que lo escucharan”.\nCorrecto: “Insistió en que lo escucharan”.\n\nEjemplo de omisión:\nIncorrecto: “Se dio cuenta que había un error”.\nCorrecto: “Se dio cuenta de que había un error”.\n\nLos apuntes de redacción desarrollan estos problemas y presentan ejemplos en las páginas 55–61; varios ejemplos aparecen como imagen, por lo que conviene revisar el escaneo cuando se estudie el reactivo concreto."
      }
-    ]
-   },
-   {
-    "n": 25,
-    "titulo": "Marcadores textuales y cohesión",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 25: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué son los marcadores textuales",
-      "texto": "Son expresiones que hacen explícita la relación lógica entre partes del texto. Orientan al lector sobre cómo debe conectar las ideas.\n\nAdición: además, asimismo, también, de igual manera.\nContraste: sin embargo, no obstante, en cambio, por el contrario.\nCausa: porque, puesto que, debido a que.\nConsecuencia: por ello, por tanto, en consecuencia, de ahí que.\nEjemplificación: por ejemplo, en particular, como muestra.\nOrden: primero, después, por último, finalmente.\nReformulación: es decir, en otras palabras, dicho de otro modo.\nConclusión: en suma, en conclusión, en síntesis."
-     },
-     {
-      "titulo": "Cómo elegir el marcador",
-      "texto": "Primero identifica la relación entre las ideas; después elige el conector.\n\nEjemplo:\n“El instrumento tenía buena consistencia interna. ______, no cubría todos los contenidos del constructo”.\nLa relación es de contraste. Conector adecuado: “Sin embargo”.\n\nNo elijas “por tanto”, porque la segunda oración no es una consecuencia de la primera; más bien introduce una limitación que contrasta con la fortaleza anterior."
-     },
-     {
-      "titulo": "Cohesión",
-      "texto": "La cohesión es la conexión lingüística entre las partes de un texto. Puede lograrse mediante:\n- Referencia: pronombres que remiten a un elemento anterior. “El estudio fue longitudinal. Este siguió a los mismos participantes”.\n- Sustitución: reemplazar un término por otro equivalente para evitar repetición.\n- Elipsis: omitir un elemento que se entiende por el contexto.\n- Conectores: hacer visible la relación lógica.\n- Repetición controlada de palabras clave: a veces repetir el término exacto es más claro que forzar un sinónimo."
-     },
-     {
-      "titulo": "Cohesión no es lo mismo que coherencia",
-      "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
-     }
-    ]
+    ],
+    "grupo": "Errores frecuentes"
    },
    {
     "n": 5,
@@ -1337,7 +1323,32 @@
       "texto": "Ejercicio 1. Corrige: “El grupo de investigadoras presentaron el informe”.\nRespuesta: El grupo de investigadoras presentó el informe.\nProcedimiento: El núcleo “grupo” es singular.\n\nEjercicio 2. ¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?\nRespuesta: fueron publicados\nProcedimiento: Es la forma verbal compuesta en voz pasiva."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Estructura y cohesión"
+   },
+   {
+    "n": 25,
+    "titulo": "Marcadores textuales y cohesión",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 25: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué son los marcadores textuales",
+      "texto": "Son expresiones que hacen explícita la relación lógica entre partes del texto. Orientan al lector sobre cómo debe conectar las ideas.\n\nAdición: además, asimismo, también, de igual manera.\nContraste: sin embargo, no obstante, en cambio, por el contrario.\nCausa: porque, puesto que, debido a que.\nConsecuencia: por ello, por tanto, en consecuencia, de ahí que.\nEjemplificación: por ejemplo, en particular, como muestra.\nOrden: primero, después, por último, finalmente.\nReformulación: es decir, en otras palabras, dicho de otro modo.\nConclusión: en suma, en conclusión, en síntesis."
+     },
+     {
+      "titulo": "Cómo elegir el marcador",
+      "texto": "Primero identifica la relación entre las ideas; después elige el conector.\n\nEjemplo:\n“El instrumento tenía buena consistencia interna. ______, no cubría todos los contenidos del constructo”.\nLa relación es de contraste. Conector adecuado: “Sin embargo”.\n\nNo elijas “por tanto”, porque la segunda oración no es una consecuencia de la primera; más bien introduce una limitación que contrasta con la fortaleza anterior."
+     },
+     {
+      "titulo": "Cohesión",
+      "texto": "La cohesión es la conexión lingüística entre las partes de un texto. Puede lograrse mediante:\n- Referencia: pronombres que remiten a un elemento anterior. “El estudio fue longitudinal. Este siguió a los mismos participantes”.\n- Sustitución: reemplazar un término por otro equivalente para evitar repetición.\n- Elipsis: omitir un elemento que se entiende por el contexto.\n- Conectores: hacer visible la relación lógica.\n- Repetición controlada de palabras clave: a veces repetir el término exacto es más claro que forzar un sinónimo."
+     },
+     {
+      "titulo": "Cohesión no es lo mismo que coherencia",
+      "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
+     }
+    ],
+    "grupo": "Estructura y cohesión"
    }
   ]
  },
@@ -1503,6 +1514,102 @@
   ],
   "profundizacion": [
    {
+    "n": 4,
+    "titulo": "Jerarquía de operaciones y números enteros",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Para no obtener resultados distintos, las operaciones se resuelven en un orden fijo. Primero se atienden los paréntesis y agrupadores; después potencias y raíces; luego multiplicaciones y divisiones de izquierda a derecha; al final sumas y restas también de izquierda a derecha. Los signos negativos forman parte del número y deben distinguirse del signo de una operación."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Reescribe la expresión respetando paréntesis.\n2. Resuelve primero lo que está dentro de agrupadores.\n3. Calcula potencias y raíces.\n4. Haz multiplicaciones y divisiones en el orden en que aparecen.\n5. Termina con sumas y restas."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Jerarquía de operaciones: Agrupadores → potencias/raíces → multiplicación/división (izq. a der.) → suma/resta (izq. a der.)  (Respeta el orden de izquierda a derecha en niveles equivalentes.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Resolver estrictamente de izquierda a derecha sin respetar la jerarquía.\n• Confundir -3² con (-3)².\n• Cambiar signos al quitar paréntesis sin distribuir correctamente."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 18 - 2(3 + 4) + 6 ÷ 3\nSolución: 18 - 2(7) + 2 = 18 - 14 + 2 = 6.\nPor qué: El paréntesis va primero; después multiplicación y división; por último suma y resta.\n\nEjemplo 2. -3² + (-3)²\nSolución: -9 + 9 = 0.\nPor qué: Sin paréntesis, el exponente afecta al 3 y después se aplica el signo negativo. Con paréntesis, se eleva -3 completo."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula 24 ÷ 3 × 2 + 5.\nRespuesta: 21\nProcedimiento: 24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.\n\nEjercicio 2. Calcula 5 - 2(4 - 7)².\nRespuesta: -13\nProcedimiento: 4-7=-3; (-3)²=9; 2×9=18; 5-18=-13."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 1 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Operaciones y jerarquía"
+   },
+   {
+    "n": 8,
+    "titulo": "Divisibilidad, números primos, MCD y MCM",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Un divisor divide exactamente a un número. Un número primo tiene exactamente dos divisores positivos: 1 y él mismo. El máximo común divisor (MCD) es el mayor número que divide a todos los números dados. El mínimo común múltiplo (MCM) es el menor múltiplo positivo común. El MCD ayuda a repartir o cortar en partes iguales máximas; el MCM ayuda a encontrar cuándo coinciden ciclos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Descompón cada número en factores primos.\n2. Para el MCD, toma solo factores comunes con el menor exponente.\n3. Para el MCM, toma todos los factores presentes con el mayor exponente.\n4. Interpreta el contexto para decidir si el problema pide MCD o MCM."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Máximo común divisor: MCD: producto de factores primos comunes con menor exponente  (Usar factorización prima.)\nMínimo común múltiplo: MCM: producto de todos los factores primos con mayor exponente  (Usar factorización prima.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir la situación de reparto (MCD) con la de coincidencia (MCM).\n• Incluir el 1 como factor primo.\n• Tomar exponentes máximos para MCD."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. MCD y MCM de 12 y 18.\nSolución: 12=2²·3; 18=2·3². MCD=2·3=6; MCM=2²·3²=36.\nPor qué: MCD usa mínimos exponentes comunes; MCM, máximos exponentes de todos los factores.\n\nEjemplo 2. Dos autobuses salen cada 12 y 18 minutos. Si parten juntos, ¿cuándo coinciden?\nSolución: MCM(12,18)=36 minutos.\nPor qué: Buscamos el primer múltiplo común."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula MCD(24, 36).\nRespuesta: 12\nProcedimiento: 24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.\n\nEjercicio 2. Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?\nRespuesta: 56 minutos\nProcedimiento: MCM(8,14)=2³·7=56."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 5 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Operaciones y jerarquía"
+   },
+   {
+    "n": 5,
+    "titulo": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una fracción representa partes iguales de una unidad. El numerador cuenta las partes tomadas y el denominador en cuántas partes iguales se dividió la unidad. Para sumar o restar se necesitan denominadores iguales; para multiplicar se multiplican numeradores y denominadores; para dividir se multiplica por el recíproco de la segunda fracción."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Simplifica buscando un divisor común del numerador y denominador.\n2. Para sumar/restar, encuentra el mínimo común denominador y transforma fracciones equivalentes.\n3. Para multiplicar, multiplica arriba con arriba y abajo con abajo; simplifica.\n4. Para dividir, invierte la segunda fracción y multiplica.\n5. Comprueba que el denominador no sea cero."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Suma y resta de fracciones: a/b ± c/d = (ad ± bc)/(bd)  (Puede simplificarse usando un denominador común mínimo.)\nMultiplicación de fracciones: (a/b)(c/d)=ac/bd  (b y d distintos de cero.)\nDivisión de fracciones: (a/b) ÷ (c/d)=(a/b)(d/c)=ad/bc  (b,c,d distintos de cero.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar numeradores y denominadores directamente.\n• Invertir la primera fracción al dividir en vez de la segunda.\n• Olvidar simplificar el resultado."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 2/3 + 1/4\nSolución: 8/12 + 3/12 = 11/12.\nPor qué: El mínimo común denominador de 3 y 4 es 12.\n\nEjemplo 2. (3/5) ÷ (9/10)\nSolución: (3/5)(10/9)=30/45=2/3.\nPor qué: Dividir por una fracción equivale a multiplicar por su recíproco."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Calcula 5/6 - 1/4.\nRespuesta: 7/12\nProcedimiento: MCDen=12; 10/12 - 3/12 = 7/12.\n\nEjercicio 2. Calcula (4/7)(14/3).\nRespuesta: 8/3\nProcedimiento: 56/21; dividir entre 7 da 8/3.\n\nEjercicio 3. Calcula 3/8 ÷ 9/16.\nRespuesta: 2/3\nProcedimiento: 3/8 × 16/9 = 48/72 = 2/3."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 2 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Fracciones, razones y porcentajes"
+   },
+   {
     "n": 1,
     "titulo": "Fracciones, razones y proporcionalidad",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 1: material didáctico complementario, no oficial",
@@ -1535,7 +1642,72 @@
       "titulo": "Errores frecuentes",
       "texto": "- Sumar fracciones con denominadores diferentes sin igualarlos.\n- Invertir la primera fracción en una división en vez de la segunda.\n- Comparar razones en orden distinto: 2/5 no es lo mismo que 5/2.\n- Usar regla de tres directa en un problema inversamente proporcional."
      }
-    ]
+    ],
+    "grupo": "Fracciones, razones y porcentajes"
+   },
+   {
+    "n": 6,
+    "titulo": "Razones, tasas y proporcionalidad",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una razón compara dos cantidades mediante una división. Una tasa compara magnitudes con unidades distintas, como kilómetros por hora o pesos por producto. Dos razones forman una proporción cuando representan la misma relación. En una proporción a/b=c/d, los productos cruzados son iguales: a·d=b·c."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica qué cantidades se comparan y sus unidades.\n2. Decide si la relación es directa (ambas suben o bajan juntas) o inversa (una sube mientras la otra baja, manteniendo el producto).\n3. Plantea una tabla o proporción.\n4. Despeja la incógnita y verifica unidades y sentido del resultado."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Proporción: a/b=c/d ⇔ ad=bc  (b≠0 y d≠0.)\nTasa unitaria: tasa = cantidad total / número de unidades  (Revisa las unidades.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Aplicar regla de tres directa en una relación inversa.\n• Mezclar unidades (minutos con horas, gramos con kilogramos).\n• Suponer proporcionalidad cuando la relación no es lineal."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 4 cuadernos cuestan $60. ¿Cuánto cuestan 7 al mismo precio unitario?\nSolución: x=60×7/4=$105.\nPor qué: Precio y cantidad son directamente proporcionales.\n\nEjemplo 2. 6 personas terminan un trabajo en 10 días. ¿Cuánto tardarían 12 personas al mismo ritmo?\nSolución: 6×10=12×x; x=5 días.\nPor qué: Más personas reducen el tiempo; es proporcionalidad inversa si la productividad individual es constante."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. 3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?\nRespuesta: $140\nProcedimiento: 84/3=28 por kg; 28×5=140.\n\nEjercicio 2. 8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?\nRespuesta: 4 horas\nProcedimiento: 8×6=12×t; t=4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 3 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Fracciones, razones y porcentajes"
+   },
+   {
+    "n": 7,
+    "titulo": "Porcentajes y variaciones sucesivas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Porcentaje significa “por cada cien”. Para calcular p% de una cantidad B, convierte p a decimal y multiplica: parte=B(p/100). Para saber qué porcentaje representa una parte, divide parte entre total y multiplica por 100. Los aumentos y descuentos sucesivos se aplican uno después de otro: no se suman sus porcentajes, porque el segundo actúa sobre una base distinta."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la cantidad base, la tasa y qué se pregunta.\n2. Convierte el porcentaje a decimal dividiendo entre 100.\n3. Para un aumento, multiplica por 1+tasa; para una disminución, por 1-tasa.\n4. Con variaciones sucesivas, multiplica los factores en secuencia.\n5. Para la variación total, compara el valor final con el inicial."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Parte de un total: Parte = Base × (p/100)  (p puede expresarse como decimal o porcentaje.)\nVariación porcentual: ((Valor final − Valor inicial)/Valor inicial) × 100%  (Valor inicial distinto de cero.)\nVariaciones porcentuales sucesivas: Valor final = Valor inicial × (1+r₁) × (1+r₂) × ...  (Los porcentajes se aplican secuencialmente; no se suman en general.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir porcentaje con puntos porcentuales.\n• Sumar descuentos sucesivos.\n• Calcular el porcentaje de cambio usando como base el valor final, en vez del inicial."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. ¿Cuánto es 18% de 250?\nSolución: 250×0.18=45.\nPor qué: 18% equivale a 18/100=0.18.\n\nEjemplo 2. Un artículo sube 20% y luego baja 20%. ¿Regresa al precio inicial?\nSolución: No. Si inicia en 100, sube a 120 y después queda en 120×0.80=96; la variación neta es -4%.\nPor qué: El segundo 20% se calcula sobre 120, no sobre 100."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un precio de $800 recibe un descuento de 15%. ¿Precio final?\nRespuesta: $680\nProcedimiento: 800×0.85=680.\n\nEjercicio 2. Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?\nRespuesta: 25%\nProcedimiento: (300-240)/240×100=25%.\n\nEjercicio 3. Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?\nRespuesta: 1.155; aumento de 15.5%\nProcedimiento: 1.10×1.05=1.155."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 4 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Fracciones, razones y porcentajes"
    },
    {
     "n": 2,
@@ -1570,7 +1742,8 @@
       "titulo": "Errores frecuentes",
       "texto": "- Calcular todos los cambios sobre el precio original.\n- Confundir “aumentó 20 %” con “ahora representa 20 % del precio”.\n- Dividir la diferencia entre el valor nuevo en lugar del inicial."
      }
-    ]
+    ],
+    "grupo": "Fracciones, razones y porcentajes"
    },
    {
     "n": 3,
@@ -1601,162 +1774,8 @@
       "titulo": "Errores frecuentes",
       "texto": "- Sumar exponentes cuando se tiene una potencia elevada a otra potencia.\n- Aplicar la regla del producto de potencias a bases diferentes.\n- Convertir √a + √b en √(a+b), operación que en general es incorrecta.\n- Olvidar que un exponente negativo produce el recíproco."
      }
-    ]
-   },
-   {
-    "n": 4,
-    "titulo": "Jerarquía de operaciones y números enteros",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Para no obtener resultados distintos, las operaciones se resuelven en un orden fijo. Primero se atienden los paréntesis y agrupadores; después potencias y raíces; luego multiplicaciones y divisiones de izquierda a derecha; al final sumas y restas también de izquierda a derecha. Los signos negativos forman parte del número y deben distinguirse del signo de una operación."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Reescribe la expresión respetando paréntesis.\n2. Resuelve primero lo que está dentro de agrupadores.\n3. Calcula potencias y raíces.\n4. Haz multiplicaciones y divisiones en el orden en que aparecen.\n5. Termina con sumas y restas."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Jerarquía de operaciones: Agrupadores → potencias/raíces → multiplicación/división (izq. a der.) → suma/resta (izq. a der.)  (Respeta el orden de izquierda a derecha en niveles equivalentes.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Resolver estrictamente de izquierda a derecha sin respetar la jerarquía.\n• Confundir -3² con (-3)².\n• Cambiar signos al quitar paréntesis sin distribuir correctamente."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. 18 - 2(3 + 4) + 6 ÷ 3\nSolución: 18 - 2(7) + 2 = 18 - 14 + 2 = 6.\nPor qué: El paréntesis va primero; después multiplicación y división; por último suma y resta.\n\nEjemplo 2. -3² + (-3)²\nSolución: -9 + 9 = 0.\nPor qué: Sin paréntesis, el exponente afecta al 3 y después se aplica el signo negativo. Con paréntesis, se eleva -3 completo."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Calcula 24 ÷ 3 × 2 + 5.\nRespuesta: 21\nProcedimiento: 24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.\n\nEjercicio 2. Calcula 5 - 2(4 - 7)².\nRespuesta: -13\nProcedimiento: 4-7=-3; (-3)²=9; 2×9=18; 5-18=-13."
-     }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 1 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 5,
-    "titulo": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Una fracción representa partes iguales de una unidad. El numerador cuenta las partes tomadas y el denominador en cuántas partes iguales se dividió la unidad. Para sumar o restar se necesitan denominadores iguales; para multiplicar se multiplican numeradores y denominadores; para dividir se multiplica por el recíproco de la segunda fracción."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Simplifica buscando un divisor común del numerador y denominador.\n2. Para sumar/restar, encuentra el mínimo común denominador y transforma fracciones equivalentes.\n3. Para multiplicar, multiplica arriba con arriba y abajo con abajo; simplifica.\n4. Para dividir, invierte la segunda fracción y multiplica.\n5. Comprueba que el denominador no sea cero."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Suma y resta de fracciones: a/b ± c/d = (ad ± bc)/(bd)  (Puede simplificarse usando un denominador común mínimo.)\nMultiplicación de fracciones: (a/b)(c/d)=ac/bd  (b y d distintos de cero.)\nDivisión de fracciones: (a/b) ÷ (c/d)=(a/b)(d/c)=ad/bc  (b,c,d distintos de cero.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Sumar numeradores y denominadores directamente.\n• Invertir la primera fracción al dividir en vez de la segunda.\n• Olvidar simplificar el resultado."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. 2/3 + 1/4\nSolución: 8/12 + 3/12 = 11/12.\nPor qué: El mínimo común denominador de 3 y 4 es 12.\n\nEjemplo 2. (3/5) ÷ (9/10)\nSolución: (3/5)(10/9)=30/45=2/3.\nPor qué: Dividir por una fracción equivale a multiplicar por su recíproco."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Calcula 5/6 - 1/4.\nRespuesta: 7/12\nProcedimiento: MCDen=12; 10/12 - 3/12 = 7/12.\n\nEjercicio 2. Calcula (4/7)(14/3).\nRespuesta: 8/3\nProcedimiento: 56/21; dividir entre 7 da 8/3.\n\nEjercicio 3. Calcula 3/8 ÷ 9/16.\nRespuesta: 2/3\nProcedimiento: 3/8 × 16/9 = 48/72 = 2/3."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 2 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 6,
-    "titulo": "Razones, tasas y proporcionalidad",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Una razón compara dos cantidades mediante una división. Una tasa compara magnitudes con unidades distintas, como kilómetros por hora o pesos por producto. Dos razones forman una proporción cuando representan la misma relación. En una proporción a/b=c/d, los productos cruzados son iguales: a·d=b·c."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica qué cantidades se comparan y sus unidades.\n2. Decide si la relación es directa (ambas suben o bajan juntas) o inversa (una sube mientras la otra baja, manteniendo el producto).\n3. Plantea una tabla o proporción.\n4. Despeja la incógnita y verifica unidades y sentido del resultado."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Proporción: a/b=c/d ⇔ ad=bc  (b≠0 y d≠0.)\nTasa unitaria: tasa = cantidad total / número de unidades  (Revisa las unidades.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Aplicar regla de tres directa en una relación inversa.\n• Mezclar unidades (minutos con horas, gramos con kilogramos).\n• Suponer proporcionalidad cuando la relación no es lineal."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. 4 cuadernos cuestan $60. ¿Cuánto cuestan 7 al mismo precio unitario?\nSolución: x=60×7/4=$105.\nPor qué: Precio y cantidad son directamente proporcionales.\n\nEjemplo 2. 6 personas terminan un trabajo en 10 días. ¿Cuánto tardarían 12 personas al mismo ritmo?\nSolución: 6×10=12×x; x=5 días.\nPor qué: Más personas reducen el tiempo; es proporcionalidad inversa si la productividad individual es constante."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. 3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?\nRespuesta: $140\nProcedimiento: 84/3=28 por kg; 28×5=140.\n\nEjercicio 2. 8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?\nRespuesta: 4 horas\nProcedimiento: 8×6=12×t; t=4."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 3 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 7,
-    "titulo": "Porcentajes y variaciones sucesivas",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Porcentaje significa “por cada cien”. Para calcular p% de una cantidad B, convierte p a decimal y multiplica: parte=B(p/100). Para saber qué porcentaje representa una parte, divide parte entre total y multiplica por 100. Los aumentos y descuentos sucesivos se aplican uno después de otro: no se suman sus porcentajes, porque el segundo actúa sobre una base distinta."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica la cantidad base, la tasa y qué se pregunta.\n2. Convierte el porcentaje a decimal dividiendo entre 100.\n3. Para un aumento, multiplica por 1+tasa; para una disminución, por 1-tasa.\n4. Con variaciones sucesivas, multiplica los factores en secuencia.\n5. Para la variación total, compara el valor final con el inicial."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Parte de un total: Parte = Base × (p/100)  (p puede expresarse como decimal o porcentaje.)\nVariación porcentual: ((Valor final − Valor inicial)/Valor inicial) × 100%  (Valor inicial distinto de cero.)\nVariaciones porcentuales sucesivas: Valor final = Valor inicial × (1+r₁) × (1+r₂) × ...  (Los porcentajes se aplican secuencialmente; no se suman en general.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Confundir porcentaje con puntos porcentuales.\n• Sumar descuentos sucesivos.\n• Calcular el porcentaje de cambio usando como base el valor final, en vez del inicial."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. ¿Cuánto es 18% de 250?\nSolución: 250×0.18=45.\nPor qué: 18% equivale a 18/100=0.18.\n\nEjemplo 2. Un artículo sube 20% y luego baja 20%. ¿Regresa al precio inicial?\nSolución: No. Si inicia en 100, sube a 120 y después queda en 120×0.80=96; la variación neta es -4%.\nPor qué: El segundo 20% se calcula sobre 120, no sobre 100."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Un precio de $800 recibe un descuento de 15%. ¿Precio final?\nRespuesta: $680\nProcedimiento: 800×0.85=680.\n\nEjercicio 2. Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?\nRespuesta: 25%\nProcedimiento: (300-240)/240×100=25%.\n\nEjercicio 3. Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?\nRespuesta: 1.155; aumento de 15.5%\nProcedimiento: 1.10×1.05=1.155."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 4 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 8,
-    "titulo": "Divisibilidad, números primos, MCD y MCM",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Un divisor divide exactamente a un número. Un número primo tiene exactamente dos divisores positivos: 1 y él mismo. El máximo común divisor (MCD) es el mayor número que divide a todos los números dados. El mínimo común múltiplo (MCM) es el menor múltiplo positivo común. El MCD ayuda a repartir o cortar en partes iguales máximas; el MCM ayuda a encontrar cuándo coinciden ciclos."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Descompón cada número en factores primos.\n2. Para el MCD, toma solo factores comunes con el menor exponente.\n3. Para el MCM, toma todos los factores presentes con el mayor exponente.\n4. Interpreta el contexto para decidir si el problema pide MCD o MCM."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Máximo común divisor: MCD: producto de factores primos comunes con menor exponente  (Usar factorización prima.)\nMínimo común múltiplo: MCM: producto de todos los factores primos con mayor exponente  (Usar factorización prima.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Confundir la situación de reparto (MCD) con la de coincidencia (MCM).\n• Incluir el 1 como factor primo.\n• Tomar exponentes máximos para MCD."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. MCD y MCM de 12 y 18.\nSolución: 12=2²·3; 18=2·3². MCD=2·3=6; MCM=2²·3²=36.\nPor qué: MCD usa mínimos exponentes comunes; MCM, máximos exponentes de todos los factores.\n\nEjemplo 2. Dos autobuses salen cada 12 y 18 minutos. Si parten juntos, ¿cuándo coinciden?\nSolución: MCM(12,18)=36 minutos.\nPor qué: Buscamos el primer múltiplo común."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Calcula MCD(24, 36).\nRespuesta: 12\nProcedimiento: 24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.\n\nEjercicio 2. Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?\nRespuesta: 56 minutos\nProcedimiento: MCM(8,14)=2³·7=56."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 5 (nivel Fundamental); material didáctico no oficial"
+    "grupo": "Potencias y raíces"
    }
   ]
  },
@@ -1810,130 +1829,6 @@
   ],
   "profundizacion": [
    {
-    "n": 4,
-    "titulo": "Factorización de trinomios y método de “tijera”",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 4: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué significa factorizar",
-      "texto": "Factorizar es convertir una suma o resta algebraica en un producto. Es el proceso inverso de desarrollar paréntesis.\n\nPor ejemplo:\n(x + 2)(x + 3) = x² + 5x + 6.\nFactorizar x² + 5x + 6 consiste en recuperar (x + 2)(x + 3)."
-     },
-     {
-      "titulo": "Trinomio de la forma x² + bx + c",
-      "texto": "Se buscan dos números que:\n1. Multiplicados den c.\n2. Sumados den b.\n\nEjemplo: x² + 7x + 12.\nPaso 1. Busca parejas de factores de 12: (1,12), (2,6), (3,4).\nPaso 2. Encuentra la pareja cuya suma sea 7: 3 y 4.\nPaso 3. Escribe los factores: (x + 3)(x + 4).\nPaso 4. Comprueba: x² + 4x + 3x + 12 = x² + 7x + 12.\n\nSi c es positivo y b es positivo, ambos números suelen ser positivos. Si c es positivo y b es negativo, ambos suelen ser negativos. Si c es negativo, los factores tienen signos distintos."
-     },
-     {
-      "titulo": "Trinomio de la forma ax² + bx + c: método de descomposición o “tijera”",
-      "texto": "El nombre “tijera” puede variar según el curso. Aquí se usa como procedimiento de buscar factores y cruzar productos para encontrar dos binomios. Una forma verificable es descomponer el término central.\n\nEjemplo: 6x² + 11x + 3.\nPaso 1. Multiplica el coeficiente principal por el término independiente: 6 × 3 = 18.\nPaso 2. Busca dos números cuyo producto sea 18 y cuya suma sea 11: 9 y 2.\nPaso 3. Descompón el término central: 6x² + 9x + 2x + 3.\nPaso 4. Agrupa: (6x² + 9x) + (2x + 3).\nPaso 5. Saca factor común en cada grupo: 3x(2x + 3) + 1(2x + 3).\nPaso 6. Extrae el binomio común: (3x + 1)(2x + 3).\n\nComprobación: 3x×2x = 6x²; los productos cruzados son 9x y 2x, que suman 11x; y 1×3 = 3."
-     },
-     {
-      "titulo": "Diferencia de cuadrados",
-      "texto": "Una identidad importante es:\n\na² − b² = (a − b)(a + b)\n\nEjemplo: 9x² − 25 = (3x − 5)(3x + 5)."
-     },
-     {
-      "titulo": "Trinomio cuadrado perfecto",
-      "texto": "Identidades:\n- a² + 2ab + b² = (a+b)².\n- a² − 2ab + b² = (a−b)².\n\nEjemplo: x² + 10x + 25. La raíz de x² es x; la raíz de 25 es 5; el doble producto es 2×x×5 = 10x. Por tanto: (x+5)²."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Buscar números que sumen b, pero cuyo producto no sea ac.\n- Cambiar signos al agrupar.\n- No comprobar multiplicando de nuevo.\n- Confundir diferencia de cuadrados con suma de cuadrados: a²+b² no se factoriza sobre los reales con la fórmula anterior."
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "titulo": "Ecuaciones cuadráticas y sistemas con casos especiales",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 5: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Ecuación cuadrática",
-      "texto": "Una ecuación cuadrática tiene la forma:\n\nax² + bx + c = 0, con a distinto de cero.\n\nSe puede resolver por factorización, completando el cuadrado o mediante la fórmula general:\n\nx = [−b ± √(b² − 4ac)] / (2a)\n\nLa expresión D = b² − 4ac se llama discriminante. Indica el tipo de soluciones reales:\n- D > 0: dos soluciones reales distintas.\n- D = 0: una solución real doble.\n- D < 0: no hay soluciones reales (sí hay soluciones complejas)."
-     },
-     {
-      "titulo": "Ejemplo con fórmula general",
-      "texto": "Resolver 2x² − 5x − 3 = 0.\nPaso 1. Identifica a=2, b=−5 y c=−3.\nPaso 2. Calcula el discriminante: D = (−5)² − 4(2)(−3) = 25 + 24 = 49.\nPaso 3. Sustituye: x = [5 ± √49]/4.\nPaso 4. √49 = 7, así que x = (5 ± 7)/4.\nPaso 5. Dos resultados: x₁ = 12/4 = 3; x₂ = −2/4 = −1/2."
-     },
-     {
-      "titulo": "Sistemas lineales: tres casos",
-      "texto": "Un sistema de dos ecuaciones lineales puede tener:\nA) Una solución: las rectas se cruzan en un solo punto.\nB) Ninguna solución: las rectas son paralelas distintas.\nC) Infinitas soluciones: las ecuaciones representan la misma recta.\n\nCaso A, solución única:\n\nx + y = 3\nx − y = 1\n\nSuma las ecuaciones: 2x = 4, por tanto x=2. Sustituye: 2+y=3, entonces y=1. Solución: (2,1).\n\nCaso B, ninguna solución:\n\nx + y = 3\n2x + 2y = 8\n\nLa primera ecuación, multiplicada por 2, sería 2x+2y=6. La segunda exige 2x+2y=8. No pueden cumplirse al mismo tiempo. Son rectas paralelas distintas.\n\nCaso C, infinitas soluciones:\n\nx + y = 3\n2x + 2y = 6\n\nLa segunda ecuación es exactamente el doble de la primera. Ambas describen la misma recta; cada punto de esa recta es solución."
-     },
-     {
-      "titulo": "Cómo detectar rápidamente el caso",
-      "texto": "Si una ecuación es múltiplo de la otra en todos sus términos, el sistema tiene infinitas soluciones.\nSi los coeficientes de x e y son proporcionales, pero los términos independientes no guardan esa misma proporción, no hay solución.\nSi los coeficientes no son proporcionales, normalmente hay una solución única."
-     },
-     {
-      "titulo": "Cuidado con sistemas no lineales o con ecuaciones cuadráticas",
-      "texto": "En un sistema con una ecuación lineal y una cuadrática, puede haber cero, una o dos intersecciones reales. No se debe aplicar automáticamente la clasificación de dos rectas. Sustituye una ecuación en la otra y analiza las soluciones."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Olvidar que la fórmula general lleva ±.\n- Usar b como positivo cuando la ecuación tiene b negativo.\n- Dividir por 2a antes de sustituir todos los términos.\n- Concluir que dos ecuaciones son diferentes solo porque están escritas de manera distinta: primero simplifica y compara."
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "titulo": "Potencias y leyes de exponentes",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Una potencia expresa una multiplicación repetida: aⁿ es a multiplicado por sí mismo n veces. Cuando se multiplican potencias de la misma base, se suman exponentes; al dividirlas, se restan; una potencia elevada a otra potencia multiplica exponentes. Estas reglas dependen de que la base y denominadores cumplan las condiciones indicadas."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica la base y el exponente.\n2. Verifica si las bases son iguales.\n3. Aplica la regla adecuada sin cambiar la base.\n4. Simplifica exponentes negativos o cero cuando corresponda.\n5. No combines términos con bases diferentes como si fueran iguales."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Producto de potencias de igual base: aᵐ·aⁿ=aᵐ⁺ⁿ  (Misma base.)\nCociente de potencias de igual base: aᵐ/aⁿ=aᵐ⁻ⁿ  (a≠0.)\nPotencia de una potencia: (aᵐ)ⁿ=aᵐⁿ  (Bases reales dentro del dominio indicado.)\nExponente cero: a⁰=1  (a≠0.)\nExponente negativo: a⁻ⁿ=1/aⁿ  (a≠0.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Sumar exponentes cuando las bases son diferentes.\n• Confundir (a+b)² con a²+b².\n• Usar a⁰=0; en realidad a⁰=1 si a≠0."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. (x³)(x⁵)/x²\nSolución: x^(3+5-2)=x⁶, para x≠0.\nPor qué: Producto suma exponentes y cociente resta exponentes.\n\nEjemplo 2. (2a³)²\nSolución: 2²·(a³)²=4a⁶.\nPor qué: La potencia se distribuye a cada factor y se multiplican exponentes."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 4,
-    "titulo": "Radicales y exponentes fraccionarios",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Busca dentro del radical factores que sean potencias perfectas.\n2. Saca del radical la raíz de esos factores.\n3. Mantén dentro los factores que no sean potencias perfectas.\n4. Revisa el dominio: una raíz de índice par en números reales requiere radicando no negativo."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Exponente fraccionario: a^(m/n)=ⁿ√(aᵐ)  (En reales, el radicando debe respetar el dominio de raíces pares.)\nProducto de radicales (mismo índice): ⁿ√a · ⁿ√b = ⁿ√(ab)  (En reales, respeta los dominios de los radicandos.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Separar una suma dentro de la raíz.\n• Olvidar que √(x²)=|x| en los reales.\n• Perder el signo o el índice del radical."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Simplifica √72.\nSolución: √(36·2)=6√2.\nPor qué: 36 es el mayor cuadrado perfecto que divide a 72.\n\nEjemplo 2. Expresa 16^(3/4).\nSolución: (⁴√16)³=2³=8.\nPor qué: El denominador del exponente indica la raíz y el numerador la potencia."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
     "n": 5,
     "titulo": "Expresiones algebraicas y propiedad distributiva",
     "secciones": [
@@ -1962,7 +1857,8 @@
       "texto": "Ejercicio 1. Reduce 7a - 3a + 2 - 9.\nRespuesta: 4a - 7\nProcedimiento: 7a-3a=4a; 2-9=-7.\n\nEjercicio 2. Desarrolla 4(2x-3)-x.\nRespuesta: 7x - 12\nProcedimiento: 8x-12-x=7x-12."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 8 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 8 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Expresiones y factorización"
    },
    {
     "n": 6,
@@ -1993,7 +1889,104 @@
       "texto": "Ejercicio 1. Desarrolla (2x-3)².\nRespuesta: 4x²-12x+9\nProcedimiento: (2x)²-2(2x)(3)+3².\n\nEjercicio 2. Factoriza x²-49.\nRespuesta: (x-7)(x+7)\nProcedimiento: Diferencia de cuadrados."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 9 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 9 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Expresiones y factorización"
+   },
+   {
+    "n": 4,
+    "titulo": "Factorización de trinomios y método de “tijera”",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 4: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué significa factorizar",
+      "texto": "Factorizar es convertir una suma o resta algebraica en un producto. Es el proceso inverso de desarrollar paréntesis.\n\nPor ejemplo:\n(x + 2)(x + 3) = x² + 5x + 6.\nFactorizar x² + 5x + 6 consiste en recuperar (x + 2)(x + 3)."
+     },
+     {
+      "titulo": "Trinomio de la forma x² + bx + c",
+      "texto": "Se buscan dos números que:\n1. Multiplicados den c.\n2. Sumados den b.\n\nEjemplo: x² + 7x + 12.\nPaso 1. Busca parejas de factores de 12: (1,12), (2,6), (3,4).\nPaso 2. Encuentra la pareja cuya suma sea 7: 3 y 4.\nPaso 3. Escribe los factores: (x + 3)(x + 4).\nPaso 4. Comprueba: x² + 4x + 3x + 12 = x² + 7x + 12.\n\nSi c es positivo y b es positivo, ambos números suelen ser positivos. Si c es positivo y b es negativo, ambos suelen ser negativos. Si c es negativo, los factores tienen signos distintos."
+     },
+     {
+      "titulo": "Trinomio de la forma ax² + bx + c: método de descomposición o “tijera”",
+      "texto": "El nombre “tijera” puede variar según el curso. Aquí se usa como procedimiento de buscar factores y cruzar productos para encontrar dos binomios. Una forma verificable es descomponer el término central.\n\nEjemplo: 6x² + 11x + 3.\nPaso 1. Multiplica el coeficiente principal por el término independiente: 6 × 3 = 18.\nPaso 2. Busca dos números cuyo producto sea 18 y cuya suma sea 11: 9 y 2.\nPaso 3. Descompón el término central: 6x² + 9x + 2x + 3.\nPaso 4. Agrupa: (6x² + 9x) + (2x + 3).\nPaso 5. Saca factor común en cada grupo: 3x(2x + 3) + 1(2x + 3).\nPaso 6. Extrae el binomio común: (3x + 1)(2x + 3).\n\nComprobación: 3x×2x = 6x²; los productos cruzados son 9x y 2x, que suman 11x; y 1×3 = 3."
+     },
+     {
+      "titulo": "Diferencia de cuadrados",
+      "texto": "Una identidad importante es:\n\na² − b² = (a − b)(a + b)\n\nEjemplo: 9x² − 25 = (3x − 5)(3x + 5)."
+     },
+     {
+      "titulo": "Trinomio cuadrado perfecto",
+      "texto": "Identidades:\n- a² + 2ab + b² = (a+b)².\n- a² − 2ab + b² = (a−b)².\n\nEjemplo: x² + 10x + 25. La raíz de x² es x; la raíz de 25 es 5; el doble producto es 2×x×5 = 10x. Por tanto: (x+5)²."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Buscar números que sumen b, pero cuyo producto no sea ac.\n- Cambiar signos al agrupar.\n- No comprobar multiplicando de nuevo.\n- Confundir diferencia de cuadrados con suma de cuadrados: a²+b² no se factoriza sobre los reales con la fórmula anterior."
+     }
+    ],
+    "grupo": "Expresiones y factorización"
+   },
+   {
+    "n": 3,
+    "titulo": "Potencias y leyes de exponentes",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una potencia expresa una multiplicación repetida: aⁿ es a multiplicado por sí mismo n veces. Cuando se multiplican potencias de la misma base, se suman exponentes; al dividirlas, se restan; una potencia elevada a otra potencia multiplica exponentes. Estas reglas dependen de que la base y denominadores cumplan las condiciones indicadas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la base y el exponente.\n2. Verifica si las bases son iguales.\n3. Aplica la regla adecuada sin cambiar la base.\n4. Simplifica exponentes negativos o cero cuando corresponda.\n5. No combines términos con bases diferentes como si fueran iguales."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Producto de potencias de igual base: aᵐ·aⁿ=aᵐ⁺ⁿ  (Misma base.)\nCociente de potencias de igual base: aᵐ/aⁿ=aᵐ⁻ⁿ  (a≠0.)\nPotencia de una potencia: (aᵐ)ⁿ=aᵐⁿ  (Bases reales dentro del dominio indicado.)\nExponente cero: a⁰=1  (a≠0.)\nExponente negativo: a⁻ⁿ=1/aⁿ  (a≠0.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar exponentes cuando las bases son diferentes.\n• Confundir (a+b)² con a²+b².\n• Usar a⁰=0; en realidad a⁰=1 si a≠0."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. (x³)(x⁵)/x²\nSolución: x^(3+5-2)=x⁶, para x≠0.\nPor qué: Producto suma exponentes y cociente resta exponentes.\n\nEjemplo 2. (2a³)²\nSolución: 2²·(a³)²=4a⁶.\nPor qué: La potencia se distribuye a cada factor y se multiplican exponentes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Potencias y radicales"
+   },
+   {
+    "n": 4,
+    "titulo": "Radicales y exponentes fraccionarios",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Busca dentro del radical factores que sean potencias perfectas.\n2. Saca del radical la raíz de esos factores.\n3. Mantén dentro los factores que no sean potencias perfectas.\n4. Revisa el dominio: una raíz de índice par en números reales requiere radicando no negativo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Exponente fraccionario: a^(m/n)=ⁿ√(aᵐ)  (En reales, el radicando debe respetar el dominio de raíces pares.)\nProducto de radicales (mismo índice): ⁿ√a · ⁿ√b = ⁿ√(ab)  (En reales, respeta los dominios de los radicandos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Separar una suma dentro de la raíz.\n• Olvidar que √(x²)=|x| en los reales.\n• Perder el signo o el índice del radical."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Simplifica √72.\nSolución: √(36·2)=6√2.\nPor qué: 36 es el mayor cuadrado perfecto que divide a 72.\n\nEjemplo 2. Expresa 16^(3/4).\nSolución: (⁴√16)³=2³=8.\nPor qué: El denominador del exponente indica la raíz y el numerador la potencia."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Potencias y radicales"
    },
    {
     "n": 7,
@@ -2024,7 +2017,8 @@
       "texto": "Ejercicio 1. Resuelve 5x-7=18.\nRespuesta: x=5\nProcedimiento: 5x=25; x=5.\n\nEjercicio 2. Resuelve 4(x+2)=2x+18.\nRespuesta: x=5\nProcedimiento: 4x+8=2x+18; 2x=10; x=5."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 10 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 10 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Ecuaciones y sistemas"
    },
    {
     "n": 8,
@@ -2055,38 +2049,8 @@
       "texto": "Ejercicio 1. Resuelve x+y=9 y x-y=1.\nRespuesta: x=5, y=4\nProcedimiento: Suma: 2x=10; x=5; luego y=4.\n\nEjercicio 2. Resuelve y=x+2 y 2x+y=11.\nRespuesta: x=3, y=5\nProcedimiento: 2x+x+2=11; 3x=9; x=3 y y=5."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 11 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 9,
-    "titulo": "Sucesiones numéricas y término general",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Una sucesión es una lista ordenada que sigue una regla. Para descubrirla, compara términos consecutivos: calcula diferencias; si las diferencias cambian, compara segundas diferencias o separa posiciones pares e impares. Una sucesión cuadrática suele tener segundas diferencias constantes."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Calcula diferencias entre términos consecutivos.\n2. Busca una regla constante: sumar, restar, multiplicar o alternar.\n3. Si las primeras diferencias cambian, calcula segundas diferencias.\n4. Propón un término general y comprueba con varios términos iniciales."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Sucesión aritmética: aₙ=a₁+(n−1)d  (Diferencia constante.)\nSucesión cuadrática: modelo frecuente: aₙ=an²+bn+c  (No confundir coeficiente a con primer término; requiere ajustar con datos.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Mirar solo el primer salto y asumir que se repite.\n• Olvidar que el primer término corresponde a n=1.\n• No comprobar el término general con los datos dados."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. 3, 6, 11, 18, ...\nSolución: Diferencias 3,5,7; la siguiente es 9, así que sigue 27. Término general: a_n=n²+2.\nPor qué: Para n=1,2,3,4 produce 3,6,11,18.\n\nEjemplo 2. 2, 5, 10, 17, ...\nSolución: Término general n²+1; sigue 26.\nPor qué: Las diferencias 3,5,7 muestran patrón impar."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Encuentra los siguientes dos términos: 4, 7, 10, 13, ...\nRespuesta: 16, 19\nProcedimiento: Se suma 3 cada vez.\n\nEjercicio 2. Encuentra el siguiente término: 1, 4, 9, 16, ...\nRespuesta: 25\nProcedimiento: Son cuadrados: 1², 2², 3², 4², 5²."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 12 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 11 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Ecuaciones y sistemas"
    },
    {
     "n": 10,
@@ -2117,7 +2081,72 @@
       "texto": "Ejercicio 1. Resuelve x²−9=0.\nRespuesta: x=−3 o x=3\nProcedimiento: Diferencia de cuadrados: (x−3)(x+3)=0.\n\nEjercicio 2. ¿Cuántas raíces reales tiene x²+2x+5=0?\nRespuesta: Ninguna raíz real\nProcedimiento: Δ=2²−4(1)(5)=−16<0."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 61 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 61 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Ecuaciones y sistemas"
+   },
+   {
+    "n": 5,
+    "titulo": "Ecuaciones cuadráticas y sistemas con casos especiales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 5: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Ecuación cuadrática",
+      "texto": "Una ecuación cuadrática tiene la forma:\n\nax² + bx + c = 0, con a distinto de cero.\n\nSe puede resolver por factorización, completando el cuadrado o mediante la fórmula general:\n\nx = [−b ± √(b² − 4ac)] / (2a)\n\nLa expresión D = b² − 4ac se llama discriminante. Indica el tipo de soluciones reales:\n- D > 0: dos soluciones reales distintas.\n- D = 0: una solución real doble.\n- D < 0: no hay soluciones reales (sí hay soluciones complejas)."
+     },
+     {
+      "titulo": "Ejemplo con fórmula general",
+      "texto": "Resolver 2x² − 5x − 3 = 0.\nPaso 1. Identifica a=2, b=−5 y c=−3.\nPaso 2. Calcula el discriminante: D = (−5)² − 4(2)(−3) = 25 + 24 = 49.\nPaso 3. Sustituye: x = [5 ± √49]/4.\nPaso 4. √49 = 7, así que x = (5 ± 7)/4.\nPaso 5. Dos resultados: x₁ = 12/4 = 3; x₂ = −2/4 = −1/2."
+     },
+     {
+      "titulo": "Sistemas lineales: tres casos",
+      "texto": "Un sistema de dos ecuaciones lineales puede tener:\nA) Una solución: las rectas se cruzan en un solo punto.\nB) Ninguna solución: las rectas son paralelas distintas.\nC) Infinitas soluciones: las ecuaciones representan la misma recta.\n\nCaso A, solución única:\n\nx + y = 3\nx − y = 1\n\nSuma las ecuaciones: 2x = 4, por tanto x=2. Sustituye: 2+y=3, entonces y=1. Solución: (2,1).\n\nCaso B, ninguna solución:\n\nx + y = 3\n2x + 2y = 8\n\nLa primera ecuación, multiplicada por 2, sería 2x+2y=6. La segunda exige 2x+2y=8. No pueden cumplirse al mismo tiempo. Son rectas paralelas distintas.\n\nCaso C, infinitas soluciones:\n\nx + y = 3\n2x + 2y = 6\n\nLa segunda ecuación es exactamente el doble de la primera. Ambas describen la misma recta; cada punto de esa recta es solución."
+     },
+     {
+      "titulo": "Cómo detectar rápidamente el caso",
+      "texto": "Si una ecuación es múltiplo de la otra en todos sus términos, el sistema tiene infinitas soluciones.\nSi los coeficientes de x e y son proporcionales, pero los términos independientes no guardan esa misma proporción, no hay solución.\nSi los coeficientes no son proporcionales, normalmente hay una solución única."
+     },
+     {
+      "titulo": "Cuidado con sistemas no lineales o con ecuaciones cuadráticas",
+      "texto": "En un sistema con una ecuación lineal y una cuadrática, puede haber cero, una o dos intersecciones reales. No se debe aplicar automáticamente la clasificación de dos rectas. Sustituye una ecuación en la otra y analiza las soluciones."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Olvidar que la fórmula general lleva ±.\n- Usar b como positivo cuando la ecuación tiene b negativo.\n- Dividir por 2a antes de sustituir todos los términos.\n- Concluir que dos ecuaciones son diferentes solo porque están escritas de manera distinta: primero simplifica y compara."
+     }
+    ],
+    "grupo": "Ecuaciones y sistemas"
+   },
+   {
+    "n": 9,
+    "titulo": "Sucesiones numéricas y término general",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una sucesión es una lista ordenada que sigue una regla. Para descubrirla, compara términos consecutivos: calcula diferencias; si las diferencias cambian, compara segundas diferencias o separa posiciones pares e impares. Una sucesión cuadrática suele tener segundas diferencias constantes."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Calcula diferencias entre términos consecutivos.\n2. Busca una regla constante: sumar, restar, multiplicar o alternar.\n3. Si las primeras diferencias cambian, calcula segundas diferencias.\n4. Propón un término general y comprueba con varios términos iniciales."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Sucesión aritmética: aₙ=a₁+(n−1)d  (Diferencia constante.)\nSucesión cuadrática: modelo frecuente: aₙ=an²+bn+c  (No confundir coeficiente a con primer término; requiere ajustar con datos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Mirar solo el primer salto y asumir que se repite.\n• Olvidar que el primer término corresponde a n=1.\n• No comprobar el término general con los datos dados."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. 3, 6, 11, 18, ...\nSolución: Diferencias 3,5,7; la siguiente es 9, así que sigue 27. Término general: a_n=n²+2.\nPor qué: Para n=1,2,3,4 produce 3,6,11,18.\n\nEjemplo 2. 2, 5, 10, 17, ...\nSolución: Término general n²+1; sigue 26.\nPor qué: Las diferencias 3,5,7 muestran patrón impar."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Encuentra los siguientes dos términos: 4, 7, 10, 13, ...\nRespuesta: 16, 19\nProcedimiento: Se suma 3 cada vez.\n\nEjercicio 2. Encuentra el siguiente término: 1, 4, 9, 16, ...\nRespuesta: 25\nProcedimiento: Son cuadrados: 1², 2², 3², 4², 5²."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 12 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Sucesiones y desigualdades"
    },
    {
     "n": 11,
@@ -2144,7 +2173,8 @@
       "texto": "Ejercicio 1. Resuelve 5−x<2.\nRespuesta: x>3\nProcedimiento: Restar 5 da −x<−3; dividir por −1 invierte el signo: x>3.\n\nEjercicio 2. Resuelve 2≤x+1<6.\nRespuesta: 1≤x<5\nProcedimiento: Resta 1 en los tres miembros de la desigualdad compuesta."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 62 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 62 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Sucesiones y desigualdades"
    }
   ]
  },
@@ -2185,33 +2215,6 @@
   ],
   "profundizacion": [
    {
-    "n": 6,
-    "titulo": "Geometría: semejanza, áreas compuestas y sectores",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 6: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Semejanza de figuras",
-      "texto": "Dos figuras son semejantes cuando tienen la misma forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una proporción constante. Pueden tener tamaños diferentes.\n\nLa razón de semejanza k compara las longitudes correspondientes.\n- Longitudes: se multiplican por k.\n- Perímetros: se multiplican por k.\n- Áreas: se multiplican por k².\n- Volúmenes: se multiplican por k³.\n\nEjemplo: un triángulo tiene lados 3, 4 y 5. Otro triángulo semejante tiene razón k=2.\nSus lados son 6, 8 y 10. Su perímetro se duplica, pero su área se multiplica por 4.\n\n¿Por qué el área por cuatro? Porque el área depende de dos dimensiones: 2×2=4."
-     },
-     {
-      "titulo": "Áreas básicas",
-      "texto": "- Rectángulo: A = base × altura.\n- Triángulo: A = (base × altura)/2.\n- Paralelogramo: A = base × altura.\n- Círculo: A = πr².\n- Trapecio: A = [(base mayor + base menor) × altura]/2.\n\nNo confundas perímetro con área. El perímetro mide longitud del contorno; el área mide superficie."
-     },
-     {
-      "titulo": "Áreas compuestas",
-      "texto": "Una figura compuesta puede dividirse en figuras conocidas o calcularse como una figura grande menos las partes que sobran.\n\nEjemplo: un rectángulo de 10 cm por 6 cm tiene recortado un rectángulo pequeño de 2 cm por 3 cm.\nPaso 1. Área grande: 10×6 = 60 cm².\nPaso 2. Área recortada: 2×3 = 6 cm².\nPaso 3. Resta: 60−6 = 54 cm².\n\nOtra estrategia es dividir una figura irregular en dos rectángulos y sumar sus áreas. Dibuja líneas auxiliares y etiqueta las medidas; no intentes calcular todo de memoria."
-     },
-     {
-      "titulo": "Sectores circulares",
-      "texto": "Un sector es una “rebanada” del círculo delimitada por dos radios y un arco.\n\nSi el ángulo central θ está medido en grados:\n\nÁrea del sector = (θ/360°) × πr²\nLongitud del arco = (θ/360°) × 2πr\n\nEjemplo: sector de 90° en un círculo de radio 4 cm.\nPaso 1. 90°/360° = 1/4.\nPaso 2. Área del círculo completo: π×4² = 16π.\nPaso 3. Área del sector: (1/4)×16π = 4π cm².\nPaso 4. Longitud del arco: (1/4)×2π×4 = 2π cm."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
-     }
-    ]
-   },
-   {
     "n": 2,
     "titulo": "Ángulos, rectas paralelas y polígonos",
     "secciones": [
@@ -2240,7 +2243,8 @@
       "texto": "Ejercicio 1. Un ángulo es 38°. ¿Cuál es su complementario?\nRespuesta: 52°\nProcedimiento: 90°-38°=52°.\n\nEjercicio 2. ¿Cuánto suman los ángulos interiores de un pentágono?\nRespuesta: 540°\nProcedimiento: (5-2)×180°=540°.\n\nEjercicio 3. Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?\nRespuesta: 56°\nProcedimiento: Los colaterales internos son suplementarios: 180°−124°=56°."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 14 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 14 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Ángulos y polígonos"
    },
    {
     "n": 3,
@@ -2271,100 +2275,8 @@
       "texto": "Ejercicio 1. Catetos 6 y 8. Encuentra la hipotenusa.\nRespuesta: 10\nProcedimiento: √(36+64)=10.\n\nEjercicio 2. Hipotenusa 10 y cateto 8. Encuentra el otro cateto.\nRespuesta: 6\nProcedimiento: √(100-64)=6."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 15 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 4,
-    "titulo": "Perímetros y áreas de figuras planas",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "El perímetro mide el contorno; se expresa en unidades lineales. El área mide la superficie; se expresa en unidades cuadradas. Las fórmulas dependen de la figura: rectángulo, triángulo, paralelogramo o trapecio. La altura siempre es perpendicular a la base correspondiente."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica la figura y anota las medidas con unidades.\n2. Distingue perímetro de área.\n3. Usa la fórmula correspondiente.\n4. Sustituye valores, resuelve y escribe unidades correctas."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Área de rectángulo: A=bh  (b y h perpendiculares.)\nPerímetro de rectángulo: P=2(b+h)  (Lados opuestos iguales.)\nÁrea de triángulo: A=bh/2  (Altura perpendicular a la base.)\nÁrea de trapecio: A=((B+b)/2)h  (B y b bases; h perpendicular.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Usar perímetro donde piden superficie.\n• Olvidar dividir entre 2 en triángulo y trapecio.\n• Elevar unidades lineales al cuadrado incorrectamente."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Rectángulo de 8 cm por 5 cm.\nSolución: Área=8×5=40 cm²; perímetro=2(8+5)=26 cm.\nPor qué: El área multiplica largo por ancho; el perímetro suma los cuatro lados.\n\nEjemplo 2. Triángulo de base 10 cm y altura 6 cm.\nSolución: A=(10×6)/2=30 cm².\nPor qué: Es la mitad de un paralelogramo con misma base y altura."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Área de un paralelogramo con base 9 y altura 4.\nRespuesta: 36 unidades²\nProcedimiento: A=bh=9×4.\n\nEjercicio 2. Área de trapecio con bases 6 y 10 y altura 5.\nRespuesta: 40 unidades²\nProcedimiento: A=((6+10)/2)×5=40."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 16 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 5,
-    "titulo": "Circunferencia, círculo y sector circular",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La circunferencia es el borde y el círculo es la región interior. El radio va del centro al borde; el diámetro atraviesa el centro y mide dos radios. El perímetro de la circunferencia depende linealmente del radio, mientras que el área crece con el cuadrado del radio."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica si se pide longitud del borde o superficie interior.\n2. Si dan diámetro, divide entre dos para obtener el radio.\n3. Usa C=2πr o A=πr².\n4. Para un sector de ángulo central θ en grados, toma θ/360 de la circunferencia o del área total."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Longitud de circunferencia: C=2πr=πd  (r radio; d diámetro=2r.)\nÁrea de círculo: A=πr²  (r radio.)\nÁrea de sector circular: A_sector=(θ/360°)πr²  (θ expresado en grados.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Confundir radio y diámetro.\n• Usar cm en vez de cm² para área.\n• Usar 360/θ en lugar de θ/360."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Radio 3 cm.\nSolución: C=6π cm; A=9π cm².\nPor qué: C=2π(3), A=π(3²).\n\nEjemplo 2. Sector de 90° en un círculo de radio 4 cm.\nSolución: Asector=(90/360)π(16)=4π cm².\nPor qué: 90° representa una cuarta parte de 360°."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Diámetro 10 cm. Calcula la circunferencia.\nRespuesta: 10π cm\nProcedimiento: Radio 5; C=2πr=10π.\n\nEjercicio 2. Radio 2. Calcula el área.\nRespuesta: 4π unidades²\nProcedimiento: πr²=π·4."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 17 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 6,
-    "titulo": "Volumen y área superficial de sólidos",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "El volumen mide el espacio que ocupa un cuerpo y se expresa en unidades cúbicas. Un prisma o cilindro tiene volumen igual al área de la base por la altura. En figuras curvas como esfera y cono se utilizan fórmulas específicas."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica el sólido.\n2. Localiza radio, altura, largo, ancho o lado.\n3. Calcula primero el área de la base cuando la fórmula lo requiera.\n4. Multiplica por altura o usa la fórmula completa.\n5. Anota unidades cúbicas para volumen y cuadradas para superficie."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Volumen de prisma: V=A_base·h  (Prisma recto o volumen de prisma con sección constante.)\nVolumen de cilindro: V=πr²h  (r radio, h altura.)\nVolumen de esfera: V=(4/3)πr³  (r>0.)\nVolumen de cono: V=(1/3)πr²h  (r radio, h altura.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Usar diámetro como radio.\n• Confundir área superficial con volumen.\n• Usar unidades cuadradas para volumen."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Cilindro con radio 2 y altura 5.\nSolución: V=π(2²)(5)=20π unidades³.\nPor qué: Volumen de cilindro: área circular de la base por altura.\n\nEjemplo 2. Prisma rectangular 3×4×6.\nSolución: V=3·4·6=72 unidades³.\nPor qué: El volumen multiplica las tres dimensiones."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Volumen de cubo de lado 4.\nRespuesta: 64 unidades³\nProcedimiento: V=4³=64.\n\nEjercicio 2. Volumen de cilindro r=3, h=2.\nRespuesta: 18π unidades³\nProcedimiento: V=π·9·2=18π."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 18 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 15 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Triángulos y semejanza"
    },
    {
     "n": 7,
@@ -2395,7 +2307,132 @@
       "texto": "Ejercicio 1. Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?\nRespuesta: 21 cm\nProcedimiento: k=15/5=3; 7·3=21 cm.\n\nEjercicio 2. La razón lineal de dos figuras semejantes es 2:5. ¿Cuál es la razón de sus áreas?\nRespuesta: 4:25\nProcedimiento: Las áreas cambian con el cuadrado del factor: 2²:5²=4:25."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 55 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 55 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Triángulos y semejanza"
+   },
+   {
+    "n": 6,
+    "titulo": "Geometría: semejanza, áreas compuestas y sectores",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 6: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Semejanza de figuras",
+      "texto": "Dos figuras son semejantes cuando tienen la misma forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una proporción constante. Pueden tener tamaños diferentes.\n\nLa razón de semejanza k compara las longitudes correspondientes.\n- Longitudes: se multiplican por k.\n- Perímetros: se multiplican por k.\n- Áreas: se multiplican por k².\n- Volúmenes: se multiplican por k³.\n\nEjemplo: un triángulo tiene lados 3, 4 y 5. Otro triángulo semejante tiene razón k=2.\nSus lados son 6, 8 y 10. Su perímetro se duplica, pero su área se multiplica por 4.\n\n¿Por qué el área por cuatro? Porque el área depende de dos dimensiones: 2×2=4."
+     },
+     {
+      "titulo": "Áreas básicas",
+      "texto": "- Rectángulo: A = base × altura.\n- Triángulo: A = (base × altura)/2.\n- Paralelogramo: A = base × altura.\n- Círculo: A = πr².\n- Trapecio: A = [(base mayor + base menor) × altura]/2.\n\nNo confundas perímetro con área. El perímetro mide longitud del contorno; el área mide superficie."
+     },
+     {
+      "titulo": "Áreas compuestas",
+      "texto": "Una figura compuesta puede dividirse en figuras conocidas o calcularse como una figura grande menos las partes que sobran.\n\nEjemplo: un rectángulo de 10 cm por 6 cm tiene recortado un rectángulo pequeño de 2 cm por 3 cm.\nPaso 1. Área grande: 10×6 = 60 cm².\nPaso 2. Área recortada: 2×3 = 6 cm².\nPaso 3. Resta: 60−6 = 54 cm².\n\nOtra estrategia es dividir una figura irregular en dos rectángulos y sumar sus áreas. Dibuja líneas auxiliares y etiqueta las medidas; no intentes calcular todo de memoria."
+     },
+     {
+      "titulo": "Sectores circulares",
+      "texto": "Un sector es una “rebanada” del círculo delimitada por dos radios y un arco.\n\nSi el ángulo central θ está medido en grados:\n\nÁrea del sector = (θ/360°) × πr²\nLongitud del arco = (θ/360°) × 2πr\n\nEjemplo: sector de 90° en un círculo de radio 4 cm.\nPaso 1. 90°/360° = 1/4.\nPaso 2. Área del círculo completo: π×4² = 16π.\nPaso 3. Área del sector: (1/4)×16π = 4π cm².\nPaso 4. Longitud del arco: (1/4)×2π×4 = 2π cm."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
+     }
+    ],
+    "grupo": "Triángulos y semejanza"
+   },
+   {
+    "n": 4,
+    "titulo": "Perímetros y áreas de figuras planas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El perímetro mide el contorno; se expresa en unidades lineales. El área mide la superficie; se expresa en unidades cuadradas. Las fórmulas dependen de la figura: rectángulo, triángulo, paralelogramo o trapecio. La altura siempre es perpendicular a la base correspondiente."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la figura y anota las medidas con unidades.\n2. Distingue perímetro de área.\n3. Usa la fórmula correspondiente.\n4. Sustituye valores, resuelve y escribe unidades correctas."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Área de rectángulo: A=bh  (b y h perpendiculares.)\nPerímetro de rectángulo: P=2(b+h)  (Lados opuestos iguales.)\nÁrea de triángulo: A=bh/2  (Altura perpendicular a la base.)\nÁrea de trapecio: A=((B+b)/2)h  (B y b bases; h perpendicular.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar perímetro donde piden superficie.\n• Olvidar dividir entre 2 en triángulo y trapecio.\n• Elevar unidades lineales al cuadrado incorrectamente."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Rectángulo de 8 cm por 5 cm.\nSolución: Área=8×5=40 cm²; perímetro=2(8+5)=26 cm.\nPor qué: El área multiplica largo por ancho; el perímetro suma los cuatro lados.\n\nEjemplo 2. Triángulo de base 10 cm y altura 6 cm.\nSolución: A=(10×6)/2=30 cm².\nPor qué: Es la mitad de un paralelogramo con misma base y altura."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Área de un paralelogramo con base 9 y altura 4.\nRespuesta: 36 unidades²\nProcedimiento: A=bh=9×4.\n\nEjercicio 2. Área de trapecio con bases 6 y 10 y altura 5.\nRespuesta: 40 unidades²\nProcedimiento: A=((6+10)/2)×5=40."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 16 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Áreas, círculo y volumen"
+   },
+   {
+    "n": 5,
+    "titulo": "Circunferencia, círculo y sector circular",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La circunferencia es el borde y el círculo es la región interior. El radio va del centro al borde; el diámetro atraviesa el centro y mide dos radios. El perímetro de la circunferencia depende linealmente del radio, mientras que el área crece con el cuadrado del radio."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica si se pide longitud del borde o superficie interior.\n2. Si dan diámetro, divide entre dos para obtener el radio.\n3. Usa C=2πr o A=πr².\n4. Para un sector de ángulo central θ en grados, toma θ/360 de la circunferencia o del área total."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Longitud de circunferencia: C=2πr=πd  (r radio; d diámetro=2r.)\nÁrea de círculo: A=πr²  (r radio.)\nÁrea de sector circular: A_sector=(θ/360°)πr²  (θ expresado en grados.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Confundir radio y diámetro.\n• Usar cm en vez de cm² para área.\n• Usar 360/θ en lugar de θ/360."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Radio 3 cm.\nSolución: C=6π cm; A=9π cm².\nPor qué: C=2π(3), A=π(3²).\n\nEjemplo 2. Sector de 90° en un círculo de radio 4 cm.\nSolución: Asector=(90/360)π(16)=4π cm².\nPor qué: 90° representa una cuarta parte de 360°."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Diámetro 10 cm. Calcula la circunferencia.\nRespuesta: 10π cm\nProcedimiento: Radio 5; C=2πr=10π.\n\nEjercicio 2. Radio 2. Calcula el área.\nRespuesta: 4π unidades²\nProcedimiento: πr²=π·4."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 17 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Áreas, círculo y volumen"
+   },
+   {
+    "n": 6,
+    "titulo": "Volumen y área superficial de sólidos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "El volumen mide el espacio que ocupa un cuerpo y se expresa en unidades cúbicas. Un prisma o cilindro tiene volumen igual al área de la base por la altura. En figuras curvas como esfera y cono se utilizan fórmulas específicas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica el sólido.\n2. Localiza radio, altura, largo, ancho o lado.\n3. Calcula primero el área de la base cuando la fórmula lo requiera.\n4. Multiplica por altura o usa la fórmula completa.\n5. Anota unidades cúbicas para volumen y cuadradas para superficie."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Volumen de prisma: V=A_base·h  (Prisma recto o volumen de prisma con sección constante.)\nVolumen de cilindro: V=πr²h  (r radio, h altura.)\nVolumen de esfera: V=(4/3)πr³  (r>0.)\nVolumen de cono: V=(1/3)πr²h  (r radio, h altura.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Usar diámetro como radio.\n• Confundir área superficial con volumen.\n• Usar unidades cuadradas para volumen."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Cilindro con radio 2 y altura 5.\nSolución: V=π(2²)(5)=20π unidades³.\nPor qué: Volumen de cilindro: área circular de la base por altura.\n\nEjemplo 2. Prisma rectangular 3×4×6.\nSolución: V=3·4·6=72 unidades³.\nPor qué: El volumen multiplica las tres dimensiones."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Volumen de cubo de lado 4.\nRespuesta: 64 unidades³\nProcedimiento: V=4³=64.\n\nEjercicio 2. Volumen de cilindro r=3, h=2.\nRespuesta: 18π unidades³\nProcedimiento: V=π·9·2=18π."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 18 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Áreas, círculo y volumen"
    }
   ]
  },
@@ -2554,6 +2591,70 @@
   ],
   "profundizacion": [
    {
+    "n": 2,
+    "titulo": "Derivadas: tasa de cambio y reglas básicas",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La derivada mide la tasa de cambio instantánea de una función. Para una potencia xⁿ, la regla de la potencia indica que se multiplica por n y se resta uno al exponente. La derivada de una constante es cero; la derivada de una suma es la suma de derivadas. Este bloque amplía los apuntes manuscritos y no debe confundirse con el núcleo del temario vigente publicado para EXANI-III."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica cada término de la función.\n2. Deriva término por término.\n3. Para axⁿ, aplica a·n·xⁿ⁻¹.\n4. La constante desaparece porque su tasa de cambio es cero.\n5. Si se pide un extremo, resuelve f′(x)=0 y analiza el cambio de signo o la segunda derivada."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Regla de potencia para derivadas: d(xⁿ)/dx = n xⁿ⁻¹  (Para potencias en el dominio donde la función es derivable.)\nRegla del producto: (fg)′=f′g+fg′  (f y g diferenciables.)\nRegla del cociente: (f/g)′=(f′g−fg′)/g²  (g≠0 y funciones diferenciables.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Derivar xⁿ como xⁿ⁻¹ sin multiplicar por n.\n• Derivar una constante como si fuera la variable.\n• Creer que todo punto crítico es máximo o mínimo sin analizarlo."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. f(x)=3x⁴-2x²+7\nSolución: f′(x)=12x³-4x.\nPor qué: Deriva cada término: 3·4x³, -2·2x y 0.\n\nEjemplo 2. f(x)=x²-6x+5\nSolución: f′(x)=2x-6; punto crítico x=3.\nPor qué: Se iguala la derivada a cero para localizar candidatos a extremos."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Deriva f(x)=5x³+2x.\nRespuesta: 15x²+2\nProcedimiento: Aplica la regla de potencia a cada término.\n\nEjercicio 2. Deriva f(x)=9.\nRespuesta: 0\nProcedimiento: La derivada de una constante es cero."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 53 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
+    "grupo": "Derivadas"
+   },
+   {
+    "n": 4,
+    "titulo": "Máximos, mínimos y puntos críticos",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Para buscar máximos y mínimos de una función se identifican candidatos llamados puntos críticos: puntos interiores del dominio donde la derivada vale cero o no existe. Un punto crítico no garantiza un extremo. En un intervalo cerrado, también deben evaluarse los extremos del intervalo. Si f′(c)=0, el signo de f″(c) ayuda: positiva indica mínimo local y negativa máximo local; si es cero, la prueba es inconclusa."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina el dominio y el intervalo de interés.\n2. Calcula f′(x).\n3. Resuelve f′(x)=0 e identifica puntos donde f′ no existe, si pertenecen al dominio.\n4. Para intervalos cerrados evalúa también los extremos.\n5. Compara valores de f o usa una prueba de cambio de signo/segunda derivada."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Puntos críticos: f′(c)=0 o f′(c) no existe  (Solo son candidatos, no garantizan máximo ni mínimo. Revisar continuidad, dominio, cambio de signo o criterios adicionales.)\nPrueba de la segunda derivada: Si f′(c)=0: f″(c)>0 ⇒ mínimo local; f″(c)<0 ⇒ máximo local  (Si f″(c)=0, la prueba no concluye; usar otro método. El criterio exige las condiciones de derivabilidad pertinentes.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Afirmar que todo punto con f′=0 es máximo o mínimo.\n• Olvidar puntos donde la derivada no existe.\n• No comprobar extremos del intervalo cuando se pide máximo o mínimo absoluto.\n• Concluir algo cuando f″(c)=0."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Encuentra el mínimo de f(x)=x²−4x+5.\nSolución: f′(x)=2x−4=0 ⇒ x=2. f″(x)=2>0, por tanto hay mínimo local; f(2)=1.\nPor qué: El punto crítico es x=2 y la segunda derivada positiva confirma concavidad hacia arriba.\n\nEjemplo 2. Para f(x)=−x²+6x−2 en [0,5], encuentra máximo absoluto.\nSolución: f′(x)=−2x+6=0 ⇒ x=3. f(0)=−2, f(3)=7, f(5)=3. Máximo absoluto=7 en x=3.\nPor qué: En intervalo cerrado se comparan puntos críticos interiores y extremos del intervalo."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Para f(x)=x³, ¿x=0 es máximo o mínimo local?\nRespuesta: No es máximo ni mínimo local.\nProcedimiento: f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.\n\nEjercicio 2. En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?\nRespuesta: Puntos críticos interiores y los dos extremos −1 y 2.\nProcedimiento: El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 63 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
+    "grupo": "Derivadas"
+   },
+   {
     "n": 8,
     "titulo": "Cálculo: derivadas, optimización y razones de cambio",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 8: material didáctico complementario, no oficial",
@@ -2586,38 +2687,8 @@
       "titulo": "Errores frecuentes",
       "texto": "- Confundir f'(x) con f(x): la derivada es una función nueva.\n- Derivar una constante como si fuera la variable.\n- En la regla de la cadena, olvidar multiplicar por la derivada de la función interior.\n- En optimización, resolver f'(x)=0 sin revisar si el resultado pertenece al dominio del problema."
      }
-    ]
-   },
-   {
-    "n": 2,
-    "titulo": "Derivadas: tasa de cambio y reglas básicas",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La derivada mide la tasa de cambio instantánea de una función. Para una potencia xⁿ, la regla de la potencia indica que se multiplica por n y se resta uno al exponente. La derivada de una constante es cero; la derivada de una suma es la suma de derivadas. Este bloque amplía los apuntes manuscritos y no debe confundirse con el núcleo del temario vigente publicado para EXANI-III."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica cada término de la función.\n2. Deriva término por término.\n3. Para axⁿ, aplica a·n·xⁿ⁻¹.\n4. La constante desaparece porque su tasa de cambio es cero.\n5. Si se pide un extremo, resuelve f′(x)=0 y analiza el cambio de signo o la segunda derivada."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Regla de potencia para derivadas: d(xⁿ)/dx = n xⁿ⁻¹  (Para potencias en el dominio donde la función es derivable.)\nRegla del producto: (fg)′=f′g+fg′  (f y g diferenciables.)\nRegla del cociente: (f/g)′=(f′g−fg′)/g²  (g≠0 y funciones diferenciables.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Derivar xⁿ como xⁿ⁻¹ sin multiplicar por n.\n• Derivar una constante como si fuera la variable.\n• Creer que todo punto crítico es máximo o mínimo sin analizarlo."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. f(x)=3x⁴-2x²+7\nSolución: f′(x)=12x³-4x.\nPor qué: Deriva cada término: 3·4x³, -2·2x y 0.\n\nEjemplo 2. f(x)=x²-6x+5\nSolución: f′(x)=2x-6; punto crítico x=3.\nPor qué: Se iguala la derivada a cero para localizar candidatos a extremos."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Deriva f(x)=5x³+2x.\nRespuesta: 15x²+2\nProcedimiento: Aplica la regla de potencia a cada término.\n\nEjercicio 2. Deriva f(x)=9.\nRespuesta: 0\nProcedimiento: La derivada de una constante es cero."
-     }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 53 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+    "grupo": "Derivadas"
    },
    {
     "n": 3,
@@ -2648,38 +2719,8 @@
       "texto": "Ejercicio 1. Calcula ∫4x³ dx.\nRespuesta: x⁴+C\nProcedimiento: 4·x⁴/4=x⁴.\n\nEjercicio 2. Calcula ∫₁³ 2 dx.\nRespuesta: 4\nProcedimiento: Una antiderivada es 2x; 2(3)-2(1)=4."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 54 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
-   },
-   {
-    "n": 4,
-    "titulo": "Máximos, mínimos y puntos críticos",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Para buscar máximos y mínimos de una función se identifican candidatos llamados puntos críticos: puntos interiores del dominio donde la derivada vale cero o no existe. Un punto crítico no garantiza un extremo. En un intervalo cerrado, también deben evaluarse los extremos del intervalo. Si f′(c)=0, el signo de f″(c) ayuda: positiva indica mínimo local y negativa máximo local; si es cero, la prueba es inconclusa."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Determina el dominio y el intervalo de interés.\n2. Calcula f′(x).\n3. Resuelve f′(x)=0 e identifica puntos donde f′ no existe, si pertenecen al dominio.\n4. Para intervalos cerrados evalúa también los extremos.\n5. Compara valores de f o usa una prueba de cambio de signo/segunda derivada."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Puntos críticos: f′(c)=0 o f′(c) no existe  (Solo son candidatos, no garantizan máximo ni mínimo. Revisar continuidad, dominio, cambio de signo o criterios adicionales.)\nPrueba de la segunda derivada: Si f′(c)=0: f″(c)>0 ⇒ mínimo local; f″(c)<0 ⇒ máximo local  (Si f″(c)=0, la prueba no concluye; usar otro método. El criterio exige las condiciones de derivabilidad pertinentes.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Afirmar que todo punto con f′=0 es máximo o mínimo.\n• Olvidar puntos donde la derivada no existe.\n• No comprobar extremos del intervalo cuando se pide máximo o mínimo absoluto.\n• Concluir algo cuando f″(c)=0."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Encuentra el mínimo de f(x)=x²−4x+5.\nSolución: f′(x)=2x−4=0 ⇒ x=2. f″(x)=2>0, por tanto hay mínimo local; f(2)=1.\nPor qué: El punto crítico es x=2 y la segunda derivada positiva confirma concavidad hacia arriba.\n\nEjemplo 2. Para f(x)=−x²+6x−2 en [0,5], encuentra máximo absoluto.\nSolución: f′(x)=−2x+6=0 ⇒ x=3. f(0)=−2, f(3)=7, f(5)=3. Máximo absoluto=7 en x=3.\nPor qué: En intervalo cerrado se comparan puntos críticos interiores y extremos del intervalo."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Para f(x)=x³, ¿x=0 es máximo o mínimo local?\nRespuesta: No es máximo ni mínimo local.\nProcedimiento: f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.\n\nEjercicio 2. En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?\nRespuesta: Puntos críticos interiores y los dos extremos −1 y 2.\nProcedimiento: El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 63 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 54 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
+    "grupo": "Integrales"
    },
    {
     "n": 5,
@@ -2710,7 +2751,8 @@
       "texto": "Ejercicio 1. Calcula el área entre y=3 y y=1 en [2,5].\nRespuesta: 6 unidades²\nProcedimiento: A=∫₂⁵(3−1)dx=2·3=6.\n\nEjercicio 2. Si dos curvas se cruzan dentro del intervalo, ¿qué debe hacerse antes de calcular el área?\nRespuesta: Encontrar intersecciones y dividir el intervalo donde cambia cuál curva está arriba.\nProcedimiento: El área geométrica siempre integra superior menos inferior en cada tramo."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 64 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 64 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
+    "grupo": "Integrales"
    }
   ]
  },
@@ -2735,60 +2777,6 @@
    }
   ],
   "profundizacion": [
-   {
-    "n": 9,
-    "titulo": "Diagramas de venn de tres conjuntos",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 9: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Las ocho regiones",
-      "texto": "Con tres conjuntos A, B y C, el diagrama tiene ocho regiones:\n1. Solo A.\n2. Solo B.\n3. Solo C.\n4. A y B, pero no C.\n5. A y C, pero no B.\n6. B y C, pero no A.\n7. Intersección de los tres conjuntos.\n8. Fuera de A, B y C.\n\nLa clave es colocar primero el centro, es decir, la intersección triple. Después se calculan las intersecciones dobles exclusivas y finalmente las regiones de un solo conjunto."
-     },
-     {
-      "titulo": "Fórmula de inclusión-exclusión",
-      "texto": "Para tres conjuntos:\n\nn(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)\n\nLas intersecciones dobles de esta fórmula incluyen a quienes pertenecen a los tres conjuntos. Por eso se suma de nuevo la intersección triple al final."
-     },
-     {
-      "titulo": "Ejemplo resuelto",
-      "texto": "En un grupo de 100 estudiantes:\n- 45 estudian inglés (A).\n- 40 estudian francés (B).\n- 35 estudian alemán (C).\n- 20 estudian inglés y francés.\n- 15 estudian inglés y alemán.\n- 10 estudian francés y alemán.\n- 5 estudian los tres idiomas.\n\nPregunta: ¿cuántos estudian al menos uno de los tres idiomas?\n\nPaso 1. Suma los tamaños individuales: 45+40+35=120.\nPaso 2. Resta las intersecciones dobles: 120−20−15−10=75.\nPaso 3. Suma la intersección triple: 75+5=80.\nRespuesta: 80 estudian al menos uno.\n\nPaso adicional: ¿cuántos estudian inglés y francés, pero no alemán?\nLos 20 de A∩B incluyen a los 5 que estudian los tres. Entonces: 20−5=15.\n\nPaso adicional: ¿cuántos no estudian ninguno?\nTotal menos unión: 100−80=20."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Restar las intersecciones dobles y olvidarse de volver a sumar la triple.\n- Tratar “A y B” como si excluyera C; normalmente la intersección A∩B incluye a quienes también están en C.\n- Confundir “al menos uno” con “exactamente uno”."
-     }
-    ]
-   },
-   {
-    "n": 10,
-    "titulo": "Conteo: permutaciones y combinaciones",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 10: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Principio multiplicativo",
-      "texto": "Si una decisión tiene m opciones y, después de elegir una, otra decisión tiene n opciones, hay m×n resultados posibles, cuando todas las combinaciones son posibles.\n\nEjemplo: 3 camisas y 2 pantalones producen 3×2=6 atuendos."
-     },
-     {
-      "titulo": "Factorial",
-      "texto": "El factorial de n se escribe n! y representa:\n\nn! = n×(n−1)×(n−2)×...×2×1\n\nPor convención, 0! = 1.\n\nEjemplo: 4! = 4×3×2×1 = 24."
-     },
-     {
-      "titulo": "Permutaciones: el orden importa",
-      "texto": "Una permutación cuenta arreglos donde cambiar el orden produce un resultado distinto.\n\nSi se ordenan todos los n elementos diferentes: n!.\nSi se eligen y ordenan r elementos de n: P(n,r)=n!/(n−r)!.\n\nEjemplo: se quieren asignar primero, segundo y tercer lugar entre 10 participantes.\nPaso 1. Para el primer lugar hay 10 opciones.\nPaso 2. Para el segundo quedan 9.\nPaso 3. Para el tercero quedan 8.\nResultado: 10×9×8=720 formas."
-     },
-     {
-      "titulo": "Combinaciones: el orden no importa",
-      "texto": "Una combinación cuenta selecciones donde solo importa quiénes integran el grupo, no el orden.\n\nC(n,r) = n! / [r!(n−r)!]\n\nEjemplo: elegir 3 representantes entre 10 estudiantes.\nC(10,3)=10!/[3!7!] = (10×9×8)/(3×2×1)=120.\n\n¿Por qué 120 y no 720? Porque en una permutación, el mismo grupo puede ordenarse de 3! = 6 formas. Al dividir 720 entre 6 se obtiene 120."
-     },
-     {
-      "titulo": "Cómo decidir cuál usar",
-      "texto": "Pregunta clave: ¿cambiar el orden cambia el resultado?\n- Podio, contraseñas, puestos o asientos: normalmente permutación.\n- Comité, equipo, grupo o selección de personas: normalmente combinación.\n- Si hay repetición permitida, restricciones o elementos idénticos, la fórmula puede cambiar. Primero define el procedimiento exacto."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Elegir combinación cuando los cargos son distintos.\n- Elegir permutación cuando solo se está formando un grupo.\n- No considerar si se permite repetir elementos."
-     }
-    ]
-   },
    {
     "n": 3,
     "titulo": "Unión, intersección, complemento y diagramas de Venn",
@@ -2818,7 +2806,32 @@
       "texto": "Ejercicio 1. En un grupo de 30, 20 juegan fútbol, 12 básquet y 5 ambos. ¿Cuántos juegan al menos uno?\nRespuesta: 27\nProcedimiento: 20+12-5=27.\n\nEjercicio 2. En el mismo grupo, ¿cuántos no juegan ninguno?\nRespuesta: 3\nProcedimiento: 30-27=3."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 20 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 20 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Conjuntos"
+   },
+   {
+    "n": 9,
+    "titulo": "Diagramas de venn de tres conjuntos",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 9: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Las ocho regiones",
+      "texto": "Con tres conjuntos A, B y C, el diagrama tiene ocho regiones:\n1. Solo A.\n2. Solo B.\n3. Solo C.\n4. A y B, pero no C.\n5. A y C, pero no B.\n6. B y C, pero no A.\n7. Intersección de los tres conjuntos.\n8. Fuera de A, B y C.\n\nLa clave es colocar primero el centro, es decir, la intersección triple. Después se calculan las intersecciones dobles exclusivas y finalmente las regiones de un solo conjunto."
+     },
+     {
+      "titulo": "Fórmula de inclusión-exclusión",
+      "texto": "Para tres conjuntos:\n\nn(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)\n\nLas intersecciones dobles de esta fórmula incluyen a quienes pertenecen a los tres conjuntos. Por eso se suma de nuevo la intersección triple al final."
+     },
+     {
+      "titulo": "Ejemplo resuelto",
+      "texto": "En un grupo de 100 estudiantes:\n- 45 estudian inglés (A).\n- 40 estudian francés (B).\n- 35 estudian alemán (C).\n- 20 estudian inglés y francés.\n- 15 estudian inglés y alemán.\n- 10 estudian francés y alemán.\n- 5 estudian los tres idiomas.\n\nPregunta: ¿cuántos estudian al menos uno de los tres idiomas?\n\nPaso 1. Suma los tamaños individuales: 45+40+35=120.\nPaso 2. Resta las intersecciones dobles: 120−20−15−10=75.\nPaso 3. Suma la intersección triple: 75+5=80.\nRespuesta: 80 estudian al menos uno.\n\nPaso adicional: ¿cuántos estudian inglés y francés, pero no alemán?\nLos 20 de A∩B incluyen a los 5 que estudian los tres. Entonces: 20−5=15.\n\nPaso adicional: ¿cuántos no estudian ninguno?\nTotal menos unión: 100−80=20."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Restar las intersecciones dobles y olvidarse de volver a sumar la triple.\n- Tratar “A y B” como si excluyera C; normalmente la intersección A∩B incluye a quienes también están en C.\n- Confundir “al menos uno” con “exactamente uno”."
+     }
+    ],
+    "grupo": "Conjuntos"
    },
    {
     "n": 4,
@@ -2849,7 +2862,40 @@
       "texto": "Ejercicio 1. ¿Cuántos arreglos distintos se pueden formar con 4 libros distintos en una fila?\nRespuesta: 24\nProcedimiento: Es permutación de los cuatro: 4!=4·3·2·1=24.\n\nEjercicio 2. ¿Cuántos grupos de 3 personas pueden elegirse entre 6?\nRespuesta: 20\nProcedimiento: C(6,3)=6!/(3!3!)=720/36=20."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 56 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 56 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Conteo"
+   },
+   {
+    "n": 10,
+    "titulo": "Conteo: permutaciones y combinaciones",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 10: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Principio multiplicativo",
+      "texto": "Si una decisión tiene m opciones y, después de elegir una, otra decisión tiene n opciones, hay m×n resultados posibles, cuando todas las combinaciones son posibles.\n\nEjemplo: 3 camisas y 2 pantalones producen 3×2=6 atuendos."
+     },
+     {
+      "titulo": "Factorial",
+      "texto": "El factorial de n se escribe n! y representa:\n\nn! = n×(n−1)×(n−2)×...×2×1\n\nPor convención, 0! = 1.\n\nEjemplo: 4! = 4×3×2×1 = 24."
+     },
+     {
+      "titulo": "Permutaciones: el orden importa",
+      "texto": "Una permutación cuenta arreglos donde cambiar el orden produce un resultado distinto.\n\nSi se ordenan todos los n elementos diferentes: n!.\nSi se eligen y ordenan r elementos de n: P(n,r)=n!/(n−r)!.\n\nEjemplo: se quieren asignar primero, segundo y tercer lugar entre 10 participantes.\nPaso 1. Para el primer lugar hay 10 opciones.\nPaso 2. Para el segundo quedan 9.\nPaso 3. Para el tercero quedan 8.\nResultado: 10×9×8=720 formas."
+     },
+     {
+      "titulo": "Combinaciones: el orden no importa",
+      "texto": "Una combinación cuenta selecciones donde solo importa quiénes integran el grupo, no el orden.\n\nC(n,r) = n! / [r!(n−r)!]\n\nEjemplo: elegir 3 representantes entre 10 estudiantes.\nC(10,3)=10!/[3!7!] = (10×9×8)/(3×2×1)=120.\n\n¿Por qué 120 y no 720? Porque en una permutación, el mismo grupo puede ordenarse de 3! = 6 formas. Al dividir 720 entre 6 se obtiene 120."
+     },
+     {
+      "titulo": "Cómo decidir cuál usar",
+      "texto": "Pregunta clave: ¿cambiar el orden cambia el resultado?\n- Podio, contraseñas, puestos o asientos: normalmente permutación.\n- Comité, equipo, grupo o selección de personas: normalmente combinación.\n- Si hay repetición permitida, restricciones o elementos idénticos, la fórmula puede cambiar. Primero define el procedimiento exacto."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Elegir combinación cuando los cargos son distintos.\n- Elegir permutación cuando solo se está formando un grupo.\n- No considerar si se permite repetir elementos."
+     }
+    ],
+    "grupo": "Conteo"
    }
   ]
  },
@@ -2874,64 +2920,6 @@
    }
   ],
   "profundizacion": [
-   {
-    "n": 11,
-    "titulo": "Probabilidad condicional e independencia",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 11: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Probabilidad básica",
-      "texto": "La probabilidad de un evento A es la proporción de resultados favorables respecto del total de resultados igualmente posibles:\n\nP(A)=casos favorables/casos posibles\n\nSu valor está entre 0 y 1. Un valor de 0 representa imposibilidad; 1 representa certeza."
-     },
-     {
-      "titulo": "Probabilidad condicional",
-      "texto": "La probabilidad condicional de A dado B se escribe P(A|B). Responde: “¿qué probabilidad tiene A si ya sabemos que ocurrió B?”.\n\nP(A|B)=P(A∩B)/P(B), siempre que P(B)>0.\n\nEl espacio de referencia se reduce a los casos en que B ocurrió.\n\nEjemplo: una bolsa contiene 5 fichas rojas y 3 azules. Se extraen dos sin reemplazo. Sabiendo que la primera ficha fue roja, ¿cuál es la probabilidad de que la segunda también sea roja?\nPaso 1. La primera roja ya salió; quedan 4 rojas.\nPaso 2. Quedan 7 fichas en total.\nResultado: 4/7.\n\nLa probabilidad no es 5/8 porque esa era la proporción antes de la primera extracción."
-     },
-     {
-      "titulo": "Independencia",
-      "texto": "Dos eventos A y B son independientes si saber que ocurrió B no cambia la probabilidad de A.\n\nP(A|B)=P(A)\n\nUna forma equivalente, si las probabilidades están definidas, es:\n\nP(A∩B)=P(A)×P(B)\n\nEjemplo: lanzar una moneda dos veces.\nA = “sale cara en el primer lanzamiento”.\nB = “sale cara en el segundo lanzamiento”.\nEl primer lanzamiento no modifica el segundo. Son eventos independientes.\n\nEn cambio, extraer dos fichas sin reemplazo normalmente produce eventos dependientes: la primera extracción cambia la composición de la bolsa."
-     },
-     {
-      "titulo": "Diferencia entre independencia y exclusión mutua",
-      "texto": "Eventos mutuamente excluyentes no pueden ocurrir juntos: P(A∩B)=0.\nEventos independientes no se modifican entre sí.\nSi dos eventos tienen probabilidad positiva y son mutuamente excluyentes, no son independientes: si ocurre A, B queda descartado."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Confundir “no puede ocurrir al mismo tiempo” con “no influye”.\n- Usar el total original después de una extracción sin reemplazo.\n- Leer P(A|B) como P(B|A): el orden de la condición importa."
-     }
-    ]
-   },
-   {
-    "n": 12,
-    "titulo": "Estadística: desviación estándar, cuartiles y diagrama de cajas",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 12: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Media y dispersión",
-      "texto": "La media es el promedio. La desviación estándar indica cuánto se dispersan los datos alrededor de la media, expresado en las mismas unidades de la variable.\n\nUna desviación estándar pequeña indica que los datos suelen estar cerca de la media. Una grande indica más dispersión. No describe por sí sola la forma completa de la distribución."
-     },
-     {
-      "titulo": "Cálculo sencillo de desviación estándar",
-      "texto": "Datos: 2, 4, 4, 6, 9.\nPaso 1. Calcula la media: (2+4+4+6+9)/5 = 25/5 = 5.\nPaso 2. Resta la media a cada dato y eleva al cuadrado:\n- (2−5)² = 9.\n- (4−5)² = 1.\n- (4−5)² = 1.\n- (6−5)² = 1.\n- (9−5)² = 16.\nPaso 3. Suma los cuadrados: 9+1+1+1+16=28.\nPaso 4. Si se trata de toda la población, divide entre N=5: varianza poblacional = 28/5 = 5.6.\nPaso 5. Raíz cuadrada: desviación estándar poblacional = √5.6 ≈ 2.37.\n\nSi los datos son una muestra para estimar la variabilidad de una población, la varianza muestral divide entre n−1=4: 28/4=7. La desviación estándar muestral es √7≈2.65.\n\nNo mezcles las dos fórmulas: identifica si el conjunto es la población completa o una muestra."
-     },
-     {
-      "titulo": "Cuartiles",
-      "texto": "Los cuartiles dividen los datos ordenados en cuatro partes. Q1 corresponde aproximadamente al percentil 25; Q2 es la mediana o percentil 50; Q3 es aproximadamente el percentil 75.\n\nEjemplo con ocho datos ordenados: 2, 4, 5, 7, 8, 10, 12, 15.\nPaso 1. Mediana Q2: promedio del cuarto y quinto dato: (7+8)/2=7.5.\nPaso 2. Mitad inferior: 2,4,5,7. Su mediana es Q1=(4+5)/2=4.5.\nPaso 3. Mitad superior: 8,10,12,15. Su mediana es Q3=(10+12)/2=11.\nPaso 4. Rango intercuartílico: RIC=Q3−Q1=11−4.5=6.5.\n\nExisten distintos métodos de cálculo de percentiles y cuartiles cuando el número de observaciones es impar o se utilizan interpolaciones. En un examen, sigue el método que indique el enunciado o el ejemplo de referencia."
-     },
-     {
-      "titulo": "Diagrama de cajas y bigotes",
-      "texto": "El diagrama resume cinco valores:\n- Mínimo no atípico.\n- Primer cuartil Q1.\n- Mediana Q2.\n- Tercer cuartil Q3.\n- Máximo no atípico.\n\nLa caja va de Q1 a Q3; una línea dentro señala la mediana. Los bigotes muestran el alcance de los datos no considerados atípicos según la convención utilizada.\n\nUna regla frecuente para detectar posibles valores atípicos usa 1.5 veces el RIC:\n- Límite inferior = Q1 − 1.5×RIC.\n- Límite superior = Q3 + 1.5×RIC.\n\nCon los datos anteriores, RIC=6.5. El límite inferior es 4.5−9.75=−5.25; el superior es 11+9.75=20.75. Ninguno de los datos queda fuera de esos límites."
-     },
-     {
-      "titulo": "Lectura rápida",
-      "texto": "- Caja larga: el 50 % central de los datos está más disperso.\n- Mediana cerca de un extremo: puede sugerir asimetría.\n- Punto separado o dato fuera de los bigotes: posible valor atípico.\n- No se puede conocer la media exacta solo mirando el diagrama."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Confundir desviación estándar con rango.\n- Calcular la media de las desviaciones sin elevarlas al cuadrado; las desviaciones positivas y negativas se compensan.\n- No ordenar los datos antes de calcular cuartiles.\n- Creer que los bigotes siempre llegan al mínimo y máximo absolutos; depende de la regla para valores atípicos."
-     }
-    ]
-   },
    {
     "n": 3,
     "titulo": "Media, mediana, moda y rango",
@@ -2961,7 +2949,8 @@
       "texto": "Ejercicio 1. Calcula media y mediana de 4, 6, 8, 10.\nRespuesta: Media=7; mediana=7\nProcedimiento: Media=(28/4)=7; mediana=(6+8)/2=7.\n\nEjercicio 2. Moda de 2, 2, 3, 5, 5, 5, 8.\nRespuesta: 5\nProcedimiento: Es el valor con mayor frecuencia."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 21 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 21 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Estadística descriptiva"
    },
    {
     "n": 4,
@@ -2992,69 +2981,8 @@
       "texto": "Ejercicio 1. ¿Qué conjunto tiene mayor dispersión: 4,5,6 o 1,5,9?\nRespuesta: 1,5,9\nProcedimiento: Ambos tienen media 5, pero el segundo se aleja más de la media.\n\nEjercicio 2. ¿Qué denominador usa la varianza muestral?\nRespuesta: n-1\nProcedimiento: La corrección muestral utiliza n-1 grados de libertad."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 22 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
-    "n": 5,
-    "titulo": "Probabilidad clásica, complemento y unión",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La probabilidad mide qué tan posible es un evento y toma valores entre 0 y 1. Si los resultados son equiprobables, P(A)=casos favorables/casos posibles. El complemento es 1-P(A). Para la unión de dos eventos se suma cada probabilidad y se resta la intersección para no contar dos veces los casos compartidos."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Define el experimento y el espacio muestral.\n2. Comprueba si los resultados son equiprobables.\n3. Cuenta casos favorables y posibles.\n4. Aplica la regla de complemento o unión según la pregunta.\n5. Expresa el resultado como fracción, decimal o porcentaje."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Probabilidad clásica: P(A)=casos favorables/casos posibles  (Todos los resultados elementales deben ser equiprobables.)\nComplemento: P(Aᶜ)=1−P(A)  (A y su complemento son exhaustivos y disjuntos.)\nRegla de adición: P(A∪B)=P(A)+P(B)−P(A∩B)  (Si son mutuamente excluyentes, la intersección es cero.)\nFactorial: n! = n(n−1)(n−2)…(1); 0! = 1  (n entero no negativo.)\nCombinaciones: C(n,r) = n!/[r!(n−r)!]  (0 ≤ r ≤ n; no se repiten elementos.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Suponer equiprobabilidad cuando los resultados no lo son.\n• Sumar P(A)+P(B) sin restar la intersección cuando se superponen.\n• Confundir “A y B” con “A o B”."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Probabilidad de sacar un número par en un dado justo.\nSolución: 3/6=1/2=0.5=50%.\nPor qué: Los favorables son 2,4,6.\n\nEjemplo 2. P(A)=0.4, P(B)=0.5, P(A∩B)=0.2.\nSolución: P(A∪B)=0.4+0.5-0.2=0.7.\nPor qué: Se resta la zona común una vez."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Probabilidad de no obtener 6 en un dado justo.\nRespuesta: 5/6\nProcedimiento: Complemento: 1-1/6=5/6.\n\nEjercicio 2. En una baraja de 52 cartas, probabilidad de sacar un as.\nRespuesta: 1/13\nProcedimiento: 4/52=1/13."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 23 (nivel Fundamental); material didáctico no oficial"
-   },
-   {
-    "n": 6,
-    "titulo": "Probabilidad condicional e independencia",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La probabilidad condicional P(A|B) responde qué tan probable es A sabiendo que B ya ocurrió. Se calcula como P(A∩B)/P(B), siempre que P(B)>0. Dos eventos son independientes cuando conocer que ocurrió uno no cambia la probabilidad del otro; entonces P(A∩B)=P(A)P(B)."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica si hay información previa (“dado que”).\n2. Define el evento condicionante B.\n3. Usa P(A|B)=P(A∩B)/P(B).\n4. Para independencia, compara P(A|B) con P(A) o verifica el producto."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Probabilidad condicional: P(A|B)=P(A∩B)/P(B)  (P(B)>0.)\nRegla de multiplicación: P(A∩B)=P(A|B)P(B); si independientes=P(A)P(B)  (No usar producto simple si no se cumple independencia.)\nPermutaciones sin repetición: P(n,r) = n!/(n−r)!  (0 ≤ r ≤ n; el orden sí importa y no hay repetición.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Invertir el orden de la condición.\n• Multiplicar probabilidades sin confirmar independencia.\n• Tomar P(A∩B) como P(A|B)."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. De un grupo, 30% usa transporte público y 12% usa transporte público y bicicleta. ¿Qué proporción de quienes usan transporte público usa también bicicleta?\nSolución: 0.12/0.30=0.40=40%.\nPor qué: El denominador es el grupo condicionado a usar transporte público.\n\nEjemplo 2. Dos monedas justas. Probabilidad de dos caras.\nSolución: 1/2×1/2=1/4.\nPor qué: Los lanzamientos son independientes."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).\nRespuesta: 0.5\nProcedimiento: 0.15/0.30=0.5.\n\nEjercicio 2. Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).\nRespuesta: 0.08\nProcedimiento: 0.2×0.4=0.08."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 24 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 22 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Estadística descriptiva"
    },
    {
     "n": 7,
@@ -3085,7 +3013,132 @@
       "texto": "Ejercicio 1. ¿Qué representa el tercer cuartil Q3?\nRespuesta: El valor por debajo del cual queda aproximadamente 75% de los datos ordenados.\nProcedimiento: Los cuartiles dividen los datos en cuatro partes; Q3 es el límite del tercer cuarto.\n\nEjercicio 2. Una calificación está en el percentil 25. ¿Qué interpretación es correcta?\nRespuesta: Aproximadamente 25% del grupo obtuvo ese valor o uno menor.\nProcedimiento: El percentil indica posición relativa respecto del grupo de referencia."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 57 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 57 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Estadística descriptiva"
+   },
+   {
+    "n": 12,
+    "titulo": "Estadística: desviación estándar, cuartiles y diagrama de cajas",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 12: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Media y dispersión",
+      "texto": "La media es el promedio. La desviación estándar indica cuánto se dispersan los datos alrededor de la media, expresado en las mismas unidades de la variable.\n\nUna desviación estándar pequeña indica que los datos suelen estar cerca de la media. Una grande indica más dispersión. No describe por sí sola la forma completa de la distribución."
+     },
+     {
+      "titulo": "Cálculo sencillo de desviación estándar",
+      "texto": "Datos: 2, 4, 4, 6, 9.\nPaso 1. Calcula la media: (2+4+4+6+9)/5 = 25/5 = 5.\nPaso 2. Resta la media a cada dato y eleva al cuadrado:\n- (2−5)² = 9.\n- (4−5)² = 1.\n- (4−5)² = 1.\n- (6−5)² = 1.\n- (9−5)² = 16.\nPaso 3. Suma los cuadrados: 9+1+1+1+16=28.\nPaso 4. Si se trata de toda la población, divide entre N=5: varianza poblacional = 28/5 = 5.6.\nPaso 5. Raíz cuadrada: desviación estándar poblacional = √5.6 ≈ 2.37.\n\nSi los datos son una muestra para estimar la variabilidad de una población, la varianza muestral divide entre n−1=4: 28/4=7. La desviación estándar muestral es √7≈2.65.\n\nNo mezcles las dos fórmulas: identifica si el conjunto es la población completa o una muestra."
+     },
+     {
+      "titulo": "Cuartiles",
+      "texto": "Los cuartiles dividen los datos ordenados en cuatro partes. Q1 corresponde aproximadamente al percentil 25; Q2 es la mediana o percentil 50; Q3 es aproximadamente el percentil 75.\n\nEjemplo con ocho datos ordenados: 2, 4, 5, 7, 8, 10, 12, 15.\nPaso 1. Mediana Q2: promedio del cuarto y quinto dato: (7+8)/2=7.5.\nPaso 2. Mitad inferior: 2,4,5,7. Su mediana es Q1=(4+5)/2=4.5.\nPaso 3. Mitad superior: 8,10,12,15. Su mediana es Q3=(10+12)/2=11.\nPaso 4. Rango intercuartílico: RIC=Q3−Q1=11−4.5=6.5.\n\nExisten distintos métodos de cálculo de percentiles y cuartiles cuando el número de observaciones es impar o se utilizan interpolaciones. En un examen, sigue el método que indique el enunciado o el ejemplo de referencia."
+     },
+     {
+      "titulo": "Diagrama de cajas y bigotes",
+      "texto": "El diagrama resume cinco valores:\n- Mínimo no atípico.\n- Primer cuartil Q1.\n- Mediana Q2.\n- Tercer cuartil Q3.\n- Máximo no atípico.\n\nLa caja va de Q1 a Q3; una línea dentro señala la mediana. Los bigotes muestran el alcance de los datos no considerados atípicos según la convención utilizada.\n\nUna regla frecuente para detectar posibles valores atípicos usa 1.5 veces el RIC:\n- Límite inferior = Q1 − 1.5×RIC.\n- Límite superior = Q3 + 1.5×RIC.\n\nCon los datos anteriores, RIC=6.5. El límite inferior es 4.5−9.75=−5.25; el superior es 11+9.75=20.75. Ninguno de los datos queda fuera de esos límites."
+     },
+     {
+      "titulo": "Lectura rápida",
+      "texto": "- Caja larga: el 50 % central de los datos está más disperso.\n- Mediana cerca de un extremo: puede sugerir asimetría.\n- Punto separado o dato fuera de los bigotes: posible valor atípico.\n- No se puede conocer la media exacta solo mirando el diagrama."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Confundir desviación estándar con rango.\n- Calcular la media de las desviaciones sin elevarlas al cuadrado; las desviaciones positivas y negativas se compensan.\n- No ordenar los datos antes de calcular cuartiles.\n- Creer que los bigotes siempre llegan al mínimo y máximo absolutos; depende de la regla para valores atípicos."
+     }
+    ],
+    "grupo": "Estadística descriptiva"
+   },
+   {
+    "n": 5,
+    "titulo": "Probabilidad clásica, complemento y unión",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La probabilidad mide qué tan posible es un evento y toma valores entre 0 y 1. Si los resultados son equiprobables, P(A)=casos favorables/casos posibles. El complemento es 1-P(A). Para la unión de dos eventos se suma cada probabilidad y se resta la intersección para no contar dos veces los casos compartidos."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Define el experimento y el espacio muestral.\n2. Comprueba si los resultados son equiprobables.\n3. Cuenta casos favorables y posibles.\n4. Aplica la regla de complemento o unión según la pregunta.\n5. Expresa el resultado como fracción, decimal o porcentaje."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Probabilidad clásica: P(A)=casos favorables/casos posibles  (Todos los resultados elementales deben ser equiprobables.)\nComplemento: P(Aᶜ)=1−P(A)  (A y su complemento son exhaustivos y disjuntos.)\nRegla de adición: P(A∪B)=P(A)+P(B)−P(A∩B)  (Si son mutuamente excluyentes, la intersección es cero.)\nFactorial: n! = n(n−1)(n−2)…(1); 0! = 1  (n entero no negativo.)\nCombinaciones: C(n,r) = n!/[r!(n−r)!]  (0 ≤ r ≤ n; no se repiten elementos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Suponer equiprobabilidad cuando los resultados no lo son.\n• Sumar P(A)+P(B) sin restar la intersección cuando se superponen.\n• Confundir “A y B” con “A o B”."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Probabilidad de sacar un número par en un dado justo.\nSolución: 3/6=1/2=0.5=50%.\nPor qué: Los favorables son 2,4,6.\n\nEjemplo 2. P(A)=0.4, P(B)=0.5, P(A∩B)=0.2.\nSolución: P(A∪B)=0.4+0.5-0.2=0.7.\nPor qué: Se resta la zona común una vez."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Probabilidad de no obtener 6 en un dado justo.\nRespuesta: 5/6\nProcedimiento: Complemento: 1-1/6=5/6.\n\nEjercicio 2. En una baraja de 52 cartas, probabilidad de sacar un as.\nRespuesta: 1/13\nProcedimiento: 4/52=1/13."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 23 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Probabilidad"
+   },
+   {
+    "n": 11,
+    "titulo": "Probabilidad condicional e independencia",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 11: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Probabilidad básica",
+      "texto": "La probabilidad de un evento A es la proporción de resultados favorables respecto del total de resultados igualmente posibles:\n\nP(A)=casos favorables/casos posibles\n\nSu valor está entre 0 y 1. Un valor de 0 representa imposibilidad; 1 representa certeza."
+     },
+     {
+      "titulo": "Probabilidad condicional",
+      "texto": "La probabilidad condicional de A dado B se escribe P(A|B). Responde: “¿qué probabilidad tiene A si ya sabemos que ocurrió B?”.\n\nP(A|B)=P(A∩B)/P(B), siempre que P(B)>0.\n\nEl espacio de referencia se reduce a los casos en que B ocurrió.\n\nEjemplo: una bolsa contiene 5 fichas rojas y 3 azules. Se extraen dos sin reemplazo. Sabiendo que la primera ficha fue roja, ¿cuál es la probabilidad de que la segunda también sea roja?\nPaso 1. La primera roja ya salió; quedan 4 rojas.\nPaso 2. Quedan 7 fichas en total.\nResultado: 4/7.\n\nLa probabilidad no es 5/8 porque esa era la proporción antes de la primera extracción."
+     },
+     {
+      "titulo": "Independencia",
+      "texto": "Dos eventos A y B son independientes si saber que ocurrió B no cambia la probabilidad de A.\n\nP(A|B)=P(A)\n\nUna forma equivalente, si las probabilidades están definidas, es:\n\nP(A∩B)=P(A)×P(B)\n\nEjemplo: lanzar una moneda dos veces.\nA = “sale cara en el primer lanzamiento”.\nB = “sale cara en el segundo lanzamiento”.\nEl primer lanzamiento no modifica el segundo. Son eventos independientes.\n\nEn cambio, extraer dos fichas sin reemplazo normalmente produce eventos dependientes: la primera extracción cambia la composición de la bolsa."
+     },
+     {
+      "titulo": "Diferencia entre independencia y exclusión mutua",
+      "texto": "Eventos mutuamente excluyentes no pueden ocurrir juntos: P(A∩B)=0.\nEventos independientes no se modifican entre sí.\nSi dos eventos tienen probabilidad positiva y son mutuamente excluyentes, no son independientes: si ocurre A, B queda descartado."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Confundir “no puede ocurrir al mismo tiempo” con “no influye”.\n- Usar el total original después de una extracción sin reemplazo.\n- Leer P(A|B) como P(B|A): el orden de la condición importa."
+     }
+    ],
+    "grupo": "Probabilidad"
+   },
+   {
+    "n": 6,
+    "titulo": "Probabilidad condicional e independencia",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La probabilidad condicional P(A|B) responde qué tan probable es A sabiendo que B ya ocurrió. Se calcula como P(A∩B)/P(B), siempre que P(B)>0. Dos eventos son independientes cuando conocer que ocurrió uno no cambia la probabilidad del otro; entonces P(A∩B)=P(A)P(B)."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica si hay información previa (“dado que”).\n2. Define el evento condicionante B.\n3. Usa P(A|B)=P(A∩B)/P(B).\n4. Para independencia, compara P(A|B) con P(A) o verifica el producto."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Probabilidad condicional: P(A|B)=P(A∩B)/P(B)  (P(B)>0.)\nRegla de multiplicación: P(A∩B)=P(A|B)P(B); si independientes=P(A)P(B)  (No usar producto simple si no se cumple independencia.)\nPermutaciones sin repetición: P(n,r) = n!/(n−r)!  (0 ≤ r ≤ n; el orden sí importa y no hay repetición.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Invertir el orden de la condición.\n• Multiplicar probabilidades sin confirmar independencia.\n• Tomar P(A∩B) como P(A|B)."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. De un grupo, 30% usa transporte público y 12% usa transporte público y bicicleta. ¿Qué proporción de quienes usan transporte público usa también bicicleta?\nSolución: 0.12/0.30=0.40=40%.\nPor qué: El denominador es el grupo condicionado a usar transporte público.\n\nEjemplo 2. Dos monedas justas. Probabilidad de dos caras.\nSolución: 1/2×1/2=1/4.\nPor qué: Los lanzamientos son independientes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).\nRespuesta: 0.5\nProcedimiento: 0.15/0.30=0.5.\n\nEjercicio 2. Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).\nRespuesta: 0.08\nProcedimiento: 0.2×0.4=0.08."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 24 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Probabilidad"
    }
   ]
  },
@@ -3248,26 +3301,8 @@
       "titulo": "Cómo resolver",
       "texto": "1. Subraya la información explícita.\n2. Identifica la relación lógica entre las pistas.\n3. Formula una deducción que no vaya más allá del texto.\n4. Descarta opciones que introduzcan causas, intenciones o datos no mencionados.\n5. Si piden conclusión, revisa el conjunto del texto, no una frase aislada."
      }
-    ]
-   },
-   {
-    "n": 29,
-    "titulo": "Postura del autor",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 29: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué significa postura",
-      "texto": "La postura es la posición que el autor adopta frente al tema o frente a la obra, fenómeno o argumento que presenta. Puede ser favorable, crítica, neutral, escéptica, irónica, preocupada, entre otras.\n\nNo es lo mismo que el tema ni que el propósito.\n- Tema: de qué se habla.\n- Propósito: para qué se escribió.\n- Postura: desde qué posición se aborda.\n- Tono: qué matiz expresivo transmite el lenguaje."
-     },
-     {
-      "titulo": "Cómo identificarla",
-      "texto": "Busca:\n- Adjetivos valorativos: valioso, insuficiente, problemático, admirable.\n- Verbos de opinión: sostiene, cuestiona, advierte, celebra.\n- Conectores adversativos: aunque, sin embargo, pese a.\n- Selección de ejemplos: qué aspectos decide destacar el autor.\n- Conclusión: qué valoración deja al final."
-     },
-     {
-      "titulo": "Ejemplo",
-      "texto": "“Si bien la plataforma facilita el acceso a materiales, su diseño no resuelve las diferencias de conectividad y acompañamiento”.\n\nPostura: crítica o cautelosa, no totalmente negativa. El autor reconoce una ventaja, pero enfatiza limitaciones.\n\nNo concluyas que el autor “rechaza” la plataforma si el texto reconoce beneficios. Las respuestas absolutas —“siempre”, “nunca”, “completamente”— suelen exceder la evidencia."
-     }
-    ]
+    ],
+    "grupo": "Inferir y concluir"
    },
    {
     "n": 3,
@@ -3294,7 +3329,28 @@
       "texto": "Ejercicio 1. Si el autor afirma que el acceso aumentó, pero también que persisten brechas, ¿es correcto inferir que la desigualdad desapareció?\nRespuesta: No\nProcedimiento: El texto afirma explícitamente que persisten brechas.\n\nEjercicio 2. Si un argumento ofrece una cifra y después una interpretación, ¿qué parte es evidencia explícita?\nRespuesta: La cifra reportada\nProcedimiento: La interpretación es la conclusión que se construye a partir de ese dato."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 28 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 28 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Inferir y concluir"
+   },
+   {
+    "n": 29,
+    "titulo": "Postura del autor",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 29: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué significa postura",
+      "texto": "La postura es la posición que el autor adopta frente al tema o frente a la obra, fenómeno o argumento que presenta. Puede ser favorable, crítica, neutral, escéptica, irónica, preocupada, entre otras.\n\nNo es lo mismo que el tema ni que el propósito.\n- Tema: de qué se habla.\n- Propósito: para qué se escribió.\n- Postura: desde qué posición se aborda.\n- Tono: qué matiz expresivo transmite el lenguaje."
+     },
+     {
+      "titulo": "Cómo identificarla",
+      "texto": "Busca:\n- Adjetivos valorativos: valioso, insuficiente, problemático, admirable.\n- Verbos de opinión: sostiene, cuestiona, advierte, celebra.\n- Conectores adversativos: aunque, sin embargo, pese a.\n- Selección de ejemplos: qué aspectos decide destacar el autor.\n- Conclusión: qué valoración deja al final."
+     },
+     {
+      "titulo": "Ejemplo",
+      "texto": "“Si bien la plataforma facilita el acceso a materiales, su diseño no resuelve las diferencias de conectividad y acompañamiento”.\n\nPostura: crítica o cautelosa, no totalmente negativa. El autor reconoce una ventaja, pero enfatiza limitaciones.\n\nNo concluyas que el autor “rechaza” la plataforma si el texto reconoce beneficios. Las respuestas absolutas —“siempre”, “nunca”, “completamente”— suelen exceder la evidencia."
+     }
+    ],
+    "grupo": "Postura y propósito"
    },
    {
     "n": 4,
@@ -3321,7 +3377,8 @@
       "texto": "Ejercicio 1. ¿Qué propósito predomina en un texto que compara dos teorías y explica sus diferencias sin defender una?\nRespuesta: Informar y comparar\nProcedimiento: El texto organiza información contrastiva.\n\nEjercicio 2. ¿Qué revela la frase “la propuesta resulta insuficiente”?\nRespuesta: Una postura crítica\nProcedimiento: El adjetivo evaluativo expresa una valoración."
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 29 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 29 (nivel Intermedio); material didáctico no oficial",
+    "grupo": "Postura y propósito"
    }
   ]
  },

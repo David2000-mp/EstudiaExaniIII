@@ -16,7 +16,7 @@ test('all_36_topics_of_the_didactic_guide_are_imported_with_their_sections', () 
   prof.forEach((p) => p.secciones.forEach((s) => assert.ok(s.titulo && s.texto.length > 30, `${p.n} / ${s.titulo}`)));
 });
 test('each_topic_lands_in_the_right_lesson', () => {
-  const ns = (k) => (L[k]?.profundizacion || []).filter(esGuia).map((p) => p.n);
+  const ns = (k) => (L[k]?.profundizacion || []).filter(esGuia).map((p) => p.n).sort((a, b) => a - b);  // el orden de la lista sigue los subtemas
   assert.deepEqual(ns('matematico|Aritmética'), [1, 2, 3]);
   assert.deepEqual(ns('matematico|Álgebra'), [4, 5]);
   assert.deepEqual(ns('matematico|Geometría'), [6]);
@@ -24,7 +24,7 @@ test('each_topic_lands_in_the_right_lesson', () => {
   assert.deepEqual(ns('matematico|Cálculo'), [8]);
   assert.deepEqual(ns('matematico|Conjuntos y conteo'), [9, 10]);
   assert.deepEqual(ns('matematico|Probabilidad y estadística'), [11, 12]);
-  assert.deepEqual(ns('metodologia|Método').sort((a, b) => a - b), [13, 14, 15, 16, 17, 18, 19]);  // el orden de la lista ahora sigue los bloques de Profundizar
+  assert.deepEqual(ns('metodologia|Método'), [13, 14, 15, 16, 17, 18, 19]);  // el orden de la lista ahora sigue los bloques de Profundizar
   assert.deepEqual(ns('redaccion|Gramatical y semántica'), [20, 21, 22, 25]);
   assert.deepEqual(ns('redaccion|Ortográfica'), [23, 24]);
   assert.deepEqual(ns('lectora|Interpretación'), [26, 29]);

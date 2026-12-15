@@ -308,3 +308,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .flash{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px;margin:10px 0 14px;min-height:120px}
 .flashback hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .califica{gap:8px;flex-wrap:wrap}.califica .btn{display:grid;gap:2px;min-width:78px;text-align:center}.califica small{font-weight:400;opacity:.8}
+details.subtema{margin:8px 0;border-left:3px solid var(--primary-soft);padding:2px 0 2px 10px}
+details.subtema>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:8px 2px}
+details.subtema>summary .nm{font-weight:700;color:var(--primary-d)}details.subtema>summary .ct{font-size:.82rem;color:var(--muted)}
