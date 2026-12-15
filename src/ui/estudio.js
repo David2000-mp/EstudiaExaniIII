@@ -1,6 +1,6 @@
 // Estudiar en 3 bloques estratégicos, sin una ventana por tema:
 //   Plan (qué hacer hoy) · Aprender (lecciones por área, un acordeón por tema) · Practicar (práctica, comprobación y repaso por tema).
-const BLOQUES = [['plan', '#/aula', 'Plan'], ['aprender', '#/aula/aprender', 'Aprender'], ['practicar', '#/aula/practicar', 'Practicar'], ['mapa', '#/aula/mapa', 'Mapa']];
+const BLOQUES = [['plan', '#/aula', 'Plan'], ['aprender', '#/aula/aprender', 'Aprender'], ['practicar', '#/aula/practicar', 'Practicar'], ['repaso', '#/aula/repaso', 'Repasar'], ['mapa', '#/aula/mapa', 'Mapa']];
 const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
@@ -30,7 +30,7 @@ function viewPlan() {
   if (paso) {
     const [a, t] = paso, pool = A.bank.filter((q) => q.area === a && q.tema === t);
     tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
-      h('b', {}, 'Tu siguiente paso'), h('div', {}, `${t} · ${AREA_NOMBRE[a]}`),
+      h('b', {}, 'Tu siguiente paso'), h('div', {}, `${t} · ${AREA_NOMBRE[a]}`), cajaPorQue(a, t),
       h('ol', { class: 'pasos' },
         h('li', {}, h('b', {}, 'Aprende: '), h('a', { href: enlaceTema(a, t) }, 'lee la lección de este tema')),
         h('li', {}, h('b', {}, 'Practica: '), pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, '10 preguntas') : 'este tema aún no tiene preguntas'),
@@ -48,7 +48,7 @@ function viewPlan() {
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(dom / ts.length * 100)}%` })),
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Practicar'));
   });
-  paginaEstudio('plan', h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
+  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
     tarjeta, h('p', { class: 'aviso-rec' }, rec.motivo, ' ', enlaceRec), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
@@ -97,7 +97,9 @@ function viewAprender(areaPedida, tema, leccion) {
       h('h3', {}, s.titulo), ...parrafosLeccion(s.texto),
       ...(s.ejemplos || []).map((e) => h('div', { class: 'ejemplo' }, h('b', {}, 'Ejemplo: '), e)), s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null));
     if (f.fuente) cuerpo.push(h('div', { class: 'fuente' }, 'Fuente: ' + f.fuente));
+    const nTarj = A.tarjetas.filter((c) => c.area === area && (c.leccion || c.subtema) === f.titulo).length;
     cuerpo.push(h('div', { class: 'row' }, boton,
+      nTarj ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [f.titulo], nuevas: 10 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, `Tarjetas (${nTarj})`) : null,
       pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + f.titulo, volver }) }, 'Practicar 10') : null,
       pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Comprobar: ' + f.titulo, volver }) }, 'Comprobar 5')
         : h('a', { class: 'btn', href: `#/aula/practicar/${area}` }, pool.length ? `Solo hay ${pool.length} pregunta(s): practicar el tema` : 'Practicar el tema general')));
@@ -124,7 +126,7 @@ function viewAprender(areaPedida, tema, leccion) {
     return h('details', { class: 'grupo', open: t === abrir || (leccion && t === tema) },
       h('summary', { 'data-tema': t }, h('span', { class: 'nm' }, t), cuenta, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado])),
       nPreguntas(area, t) >= TEMA_MIN ? h('div', { class: 'row' }, h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nPreguntas(area, t))})`)) : null,
-      ...filasBase, bloqueProf, ...(sinLeccion || []));
+      cajaPorQue(area, t), ...filasBase, bloqueProf, ...(sinLeccion || []));
   };
 
   const resumen = h('div', { class: 'muted' });
@@ -135,7 +137,7 @@ function viewAprender(areaPedida, tema, leccion) {
     barra.setAttribute('style', `width:${todas.length ? Math.round(l / todas.length * 100) : 0}%`);
   });
   const etapas = rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`), ...temas.map(grupo)));
-  paginaEstudio('aprender', chipsArea('aprender', area),
+  paginaEstudio('aprender', chipsArea('aprender', area), bannerRepaso(area),
     h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
       h('div', { class: 'grow' }, h('h2', {}, AREA_NOMBRE[area]), resumen, h('div', { class: 'bar' }, barra))),
     ...etapas);
@@ -210,4 +212,77 @@ function viewMapa() {
   });
   paginaEstudio('mapa', h('p', { class: 'muted' }, 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
     h('div', { class: 'mhead' }, h('span', {}), h('span', {}, 'Lec.'), h('span', {}, 'Preg.'), h('span', {}, 'Tarj.'), h('span', {}, 'Hechas'), h('span', {})), h('div', { class: 'mapa' }, arbol));
+}
+
+
+// ---- Repaso espaciado de tarjetas (como Anki) ----
+const lecDe = (c) => c.leccion || c.subtema;
+const ordenTema = (c) => { const i = rutaPlana(c.area).indexOf(c.tema); return (i < 0 ? 99 : i) * 10 + (c.tipo === 'teoria' ? 0 : c.tipo === 'tip' ? 1 : c.tipo === 'formula' ? 2 : 3); };
+
+// Cola de una sesión: primero las vencidas (la más atrasada primero) y luego tarjetas nuevas en el orden de la ruta. `nuevas` limita las nuevas por sesión.
+function colaTarjetas({ area = null, titulos = null, nuevas = 10 } = {}) {
+  const now = Date.now(), srs = A.tarjetaSrs || {};
+  const todas = A.tarjetas.filter((c) => (!area || c.area === area) && (!titulos || titulos.includes(lecDe(c)))).map(conEdiciones);
+  const vistas = todas.filter((c) => srs[c.id]), venc = vistas.filter((c) => srs[c.id].proximo <= now).sort((x, y) => srs[x.id].proximo - srs[y.id].proximo);
+  const nuevasC = todas.filter((c) => !srs[c.id]).sort((x, y) => ordenTema(x) - ordenTema(y)).slice(0, nuevas);
+  return [...venc, ...nuevasC];
+}
+const cuentaCola = (area) => { const now = Date.now(), srs = A.tarjetaSrs || {}; const t = A.tarjetas.filter((c) => !area || c.area === area);
+  return { vencidas: t.filter((c) => srs[c.id] && srs[c.id].proximo <= now).length, nuevas: t.filter((c) => !srs[c.id]).length, total: t.length }; };
+
+function bannerRepaso(area) {
+  const c = cuentaCola(area);
+  return h('div', { class: 'repasobanner' }, h('div', {}, h('b', {}, 'Repaso espaciado de hoy: '), `${c.vencidas} por repasar · ${c.nuevas} tarjetas nuevas`,
+    h('small', {}, ' Lees una lección, estudias sus tarjetas y la app te las vuelve a mostrar justo antes de que las olvides.')),
+    h('a', { class: 'btn', href: '#/aula/repaso' + (area ? '/' + area : '') }, c.vencidas + c.nuevas ? 'Repasar ahora' : 'Ver repaso'));
+}
+
+// Por qué este tema va aquí en la ruta, y de cuál viene.
+function cajaPorQue(area, t) {
+  const txt = porQueTema(area, t); if (!txt) return null;
+  const ruta = rutaPlana(area), i = ruta.indexOf(t), antes = i > 0 ? ruta[i - 1] : null, despues = i >= 0 && i < ruta.length - 1 ? ruta[i + 1] : null;
+  return h('div', { class: 'porque' }, h('b', {}, 'Por qué este tema: '), txt,
+    h('small', {}, antes ? ` Viene después de «${antes}»` : ' Es el primero de la ruta', despues ? ` y te lleva a «${despues}».` : ' y cierra la ruta de esta área.'));
+}
+
+function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
+  const cola0 = cola.slice(), q = cola.slice(); let hechas = 0, again = 0, revelada = false;
+  const paint = () => {
+    if (!q.length) {
+      page('#/aula', h('h1', {}, titulo), h('h2', {}, cola0.length ? `Sesión terminada: ${cola0.length} tarjeta(s)` : 'No hay tarjetas para repasar ahora'),
+        h('p', {}, cola0.length ? `Marcaste «Otra vez» ${again} vez/veces. Esas volverán pronto; el resto, cada vez más espaciadas.` : 'Vuelve mañana o estudia lecciones nuevas para desbloquear tarjetas.'),
+        h('a', { class: 'btn', href: volver }, 'Volver'));
+      return;
+    }
+    const c = q[0], srs = A.tarjetaSrs, now = Date.now();
+    const nueva = !srs[c.id];
+    const califica = async (cal) => {
+      srs[c.id] = programaTarjeta(srs[c.id], cal, Date.now());
+      await A.store.put('config', 'tarjetaSrs', srs);   // se guarda en cada tarjeta, no al final
+      q.shift(); hechas += 1;
+      if (cal === 1) { again += 1; q.push(c); }
+      revelada = false; paint();
+    };
+    const botones = [[1, 'Otra vez'], [2, 'Difícil'], [3, 'Bien'], [4, 'Fácil']].map(([cal, t]) =>
+      h('button', { class: 'btn' + (cal === 3 ? '' : ' alt'), onclick: () => califica(cal) }, h('b', {}, t), h('small', {}, etiquetaIntervalo(programaTarjeta(srs[c.id], cal, now)))));
+    page('#/aula', h('h1', {}, titulo), h('p', { class: 'muted' }, `Quedan ${q.length} · ${nueva ? 'Nueva' : 'Repaso'}${c.contexto ? ' · ' + c.contexto : ''}`),
+      h('div', { class: 'flash' }, h('div', { class: 'leccion' }, c.frente),
+        revelada ? h('div', { class: 'flashback' }, h('hr', {}), h('div', { class: 'leccion' }, c.reverso), c.explicacion ? h('div', { class: 'leccion muted' }, (c.tipo === 'formula' ? 'Significado y condiciones: ' : 'Por qué: ') + c.explicacion) : null) : null),
+      revelada ? h('div', { class: 'row califica' }, botones) : h('button', { class: 'btn', onclick: () => { revelada = true; paint(); } }, 'Mostrar respuesta'),
+      h('p', { class: 'muted' }, ORIGEN_ETIQUETA[c.origen] || ''));
+  };
+  paint();
+}
+
+function viewRepaso(areaPedida) {
+  const area = areasConRuta().includes(areaPedida) ? areaPedida : null;
+  const c = cuentaCola(area), lista = (n) => colaTarjetas({ area, nuevas: n });
+  const chips = h('div', { class: 'row chips' }, h('a', { class: 'btn' + (area ? ' alt' : ''), href: '#/aula/repaso' }, 'Todas'),
+    areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: '#/aula/repaso/' + a }, AREA_NOMBRE[a])));
+  paginaEstudio('repaso', chips,
+    h('p', {}, 'Repaso espaciado, como en Anki: ves la pregunta, intentas recordar, muestras la respuesta y dices qué tan bien la sabías. Lo que fallas vuelve en minutos; lo que dominas, en días y luego semanas.'),
+    h('div', { class: 'grid' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar hoy'), h('div', { class: 'tile' }, h('big', {}, c.nuevas), 'tarjetas nuevas'), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => runRepaso(lista(10), { titulo: 'Repaso' + (area ? ': ' + AREA_NOMBRE[area] : '') }) }, 'Empezar (repasos + 10 nuevas)'),
+      h('button', { class: 'btn alt', onclick: () => runRepaso(lista(0), { titulo: 'Solo repasos' }) }, 'Solo repasos vencidos')),
+    h('p', { class: 'muted' }, 'Las nuevas siguen el orden de la ruta de estudio, para que veas primero teoría y después tips, problemas y fórmulas de cada tema.'));
 }

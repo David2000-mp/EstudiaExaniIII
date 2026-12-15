@@ -283,3 +283,17 @@ test('mapa_shows_the_temario_tree_with_metodo_subtopics_and_practice_buttons', a
   assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Practicar').length > 5, 'cada rama con preguntas ofrece Practicar');
   for (const a of ['Comprensión lectora', 'Redacción indirecta', 'Inglés (diagnóstico)', 'Práctica extra (PAEP)']) assert.ok(txt.includes(a), 'el mapa cubre ' + a);
 });
+
+test('repaso_flow_rates_cards_saves_each_rating_and_aprender_explains_why_the_tema', async () => {
+  const { app, render, A } = await boot();
+  await render('#/aula/aprender/metodologia');
+  assert.ok(textOf(app).includes('Por qué este tema'), 'cada tema explica su lugar en la ruta');
+  assert.ok(textOf(app).includes('Repaso espaciado de hoy'), 'banner de repaso');
+  await render('#/aula/repaso');
+  findAll(app, (n) => n.tag === 'button' && /^Empezar/.test(textOf(n)))[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Mostrar respuesta')[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && /^Bien/.test(textOf(n)))[0].click(); await tick(); await tick();
+  const guardado = await A(`A.store.get('config','tarjetaSrs')`);
+  assert.equal(Object.keys(guardado).length, 1, 'la calificación se guarda al instante');
+  assert.equal(Object.values(guardado)[0].dias, 1);
+});
