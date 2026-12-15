@@ -35,11 +35,17 @@ function fmtTime(ms) {
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 
+const MAS = [['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
+  ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'],
-    ['#/errores', 'Errores'], ['#/anki', 'Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Progreso']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
-    items.map(([href, t]) => h('a', { href, class: active === href ? 'on' : '' }, t)));
+    items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
+}
+function viewMas() {
+  page('#/mas', h('h1', {}, 'Más herramientas'),
+    h('div', { class: 'masgrid' }, MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
 function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));

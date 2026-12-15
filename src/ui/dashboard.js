@@ -21,7 +21,7 @@ async function viewDashboard() {
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
-      h('p', {}, `${saludo} ${total ? `Llevas ${total} preguntas contestadas.` : 'Empecemos con una práctica corta.'}`),
+      h('p', {}, `${saludo} ${total ? `Llevas ${total} ${total === 1 ? 'pregunta contestada' : 'preguntas contestadas'}.` : 'Empecemos con una práctica corta.'}`),
       h('p', {}, h('b', {}, 'Hoy te sugiero: '), rec.motivo),
       h('a', { class: 'btn', href: rec.tipo === 'repaso' ? '#/errores' : '#/practica' }, 'Empezar')),
     h('div', { class: 'grid' },
@@ -33,7 +33,7 @@ async function viewDashboard() {
     h('h2', {}, 'Tu avance por área'),
     h('div', { class: 'areas' }, Object.keys(AREA_NOMBRE).filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };
-      return h('a', { class: 'areacard area-' + a, href: '#/aula', style: 'text-decoration:none;color:inherit' },
+      return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, style: 'text-decoration:none;color:inherit' },
         h('div', { class: 't' }, h('span', { class: 'em' }, AREA_ICON[a]), AREA_NOMBRE[a]),
         h('div', { class: 'n' }, s.respondidas ? `${s.respondidas} contestadas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
@@ -58,7 +58,7 @@ async function viewProgreso() {
     h('h2', {}, 'Temas'),
     h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, t), h('td', {}, m.estado), h('td', {}, m.respondidas), h('td', {}, pct(m.precision))); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', {}, m.respondidas ? m.respondidas : '—'), h('td', {}, m.respondidas ? pct(m.precision) : '—')); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;

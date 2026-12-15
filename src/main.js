@@ -6,6 +6,7 @@ const RUTAS = [
   [/^#\/practica$/, () => viewPractica()],
   [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
   [/^#\/simulacro$/, () => viewSimulacro()],
+  [/^#\/mas$/, () => viewMas()],
   [/^#\/errores$/, () => viewErrores()],
   [/^#\/anki$/, () => viewAnki()],
   [/^#\/biblioteca$/, () => viewBiblioteca()],
