@@ -95,7 +95,7 @@ test('study_check_and_anki_download_do_not_throw', async () => {
   comprobar[0].click(); await tick();
   assert.ok(textOf(app).includes('Pregunta 1 de 5'), 'la comprobación presenta 5 preguntas');
   await render('#/anki');
-  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar .txt')[0].click();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar este mazo (.txt)')[0].click();
 });
 
 test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
@@ -254,4 +254,23 @@ test('exam_per_topic_runs_from_simulacro_and_from_study_screens_with_review_and_
   assert.equal(findAll(app, (n2) => n2.className.startsWith('rev ')).length, n, 'la revisión trae las mismas preguntas');
   await render('#/progreso'); await tick(); await tick();
   assert.ok(textOf(app).includes('Tema: ' + tema), 'aparece en el historial');
+});
+
+test('anki_screen_offers_the_curated_deck_and_saves_edits_and_downloads_in_the_store', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/anki');
+  assert.ok(textOf(app).includes('10 tarjeta(s)'), 'el mazo curado del primer tema tiene 10 tarjetas');
+  assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar todo el mazo curado + fórmulas').length === 1);
+  const ta = findAll(app, (n) => n.tag === 'textarea')[0];
+  ta.listeners.change[0]({ target: { value: 'Pregunta corregida por mí' } }); await tick();
+  const id = A('Object.keys(A.ankiEdits)[0]');
+  assert.equal(A(`A.ankiEdits['${id}'].frente`), 'Pregunta corregida por mí', 'la corrección queda en memoria');
+  assert.equal(A(`A.store.get('config','ankiEdits').then ? 1 : 0`), 1);
+  const guardado = await A(`A.store.get('config','ankiEdits')`);
+  assert.equal(guardado[id].frente, 'Pregunta corregida por mí', 'y en el almacén persistente');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Descargar este mazo (.txt)')[0].click(); await tick(); await tick();
+  assert.ok(Object.keys(await A(`A.store.get('config','ankiExport')`)).length === 1, 'se recuerda qué mazo se descargó');
+  await render('#/anki');
+  assert.ok(findAll(app, (n) => n.tag === 'textarea').some((t) => textOf(t).includes('Pregunta corregida por mí')), 'la corrección sigue ahí al volver');
 });

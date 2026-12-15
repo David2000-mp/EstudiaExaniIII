@@ -9,7 +9,7 @@ const tagWord = (s) => String(s).trim().replace(/\s+/g, '_');
 
 function tagsOf(c) {
   const fuente = c.origen === 'oficial' ? 'Fuente_guia_oficial' : 'Fuente_apuntes';
-  return ['EXANI-III', c.area, c.tema, `Nivel_${c.dificultad}`, fuente, ...(c.tags || [])]
+  return ['EXANI-III', c.area, c.tema, `Nivel_${c.dificultad}`, fuente, c.tipo && `Tipo_${c.tipo}`, ...(c.tags || [])]
     .filter(Boolean).map(tagWord).filter((t, i, a) => a.indexOf(t) === i).join(' ');
 }
 
@@ -21,7 +21,10 @@ export function toAnkiTxt(cards, opts = {}) {
   if (dificultad === 'progresiva') sel = sel.slice().sort((a, b) => ORDEN_DIF[a.dificultad] - ORDEN_DIF[b.dificultad]);
   if (cantidad) sel = sel.slice(0, cantidad);
 
-  const back = (c) => ankiHtml(c.reverso) + (incluirExplicacion && c.explicacion ? '<br><br>' + ankiHtml(c.explicacion) : '');
+  // Las tarjetas curadas llevan una línea de contexto (área › tema · tipo) arriba y «Por qué» / «Significado» abajo.
+  const front = (c) => (c.contexto ? `<small><i>${ankiHtml(c.contexto)}</i></small><br><br>` : '') + ankiHtml(c.frente);
+  const etiqueta = (c) => (c.curada ? `<b>${c.tipo === 'formula' ? 'Significado y condiciones' : 'Por qué'}:</b> ` : '');
+  const back = (c) => ankiHtml(c.reverso) + (incluirExplicacion && c.explicacion ? '<br><br>' + etiqueta(c) + ankiHtml(c.explicacion) : '');
   const header = ['#separator:tab', '#html:true'];
   const body = [];
   if (tipo === 'mixto') {
@@ -29,11 +32,11 @@ export function toAnkiTxt(cards, opts = {}) {
     for (const c of sel) {
       body.push(c.cloze
         ? ['Cloze', ankiHtml(c.cloze), back(c), tagsOf(c)]
-        : ['Basic', ankiHtml(c.frente), back(c), tagsOf(c)]);
+        : ['Basic', front(c), back(c), tagsOf(c)]);
     }
   } else {
     header.push(`#notetype:${tipo === 'cloze' ? 'Cloze' : 'Basic'}`, '#tags column:3');
-    for (const c of sel) body.push([ankiHtml(tipo === 'cloze' ? c.cloze : c.frente), back(c), tagsOf(c)]);
+    for (const c of sel) body.push([tipo === 'cloze' ? ankiHtml(c.cloze) : front(c), back(c), tagsOf(c)]);
   }
   return [...header, ...body.map((r) => r.join('\t'))].join('\n') + '\n';
 }

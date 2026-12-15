@@ -28,7 +28,7 @@ test('at_least_10_well_formed_cards_per_new_lesson', () => {
   for (const [area, temas] of [['redaccion', RED], ['matematico', MAT]]) for (const t of temas) {
     const c = cards.filter((x) => x.area === area && x.tema === t);
     assert.ok(c.length >= 10, `${t}: ${c.length}`);
-    c.forEach((x) => { assert.ok(x.frente && x.reverso, x.id); assert.equal(x.origen, 'generada'); if (x.cloze) assert.match(x.cloze, /\{\{c\d::.+\}\}/, x.id); });
+    c.forEach((x) => { assert.ok(x.frente && x.reverso, x.id); if (!x.curada) assert.equal(x.origen, 'generada'); /* las curadas de problema conservan el origen de su pregunta */ if (x.cloze) assert.match(x.cloze, /\{\{c\d::.+\}\}/, x.id); });
   }
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'ids de tarjeta repetidos');
 });

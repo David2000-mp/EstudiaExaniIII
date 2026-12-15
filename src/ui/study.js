@@ -50,35 +50,72 @@ function siguientePaso() {
 }
 
 // Exportar a Anki
+// Anki: mazo curado por tema (10 tarjetas: 3 teoría, 3 tips, 4 problemas), fórmulas y el resto de las tarjetas.
+// Lo que el usuario corrige a mano y cuándo descargó cada mazo se guarda en el store (config) para no perderlo.
+const CONTENIDOS = [['curado', 'Mazo del tema: 10 tarjetas (3 teoría, 3 tips, 4 problemas)'], ['formulas', 'Fórmulas del tema'],
+  ['curado+formulas', 'Mazo del tema + fórmulas'], ['todo', 'Todas las tarjetas del tema']];
+const deTipo = (c, ...tipos) => c.curada && tipos.includes(c.tipo);
+const conEdiciones = (c) => ({ ...c, ...((A.ankiEdits || {})[c.id] || {}) });
+const guardaAnki = () => Promise.all([A.store.put('config', 'ankiEdits', A.ankiEdits), A.store.put('config', 'ankiExport', A.ankiExport)]);
+
+function seleccionAnki(a, t, contenido) {
+  const delTema = A.tarjetas.filter((c) => c.area === a && c.tema === t);
+  const lista = contenido === 'curado' ? delTema.filter((c) => deTipo(c, 'teoria', 'tip', 'problema'))
+    : contenido === 'formulas' ? delTema.filter((c) => deTipo(c, 'formula'))
+    : contenido === 'curado+formulas' ? delTema.filter((c) => c.curada) : delTema;
+  return lista.map(conEdiciones);
+}
+
+function descargaAnki(txt, nombre) {
+  h('a', { href: URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })), download: nombre }).click();
+}
+
 function viewAnki() {
-  const temas = [...new Set(A.tarjetas.map((c) => c.area + '||' + c.tema))].sort();
+  const conTarjetas = new Set(A.tarjetas.map((c) => c.area + '||' + c.tema));   // en el orden de estudio; los que no estén en la ruta, al final
+  const orden = temasConPreguntas(true).map(([a, t]) => a + '||' + t).filter((k) => conTarjetas.has(k));
+  const temas = [...orden, ...[...conTarjetas].sort().filter((k) => !orden.includes(k))];
   const sel = h('select', {}, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
-  const cant = h('select', {}, [10, 20, 30, 50].map((n) => h('option', { value: n }, n + ' tarjetas')));
+  const contenido = h('select', {}, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
+  const cant = h('select', {}, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
   const tipo = h('select', {}, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
   const dif = h('select', {}, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
   const expl = h('input', { type: 'checkbox', checked: true });
   const lista = h('div', {});
+  const aviso = h('p', { class: 'muted' }, '');
   let cartas = [];
-  const opts = () => ({ tipo: tipo.value, cantidad: Number(cant.value), dificultad: dif.value || undefined, incluirExplicacion: expl.checked });
+  const opts = () => ({ tipo: tipo.value, cantidad: Number(cant.value) || undefined, dificultad: dif.value || undefined, incluirExplicacion: expl.checked });
+  const edita = (c, campo) => (e) => {   // se guarda al instante: no se pierde al cambiar de pantalla
+    c[campo] = e.target.value;
+    A.ankiEdits[c.id] = { ...(A.ankiEdits[c.id] || {}), [campo]: e.target.value };
+    guardaAnki();
+  };
+  const campo = (c, k, rot) => h('label', { class: 'campo' }, h('small', {}, rot), h('textarea', { rows: k === 'frente' ? 3 : 2, onchange: edita(c, k) }, c[k] || ''));
   const pinta = () => {
     const [a, t] = sel.value.split('||');
-    cartas = A.tarjetas.filter((c) => c.area === a && c.tema === t).map((c) => ({ ...c }));
+    cartas = seleccionAnki(a, t, contenido.value);
     const vista = toAnkiTxt(cartas, opts()).split('\n').filter((l) => l && !l.startsWith('#'));
-    lista.replaceChildren(h('p', { class: 'muted' }, `${vista.length} tarjeta(s) con esta configuración. Revisa y edita antes de exportar.`),
-      ...cartas.slice(0, 50).map((c) => h('div', { class: 'card' },
-        h('input', { value: c.cloze || c.frente, onchange: (e) => { if (c.cloze) c.cloze = e.target.value; else c.frente = e.target.value; } }),
-        h('input', { value: c.reverso, onchange: (e) => { c.reverso = e.target.value; } }),
+    const ultima = (A.ankiExport || {})[sel.value + '|' + contenido.value];
+    aviso.textContent = ultima ? 'Última descarga de este mazo: ' + new Date(ultima).toLocaleString() : 'Aún no has descargado este mazo.';
+    lista.replaceChildren(h('p', { class: 'muted' }, `${vista.length} tarjeta(s) con esta configuración. Revisa y corrige antes de exportar: tus cambios se guardan solos.`),
+      ...cartas.slice(0, 60).map((c) => h('div', { class: 'card' },
+        c.cloze ? campo(c, 'cloze', 'Texto con huecos') : campo(c, 'frente', c.contexto ? c.contexto : 'Frente'),
+        campo(c, 'reverso', 'Respuesta'), c.curada || c.explicacion ? campo(c, 'explicacion', c.tipo === 'formula' ? 'Significado y condiciones' : 'Por qué') : h('span', {}),
         h('span', { class: 'badge ' + c.origen }, ORIGEN_ETIQUETA[c.origen]))));
   };
-  [sel, cant, tipo, dif, expl].forEach((el) => el.addEventListener('change', pinta));
+  [sel, contenido, cant, tipo, dif, expl].forEach((el) => el.addEventListener('change', pinta));
+  const descargarTema = async () => {
+    descargaAnki(toAnkiTxt(cartas, opts()), sel.value.split('||')[1].toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_') + '.txt');
+    A.ankiExport[sel.value + '|' + contenido.value] = Date.now(); await guardaAnki(); pinta();
+  };
+  const descargarTodo = async () => {   // todo el mazo curado y las fórmulas en un solo archivo; la etiqueta de tema permite filtrarlo en Anki
+    descargaAnki(toAnkiTxt(A.tarjetas.filter((c) => c.curada).map(conEdiciones), { ...opts(), cantidad: undefined, tipo: 'qa', dificultad: dif.value || undefined }), 'exani_iii_mazo_completo.txt');
+    A.ankiExport.todo = Date.now(); await guardaAnki();
+  };
   page('#/anki', h('h1', {}, 'Exportar a Anki'),
-    temas.length ? h('div', { class: 'form' }, sel, cant, tipo, dif, h('label', {}, expl, ' Incluir explicaciones'),
-      h('button', { class: 'btn', onclick: () => {
-        const txt = toAnkiTxt(cartas, opts());
-        const nombre = sel.value.split('||')[1].toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_') + '.txt';
-        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-        h('a', { href: URL.createObjectURL(blob), download: nombre }).click();
-      } }, 'Descargar .txt')) : h('p', { class: 'aviso' }, 'Aún no hay tarjetas cargadas.'),
-    lista, h('p', { class: 'muted' }, 'Las tarjetas están escritas desde tus apuntes y la guía (no son oficiales). Importa el .txt en Anki con Archivo → Importar.'));
+    h('p', {}, 'Cada tema tiene un mazo de 10 tarjetas con contexto y explicación («por qué»): 3 de teoría, 3 de tips y 4 problemas tomados de las preguntas. Aparte están todas las fórmulas.'),
+    temas.length ? h('div', { class: 'form' }, sel, contenido, cant, tipo, dif, h('label', {}, expl, ' Incluir explicaciones'),
+      h('button', { class: 'btn', onclick: descargarTema }, 'Descargar este mazo (.txt)'),
+      h('button', { class: 'btn alt', onclick: descargarTodo }, 'Descargar todo el mazo curado + fórmulas')) : h('p', { class: 'aviso' }, 'Aún no hay tarjetas cargadas.'),
+    aviso, lista, h('p', { class: 'muted' }, 'Las tarjetas están escritas desde tus apuntes, la guía y el Maestro (no son oficiales). Importa el .txt en Anki con Archivo → Importar.'));
   if (temas.length) pinta();
 }

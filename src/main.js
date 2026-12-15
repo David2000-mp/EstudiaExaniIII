@@ -45,6 +45,8 @@ async function boot() {
   }
   A.state = (await A.store.get('intentos', 'state')) || emptyState();
   A.leidos = (await A.store.get('config', 'leidos')) || {};
+  A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
+  A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   window.addEventListener('hashchange', render);
   registrarSw();
   render();
