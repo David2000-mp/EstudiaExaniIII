@@ -291,3 +291,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
   .tabs{top:0}
 }
 @media(max-width:720px){.grid .tile:last-child{grid-column:1/-1}}
+/* Mapa del temario */
+.mhead,.mrow{display:grid;grid-template-columns:1fr 38px 38px 38px 52px auto;gap:6px;align-items:center}
+.mhead{font-size:.72rem;color:var(--muted);text-transform:uppercase;padding:0 12px;text-align:right}.mhead span:first-child{text-align:left}
+.mnodo{margin:2px 0}.mnodo>summary{list-style:none;cursor:pointer}.mnodo>summary::-webkit-details-marker{display:none}
+.mrow{padding:9px 12px;border-radius:10px;background:var(--card)}.mnodo>summary:hover .mrow{background:var(--primary-soft)}
+.mrow .nm{font-weight:600;text-decoration:none;color:inherit}.mrow.n1 .nm{font-size:1.05rem;color:var(--primary-d)}
+.mrow.n2{margin-left:14px}.mrow.n3{margin-left:28px}.mrow.n4{margin-left:42px;background:transparent}.mrow.n3 .nm,.mrow.n4 .nm{font-weight:500}
+.cnt{text-align:right;font-variant-numeric:tabular-nums;color:#aaa}.c1{color:#3b82f6}.c2{color:#16a34a}.c3{color:#9333ea}.c4{color:#667}
+.mrow .btn{padding:4px 10px;font-size:.8rem;margin:0}
+@media(max-width:720px){.mhead,.mrow{grid-template-columns:1fr 26px 30px 30px 44px 62px;gap:4px;padding-left:8px;padding-right:8px}.mrow .btn{padding:3px 6px;font-size:.72rem}.mrow.n2{margin-left:8px}.mrow.n3{margin-left:16px}.mrow.n4{margin-left:24px}}

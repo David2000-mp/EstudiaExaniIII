@@ -274,3 +274,11 @@ test('anki_screen_offers_the_curated_deck_and_saves_edits_and_downloads_in_the_s
   await render('#/anki');
   assert.ok(findAll(app, (n) => n.tag === 'textarea').some((t) => textOf(t).includes('Pregunta corregida por mí')), 'la corrección sigue ahí al volver');
 });
+
+test('mapa_shows_the_temario_tree_with_metodo_subtopics_and_practice_buttons', async () => {
+  const { app, render } = await boot();
+  await render('#/aula/mapa');
+  const txt = textOf(app);
+  for (const t of ['Metodología de la investigación', 'Método', 'Diseño y ética', 'Instrumentos', 'Pensamiento matemático']) assert.ok(txt.includes(t), t);
+  assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Practicar').length > 5, 'cada rama con preguntas ofrece Practicar');
+});

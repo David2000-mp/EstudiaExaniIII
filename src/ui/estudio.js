@@ -1,6 +1,6 @@
 // Estudiar en 3 bloques estratégicos, sin una ventana por tema:
 //   Plan (qué hacer hoy) · Aprender (lecciones por área, un acordeón por tema) · Practicar (práctica, comprobación y repaso por tema).
-const BLOQUES = [['plan', '#/aula', 'Plan'], ['aprender', '#/aula/aprender', 'Aprender'], ['practicar', '#/aula/practicar', 'Practicar']];
+const BLOQUES = [['plan', '#/aula', 'Plan'], ['aprender', '#/aula/aprender', 'Aprender'], ['practicar', '#/aula/practicar', 'Practicar'], ['mapa', '#/aula/mapa', 'Mapa']];
 const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
@@ -164,4 +164,39 @@ function viewPracticarTemas(areaPedida) {
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${due.length} pregunta(s) por repasar. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
     h('p', { class: 'muted' }, 'Practicar sirve para aprender; Comprobar (5 preguntas sin ayuda) es lo que hace que un tema cuente como dominado.'), ...filas);
+}
+
+// Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.
+// Para «Método» el subtema es su bloque de Profundizar (Diseño y ética, Muestra, Instrumentos, Análisis); en los demás, cada lección.
+function viewMapa() {
+  const num = (n, cls) => h('span', { class: 'cnt ' + cls }, n || '0');
+  const aciertos = (preg) => preg.filter((q) => { const i = A.state.intentos[q.id]; return i && i.aciertos + i.errores > 0; }).length;
+  const fila = (nivel, titulo, { lec = 0, preg = [], tarj = 0, accion, enlace }) => {
+    const hechas = aciertos(preg);
+    return h('div', { class: 'mrow n' + nivel },
+      enlace ? h('a', { class: 'nm', href: enlace }, titulo) : h('span', { class: 'nm' }, titulo),
+      num(lec, 'c1'), num(preg.length, 'c2'), num(tarj, 'c3'), h('span', { class: 'cnt c4' }, preg.length ? `${hechas}/${preg.length}` : '0'),
+      accion || h('span', {}));
+  };
+  const practicar = (preg, titulo) => preg.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(preg, 10), { titulo: 'Práctica: ' + titulo, volver: '#/aula/mapa' }) }, 'Practicar') : null;
+  const arbol = areasConRuta().map((a) => {
+    const temas = rutaPlana(a);
+    const pa = A.bank.filter((q) => q.area === a), ta = A.tarjetas.filter((c) => c.area === a);
+    const ramas = temas.map((t) => {
+      const lec = A.lecciones[a + '|' + t] || {}, prof = lec.profundizacion || [];
+      const preg = A.bank.filter((q) => q.area === a && q.tema === t), tarj = A.tarjetas.filter((c) => c.area === a && c.tema === t).length;
+      const delTitulo = (ts) => A.bank.filter((q) => q.area === a && ts.includes(q.leccion));
+      const grupos = prof.some((p) => p.grupo) ? [...new Set(prof.map((p) => p.grupo).filter(Boolean))] : [];
+      const hojas = grupos.length
+        ? grupos.map((g) => { const ls = prof.filter((p) => p.grupo === g), pg = delTitulo(ls.map((p) => p.titulo));
+          return h('details', { class: 'mnodo' }, h('summary', {}, fila(3, g, { lec: ls.length, preg: pg, accion: practicar(pg, g) })),
+            ...ls.map((p) => fila(4, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }))); })
+        : prof.map((p) => fila(3, p.titulo, { lec: 1, preg: delTitulo([p.titulo]), enlace: `#/aula/aprender/${a}/${encodeURIComponent(t)}/${encodeURIComponent(p.titulo)}` }));
+      return h('details', { class: 'mnodo' }, h('summary', {}, fila(2, t, { lec: (lec.secciones || []).length ? 1 + prof.length : prof.length, preg, tarj, enlace: enlaceTema(a, t), accion: practicar(preg, t) })), ...hojas);
+    });
+    return h('details', { class: 'mnodo', open: a === (areasConRuta()[0]) },
+      h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + ((l.secciones || []).length ? 1 : 0) + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas);
+  });
+  paginaEstudio('mapa', h('p', { class: 'muted' }, 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
+    h('div', { class: 'mhead' }, h('span', {}), h('span', {}, 'Lec.'), h('span', {}, 'Preg.'), h('span', {}, 'Tarj.'), h('span', {}, 'Hechas'), h('span', {})), h('div', { class: 'mapa' }, arbol));
 }
