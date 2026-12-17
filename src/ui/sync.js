@@ -103,6 +103,24 @@ function listaDispositivos(cfg) {
     h('p', { class: 'muted' }, 'Nombre de este dispositivo:'), h('div', { class: 'form' }, nombre, guarda));
 }
 
+// Vuelta de «Entrar con Google»: Supabase regresa a la app con la sesión en el hash (#access_token=...). Se guarda, se limpia la barra y se sincroniza.
+// Devuelve true si la URL traía una sesión (o un error de Google), para que el arranque no sincronice dos veces.
+async function recogeSesionOAuth() {
+  if (!/^#(access_token|error)=/.test(location.hash)) return false;
+  const p = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname + location.search + '#/sync');   // los tokens no se quedan en la barra ni en el historial
+  if (p.get('error')) { A.sync.error = 'Google no permitió entrar: ' + (p.get('error_description') || p.get('error')); return true; }
+  try {
+    const r = await fetch(`${SYNC_URL}/auth/v1/user`, { headers: { apikey: SYNC_KEY, Authorization: 'Bearer ' + p.get('access_token') } });
+    if (!r.ok) throw new Error('Error ' + r.status);
+    const viejo = syncCfg() || {};
+    syncGuarda(sesionDe({ user: await r.json(), access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: +p.get('expires_in') || 3600 }, { id: viejo.id, nombre: viejo.nombre, ultima: 0 }));
+    if (!(await sincronizar())) { const e = A.sync.error; syncGuarda(null); A.sync.error = 'Entraste con Google, pero no se pudo sincronizar: ' + e; }
+  } catch (e) { A.sync.error = 'No se pudo entrar con Google: ' + e.message; }
+  return true;
+}
+const urlApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
+
 // Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
 function entrarCorreo(msg) {
   const correo = h('input', { type: 'email', placeholder: 'tu@correo.com', autocomplete: 'email', inputmode: 'email', 'aria-label': 'Correo' });
@@ -125,7 +143,9 @@ function entrarCorreo(msg) {
       viewSync();
     } catch (e) { msg.textContent = 'No se pudo entrar: ' + e.message; }
   } }, 'Entrar');
-  return h('div', {}, h('h2', {}, 'Con tu correo'), h('p', {}, 'Escribe tu correo, te llega un código y entras. Hazlo igual en cada dispositivo: todos compartirán tu progreso.'),
+  const google = h('button', { class: 'btn', onclick: () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; } }, 'Entrar con Google');
+  return h('div', {}, h('h2', {}, 'Entrar con Google'), h('p', {}, 'Un toque con tu cuenta de Google. Hazlo igual en cada dispositivo y todos compartirán tu progreso.'), google,
+    h('h2', {}, 'O con un código por correo'), h('p', {}, 'Escribe tu correo, te llega un código y entras.'),
     h('div', { class: 'form' }, correo, pide), h('div', { class: 'form' }, codigo, entra));
 }
 

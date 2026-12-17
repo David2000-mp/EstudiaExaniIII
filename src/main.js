@@ -64,7 +64,7 @@ async function boot() {
   const put0 = A.store.put.bind(A.store);
   A.store.put = (...a) => { const r = put0(...a); programaSync(); return r; };
   if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
-  sincronizar();
+  (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', render);
   registrarSw();
   render();
