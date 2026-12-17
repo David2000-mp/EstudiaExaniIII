@@ -1707,14 +1707,20 @@ async function sincronizar() {
     const cuenta = cfg.modo === 'cuenta', clave = cuenta ? null : await claveDe(cfg.codigo);
     const getRemoto = async () => (cuenta ? rpc('exani_cuenta_get', {}, await tokenCuenta()) : rpc('exani_sync_get', { p_clave: clave }));
     const putRemoto = async (datos, base) => (cuenta ? rpc('exani_cuenta_put', { p_datos: datos, p_base: base }, await tokenCuenta()) : rpc('exani_sync_put', { p_clave: clave, p_datos: datos, p_base: base }));
+    // Pasando de código a cuenta: lo que hay bajo el código se suma a la cuenta y, solo si la subida salió bien, se borra para que el código deje de servir.
+    const claveVieja = cuenta && cfg.codigoViejo ? await claveDe(cfg.codigoViejo) : null;
+    const viejo = claveVieja ? await rpc('exani_sync_get', { p_clave: claveVieja }) : null;
     for (let intento = 0; intento < 3; intento++) {
       const remoto = await getRemoto();
       const extras = await leeExtras();
       extras.dispositivos = { ...(cfg.dispositivos || {}), [cfg.id]: { nombre: cfg.nombre || nombreDispositivo(navigator.userAgent), ultima: Date.now() } };
-      const unido = uneYAsigna(extras, remoto && remoto.datos);
+      const unido = uneYAsigna(extras, viejo && viejo.datos ? unirSnapshots(remoto && remoto.datos, viejo.datos) : remoto && remoto.datos);
       await guardaLocal(unido);
       const r = await putRemoto(unido, remoto ? remoto.actualizado : null);
-      if (r.ok) { const act = syncCfg(); if (act) syncGuarda({ ...act, ultima: Date.now(), dispositivos: unido.dispositivos }); A.sync.fallos = 0; return true; }
+      if (r.ok) {
+        const act = syncCfg();
+        if (act) syncGuarda({ ...act, ultima: Date.now(), dispositivos: unido.dispositivos });
+        if (claveVieja) { try { await rpc('exani_sync_borrar', { p_clave: claveVieja }); const a2 = syncCfg(); if (a2) { delete a2.codigoViejo; syncGuarda(a2); } } catch (e) { /* se reintenta en la próxima sincronización */ } } A.sync.fallos = 0; return true; }
     }
     throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
   } catch (e) {
@@ -1763,7 +1769,7 @@ async function recogeSesionOAuth() {
     const r = await fetch(`${SYNC_URL}/auth/v1/user`, { headers: { apikey: SYNC_KEY, Authorization: 'Bearer ' + p.get('access_token') } });
     if (!r.ok) throw new Error('Error ' + r.status);
     const viejo = syncCfg() || {};
-    syncGuarda(sesionDe({ user: await r.json(), access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: +p.get('expires_in') || 3600 }, { id: viejo.id, nombre: viejo.nombre, ultima: 0 }));
+    syncGuarda(sesionDe({ user: await r.json(), access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: +p.get('expires_in') || 3600 }, { id: viejo.id, nombre: viejo.nombre, ultima: 0, codigoViejo: viejo.modo !== 'cuenta' ? viejo.codigo : undefined }));
     if (!(await sincronizar())) { const e = A.sync.error; syncGuarda(null); A.sync.error = 'Entraste con Google, pero no se pudo sincronizar: ' + e; }
   } catch (e) { A.sync.error = 'No se pudo entrar con Google: ' + e.message; }
   return true;
@@ -1787,7 +1793,7 @@ function entrarCorreo(msg, alTerminar = () => viewSync()) {
     try {
       const j = await authFetch('verify', { type: 'email', email: limpio(), token: codigo.value.trim() });
       const viejo = syncCfg() || {};
-      syncGuarda(sesionDe(j, { id: viejo.id, nombre: viejo.nombre, ultima: 0 }));
+      syncGuarda(sesionDe(j, { id: viejo.id, nombre: viejo.nombre, ultima: 0, codigoViejo: viejo.modo !== 'cuenta' ? viejo.codigo : undefined }));
       if (!(await sincronizar())) { const e = A.sync.error; syncGuarda(null); msg.textContent = 'Entraste, pero no se pudo sincronizar: ' + e; return; }
       alTerminar();
     } catch (e) { msg.textContent = 'No se pudo entrar: ' + e.message; }
@@ -1831,7 +1837,7 @@ function viewSync() {
   };
   const cuenta = cfg && cfg.modo === 'cuenta';
   const cuerpo = cfg ? [
-    ...(cuenta ? [] : [h('div', { class: 'cuenta-card' }, h('h2', {}, 'Pasar a una cuenta'), h('p', {}, 'Ahora sincronizas con un código. Entra con Google o con tu correo y tu progreso, el de aquí y el de la nube, pasa a tu cuenta sin perder nada.'), entrarCorreo(msg))]),
+    ...(cuenta ? [] : [h('div', { class: 'cuenta-card' }, h('h2', {}, 'Pasar a una cuenta'), h('p', {}, 'Ahora sincronizas con un código. Entra con Google o con tu correo: tu progreso, el de aquí y el que esté bajo el código, pasa a tu cuenta sin perder nada. Después el código se borra de la nube y deja de funcionar para cualquiera que lo tenga. Haz lo mismo en cada dispositivo.'), entrarCorreo(msg))]),
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
     ...(cuenta ? [h('p', {}, 'Sesión iniciada como ', h('b', {}, cfg.email), '. En otro dispositivo, entra con este mismo correo.')] : [
       h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
