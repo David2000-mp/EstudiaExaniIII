@@ -304,5 +304,5 @@ test('sync_screen_is_reachable_from_mas_and_offers_creating_or_entering_a_code',
   assert.ok(textOf(app).includes('Sincronizar'), 'Más enlaza a Sincronizar');
   await render('#/sync');
   const t = textOf(app);
-  for (const s of ['Sincronizar dispositivos', 'Crear código y sincronizar', 'Conectar con este código']) assert.ok(t.includes(s), s);
+  for (const s of ['Sincronizar dispositivos', 'Enviarme un código', 'Entrar', 'Crear código y sincronizar', 'Conectar con este código']) assert.ok(t.includes(s), s);
 });

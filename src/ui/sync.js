@@ -5,10 +5,28 @@ const syncCfg = () => { try { return JSON.parse(localStorage.getItem(SYNC_LS)) |
 const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) : localStorage.removeItem(SYNC_LS));
 A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
 
-async function rpc(nombre, args) {
-  const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+async function rpc(nombre, args, token) {
+  const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(args) });
+  if (r.status === 401 && token) throw new Error('Tu sesión caducó: vuelve a entrar con tu correo.');
   if (!r.ok) throw new Error('El servidor respondió ' + r.status);
   return r.json();
+}
+// Cuenta con correo (Supabase Auth, código de un solo uso por email). La sesión vive en localStorage junto al resto de la config, nunca en el respaldo JSON.
+async function authFetch(ruta, cuerpo, token) {
+  const r = await fetch(`${SYNC_URL}/auth/v1/${ruta}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(cuerpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 429 ? 'Se enviaron demasiados correos; espera unos minutos.' : /expired or invalid/i.test(j.msg || j.message || '') ? 'El código es incorrecto o ya caducó. Pide uno nuevo.' : j.msg || j.error_description || j.message || 'Error ' + r.status);
+  return j;
+}
+const sesionDe = (j, base) => ({ ...base, modo: 'cuenta', email: (j.user && j.user.email) || base.email, access: j.access_token, refresh: j.refresh_token, expira: Date.now() + (j.expires_in || 3600) * 1000 });
+// Devuelve un token vigente; si está por vencer lo renueva (el token de renovación rota, por eso se guarda de inmediato).
+async function tokenCuenta() {
+  let cfg = syncCfg();
+  if (cfg.expira - 60000 < Date.now()) {
+    try { cfg = sesionDe(await authFetch('token?grant_type=refresh_token', { refresh_token: cfg.refresh }), cfg); syncGuarda(cfg); }
+    catch (e) { throw new Error('Tu sesión caducó: vuelve a entrar con tu correo.'); }
+  }
+  return cfg.access;
 }
 // Lo asíncrono (IndexedDB) se lee antes; el resto se toma, se une y se asigna SIN esperas en medio, para que ninguna respuesta tuya se cuele y se pierda.
 async function leeExtras() {
@@ -37,21 +55,24 @@ async function sincronizar() {
   if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {
-    const clave = await claveDe(cfg.codigo);
+    const cuenta = cfg.modo === 'cuenta', clave = cuenta ? null : await claveDe(cfg.codigo);
+    const getRemoto = async () => (cuenta ? rpc('exani_cuenta_get', {}, await tokenCuenta()) : rpc('exani_sync_get', { p_clave: clave }));
+    const putRemoto = async (datos, base) => (cuenta ? rpc('exani_cuenta_put', { p_datos: datos, p_base: base }, await tokenCuenta()) : rpc('exani_sync_put', { p_clave: clave, p_datos: datos, p_base: base }));
     for (let intento = 0; intento < 3; intento++) {
-      const remoto = await rpc('exani_sync_get', { p_clave: clave });
+      const remoto = await getRemoto();
       const extras = await leeExtras();
       extras.dispositivos = { ...(cfg.dispositivos || {}), [cfg.id]: { nombre: cfg.nombre || nombreDispositivo(navigator.userAgent), ultima: Date.now() } };
       const unido = uneYAsigna(extras, remoto && remoto.datos);
       await guardaLocal(unido);
-      const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
-      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now(), dispositivos: unido.dispositivos }); A.sync.fallos = 0; return true; }
+      const r = await putRemoto(unido, remoto ? remoto.actualizado : null);
+      if (r.ok) { const act = syncCfg(); if (act) syncGuarda({ ...act, ultima: Date.now(), dispositivos: unido.dispositivos }); A.sync.fallos = 0; return true; }
     }
     throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
   } catch (e) {
-    A.sync.error = (e.message || String(e)) + ' Si el servidor estaba dormido, vuelve a intentarlo en un minuto.';
+    const sesion = /sesión/.test(e.message || '');
+    A.sync.error = (e.message || String(e)) + (sesion ? '' : ' Si el servidor estaba dormido, vuelve a intentarlo en un minuto.');
     // Sin conexión o servidor dormido: reintenta solo, esperando cada vez más (1, 2, 4, 8 y 16 min), sin perder nada porque todo queda local.
-    if (A.sync.fallos < 5) { clearTimeout(A.sync.timer); A.sync.timer = setTimeout(sincronizar, 60000 * 2 ** A.sync.fallos); A.sync.fallos += 1; }
+    if (!sesion && A.sync.fallos < 5) { clearTimeout(A.sync.timer); A.sync.timer = setTimeout(sincronizar, 60000 * 2 ** A.sync.fallos); A.sync.fallos += 1; }
     return false;
   }
   finally { A.sync.enCurso = false; }
@@ -82,6 +103,32 @@ function listaDispositivos(cfg) {
     h('p', { class: 'muted' }, 'Nombre de este dispositivo:'), h('div', { class: 'form' }, nombre, guarda));
 }
 
+// Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
+function entrarCorreo(msg) {
+  const correo = h('input', { type: 'email', placeholder: 'tu@correo.com', autocomplete: 'email', inputmode: 'email', 'aria-label': 'Correo' });
+  const codigo = h('input', { type: 'text', placeholder: 'Código del correo', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '10', 'aria-label': 'Código del correo' });
+  const limpio = () => correo.value.trim().toLowerCase();
+  const pide = h('button', { class: 'btn', onclick: async () => {
+    if (!/^\S+@\S+\.\S+$/.test(limpio())) { msg.textContent = 'Escribe un correo válido.'; return; }
+    msg.textContent = 'Enviando…';
+    try { await authFetch('otp', { email: limpio(), create_user: true }); msg.textContent = 'Te enviamos un código a ' + limpio() + '. Revisa también la carpeta de spam y escríbelo abajo.'; }
+    catch (e) { msg.textContent = 'No se pudo enviar el código: ' + e.message; }
+  } }, 'Enviarme un código');
+  const entra = h('button', { class: 'btn alt', onclick: async () => {
+    if (!codigo.value.trim()) { msg.textContent = 'Escribe el código que llegó a tu correo.'; return; }
+    msg.textContent = 'Verificando…';
+    try {
+      const j = await authFetch('verify', { type: 'email', email: limpio(), token: codigo.value.trim() });
+      const viejo = syncCfg() || {};
+      syncGuarda(sesionDe(j, { id: viejo.id, nombre: viejo.nombre, ultima: 0 }));
+      if (!(await sincronizar())) { const e = A.sync.error; syncGuarda(null); msg.textContent = 'Entraste, pero no se pudo sincronizar: ' + e; return; }
+      viewSync();
+    } catch (e) { msg.textContent = 'No se pudo entrar: ' + e.message; }
+  } }, 'Entrar');
+  return h('div', {}, h('h2', {}, 'Con tu correo'), h('p', {}, 'Escribe tu correo, te llega un código y entras. Hazlo igual en cada dispositivo: todos compartirán tu progreso.'),
+    h('div', { class: 'form' }, correo, pide), h('div', { class: 'form' }, codigo, entra));
+}
+
 function viewSync() {
   const cfg = syncCfg();
   const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
@@ -93,18 +140,24 @@ function viewSync() {
     if (!ok) { syncGuarda(null); msg.textContent = 'No se pudo conectar: ' + A.sync.error; return; }
     viewSync();
   };
+  const cuenta = cfg && cfg.modo === 'cuenta';
   const cuerpo = cfg ? [
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
-    h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
-    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.'),
+    ...(cuenta ? [h('p', {}, 'Sesión iniciada como ', h('b', {}, cfg.email), '. En otro dispositivo, entra con este mismo correo.')] : [
+      h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
+      h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.')]),
     listaDispositivos(cfg),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
-      h('button', { class: 'btn alt', onclick: () => { if (confirm('Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) { syncGuarda(null); viewSync(); } } }, 'Desconectar este dispositivo')),
+      h('button', { class: 'btn alt', onclick: () => { if (confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) {
+        if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
+        syncGuarda(null); viewSync(); } } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
   ] : [
-    h('h2', {}, 'Primer dispositivo'), h('p', {}, 'Crea un código y sube tu progreso actual.'),
-    h('button', { class: 'btn', onclick: () => conecta(normalizaCodigo(generaCodigo())) }, 'Crear código y sincronizar'),
-    h('h2', {}, 'Otro dispositivo'), h('p', {}, 'Escribe el código que creaste en el primer dispositivo. Se unirá su progreso con el de aquí, sin borrar nada.'),
-    h('div', { class: 'form' }, entrada, h('button', { class: 'btn alt', onclick: () => { const c = normalizaCodigo(entrada.value); if (!c) { msg.textContent = 'El código debe tener 20 letras y números.'; return; } conecta(c); } }, 'Conectar con este código')),
+    entrarCorreo(msg),
+    h('details', {}, h('summary', {}, 'Avanzado: sincronizar con un código secreto, sin correo'),
+      h('h2', {}, 'Primer dispositivo'), h('p', {}, 'Crea un código y sube tu progreso actual.'),
+      h('button', { class: 'btn', onclick: () => conecta(normalizaCodigo(generaCodigo())) }, 'Crear código y sincronizar'),
+      h('h2', {}, 'Otro dispositivo'), h('p', {}, 'Escribe el código que creaste en el primer dispositivo. Se unirá su progreso con el de aquí, sin borrar nada.'),
+      h('div', { class: 'form' }, entrada, h('button', { class: 'btn alt', onclick: () => { const c = normalizaCodigo(entrada.value); if (!c) { msg.textContent = 'El código debe tener 20 letras y números.'; return; } conecta(c); } }, 'Conectar con este código'))),
   ];
   page('#/sync', h('h1', {}, 'Sincronizar dispositivos'),
     h('p', {}, 'Tu progreso (respuestas, repasos, lecciones leídas, simulacros) se une entre tu celular y tu computadora. Sigue funcionando sin conexión: se sincroniza cuando hay internet.'),
