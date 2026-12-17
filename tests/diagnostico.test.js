@@ -1,0 +1,46 @@
+// Diagnóstico por temas: armado del examen, clasificación por tema y temas débiles para reforzar.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { armaDiagnostico } from '../src/engine.js';
+import { temasDebiles, resumenDiagnostico, nivelDiagnostico } from '../src/mastery.js';
+
+const mk = (area, tema, n) => Array.from({ length: n }, (_, i) => ({ id: `${area}-${tema}-${i}`, area, tema, clave: 'a' }));
+const bank = [...mk('metodologia', 'Variables', 6), ...mk('metodologia', 'Hipótesis', 4), ...mk('matematico', 'Álgebra', 8), ...mk('matematico', 'Poquitas', 1), ...mk('extra', 'PAEP', 9)];
+const log = (id, ...ok) => ok.map((correcta, i) => ({ id, correcta, ms: 1, now: i }));
+
+test('diagnostic_takes_n_per_topic_skips_extra_and_topics_with_a_single_question_and_is_repeatable_by_seed', () => {
+  const d = armaDiagnostico(bank, {}, 3, 7);
+  const ids = Object.values(d.ids).flat();
+  assert.deepEqual(Object.keys(d.ids).sort(), ['matematico', 'metodologia'], 'sin práctica extra');
+  assert.equal(d.ids.metodologia.length, 6, '3 de Variables + 3 de Hipótesis');
+  assert.equal(d.ids.matematico.length, 3, 'Poquitas tiene 1 pregunta: se omite');
+  assert.equal(new Set(ids).size, ids.length, 'sin repetidas');
+  assert.deepEqual(armaDiagnostico(bank, {}, 3, 7), d, 'misma semilla, mismo examen');
+  assert.equal(d.total, 9);
+  assert.equal(armaDiagnostico(bank, {}, 10, 1).ids.metodologia.length, 10, 'si hay menos preguntas que n, usa las que hay');
+});
+test('diagnostic_prefers_questions_the_student_has_not_answered_yet', () => {
+  const intentos = Object.fromEntries(mk('metodologia', 'Variables', 6).slice(0, 3).map((q) => [q.id, { aciertos: 1 }]));
+  const d = armaDiagnostico(bank, intentos, 3, 3);
+  const vars = d.ids.metodologia.filter((id) => id.includes('Variables'));
+  assert.equal(vars.length, 3);
+  assert.ok(vars.every((id) => !intentos[id]), 'las 3 sin responder van primero');
+});
+test('topic_level_thresholds_and_summary_sorted_worst_first_counting_blanks_as_wrong', () => {
+  assert.equal(nivelDiagnostico(1, 3), 'estudiar'); assert.equal(nivelDiagnostico(2, 3), 'reforzar'); assert.equal(nivelDiagnostico(3, 3), 'bien'); assert.equal(nivelDiagnostico(0, 0), 'sin-datos');
+  const qs = [...mk('metodologia', 'Variables', 3), ...mk('matematico', 'Álgebra', 3)];
+  const resp = { 'metodologia-Variables-0': 'a', 'metodologia-Variables-1': 'a', 'metodologia-Variables-2': 'a', 'matematico-Álgebra-0': 'a', 'matematico-Álgebra-1': 'b' };   // Álgebra: 1 acierto, 1 error, 1 en blanco
+  const r = resumenDiagnostico(qs, resp);
+  assert.deepEqual(r.map((x) => [x.tema, x.aciertos, x.total, x.nivel]), [['Álgebra', 1, 3, 'estudiar'], ['Variables', 3, 3, 'bien']]);
+});
+test('weak_topics_use_the_latest_answers_so_improving_removes_a_topic_and_skip_extra_and_too_few_answers', () => {
+  const ids = (area, tema, i) => `${area}-${tema}-${i}`;
+  const mal = [].concat(...[0, 1, 2, 3].map((i) => log(ids('metodologia', 'Variables', i), false)));
+  const state = { intentos: {}, log: mal.concat(log(ids('extra', 'PAEP', 0), false, false, false), log(ids('matematico', 'Álgebra', 0), false, false)) };
+  const d = temasDebiles(state, bank);
+  assert.deepEqual(d.map((x) => x.tema), ['Variables'], 'extra y temas con <3 respuestas no cuentan');
+  // el alumno mejora: 10 aciertos seguidos → ya no es débil, aunque antes fallara
+  const mejora = { intentos: {}, log: mal.concat([...Array(10)].flatMap((_, i) => log(ids('metodologia', 'Variables', i % 6), true).map((e) => ({ ...e, now: 100 + i })))) };
+  assert.deepEqual(temasDebiles(mejora, bank), []);
+  assert.deepEqual(temasDebiles({ intentos: {}, log: [] }, bank), []);
+});

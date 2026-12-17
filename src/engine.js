@@ -41,6 +41,21 @@ export function buildExam(bank, blueprint, seed) {
   return { seed, secciones, faltantes, mezcla };
 }
 
+// Diagnóstico por temas: n preguntas de CADA tema (sin la práctica extra ni temas de una sola pregunta), prefiriendo las que aún no has respondido.
+// Devuelve ids por área (misma semilla = mismo examen). intentos: { [preguntaId]: … } del estado del alumno.
+export function armaDiagnostico(bank, intentos, n = 3, seed = 1) {
+  const rand = rng(seed), porTema = new Map();
+  for (const q of bank) if (q.area !== 'extra') { const k = q.area + '\u0000' + q.tema; (porTema.get(k) || porTema.set(k, []).get(k)).push(q); }
+  const ids = {}; let total = 0;
+  for (const qs of porTema.values()) {
+    if (qs.length < 2) continue;   // shortcut: un tema con una sola pregunta no diagnostica nada; se omite
+    const mezcla = shuffle(qs, rand), sin = mezcla.filter((q) => !(intentos || {})[q.id]);
+    const toma = sin.concat(mezcla.filter((q) => (intentos || {})[q.id])).slice(0, n);
+    (ids[qs[0].area] ||= []).push(...toma.map((q) => q.id)); total += toma.length;
+  }
+  return { ids, total };
+}
+
 // Solo aciertos por área: nunca una escala "oficial" estimada.
 export function grade(exam, respuestas) {
   const porArea = {};

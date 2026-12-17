@@ -64,3 +64,29 @@ export function rachaDias(log, now) {
   while (dias.has(claveDia(d))) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
   return n;
 }
+
+// Diagnóstico por temas: nivel según los aciertos del tema (los en blanco cuentan como fallo).
+export const nivelDiagnostico = (aciertos, total) => !total ? 'sin-datos' : aciertos / total < 0.5 ? 'estudiar' : aciertos / total < 0.8 ? 'reforzar' : 'bien';
+
+// Resultado de un examen por temas: una fila por tema, de peor a mejor. qs: preguntas del examen; resp: { [id]: letra }.
+export function resumenDiagnostico(qs, resp) {
+  const t = new Map();
+  for (const q of qs) {
+    const k = q.area + '\u0000' + q.tema, f = t.get(k) || t.set(k, { area: q.area, tema: q.tema, aciertos: 0, total: 0 }).get(k);
+    f.total += 1; if (resp[q.id] === q.clave) f.aciertos += 1;
+  }
+  return [...t.values()].map((f) => ({ ...f, nivel: nivelDiagnostico(f.aciertos, f.total) })).sort((a, b) => a.aciertos / a.total - b.aciertos / b.total || a.tema.localeCompare(b.tema));
+}
+
+// Temas a reforzar: con >= 3 respuestas y menos de 60 % de aciertos en las últimas 5. Se actualiza solo conforme practicas (si mejoras, el tema sale).
+export function temasDebiles(state, bank) {
+  const out = [];
+  const temas = new Map(bank.filter((q) => q.area !== 'extra').map((q) => [q.area + '\u0000' + q.tema, [q.area, q.tema]]));
+  for (const [area, tema] of temas.values()) {
+    const log = logOf(state, bank, (q) => q.area === area && q.tema === tema);
+    if (log.length < 3) continue;
+    const ult = log.slice(-5), precision = ult.filter((e) => e.correcta).length / ult.length;
+    if (precision < 0.6) out.push({ area, tema, precision, respondidas: log.length });
+  }
+  return out.sort((a, b) => a.precision - b.precision || b.respondidas - a.respondidas);
+}

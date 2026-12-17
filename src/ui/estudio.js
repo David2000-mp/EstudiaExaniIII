@@ -21,6 +21,15 @@ function areaValida(area, preferida) {
   return areasConRuta().includes(area) ? area : (preferida && areasConRuta().includes(preferida) ? preferida : areasConRuta()[0]);
 }
 
+// Temas donde fallas con constancia (según tus últimas respuestas). Sale solo cuando mejoras; si aún no hay datos, invita al diagnóstico.
+function temasAReforzar() {
+  const d = temasDebiles(A.state, A.bank).slice(0, 5);
+  if (!d.length) return A.state.log.length ? '' : h('p', { class: 'muted' }, 'Para saber en qué temas estudiar más, haz el ', h('a', { href: '#/simulacro' }, 'diagnóstico por temas'), '.');
+  return h('section', {}, h('h2', {}, 'Temas a reforzar'),
+    h('p', { class: 'muted' }, 'Según tus últimas respuestas. Cuando mejores, el tema sale de aquí.'),
+    h('ul', {}, d.map((x) => h('li', {}, h('b', {}, x.tema), ` · ${AREA_NOMBRE[x.area]} · ${Math.round(x.precision * 100)} % en lo reciente `, h('a', { class: 'btn alt', href: enlaceTema(x.area, x.tema) }, 'Estudiar')))));
+}
+
 // Bloque 1: Plan. Un siguiente paso concreto (aprende → practica → comprueba) y el avance por área.
 function viewPlan() {
   const paso = siguientePaso(), now = Date.now();
@@ -49,7 +58,7 @@ function viewPlan() {
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Practicar'));
   });
   paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 5 preguntas distintas recientes con al menos 80 % de aciertos.'),
-    tarjeta, h('p', { class: 'aviso-rec' }, rec.motivo, ' ', enlaceRec), h('h2', {}, 'Tu avance por área'), ...filas);
+    tarjeta, h('p', { class: 'aviso-rec' }, rec.motivo, ' ', enlaceRec), temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
 // Bloque 2: Aprender. Un área por pantalla con TODOS sus temas en lista: cada tema oficial es un grupo y cada lección dentro de él
