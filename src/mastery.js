@@ -52,3 +52,15 @@ export function studyRecommendation(state, bank, now) {
   const [area, s] = conDatos.sort((x, y) => x[1].precision - y[1].precision)[0];
   return { tipo: 'practica', area, motivo: `Tu precisión más baja es en ${area} (${Math.round(s.precision * 100)} %).` };
 }
+
+// Días de estudio: cuántos días distintos (hora local) tienen al menos una respuesta, y cuántos seguidos llevas hasta hoy.
+const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
+export const diasEstudiados = (log) => new Set(log.map((e) => claveDia(e.now))).size;
+export function rachaDias(log, now) {
+  const dias = new Set(log.map((e) => claveDia(e.now)));
+  let d = new Date(now);
+  if (!dias.has(claveDia(d))) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12);   // hoy aún sin estudiar: la racha de ayer sigue viva
+  let n = 0;
+  while (dias.has(claveDia(d))) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
+  return n;
+}

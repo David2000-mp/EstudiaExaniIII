@@ -35,7 +35,7 @@ function fmtTime(ms) {
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 
-const MAS = [['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
+const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
   const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];

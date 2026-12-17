@@ -306,3 +306,11 @@ test('sync_screen_is_reachable_from_mas_and_offers_creating_or_entering_a_code',
   const t = textOf(app);
   for (const s of ['Sincronizar dispositivos', 'Entrar con Google', 'Enviarme un código', 'Entrar', 'Crear código y sincronizar', 'Conectar con este código']) assert.ok(t.includes(s), s);
 });
+
+test('cuenta_screen_shows_session_state_stats_and_settings_and_is_reachable_from_mas', async () => {
+  const { app, render } = await boot();
+  await render('#/mas'); assert.ok(textOf(app).includes('Mi cuenta'), 'Más enlaza a Mi cuenta');
+  await render('#/cuenta');
+  const t = textOf(app);
+  for (const s of ['Mi cuenta', 'Sin sesión', 'Iniciar sesión', 'Tus estadísticas', 'días seguidos estudiando', 'lecciones leídas', 'Ajustes', 'Fecha de tu examen']) assert.ok(t.includes(s), s);
+});

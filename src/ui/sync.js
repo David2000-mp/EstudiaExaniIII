@@ -149,6 +149,15 @@ function entrarCorreo(msg) {
     h('div', { class: 'form' }, correo, pide), h('div', { class: 'form' }, codigo, entra));
 }
 
+// Cierra la sesión (o desconecta el código) en este dispositivo tras confirmar. Devuelve true si se cerró. Tu progreso local y el de la nube se conservan.
+function cerrarSesion() {
+  const cfg = syncCfg(), cuenta = !!cfg && cfg.modo === 'cuenta';
+  if (!cfg || !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) return false;
+  if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
+  syncGuarda(null);
+  return true;
+}
+
 function viewSync() {
   const cfg = syncCfg();
   const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
@@ -168,9 +177,7 @@ function viewSync() {
       h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.')]),
     listaDispositivos(cfg),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
-      h('button', { class: 'btn alt', onclick: () => { if (confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) {
-        if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
-        syncGuarda(null); viewSync(); } } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
+      h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) viewSync(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
   ] : [
     entrarCorreo(msg),
     h('details', {}, h('summary', {}, 'Avanzado: sincronizar con un código secreto, sin correo'),

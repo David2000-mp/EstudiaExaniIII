@@ -13,6 +13,7 @@ const RUTAS = [
   [/^#\/anki$/, () => viewAnki()],
   [/^#\/biblioteca$/, () => viewBiblioteca()],
   [/^#\/sync$/, () => viewSync()],
+  [/^#\/cuenta$/, () => viewCuenta()],
   [/^#\/progreso$/, () => viewProgreso()],
   [/^#?\/?$/, () => viewDashboard()],
 ];
