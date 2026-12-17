@@ -160,6 +160,7 @@ function viewAprender(areaPedida, tema, leccion) {
       h('div', { class: 'grow' }, h('h2', {}, AREA_NOMBRE[area]), resumen, h('div', { class: 'bar' }, barra))),
     ...etapas);
   refrescar();
+  popupDiagnostico(area).then(() => popupRutaTema(area, abrir));
   if (tema && document.querySelector) setTimeout(() => { const el = document.querySelector('details.tema[open]'); if (el && el.scrollIntoView) el.scrollIntoView(); }, 0);
 }
 

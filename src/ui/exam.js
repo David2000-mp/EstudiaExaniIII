@@ -35,10 +35,10 @@ async function examenTema(area, tema, n = TEMA_MAX) {
 }
 
 // Diagnóstico por temas: 3 preguntas de cada tema (prefiere las que no has respondido), con tiempo, y al final te dice qué temas estudiar.
-async function diagnosticoTemas() {
+async function diagnosticoTemas(area = null) {
   const actual = await A.store.get('sesiones', 'actual');
   if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
-  const seed = Date.now() % 1000003, d = armaDiagnostico(A.bank, A.state.intentos, 3, seed);
+  const seed = Date.now() % 1000003, d = armaDiagnostico(A.bank, A.state.intentos, 3, seed, area);
   if (!d.total) return;
   const minutos = Object.fromEntries(Object.entries(d.ids).map(([a, ids]) => [a, Math.max(5, Math.ceil(ids.length * 1.5))]));
   const sess = { id: Date.now(), seed, minutos, solo: null, diag: d.ids, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };

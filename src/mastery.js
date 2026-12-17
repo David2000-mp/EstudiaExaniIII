@@ -90,3 +90,18 @@ export function temasDebiles(state, bank) {
   }
   return out.sort((a, b) => a.precision - b.precision || b.respondidas - a.respondidas);
 }
+
+// Mi ruta de estudio: áreas en orden (la primera sin terminar es «actual»), temas que faltan y, con fecha de examen, cuántos por semana.
+// areas: [{ area, temas: [{ tema, estado }] }] con estado 'dominado' | 'en-progreso' | 'sin-iniciar'.
+export function planRuta(areas, fechaExamen, now) {
+  const filas = areas.map(({ area, temas }) => {
+    const dominados = temas.filter((t) => t.estado === 'dominado').length, enProgreso = temas.filter((t) => t.estado === 'en-progreso').length;
+    return { area, total: temas.length, dominados, enProgreso, pendientes: temas.length - dominados };
+  });
+  const actual = (filas.find((f) => f.pendientes > 0) || {}).area || null;
+  const out = filas.map((f) => ({ ...f, estado: f.pendientes === 0 ? 'completa' : f.area === actual ? 'actual' : 'siguiente' }));
+  const temasPendientes = filas.reduce((s, f) => s + f.pendientes, 0);
+  const dias = fechaExamen ? Math.ceil((new Date(fechaExamen + 'T00:00:00').getTime() - now) / 86400000) : null;
+  const porSemana = dias !== null && dias >= 0 ? Math.ceil(temasPendientes / Math.max(1, Math.ceil(dias / 7))) : null;
+  return { areas: out, actual, temasPendientes, dias, porSemana };
+}

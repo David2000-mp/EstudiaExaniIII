@@ -8,6 +8,7 @@ const RUTAS = [
   [/^#\/practica$/, () => viewPractica()],
   [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
   [/^#\/simulacro$/, () => viewSimulacro()],
+  [/^#\/ruta$/, () => viewRuta()],
   [/^#\/mas$/, () => viewMas()],
   [/^#\/errores$/, () => viewErrores()],
   [/^#\/anki$/, () => viewAnki()],
@@ -25,6 +26,8 @@ function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
   const hash = location.hash || '#/';
   if (requiereLogin()) return viewEntrar();   // sin sesión: pantalla de inicio de sesión, sea cual sea el enlace
+  if (document.querySelectorAll) document.querySelectorAll('.popup-ruta').forEach((e) => e.remove());   // las ventanas de ruta no sobreviven al cambio de pantalla
+  if (hash === '#/') popupDiagnostico();   // al abrir la app sin avance: ofrece el diagnóstico (una vez por sesión)
   for (const [re, fn] of RUTAS) { const m = hash.match(re); if (m) return fn(m); }
   viewDashboard();
 }

@@ -318,3 +318,34 @@ main.entrar{max-width:520px;margin:5vh auto}
 .popup-fondo{position:fixed;inset:0;background:rgba(20,20,40,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
 .popup{background:#fff;border-radius:20px;padding:22px 24px;max-width:440px;box-shadow:var(--shadow)}
 .popup h2{margin-top:0}
+
+/* Mi ruta de estudio: camino vertical con paradas por área, hacia el examen */
+.ruta-pasos{padding-left:20px;margin:8px 0 14px}.ruta-pasos li{margin:6px 0}
+.ruta{list-style:none;margin:18px auto;padding:0;max-width:760px;position:relative}
+.ruta::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:6px;margin-left:-3px;border-radius:6px;background:linear-gradient(var(--primary),var(--ok));opacity:.28}
+.estacion{position:relative;display:flex;margin:0 0 26px;min-height:64px}
+.estacion.izq{justify-content:flex-start}.estacion.der{justify-content:flex-end}.estacion.inicio,.estacion.meta{justify-content:center}
+.estacion .tarjeta-ruta{width:calc(50% - 38px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.estacion.inicio .tarjeta-ruta,.estacion.meta .tarjeta-ruta{width:auto;min-width:220px;text-align:center}
+.nodo{position:absolute;left:50%;top:14px;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff;border:4px solid var(--line);color:var(--muted);z-index:1}
+.estacion.inicio .nodo,.estacion.meta .nodo{position:static;margin:0 0 6px;display:inline-flex}
+.estacion.inicio,.estacion.meta{flex-direction:column;align-items:center}
+.estacion.st-completa .nodo{background:var(--ok);border-color:var(--ok);color:#fff}
+.estacion.st-actual .nodo{border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 6px var(--primary-soft)}
+.estacion.st-actual .tarjeta-ruta{border-color:var(--primary)}
+.estacion.meta .nodo{background:var(--primary);border-color:var(--primary);color:#fff}
+.ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.tarjeta-ruta .bar{margin:6px 0}
+.puntos{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.punto{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}
+.punto:hover{transform:scale(1.35)}
+@media(max-width:640px){
+  .ruta::before{left:22px}
+  .nodo{left:22px}
+  .estacion.izq,.estacion.der{justify-content:flex-end}
+  .estacion .tarjeta-ruta{width:calc(100% - 60px)}
+  .estacion.inicio,.estacion.meta{align-items:flex-start;padding-left:0}
+  .estacion.inicio .nodo,.estacion.meta .nodo{margin-left:0}
+  .estacion.inicio .tarjeta-ruta,.estacion.meta .tarjeta-ruta{text-align:left}
+}

@@ -50,7 +50,7 @@ test('every_route_renders_with_its_heading', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
   const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacro EXANI-III'],
-    ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'],
+    ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'], ['#/ruta', 'Mi ruta de estudio'],
     ['#/aula/aprender', 'Aula de estudio'], ['#/aula/aprender/matematico', 'Aritmética'], ['#/aula/practicar', 'Aula de estudio'],
     ['#/aula/practicar/lectora', 'Interpretación'], ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
   for (const [h, titulo] of rutas) {
