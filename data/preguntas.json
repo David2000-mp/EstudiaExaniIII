@@ -3363,11 +3363,12 @@
    "E": "spoken"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta D «speaks»: sujeto singular (He) y hábito en presente, por eso lleva -s. A «speak» no lleva la -s de la tercera persona. B «is speak» mezcla el verbo to be con un verbo base. C «speaking» no es un verbo conjugado. E «spoken» es participio y necesitaría un auxiliar (has spoken).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 1 del PDF (n.º 1 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-02",
@@ -3385,11 +3386,12 @@
    "E": "are staying"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta E «are staying»: «Tim and Don» es plural y «this week» pide presente continuo para una acción en curso. A «are stayed» es una pasiva sin sentido. B «is staying» concuerda con singular. C «doesn't stay» usa doesn't con sujeto plural. D «could stayed» lleva un modal seguido de pasado (debe ser could stay).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 2 del PDF (n.º 2 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-03",
@@ -3407,11 +3409,12 @@
    "E": "more well"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta C «better»: es el comparativo irregular de good/well y «feeling» pide ese adjetivo. A «gooder» y B «weller» no existen. D «more good» y E «more well» no se usan: good y well tienen comparativo propio (better).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 3 del PDF (n.º 3 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-04",
@@ -3429,11 +3432,12 @@
    "E": "under"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «at»: con window se usa la locución «at the window» (alguien está junto a la ventana, por eso la casa no está vacía). B «on», C «in», D «down» y E «under» no forman esa expresión natural con window en este contexto.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 5 del PDF (n.º 4 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-05",
@@ -3451,11 +3455,12 @@
    "E": "us"
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta E «us»: tras el verbo «took» se necesita pronombre objeto (nos llevó a casa). A «we», B «he and I» y C «they» son pronombres sujeto. D «our» es posesivo y exige un sustantivo después (our home).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 6 del PDF (n.º 5 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-06",
@@ -3473,11 +3478,12 @@
    "E": "typing"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta B «was typed»: el reporte (singular) recibe la acción, por eso va en voz pasiva en pasado, con agente «by the secretary». A «was typing» es activa continua. C «were typed» concuerda con plural. D «typed» es activa y no admite «by» con ese sentido. E «typing» no es un verbo conjugado.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 7 del PDF (n.º 6 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-07",
@@ -3495,11 +3501,12 @@
    "E": "away"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «out»: «be out» es la forma habitual de decir que alguien no está en la oficina por un rato (mensaje de teléfono). B «back» pide «back in a couple of hours», no «for». C «over» y D «up» no forman esa expresión. E «away» sugiere ausencia más larga o viaje y es menos natural aquí.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 8 del PDF (n.º 7 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-08",
@@ -3517,11 +3524,12 @@
    "E": "will be"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta B «were»: es un condicional irreal (segundo tipo): If + pasado subjuntivo («were» para todas las personas) + would + verbo. A «is» y E «will be» son del condicional real. C «be» no concuerda. D «would be» va en la parte principal, no en la cláusula con if.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 9 del PDF (n.º 8 del Anexo 1), pág. 32 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-09",
@@ -3539,11 +3547,12 @@
    "E": "although"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «whether or not»: significa «aunque hubiera o no hubiera comida»; los perros salivaban con solo oír la campana. B «in spite of» necesita un sustantivo, no una oración. C «however» es un conector entre oraciones. D «either» necesita «or» y otra estructura. E «although» introduciría una contradicción («salivaban aunque seguía la comida»).",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 11 del PDF (n.º 9 del Anexo 1), pág. 33 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-10",
@@ -3561,11 +3570,12 @@
    "E": "we should wear"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta C «should be worn»: las chaquetas reciben la acción (pasiva) y el consejo se expresa con should. A «should wear» sería activa con chaquetas como sujeto. B «can wear» también es activa y habla de posibilidad. D «are wearing» es activa continua. E «we should wear» rompe la estructura de la oración.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 12 del PDF (n.º 10 del Anexo 1), pág. 33 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-11",
@@ -3583,12 +3593,13 @@
    "E": "Reactions to marijuana smoking."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «Marijuana, its effects and dangers»: el pasaje describe sus efectos inmediatos, daños al pulmón, al corazón, a la fertilidad, tolerancia y dependencia. B no: dice que la investigación es limitada. C: los relatos de usuarios son solo una parte. D: los hallazgos son un recurso, no el tema. E: no trata de reacciones sociales.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 13 del PDF (n.º 11 del Anexo 1), pág. 33 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\n  1  A common plant (Cannabis sativa), its chief\n  2  psychoactive ingrediant is delta 9-\n  3  tetrahydrocannabinol, or THC. The amount of THC in\n  4  the marijuana cigarette (joint) primarily determines its\n  5  psychoactive potencial.\n  6  Most users experience an increase in heart rate,\n  7  reddening of the eyes, and dryness in the mouth and\n  8  throat. Studies indicate the drug temporarily impairs\n  9  short-term memory, alters sense of time, and reduces\n 10  the ability to perform tasks requiring concentration,\n 11  swift reactions, and coordination. Many feel that their\n 12  hearing, vision, and skin sensitivity are enhanced by\n 13  the drug, but these reports have not been objectively\n 14  confirmed by research. Feelings of euphoria,\n 15  relaxation, altered sense of body image, and bouts of\n 16  exaggerated laughter are also commonly reported.\n 17  Scientists believe marijuana can be particularly\n 18  harmful to lungs because users typically inhale the\n 19  filtered smoke deeply and hold it in their lungs for\n 20  prolonged periods of time. Marijuana smoke has been\n 21  found to have more cancer-causing agents than are\n 22  found in cigarette smoke. Because marijuana use\n 23  increases heart rate as much as 50% and brings on\n 24  chest pains in people who have a poor blood supply to\n 25  the heart (and more rapidly than tobacco smoke does),\n 26  doctors believe people with heart conditions or who\n 27  are at high risk for heart ailments, should not use\n 28  marijuana. Findings also suggest that regular use may\n 29  reduce fertility in women and that men with marginal\n 30  fertility or endocrine functioning should avoid\n 31  marijuana use and that it is especially harmful during\n 32  adolescence, a period of rapid physical and sexual\n 33  development.\n 34  Research is limited, but scientists believe marijuana\n 35  which crosses the placential barrier, may have a toxic\n 36  effect on embryos and fetuses.\n 37  Tolerance to marijuana, the need to take more and\n 38  more of the drug over time to get the original effect,\n 39  has been proven in humans and animals. Physical\n 40  dependence has been demonstrated in research\n 41  subjects who ingested an amount equal to smoking 10\n 42  to 20 joints a day. When the drug was discontinued,\n 43  subjects experienced withdrawal symptoms\n 44  -irritability, sleep disturbances, loss of appetite and\n 45  weight, sweating, and stomach upset-.\n 46  Most commonly reported immediate adverse reaction\n 47  to marijuana use is the \"acute panic anxiety reaction,\"\n 48  usually described as an exaggeration of normal\n 49  marijuana effects in which intense fears of losing\n 50  control and going crazy accompany severe anxiety.\n 51  The symptoms often disappear in a few hours when\n 52  the acute drug effects have worn off.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-12",
@@ -3606,12 +3617,13 @@
    "E": "smart."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta B «quick»: en «swift reactions» (línea 11) swift significa rápido. A «alive», C «sensitive», D «slow» (es el opuesto) y E «smart» no corresponden: se habla de la rapidez para reaccionar.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 15 del PDF (n.º 12 del Anexo 1), pág. 34 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\n  1  A common plant (Cannabis sativa), its chief\n  2  psychoactive ingrediant is delta 9-\n  3  tetrahydrocannabinol, or THC. The amount of THC in\n  4  the marijuana cigarette (joint) primarily determines its\n  5  psychoactive potencial.\n  6  Most users experience an increase in heart rate,\n  7  reddening of the eyes, and dryness in the mouth and\n  8  throat. Studies indicate the drug temporarily impairs\n  9  short-term memory, alters sense of time, and reduces\n 10  the ability to perform tasks requiring concentration,\n 11  swift reactions, and coordination. Many feel that their\n 12  hearing, vision, and skin sensitivity are enhanced by\n 13  the drug, but these reports have not been objectively\n 14  confirmed by research. Feelings of euphoria,\n 15  relaxation, altered sense of body image, and bouts of\n 16  exaggerated laughter are also commonly reported.\n 17  Scientists believe marijuana can be particularly\n 18  harmful to lungs because users typically inhale the\n 19  filtered smoke deeply and hold it in their lungs for\n 20  prolonged periods of time. Marijuana smoke has been\n 21  found to have more cancer-causing agents than are\n 22  found in cigarette smoke. Because marijuana use\n 23  increases heart rate as much as 50% and brings on\n 24  chest pains in people who have a poor blood supply to\n 25  the heart (and more rapidly than tobacco smoke does),\n 26  doctors believe people with heart conditions or who\n 27  are at high risk for heart ailments, should not use\n 28  marijuana. Findings also suggest that regular use may\n 29  reduce fertility in women and that men with marginal\n 30  fertility or endocrine functioning should avoid\n 31  marijuana use and that it is especially harmful during\n 32  adolescence, a period of rapid physical and sexual\n 33  development.\n 34  Research is limited, but scientists believe marijuana\n 35  which crosses the placential barrier, may have a toxic\n 36  effect on embryos and fetuses.\n 37  Tolerance to marijuana, the need to take more and\n 38  more of the drug over time to get the original effect,\n 39  has been proven in humans and animals. Physical\n 40  dependence has been demonstrated in research\n 41  subjects who ingested an amount equal to smoking 10\n 42  to 20 joints a day. When the drug was discontinued,\n 43  subjects experienced withdrawal symptoms\n 44  -irritability, sleep disturbances, loss of appetite and\n 45  weight, sweating, and stomach upset-.\n 46  Most commonly reported immediate adverse reaction\n 47  to marijuana use is the \"acute panic anxiety reaction,\"\n 48  usually described as an exaggeration of normal\n 49  marijuana effects in which intense fears of losing\n 50  control and going crazy accompany severe anxiety.\n 51  The symptoms often disappear in a few hours when\n 52  the acute drug effects have worn off.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-13",
@@ -3629,12 +3641,13 @@
    "E": "an image of their body."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta B «an increase in their sensitivity»: líneas 11-13: muchos sienten que su oído, vista y sensibilidad de la piel mejoran, aunque la investigación no lo confirma. A: dice que altera el sentido del tiempo, no que lo dé. C: reduce la capacidad de concentración. D: habla de risa exagerada, no de seriedad. E: se alteraría su imagen corporal, no se tendría una.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 16 del PDF (n.º 13 del Anexo 1), pág. 34 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\n  1  A common plant (Cannabis sativa), its chief\n  2  psychoactive ingrediant is delta 9-\n  3  tetrahydrocannabinol, or THC. The amount of THC in\n  4  the marijuana cigarette (joint) primarily determines its\n  5  psychoactive potencial.\n  6  Most users experience an increase in heart rate,\n  7  reddening of the eyes, and dryness in the mouth and\n  8  throat. Studies indicate the drug temporarily impairs\n  9  short-term memory, alters sense of time, and reduces\n 10  the ability to perform tasks requiring concentration,\n 11  swift reactions, and coordination. Many feel that their\n 12  hearing, vision, and skin sensitivity are enhanced by\n 13  the drug, but these reports have not been objectively\n 14  confirmed by research. Feelings of euphoria,\n 15  relaxation, altered sense of body image, and bouts of\n 16  exaggerated laughter are also commonly reported.\n 17  Scientists believe marijuana can be particularly\n 18  harmful to lungs because users typically inhale the\n 19  filtered smoke deeply and hold it in their lungs for\n 20  prolonged periods of time. Marijuana smoke has been\n 21  found to have more cancer-causing agents than are\n 22  found in cigarette smoke. Because marijuana use\n 23  increases heart rate as much as 50% and brings on\n 24  chest pains in people who have a poor blood supply to\n 25  the heart (and more rapidly than tobacco smoke does),\n 26  doctors believe people with heart conditions or who\n 27  are at high risk for heart ailments, should not use\n 28  marijuana. Findings also suggest that regular use may\n 29  reduce fertility in women and that men with marginal\n 30  fertility or endocrine functioning should avoid\n 31  marijuana use and that it is especially harmful during\n 32  adolescence, a period of rapid physical and sexual\n 33  development.\n 34  Research is limited, but scientists believe marijuana\n 35  which crosses the placential barrier, may have a toxic\n 36  effect on embryos and fetuses.\n 37  Tolerance to marijuana, the need to take more and\n 38  more of the drug over time to get the original effect,\n 39  has been proven in humans and animals. Physical\n 40  dependence has been demonstrated in research\n 41  subjects who ingested an amount equal to smoking 10\n 42  to 20 joints a day. When the drug was discontinued,\n 43  subjects experienced withdrawal symptoms\n 44  -irritability, sleep disturbances, loss of appetite and\n 45  weight, sweating, and stomach upset-.\n 46  Most commonly reported immediate adverse reaction\n 47  to marijuana use is the \"acute panic anxiety reaction,\"\n 48  usually described as an exaggeration of normal\n 49  marijuana effects in which intense fears of losing\n 50  control and going crazy accompany severe anxiety.\n 51  The symptoms often disappear in a few hours when\n 52  the acute drug effects have worn off.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-14",
@@ -3652,12 +3665,13 @@
    "E": "the smoke decreases the heart rate more than tobacco."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta D «they hold the smoke for long periods of time»: líneas 17-20: daña los pulmones porque se inhala profundo y se retiene el humo. A: las molestias en el pecho son por la sangre del corazón, no el pulmón. B: la dependencia física es otro efecto. C: 10 a 20 cigarros es la dosis de un estudio de dependencia. E: aumenta el ritmo cardiaco, no lo disminuye.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 17 del PDF (n.º 14 del Anexo 1), pág. 34 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\n  1  A common plant (Cannabis sativa), its chief\n  2  psychoactive ingrediant is delta 9-\n  3  tetrahydrocannabinol, or THC. The amount of THC in\n  4  the marijuana cigarette (joint) primarily determines its\n  5  psychoactive potencial.\n  6  Most users experience an increase in heart rate,\n  7  reddening of the eyes, and dryness in the mouth and\n  8  throat. Studies indicate the drug temporarily impairs\n  9  short-term memory, alters sense of time, and reduces\n 10  the ability to perform tasks requiring concentration,\n 11  swift reactions, and coordination. Many feel that their\n 12  hearing, vision, and skin sensitivity are enhanced by\n 13  the drug, but these reports have not been objectively\n 14  confirmed by research. Feelings of euphoria,\n 15  relaxation, altered sense of body image, and bouts of\n 16  exaggerated laughter are also commonly reported.\n 17  Scientists believe marijuana can be particularly\n 18  harmful to lungs because users typically inhale the\n 19  filtered smoke deeply and hold it in their lungs for\n 20  prolonged periods of time. Marijuana smoke has been\n 21  found to have more cancer-causing agents than are\n 22  found in cigarette smoke. Because marijuana use\n 23  increases heart rate as much as 50% and brings on\n 24  chest pains in people who have a poor blood supply to\n 25  the heart (and more rapidly than tobacco smoke does),\n 26  doctors believe people with heart conditions or who\n 27  are at high risk for heart ailments, should not use\n 28  marijuana. Findings also suggest that regular use may\n 29  reduce fertility in women and that men with marginal\n 30  fertility or endocrine functioning should avoid\n 31  marijuana use and that it is especially harmful during\n 32  adolescence, a period of rapid physical and sexual\n 33  development.\n 34  Research is limited, but scientists believe marijuana\n 35  which crosses the placential barrier, may have a toxic\n 36  effect on embryos and fetuses.\n 37  Tolerance to marijuana, the need to take more and\n 38  more of the drug over time to get the original effect,\n 39  has been proven in humans and animals. Physical\n 40  dependence has been demonstrated in research\n 41  subjects who ingested an amount equal to smoking 10\n 42  to 20 joints a day. When the drug was discontinued,\n 43  subjects experienced withdrawal symptoms\n 44  -irritability, sleep disturbances, loss of appetite and\n 45  weight, sweating, and stomach upset-.\n 46  Most commonly reported immediate adverse reaction\n 47  to marijuana use is the \"acute panic anxiety reaction,\"\n 48  usually described as an exaggeration of normal\n 49  marijuana effects in which intense fears of losing\n 50  control and going crazy accompany severe anxiety.\n 51  The symptoms often disappear in a few hours when\n 52  the acute drug effects have worn off.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-15",
@@ -3675,12 +3689,13 @@
    "E": "diminishes."
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta E «diminishes»: «impairs» (línea 8) significa deteriorar o disminuir: la droga reduce temporalmente la memoria de corto plazo. A «stops» y B «blocks» son demasiado absolutos. C «confuses» y D «blurs» (volver borroso) no describen el efecto sobre la memoria.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 18 del PDF (n.º 15 del Anexo 1), pág. 34 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones:  A continuación se presentan tres pasajes\nseguidos por declaraciones basadas en su contenido. Después\nde leerlos, seleccione la mejor  opción, basándose en lo que los\npasajes afirman o implican. Luego marque el espacio de la\nletra correspondiente en la hoja de respuestas.\n(Los pasajes para esta prueba han sido tomados de material\nimpreso que presenta contenidos propios para el análisis o la\nevaluación. Las ideas que se incluyen en cada pasaje son\nresponsabilidad exclusiva de su autor).\n  1  A common plant (Cannabis sativa), its chief\n  2  psychoactive ingrediant is delta 9-\n  3  tetrahydrocannabinol, or THC. The amount of THC in\n  4  the marijuana cigarette (joint) primarily determines its\n  5  psychoactive potencial.\n  6  Most users experience an increase in heart rate,\n  7  reddening of the eyes, and dryness in the mouth and\n  8  throat. Studies indicate the drug temporarily impairs\n  9  short-term memory, alters sense of time, and reduces\n 10  the ability to perform tasks requiring concentration,\n 11  swift reactions, and coordination. Many feel that their\n 12  hearing, vision, and skin sensitivity are enhanced by\n 13  the drug, but these reports have not been objectively\n 14  confirmed by research. Feelings of euphoria,\n 15  relaxation, altered sense of body image, and bouts of\n 16  exaggerated laughter are also commonly reported.\n 17  Scientists believe marijuana can be particularly\n 18  harmful to lungs because users typically inhale the\n 19  filtered smoke deeply and hold it in their lungs for\n 20  prolonged periods of time. Marijuana smoke has been\n 21  found to have more cancer-causing agents than are\n 22  found in cigarette smoke. Because marijuana use\n 23  increases heart rate as much as 50% and brings on\n 24  chest pains in people who have a poor blood supply to\n 25  the heart (and more rapidly than tobacco smoke does),\n 26  doctors believe people with heart conditions or who\n 27  are at high risk for heart ailments, should not use\n 28  marijuana. Findings also suggest that regular use may\n 29  reduce fertility in women and that men with marginal\n 30  fertility or endocrine functioning should avoid\n 31  marijuana use and that it is especially harmful during\n 32  adolescence, a period of rapid physical and sexual\n 33  development.\n 34  Research is limited, but scientists believe marijuana\n 35  which crosses the placential barrier, may have a toxic\n 36  effect on embryos and fetuses.\n 37  Tolerance to marijuana, the need to take more and\n 38  more of the drug over time to get the original effect,\n 39  has been proven in humans and animals. Physical\n 40  dependence has been demonstrated in research\n 41  subjects who ingested an amount equal to smoking 10\n 42  to 20 joints a day. When the drug was discontinued,\n 43  subjects experienced withdrawal symptoms\n 44  -irritability, sleep disturbances, loss of appetite and\n 45  weight, sweating, and stomach upset-.\n 46  Most commonly reported immediate adverse reaction\n 47  to marijuana use is the \"acute panic anxiety reaction,\"\n 48  usually described as an exaggeration of normal\n 49  marijuana effects in which intense fears of losing\n 50  control and going crazy accompany severe anxiety.\n 51  The symptoms often disappear in a few hours when\n 52  the acute drug effects have worn off.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-16",
@@ -3698,12 +3713,13 @@
    "E": "weather conditions."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta D «lodging, food, and services»: «accomodations» (línea 5, por accommodations) son los alojamientos y servicios para viajeros, que en el texto eran incómodos. A habla de negocios, B de caminos y puentes (eso sería transportation), C de poblaciones y E del clima.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 19 del PDF (n.º 16 del Anexo 1), pág. 34 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Although the United States in the 1800's didn't seem\n  2  like a good place to present Shakespearean drama, it\n  3  was. Americans weren't well-educated and, compared\n  4  to Europe, the U.S. was a wild country with\n  5  uncomfortable accomodations and primitive\n  6  transportation. But famous European actors who\n  7  crossed the Atlantic with their productions found that\n  8  in the cities, small towns, and even mining camps of\n  9  the United States, there was plenty of money to be\n 10  made on classical drama.\n 11  In order to earn that money, however, actors had to do\n 12  much more than just memorize their lines and look\n 13  handsome on the stage. They had to be managers of\n 14  their own theater companies. Edwin Booth, one of the\n 15  greatest Shakespearean actors of his day, chose the\n 16  plays his group performed, organized the players, and\n 17  took charge of rehearsals. He also took care of\n 18  business, and that usually meant making the\n 19  complicated arrangements for taking a company \"on\n 20  the road.\"\n 21  The road was any place outside New York City that\n 22  had enough residents to fill a theater. A theater was\n 23  any place that held a group of people willing to pay to\n 24  see a live performance. So plays were put on just\n 25  about anywhere, including the general store. The\n 26  audience, which was usually starved for contact with\n 27  the outside world, often had a very dramatic reaction\n 28  to the plays. More than once the actor who was\n 29  unfortunate enough to be playing the villain was\n 30  attacked while on stage for his evil ways. But despite\n 31  all the problems, a good company could earn\n 32  thousands of dollars for each week on the road, and\n 33  that was reward enough for the difficulties of the job.\n 34  Perhaps the greatest American tour of all time was\n 35  Sarah Bernhardt's farewell tour in 1916. By then she\n 36  was successful and wealthy, and the most famous\n 37  actress alive. Although she was 71 years old, she had\n 38  more energy than people half her age. She toured for\n 39  eighteen months, giving 266 performances -some in\n 40  town halls, some in broken-down theaters,  some in a\n 41  borrowed tent, and even once in a skating rink-. She\n 42  won fans wherever she went. The tour earned over a\n 43  million dollars, of which she received $305,000 in\n 44  profit. The great actress was also quite a moneymaker.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-17",
@@ -3721,12 +3737,13 @@
    "E": "practice session."
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta E «practice session»: un ensayo (rehearsal) es una práctica previa a la función; Booth organizaba a los actores y dirigía los ensayos. A «tickets», B «musicians», C «maintenance crew» y D «premiere» (estreno) no son lo que él dirigía.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 21 del PDF (n.º 17 del Anexo 1), pág. 35 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Although the United States in the 1800's didn't seem\n  2  like a good place to present Shakespearean drama, it\n  3  was. Americans weren't well-educated and, compared\n  4  to Europe, the U.S. was a wild country with\n  5  uncomfortable accomodations and primitive\n  6  transportation. But famous European actors who\n  7  crossed the Atlantic with their productions found that\n  8  in the cities, small towns, and even mining camps of\n  9  the United States, there was plenty of money to be\n 10  made on classical drama.\n 11  In order to earn that money, however, actors had to do\n 12  much more than just memorize their lines and look\n 13  handsome on the stage. They had to be managers of\n 14  their own theater companies. Edwin Booth, one of the\n 15  greatest Shakespearean actors of his day, chose the\n 16  plays his group performed, organized the players, and\n 17  took charge of rehearsals. He also took care of\n 18  business, and that usually meant making the\n 19  complicated arrangements for taking a company \"on\n 20  the road.\"\n 21  The road was any place outside New York City that\n 22  had enough residents to fill a theater. A theater was\n 23  any place that held a group of people willing to pay to\n 24  see a live performance. So plays were put on just\n 25  about anywhere, including the general store. The\n 26  audience, which was usually starved for contact with\n 27  the outside world, often had a very dramatic reaction\n 28  to the plays. More than once the actor who was\n 29  unfortunate enough to be playing the villain was\n 30  attacked while on stage for his evil ways. But despite\n 31  all the problems, a good company could earn\n 32  thousands of dollars for each week on the road, and\n 33  that was reward enough for the difficulties of the job.\n 34  Perhaps the greatest American tour of all time was\n 35  Sarah Bernhardt's farewell tour in 1916. By then she\n 36  was successful and wealthy, and the most famous\n 37  actress alive. Although she was 71 years old, she had\n 38  more energy than people half her age. She toured for\n 39  eighteen months, giving 266 performances -some in\n 40  town halls, some in broken-down theaters,  some in a\n 41  borrowed tent, and even once in a skating rink-. She\n 42  won fans wherever she went. The tour earned over a\n 43  million dollars, of which she received $305,000 in\n 44  profit. The great actress was also quite a moneymaker.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-18",
@@ -3744,12 +3761,13 @@
    "E": "most important."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «good-bye»: «farewell tour» es la gira de despedida de Sarah Bernhardt. B «extravagant», C «lucky», D «longest» y E «most important» no son el significado de farewell.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 22 del PDF (n.º 18 del Anexo 1), pág. 35 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Although the United States in the 1800's didn't seem\n  2  like a good place to present Shakespearean drama, it\n  3  was. Americans weren't well-educated and, compared\n  4  to Europe, the U.S. was a wild country with\n  5  uncomfortable accomodations and primitive\n  6  transportation. But famous European actors who\n  7  crossed the Atlantic with their productions found that\n  8  in the cities, small towns, and even mining camps of\n  9  the United States, there was plenty of money to be\n 10  made on classical drama.\n 11  In order to earn that money, however, actors had to do\n 12  much more than just memorize their lines and look\n 13  handsome on the stage. They had to be managers of\n 14  their own theater companies. Edwin Booth, one of the\n 15  greatest Shakespearean actors of his day, chose the\n 16  plays his group performed, organized the players, and\n 17  took charge of rehearsals. He also took care of\n 18  business, and that usually meant making the\n 19  complicated arrangements for taking a company \"on\n 20  the road.\"\n 21  The road was any place outside New York City that\n 22  had enough residents to fill a theater. A theater was\n 23  any place that held a group of people willing to pay to\n 24  see a live performance. So plays were put on just\n 25  about anywhere, including the general store. The\n 26  audience, which was usually starved for contact with\n 27  the outside world, often had a very dramatic reaction\n 28  to the plays. More than once the actor who was\n 29  unfortunate enough to be playing the villain was\n 30  attacked while on stage for his evil ways. But despite\n 31  all the problems, a good company could earn\n 32  thousands of dollars for each week on the road, and\n 33  that was reward enough for the difficulties of the job.\n 34  Perhaps the greatest American tour of all time was\n 35  Sarah Bernhardt's farewell tour in 1916. By then she\n 36  was successful and wealthy, and the most famous\n 37  actress alive. Although she was 71 years old, she had\n 38  more energy than people half her age. She toured for\n 39  eighteen months, giving 266 performances -some in\n 40  town halls, some in broken-down theaters,  some in a\n 41  borrowed tent, and even once in a skating rink-. She\n 42  won fans wherever she went. The tour earned over a\n 43  million dollars, of which she received $305,000 in\n 44  profit. The great actress was also quite a moneymaker.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-19",
@@ -3767,12 +3785,13 @@
    "E": "become successful and wealthy."
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta B «be attacked while on stage»: líneas 28-30: el actor que hacía de villano podía ser atacado en el escenario por la audiencia. A: carpas prestadas fueron lugares de funciones de Bernhardt. C: los actores dirigían su compañía, pero eso no depende del villano. D: la gira de Bernhardt ganó más de un millón. E: se dice de ella, no del villano.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 23 del PDF (n.º 19 del Anexo 1), pág. 35 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Although the United States in the 1800's didn't seem\n  2  like a good place to present Shakespearean drama, it\n  3  was. Americans weren't well-educated and, compared\n  4  to Europe, the U.S. was a wild country with\n  5  uncomfortable accomodations and primitive\n  6  transportation. But famous European actors who\n  7  crossed the Atlantic with their productions found that\n  8  in the cities, small towns, and even mining camps of\n  9  the United States, there was plenty of money to be\n 10  made on classical drama.\n 11  In order to earn that money, however, actors had to do\n 12  much more than just memorize their lines and look\n 13  handsome on the stage. They had to be managers of\n 14  their own theater companies. Edwin Booth, one of the\n 15  greatest Shakespearean actors of his day, chose the\n 16  plays his group performed, organized the players, and\n 17  took charge of rehearsals. He also took care of\n 18  business, and that usually meant making the\n 19  complicated arrangements for taking a company \"on\n 20  the road.\"\n 21  The road was any place outside New York City that\n 22  had enough residents to fill a theater. A theater was\n 23  any place that held a group of people willing to pay to\n 24  see a live performance. So plays were put on just\n 25  about anywhere, including the general store. The\n 26  audience, which was usually starved for contact with\n 27  the outside world, often had a very dramatic reaction\n 28  to the plays. More than once the actor who was\n 29  unfortunate enough to be playing the villain was\n 30  attacked while on stage for his evil ways. But despite\n 31  all the problems, a good company could earn\n 32  thousands of dollars for each week on the road, and\n 33  that was reward enough for the difficulties of the job.\n 34  Perhaps the greatest American tour of all time was\n 35  Sarah Bernhardt's farewell tour in 1916. By then she\n 36  was successful and wealthy, and the most famous\n 37  actress alive. Although she was 71 years old, she had\n 38  more energy than people half her age. She toured for\n 39  eighteen months, giving 266 performances -some in\n 40  town halls, some in broken-down theaters,  some in a\n 41  borrowed tent, and even once in a skating rink-. She\n 42  won fans wherever she went. The tour earned over a\n 43  million dollars, of which she received $305,000 in\n 44  profit. The great actress was also quite a moneymaker.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-20",
@@ -3790,12 +3809,13 @@
    "E": "She once performed in a skating rink."
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta C «Her farewell tour was the greatest of all time»: el texto dice «perhaps the greatest», una valoración, o sea una opinión. A, B, D y E son hechos que se pueden comprobar: su éxito y riqueza en 1916, su fama, los dieciocho meses de gira y la función en una pista de patinaje.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 24 del PDF (n.º 20 del Anexo 1), pág. 35 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Although the United States in the 1800's didn't seem\n  2  like a good place to present Shakespearean drama, it\n  3  was. Americans weren't well-educated and, compared\n  4  to Europe, the U.S. was a wild country with\n  5  uncomfortable accomodations and primitive\n  6  transportation. But famous European actors who\n  7  crossed the Atlantic with their productions found that\n  8  in the cities, small towns, and even mining camps of\n  9  the United States, there was plenty of money to be\n 10  made on classical drama.\n 11  In order to earn that money, however, actors had to do\n 12  much more than just memorize their lines and look\n 13  handsome on the stage. They had to be managers of\n 14  their own theater companies. Edwin Booth, one of the\n 15  greatest Shakespearean actors of his day, chose the\n 16  plays his group performed, organized the players, and\n 17  took charge of rehearsals. He also took care of\n 18  business, and that usually meant making the\n 19  complicated arrangements for taking a company \"on\n 20  the road.\"\n 21  The road was any place outside New York City that\n 22  had enough residents to fill a theater. A theater was\n 23  any place that held a group of people willing to pay to\n 24  see a live performance. So plays were put on just\n 25  about anywhere, including the general store. The\n 26  audience, which was usually starved for contact with\n 27  the outside world, often had a very dramatic reaction\n 28  to the plays. More than once the actor who was\n 29  unfortunate enough to be playing the villain was\n 30  attacked while on stage for his evil ways. But despite\n 31  all the problems, a good company could earn\n 32  thousands of dollars for each week on the road, and\n 33  that was reward enough for the difficulties of the job.\n 34  Perhaps the greatest American tour of all time was\n 35  Sarah Bernhardt's farewell tour in 1916. By then she\n 36  was successful and wealthy, and the most famous\n 37  actress alive. Although she was 71 years old, she had\n 38  more energy than people half her age. She toured for\n 39  eighteen months, giving 266 performances -some in\n 40  town halls, some in broken-down theaters,  some in a\n 41  borrowed tent, and even once in a skating rink-. She\n 42  won fans wherever she went. The tour earned over a\n 43  million dollars, of which she received $305,000 in\n 44  profit. The great actress was also quite a moneymaker.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-21",
@@ -3813,12 +3833,13 @@
    "E": "knit."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta D «obtain»: «acquire a distinctive personality» significa adquirir u obtener una personalidad. A «secure» (asegurar) y C «hold» (sostener) no encajan con una cualidad que Marte gana. B «resemble» es parecerse. E «knit» es tejer.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 25 del PDF (n.º 21 del Anexo 1), pág. 35 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Perhaps inevitably, the longing to prove that mankind\n  2  is not alone in the universe came to focus most\n  3  intensely upon a world that seemed remarkably Earth\n  4  like: Mars. Although its year is nearly twice as long as\n  5  Earth's, Mars's twenty-four-and-a half-hour day seems\n  6  to mimic its terrestrial counterpart. Dark regions on\n  7  the globe wax and wane seasonally, evoking oceans,\n  8  continents, and vegetation; the Martian polar ice caps\n  9  advance and retreat before the Sun.\n 10  A century or so ago, the conviction that Mars sustains\n 11  life was fueled by such tantalizing views through the\n 12  telescope. At its most distant from Earth, Mars is\n 13  merely a featureless orange disk not much larger than\n 14  a star. But every 780 days, when Mars and Earth line\n 15  up together on the same side of the Sun, the Red\n 16  Planet can acquire a distinctive personality. This is\n 17  especially true on the rare occasions, every fifteen to\n 18  nineteen years, when Mars reaches opposition at the\n 19  same time that it reaches perihelion, the point in its\n 20  elliptical orbit where it is closest to the Sun. During\n 21  these perihelic oppositions, Mars swings within 35\n 22  million miles of Earth, and astronomers rush to their\n 23  instruments for an observational feast.\n 24  The perihelic opposition of 1877 was just such a\n 25  banquet for Giovanni Schiaparelli, an accomplished\n 26  astronomer. Working at the eyepiece of his telescope,\n 27  Schiaparelli would focus on one feature of the planet\n 28  at a time, looking away to make a meticulous\n 29  drawing, then returning to the eyepiece. Gradually, an\n 30  astonishing pattern emerged: Mars was covered by a\n 31  planet-spanning network of geometrically ordered\n 32  lines. He was not the first to see lines on the Martian\n 33  surface or to see the hand of intelligence in their neat\n 34  geometry. But Schiaparelli's report staggered the\n 35  imagination. He called the lines canali, Italian for\n 36  \"channels,\" or canals. In a time when the Suez Canal\n 37  was still cause for wonder, the public inevitably took\n 38  canali to mean canals and began to imagine beings\n 39  capable of digging them.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-22",
@@ -3836,12 +3857,13 @@
    "E": "without weight."
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta C «without distinctive characteristics»: «featureless» = sin rasgos distintivos; a su máxima distancia Marte es solo un disco anaranjado. A, B, D y E (algo especial, poco emocionante, sin movimiento, sin peso) no son el significado de la palabra.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 27 del PDF (n.º 22 del Anexo 1), pág. 36 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Perhaps inevitably, the longing to prove that mankind\n  2  is not alone in the universe came to focus most\n  3  intensely upon a world that seemed remarkably Earth\n  4  like: Mars. Although its year is nearly twice as long as\n  5  Earth's, Mars's twenty-four-and-a half-hour day seems\n  6  to mimic its terrestrial counterpart. Dark regions on\n  7  the globe wax and wane seasonally, evoking oceans,\n  8  continents, and vegetation; the Martian polar ice caps\n  9  advance and retreat before the Sun.\n 10  A century or so ago, the conviction that Mars sustains\n 11  life was fueled by such tantalizing views through the\n 12  telescope. At its most distant from Earth, Mars is\n 13  merely a featureless orange disk not much larger than\n 14  a star. But every 780 days, when Mars and Earth line\n 15  up together on the same side of the Sun, the Red\n 16  Planet can acquire a distinctive personality. This is\n 17  especially true on the rare occasions, every fifteen to\n 18  nineteen years, when Mars reaches opposition at the\n 19  same time that it reaches perihelion, the point in its\n 20  elliptical orbit where it is closest to the Sun. During\n 21  these perihelic oppositions, Mars swings within 35\n 22  million miles of Earth, and astronomers rush to their\n 23  instruments for an observational feast.\n 24  The perihelic opposition of 1877 was just such a\n 25  banquet for Giovanni Schiaparelli, an accomplished\n 26  astronomer. Working at the eyepiece of his telescope,\n 27  Schiaparelli would focus on one feature of the planet\n 28  at a time, looking away to make a meticulous\n 29  drawing, then returning to the eyepiece. Gradually, an\n 30  astonishing pattern emerged: Mars was covered by a\n 31  planet-spanning network of geometrically ordered\n 32  lines. He was not the first to see lines on the Martian\n 33  surface or to see the hand of intelligence in their neat\n 34  geometry. But Schiaparelli's report staggered the\n 35  imagination. He called the lines canali, Italian for\n 36  \"channels,\" or canals. In a time when the Suez Canal\n 37  was still cause for wonder, the public inevitably took\n 38  canali to mean canals and began to imagine beings\n 39  capable of digging them.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-23",
@@ -3859,12 +3881,13 @@
    "E": "surprised."
   },
   "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta E «surprised»: «staggered the imagination» = asombró (sorprendió) a la imaginación del público. A «struck» es golpear, B «enlightened» iluminar, C «increased» aumentar, D «frightened» asustar: no es el sentido de staggered aquí.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 28 del PDF (n.º 23 del Anexo 1), pág. 36 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Perhaps inevitably, the longing to prove that mankind\n  2  is not alone in the universe came to focus most\n  3  intensely upon a world that seemed remarkably Earth\n  4  like: Mars. Although its year is nearly twice as long as\n  5  Earth's, Mars's twenty-four-and-a half-hour day seems\n  6  to mimic its terrestrial counterpart. Dark regions on\n  7  the globe wax and wane seasonally, evoking oceans,\n  8  continents, and vegetation; the Martian polar ice caps\n  9  advance and retreat before the Sun.\n 10  A century or so ago, the conviction that Mars sustains\n 11  life was fueled by such tantalizing views through the\n 12  telescope. At its most distant from Earth, Mars is\n 13  merely a featureless orange disk not much larger than\n 14  a star. But every 780 days, when Mars and Earth line\n 15  up together on the same side of the Sun, the Red\n 16  Planet can acquire a distinctive personality. This is\n 17  especially true on the rare occasions, every fifteen to\n 18  nineteen years, when Mars reaches opposition at the\n 19  same time that it reaches perihelion, the point in its\n 20  elliptical orbit where it is closest to the Sun. During\n 21  these perihelic oppositions, Mars swings within 35\n 22  million miles of Earth, and astronomers rush to their\n 23  instruments for an observational feast.\n 24  The perihelic opposition of 1877 was just such a\n 25  banquet for Giovanni Schiaparelli, an accomplished\n 26  astronomer. Working at the eyepiece of his telescope,\n 27  Schiaparelli would focus on one feature of the planet\n 28  at a time, looking away to make a meticulous\n 29  drawing, then returning to the eyepiece. Gradually, an\n 30  astonishing pattern emerged: Mars was covered by a\n 31  planet-spanning network of geometrically ordered\n 32  lines. He was not the first to see lines on the Martian\n 33  surface or to see the hand of intelligence in their neat\n 34  geometry. But Schiaparelli's report staggered the\n 35  imagination. He called the lines canali, Italian for\n 36  \"channels,\" or canals. In a time when the Suez Canal\n 37  was still cause for wonder, the public inevitably took\n 38  canali to mean canals and began to imagine beings\n 39  capable of digging them.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-24",
@@ -3882,12 +3905,13 @@
    "E": "A perihelic opposition occurred in 1877."
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta D: «Mars usually swings within thirty five million miles of Earth» es una distancia o característica, no algo que haya ocurrido en un momento, y además el texto la limita a las oposiciones perihélicas. A (hace un siglo se despertó la idea de vida), B (cada 780 días), C (oposición y perihelio) y E (la oposición de 1877) son acontecimientos.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 29 del PDF (n.º 24 del Anexo 1), pág. 36 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Perhaps inevitably, the longing to prove that mankind\n  2  is not alone in the universe came to focus most\n  3  intensely upon a world that seemed remarkably Earth\n  4  like: Mars. Although its year is nearly twice as long as\n  5  Earth's, Mars's twenty-four-and-a half-hour day seems\n  6  to mimic its terrestrial counterpart. Dark regions on\n  7  the globe wax and wane seasonally, evoking oceans,\n  8  continents, and vegetation; the Martian polar ice caps\n  9  advance and retreat before the Sun.\n 10  A century or so ago, the conviction that Mars sustains\n 11  life was fueled by such tantalizing views through the\n 12  telescope. At its most distant from Earth, Mars is\n 13  merely a featureless orange disk not much larger than\n 14  a star. But every 780 days, when Mars and Earth line\n 15  up together on the same side of the Sun, the Red\n 16  Planet can acquire a distinctive personality. This is\n 17  especially true on the rare occasions, every fifteen to\n 18  nineteen years, when Mars reaches opposition at the\n 19  same time that it reaches perihelion, the point in its\n 20  elliptical orbit where it is closest to the Sun. During\n 21  these perihelic oppositions, Mars swings within 35\n 22  million miles of Earth, and astronomers rush to their\n 23  instruments for an observational feast.\n 24  The perihelic opposition of 1877 was just such a\n 25  banquet for Giovanni Schiaparelli, an accomplished\n 26  astronomer. Working at the eyepiece of his telescope,\n 27  Schiaparelli would focus on one feature of the planet\n 28  at a time, looking away to make a meticulous\n 29  drawing, then returning to the eyepiece. Gradually, an\n 30  astonishing pattern emerged: Mars was covered by a\n 31  planet-spanning network of geometrically ordered\n 32  lines. He was not the first to see lines on the Martian\n 33  surface or to see the hand of intelligence in their neat\n 34  geometry. But Schiaparelli's report staggered the\n 35  imagination. He called the lines canali, Italian for\n 36  \"channels,\" or canals. In a time when the Suez Canal\n 37  was still cause for wonder, the public inevitably took\n 38  canali to mean canals and began to imagine beings\n 39  capable of digging them.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "paep-VII-25",
@@ -3905,12 +3929,13 @@
    "E": "discovered when Mars is closest to the Sun."
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
+  "explicacion": "Correcta A «could observe Mars closely»: en 1877 Marte pasó cerca de la Tierra (unos 35 millones de millas) y por eso Schiaparelli tuvo un «banquete de observación». B: encontró líneas ordenadas, no un planeta ordenado. C: el público (no él) asoció canali con canales. D y E no aparecen en el texto.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VII, pregunta 30 del PDF (n.º 25 del Anexo 1), pág. 36 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "  1  Perhaps inevitably, the longing to prove that mankind\n  2  is not alone in the universe came to focus most\n  3  intensely upon a world that seemed remarkably Earth\n  4  like: Mars. Although its year is nearly twice as long as\n  5  Earth's, Mars's twenty-four-and-a half-hour day seems\n  6  to mimic its terrestrial counterpart. Dark regions on\n  7  the globe wax and wane seasonally, evoking oceans,\n  8  continents, and vegetation; the Martian polar ice caps\n  9  advance and retreat before the Sun.\n 10  A century or so ago, the conviction that Mars sustains\n 11  life was fueled by such tantalizing views through the\n 12  telescope. At its most distant from Earth, Mars is\n 13  merely a featureless orange disk not much larger than\n 14  a star. But every 780 days, when Mars and Earth line\n 15  up together on the same side of the Sun, the Red\n 16  Planet can acquire a distinctive personality. This is\n 17  especially true on the rare occasions, every fifteen to\n 18  nineteen years, when Mars reaches opposition at the\n 19  same time that it reaches perihelion, the point in its\n 20  elliptical orbit where it is closest to the Sun. During\n 21  these perihelic oppositions, Mars swings within 35\n 22  million miles of Earth, and astronomers rush to their\n 23  instruments for an observational feast.\n 24  The perihelic opposition of 1877 was just such a\n 25  banquet for Giovanni Schiaparelli, an accomplished\n 26  astronomer. Working at the eyepiece of his telescope,\n 27  Schiaparelli would focus on one feature of the planet\n 28  at a time, looking away to make a meticulous\n 29  drawing, then returning to the eyepiece. Gradually, an\n 30  astonishing pattern emerged: Mars was covered by a\n 31  planet-spanning network of geometrically ordered\n 32  lines. He was not the first to see lines on the Martian\n 33  surface or to see the hand of intelligence in their neat\n 34  geometry. But Schiaparelli's report staggered the\n 35  imagination. He called the lines canali, Italian for\n 36  \"channels,\" or canals. In a time when the Suez Canal\n 37  was still cause for wonder, the public inevitably took\n 38  canali to mean canals and began to imagine beings\n 39  capable of digging them.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "met-001",
@@ -7910,11 +7935,12 @@
    "D": "300"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D 300: de 3a = 60 sale a = 20, y de 4b = 60 sale b = 15; entonces ab = 20 × 15 = 300. A 350, B 190 y C 225 no son ese producto (225 sería 15 × 15).",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 13, pág. 19 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-014",
@@ -9520,11 +9546,12 @@
    "D": "the advantages of the mixed-age classroom"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «the advantages of the mixed-age classroom»: todo el texto enumera sus beneficios (pensamiento y vocabulario, cooperación, menos intervención del maestro, parecido con la familia). A, B y C mencionan aspectos sueltos: manejo del grupo, competencias sociales o diferencias entre niños, que son solo parte de las ventajas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 116, pág. 50 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-117",
@@ -9539,11 +9566,12 @@
    "D": "5"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B (después de la oración 2): «These depend completely on accurate timing» se refiere a lo que enumera la oración 2: horarios de trenes y aviones, navegación, astronomía y telecomunicaciones. Después de 1 no hay a qué referir «these»; después de 4 y 5 el texto ya habla de los relojes atómicos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 117, pág. 50 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-118",
@@ -9558,11 +9586,12 @@
    "D": "There must be changes in the uses and techniques in agriculture to reduce climate change"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D: el texto concluye que hay que cambiar los usos y las técnicas agrícolas para frenar el cambio climático (la agricultura produce un tercio de los gases de invernadero y puede reducirlos). A: inundaciones y sequías no son el tema. B contradice el texto. C: los talleres son el medio de discusión, no una forma de reducir gases.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 118, pág. 51 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-119",
@@ -9577,12 +9606,13 @@
    "D": "is great ability to produce scientific evidence"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B: los colegas dicen que tiene un historial sobresaliente creando política de salud basada en evidencia científica. A: el texto no lo elogia solo por México. C: la formación de recursos humanos no se menciona. D: él usa la evidencia, no se le reconoce por producirla.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 119, pág. 51 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Julio Frenk, Harvard School of Public Health, Boston, Massachusetts. Medical student Julio Frenk was inspired to address health policy in his native Mexico by a visit to the impoverished southern state of Chiapas. After a career immersed in public health, Frenk now has a global reach. Colleagues say the newly appointed dean of the Harvard School of Public Health has a superlative track record of creating health policy based on scientific evidence. After receiving his medical degree from the National Autonomous University of Mexico, Frenk pursued a public health career at the University of Michigan. He obtained Master's degree in Public Health and in Sociology, but it was a PhD in Medical Care Organization and Sociology that gave him insight into crafting health-care policy. While working on his degrees, Frenk wrote articles critical of Mexico's medical care that caught the eye of the new Health Minister, Guillermo Soberón, who was eager to improve the country's epidemiological capability. Frenk developed a proposal for a Center for Public Health Research and became the founding director, and then of the National Institute of Public Health. 'This opportunity to combine excellence with relevance was the beginning of my career', he says. 'This is a great example of how a world class university can help to build a developing country's capacity without creating dependence'.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-120",
@@ -9597,12 +9627,13 @@
    "D": "talk about Mexican health policies"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: sus artículos eran críticos de la atención médica de México y por eso llamaron la atención del nuevo ministro. A y B: no tratan de Chiapas ni de epidemiología del sureste. D: habla de políticas, pero lo importante es que las criticaban.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 120, pág. 52 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Julio Frenk, Harvard School of Public Health, Boston, Massachusetts. Medical student Julio Frenk was inspired to address health policy in his native Mexico by a visit to the impoverished southern state of Chiapas. After a career immersed in public health, Frenk now has a global reach. Colleagues say the newly appointed dean of the Harvard School of Public Health has a superlative track record of creating health policy based on scientific evidence. After receiving his medical degree from the National Autonomous University of Mexico, Frenk pursued a public health career at the University of Michigan. He obtained Master's degree in Public Health and in Sociology, but it was a PhD in Medical Care Organization and Sociology that gave him insight into crafting health-care policy. While working on his degrees, Frenk wrote articles critical of Mexico's medical care that caught the eye of the new Health Minister, Guillermo Soberón, who was eager to improve the country's epidemiological capability. Frenk developed a proposal for a Center for Public Health Research and became the founding director, and then of the National Institute of Public Health. 'This opportunity to combine excellence with relevance was the beginning of my career', he says. 'This is a great example of how a world class university can help to build a developing country's capacity without creating dependence'.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-121",
@@ -9617,12 +9648,13 @@
    "D": "the dean of the University of Michigan School of Public Health"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: el texto lo llama «the newly appointed dean of the Harvard School of Public Health». A: estudió en la UNAM, no es su rector. B: ya no es estudiante. D: estudió en Michigan, no es su decano.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 121, pág. 52 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Julio Frenk, Harvard School of Public Health, Boston, Massachusetts. Medical student Julio Frenk was inspired to address health policy in his native Mexico by a visit to the impoverished southern state of Chiapas. After a career immersed in public health, Frenk now has a global reach. Colleagues say the newly appointed dean of the Harvard School of Public Health has a superlative track record of creating health policy based on scientific evidence. After receiving his medical degree from the National Autonomous University of Mexico, Frenk pursued a public health career at the University of Michigan. He obtained Master's degree in Public Health and in Sociology, but it was a PhD in Medical Care Organization and Sociology that gave him insight into crafting health-care policy. While working on his degrees, Frenk wrote articles critical of Mexico's medical care that caught the eye of the new Health Minister, Guillermo Soberón, who was eager to improve the country's epidemiological capability. Frenk developed a proposal for a Center for Public Health Research and became the founding director, and then of the National Institute of Public Health. 'This opportunity to combine excellence with relevance was the beginning of my career', he says. 'This is a great example of how a world class university can help to build a developing country's capacity without creating dependence'.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-122",
@@ -9637,12 +9669,13 @@
    "D": "a National Autonomous University of Mexico student"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D: «Medical student Julio Frenk was inspired…» tras visitar Chiapas; su título de médico es de la UNAM, así que era estudiante de esa universidad. A: estudió en Michigan después. B: Harvard es donde es decano ahora. C: dirigió el instituto años más tarde.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 122, pág. 52 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Julio Frenk, Harvard School of Public Health, Boston, Massachusetts. Medical student Julio Frenk was inspired to address health policy in his native Mexico by a visit to the impoverished southern state of Chiapas. After a career immersed in public health, Frenk now has a global reach. Colleagues say the newly appointed dean of the Harvard School of Public Health has a superlative track record of creating health policy based on scientific evidence. After receiving his medical degree from the National Autonomous University of Mexico, Frenk pursued a public health career at the University of Michigan. He obtained Master's degree in Public Health and in Sociology, but it was a PhD in Medical Care Organization and Sociology that gave him insight into crafting health-care policy. While working on his degrees, Frenk wrote articles critical of Mexico's medical care that caught the eye of the new Health Minister, Guillermo Soberón, who was eager to improve the country's epidemiological capability. Frenk developed a proposal for a Center for Public Health Research and became the founding director, and then of the National Institute of Public Health. 'This opportunity to combine excellence with relevance was the beginning of my career', he says. 'This is a great example of how a world class university can help to build a developing country's capacity without creating dependence'.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-123",
@@ -9657,12 +9690,13 @@
    "D": "He developed a proposal to create a public health research center"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D: elaboró una propuesta para crear un Centro de Investigación en Salud Pública y fue su director fundador; él mismo dice que fue el inicio de su carrera. A: sus artículos fueron antes y solo llamaron la atención del ministro. B: mejorar la capacidad epidemiológica era el deseo del ministro. C: ser director del Instituto Nacional vino después del Centro.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 123, pág. 52 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Julio Frenk, Harvard School of Public Health, Boston, Massachusetts. Medical student Julio Frenk was inspired to address health policy in his native Mexico by a visit to the impoverished southern state of Chiapas. After a career immersed in public health, Frenk now has a global reach. Colleagues say the newly appointed dean of the Harvard School of Public Health has a superlative track record of creating health policy based on scientific evidence. After receiving his medical degree from the National Autonomous University of Mexico, Frenk pursued a public health career at the University of Michigan. He obtained Master's degree in Public Health and in Sociology, but it was a PhD in Medical Care Organization and Sociology that gave him insight into crafting health-care policy. While working on his degrees, Frenk wrote articles critical of Mexico's medical care that caught the eye of the new Health Minister, Guillermo Soberón, who was eager to improve the country's epidemiological capability. Frenk developed a proposal for a Center for Public Health Research and became the founding director, and then of the National Institute of Public Health. 'This opportunity to combine excellence with relevance was the beginning of my career', he says. 'This is a great example of how a world class university can help to build a developing country's capacity without creating dependence'.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-124",
@@ -9677,12 +9711,13 @@
    "D": "be part of G7"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: el texto dice que para 2030 habrá cinco economías emergentes entre las diez mayores: los cuatro BRICS y México. A: los BRICS son Brasil, Rusia, India y China. B contradice el pasaje. D: México no se incluye entre los países del G7.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 124, pág. 53 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The Newly-Developing Nations Emerging economies now account for 43% of world exports, up from 20% in 1970.They consume over half of the world's energy and account for four fifths of the world's foreign exchange reserves. China alone recorded a huge growth rate of 10.7% in 2006. The Chinese economy has experienced four consecutive of 10%-plus growth and has a trade surplus of $177.4 billion (compared to the United States which had a trade deficit of around US$783 billion in 2005). Like China, India´s economy grew to 9.2% last year and has had an annual average growth rate of 8% for the past four years. On average these emerging nations have experienced annual growth of around 7% compared with 2.3 in developed countries. These emerging economies are the driving force behind global economic growth today. One of the most interesting changes since the 1990's is that world economic growth countries like China are no longer as reliant upon the United States for trade. America's total imports from the rest of the world last year accounted for only 4% of the world's GDP. Developed countries increasingly tend to trade amongst themselves. Brazil, Russia, India and China are the world's largest emerging economies. They are referred to as the 'BRICS'. By 2030 they are likely to be five emerging economies in the top ten world economies- the four BRICS and Mexico. Together they are expected to be bigger in dollar terms than the G7 economies.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-125",
@@ -9697,12 +9732,13 @@
    "D": "with both developed and developing countries"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta A: «Developed countries increasingly tend to trade amongst themselves». B: Estados Unidos importa solo el 4 % del PIB mundial, no es su socio principal. C y D: el texto no dice que comercien con los países en desarrollo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 125, pág. 53 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The Newly-Developing Nations Emerging economies now account for 43% of world exports, up from 20% in 1970.They consume over half of the world's energy and account for four fifths of the world's foreign exchange reserves. China alone recorded a huge growth rate of 10.7% in 2006. The Chinese economy has experienced four consecutive of 10%-plus growth and has a trade surplus of $177.4 billion (compared to the United States which had a trade deficit of around US$783 billion in 2005). Like China, India´s economy grew to 9.2% last year and has had an annual average growth rate of 8% for the past four years. On average these emerging nations have experienced annual growth of around 7% compared with 2.3 in developed countries. These emerging economies are the driving force behind global economic growth today. One of the most interesting changes since the 1990's is that world economic growth countries like China are no longer as reliant upon the United States for trade. America's total imports from the rest of the world last year accounted for only 4% of the world's GDP. Developed countries increasingly tend to trade amongst themselves. Brazil, Russia, India and China are the world's largest emerging economies. They are referred to as the 'BRICS'. By 2030 they are likely to be five emerging economies in the top ten world economies- the four BRICS and Mexico. Together they are expected to be bigger in dollar terms than the G7 economies.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-126",
@@ -9717,12 +9753,13 @@
    "D": "G7"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B China: tuvo cuatro años seguidos de crecimiento de más del 10 % (10.7 % en 2006). A India creció 9.2 % y promedió 8 %, menos constante. C USA: tiene déficit comercial, no un crecimiento destacado. D G7: son las economías desarrolladas, que crecen 2.3 %.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 126, pág. 53 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The Newly-Developing Nations Emerging economies now account for 43% of world exports, up from 20% in 1970.They consume over half of the world's energy and account for four fifths of the world's foreign exchange reserves. China alone recorded a huge growth rate of 10.7% in 2006. The Chinese economy has experienced four consecutive of 10%-plus growth and has a trade surplus of $177.4 billion (compared to the United States which had a trade deficit of around US$783 billion in 2005). Like China, India´s economy grew to 9.2% last year and has had an annual average growth rate of 8% for the past four years. On average these emerging nations have experienced annual growth of around 7% compared with 2.3 in developed countries. These emerging economies are the driving force behind global economic growth today. One of the most interesting changes since the 1990's is that world economic growth countries like China are no longer as reliant upon the United States for trade. America's total imports from the rest of the world last year accounted for only 4% of the world's GDP. Developed countries increasingly tend to trade amongst themselves. Brazil, Russia, India and China are the world's largest emerging economies. They are referred to as the 'BRICS'. By 2030 they are likely to be five emerging economies in the top ten world economies- the four BRICS and Mexico. Together they are expected to be bigger in dollar terms than the G7 economies.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-127",
@@ -9737,12 +9774,13 @@
    "D": "Developing countries integrate their economies to compete with developed countries"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: el artículo muestra las nuevas pautas de la economía mundial, reveladas por China, India, Rusia y Brasil. A es demasiado general. B: dice que no todas son grandes. D: no habla de que se integren para competir.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 127, pág. 54 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The Newly-Developing Nations Emerging economies now account for 43% of world exports, up from 20% in 1970.They consume over half of the world's energy and account for four fifths of the world's foreign exchange reserves. China alone recorded a huge growth rate of 10.7% in 2006. The Chinese economy has experienced four consecutive of 10%-plus growth and has a trade surplus of $177.4 billion (compared to the United States which had a trade deficit of around US$783 billion in 2005). Like China, India´s economy grew to 9.2% last year and has had an annual average growth rate of 8% for the past four years. On average these emerging nations have experienced annual growth of around 7% compared with 2.3 in developed countries. These emerging economies are the driving force behind global economic growth today. One of the most interesting changes since the 1990's is that world economic growth countries like China are no longer as reliant upon the United States for trade. America's total imports from the rest of the world last year accounted for only 4% of the world's GDP. Developed countries increasingly tend to trade amongst themselves. Brazil, Russia, India and China are the world's largest emerging economies. They are referred to as the 'BRICS'. By 2030 they are likely to be five emerging economies in the top ten world economies- the four BRICS and Mexico. Together they are expected to be bigger in dollar terms than the G7 economies.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-128",
@@ -9757,11 +9795,12 @@
    "D": "2, 3, 4, 1"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D (2, 3, 4, 1): primero dio clases a niños con discapacidad por nueve años, después no estaba contento, luego quiso cambiar de estilo de vida y por eso llegó a Queensmill en 1982. A, B y C ponen la llegada antes de esas razones o cambian el orden de 3 y 4.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 128, pág. 54 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-129",
@@ -9776,11 +9815,12 @@
    "D": "Mexico's medicinal herbs"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «Mexico's medicinal herbs»: el texto trata de las hierbas que se venden en los mercados y de su uso como remedios. A: no habla de enfermedades mexicanas. B: no son hierbas antiguas, muchas vienen de otros continentes. C: «Mexican-mercado cures» describe solo un lugar, no el tema.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 129, pág. 54 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-130",
@@ -9795,12 +9835,13 @@
    "D": "Economical reasons"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: el texto abre diciendo que, al disminuir las reservas de combustibles fósiles, gobiernos e industrias buscan alternativas. A: el aumento de la demanda es lo que esas alternativas anticipan, no la causa que se menciona. B: el monopolio es una ventaja de la solar (no puede monopolizarse). D: las razones económicas no se señalan.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 130, pág. 55 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Alternative Energy Resources As the reserves of fossil fuels decrease and environmental damage related to their use inevitably increases, governments and industries are seeking alternatives to anticipate growing energy needs. Most existing alternative energy sources are renewable and can be used virtually without depletion or can be replenished over a relatively short period of time. Examples of this kind of sources are geothermal, hydroelectric, solar and wind energy, among others. Solar-powered pocket calculators and wristwatches take advantage of an energy source that is a paradigm of a totally renewable and easily accessible energy source that requires no expensive drilling or destructive strip mining, cannot be monopolized by unfriendly political regimes and produces no hazardous wastes or air pollution. Solar heating can be either passive or active. Passive solar heating distributes the heat naturally, in northern regions; the simplest way to heat spaces passively is to construct buildings with windows facing south. This can be done with an architectural design that coupled with efficient insulation, complements traditional heating systems by sharply reducing both air pollution and the cost of heating with fossil fuels. Active solar heating works via water-filled, roof mounted panels with black lining that absorb maximum sunlight. The solar-heated water is circulated throughout the building for space heating or directly to the building's hot water system. Solar panels are most productive mild, sunny climates such as Florida, Texas, California, and the Southwest, where they can provide as much as 90 percent of a building's heat needs. Wind power is another clean renewable, nonpolluting energy source. Like solar power harnessing the wind is highly dependent upon weather and location. However wind power is rarely cost-effective because winds need to blow constantly, forcefully, and from a uniform direction for large-scale production. Although there is considerable controversy over the best way to utilize alternative energy sources, plus the minimized subsides, it is crucial to implement comprehensive and coherent initiatives to offset energy shortages in the future. Stanley Chernicoff.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-131",
@@ -9815,11 +9856,12 @@
    "D": "Alternative energy"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «Alternative energy»: es el término general para fuentes que no queman combustibles fósiles, dañan poco el ambiente y son renovables. A, B y C (solar, hidroeléctrica, geotérmica) son ejemplos particulares de ella.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 131, pág. 55 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-132",
@@ -9834,12 +9876,13 @@
    "D": "In promoting diversity, there is a limitation in the three levels"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B: con el modelo de tres niveles tróficos, los autores muestran que depredación y competencia deben verse simétricamente: ambas pueden limitar o promover la diversidad. A, C y D mezclan la simetría con los tres niveles, que es el marco del modelo y no lo que se demuestra.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 132, pág. 56 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The interaction between predation and competition Competition and predation are the most heavily investigated species interactions in ecology, dominating studies of species diversity maintenance. However, these two interactions are most commonly viewed highly asymmetrically. Competition for resources is seen as the primary interaction limiting diversity, with predation modifying what competition does, although theoretical models have long supported diverse views. Here we show, using a comprehensive three-trophic-level model, that competition and predation should be viewed symmetrically: these two interactions are equally able to either limit or promote diversity. Diversity maintenance requires within-species density feedback loops to be stronger than between-species feedback loops. We quantify the contributions of predation and competition to these loops in a simple, interpretable form, showing their equivalent potential to strengthen or weaken diversity maintenance. Moreover, we show that competition and predation can undermine each other, with the tendency of the stronger interaction to promote or limit diversity prevailing. The past failure to appreciate the symmetrical effects and interactions of competition and predation has unduly restricted diversity maintenance studies. A multitrophic perspective should be adopted to examine a greater variety of possible effects of predation than generally considered in the past. Conservation and management strategies need to be much more concerned with the implications of changes in the strengths of trophic interactions. P. Chesson & J. J. Kuang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-133",
@@ -9854,12 +9897,13 @@
    "D": "Modifying competition"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B «Competition for resources»: el texto dice que la competencia por recursos es vista como la interacción principal que limita la diversidad. A: la depredación se considera la que modifica lo que hace la competencia. C y D no son interacciones que el texto presente como la limitante principal.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 133, pág. 56 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The interaction between predation and competition Competition and predation are the most heavily investigated species interactions in ecology, dominating studies of species diversity maintenance. However, these two interactions are most commonly viewed highly asymmetrically. Competition for resources is seen as the primary interaction limiting diversity, with predation modifying what competition does, although theoretical models have long supported diverse views. Here we show, using a comprehensive three-trophic-level model, that competition and predation should be viewed symmetrically: these two interactions are equally able to either limit or promote diversity. Diversity maintenance requires within-species density feedback loops to be stronger than between-species feedback loops. We quantify the contributions of predation and competition to these loops in a simple, interpretable form, showing their equivalent potential to strengthen or weaken diversity maintenance. Moreover, we show that competition and predation can undermine each other, with the tendency of the stronger interaction to promote or limit diversity prevailing. The past failure to appreciate the symmetrical effects and interactions of competition and predation has unduly restricted diversity maintenance studies. A multitrophic perspective should be adopted to examine a greater variety of possible effects of predation than generally considered in the past. Conservation and management strategies need to be much more concerned with the implications of changes in the strengths of trophic interactions. P. Chesson & J. J. Kuang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-134",
@@ -9874,12 +9918,13 @@
    "D": "Competition is the primary interaction that limits diversity; predation modifies the performance of competition"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D: asimétrico quiere decir que se considera que la competencia es la interacción principal que limita la diversidad y la depredación solo modifica lo que ella hace. A invierte los papeles. B: no compara la cantidad de ambas. C confunde recursos con interacción.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 134, pág. 56 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "The interaction between predation and competition Competition and predation are the most heavily investigated species interactions in ecology, dominating studies of species diversity maintenance. However, these two interactions are most commonly viewed highly asymmetrically. Competition for resources is seen as the primary interaction limiting diversity, with predation modifying what competition does, although theoretical models have long supported diverse views. Here we show, using a comprehensive three-trophic-level model, that competition and predation should be viewed symmetrically: these two interactions are equally able to either limit or promote diversity. Diversity maintenance requires within-species density feedback loops to be stronger than between-species feedback loops. We quantify the contributions of predation and competition to these loops in a simple, interpretable form, showing their equivalent potential to strengthen or weaken diversity maintenance. Moreover, we show that competition and predation can undermine each other, with the tendency of the stronger interaction to promote or limit diversity prevailing. The past failure to appreciate the symmetrical effects and interactions of competition and predation has unduly restricted diversity maintenance studies. A multitrophic perspective should be adopted to examine a greater variety of possible effects of predation than generally considered in the past. Conservation and management strategies need to be much more concerned with the implications of changes in the strengths of trophic interactions. P. Chesson & J. J. Kuang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-135",
@@ -9894,12 +9939,13 @@
    "D": "A new theory for dinosaur extinction"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B: el hallazgo enriquece el conocimiento de la transición de los dinosaurios a las aves. A: se trata de una especie, pero lo que se destaca es lo que aporta. C: no habla de su interacción. D: el texto no propone una teoría de la extinción.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 135, pág. 57 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-136",
@@ -9914,12 +9960,13 @@
    "D": "a transition of the Avialae to non-avian theropods"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B: el hallazgo da más evidencia sobre la transición de teropodos no aviares a aves. A: no habla de una transición entre períodos. C: la relación con Avialae es un dato, no lo que se sugiere. D invierte el sentido de la transición.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 136, pág. 57 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-137",
@@ -9934,12 +9981,13 @@
    "D": "Both are new species"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C: es el taxón hermano de Epidendrosaurus, y juntos forman un nuevo clado: comparten el mismo origen filogenético. A lo niega. B: forma un clado en la base de Avialae, no es su taxón hermano. D: Epidendrosaurus ya se conocía.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 137, pág. 57 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-138",
@@ -9954,11 +10002,12 @@
    "D": "4, 3, 5, 1, 2"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B (4, 5, 3, 1, 2): «How do you feel now?». En una pregunta con how va primero how, luego el auxiliar do, el sujeto you, el verbo feel y al final now. A, C y D rompen el orden auxiliar-sujeto-verbo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 138, pág. 58 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-139",
@@ -9973,12 +10022,13 @@
    "D": "it filled"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B «filled»: «When filled with a gas lighter than air» es una cláusula reducida en voz pasiva (el globo es llenado). A «filling» sería activa, C «fill» no tiene sujeto y D «it filled» deja la oración sin concordancia.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 139, pág. 58 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-140",
@@ -9993,11 +10043,12 @@
    "D": "have worn - would know"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C «were wearing – had known»: «I wish I were wearing» expresa un deseo sobre el presente, y «I wish I had known» un deseo sobre el pasado (no sabía que caminarían). A, B y D mezclan tiempos que no corresponden a un wish.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 140, pág. 58 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-145",
@@ -10012,11 +10063,12 @@
    "D": "turn"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «turn»: después de «before» en una instrucción se usa el presente simple. A «turning» es gerundio sin auxiliar. B «will turn» y C «are turning» no se usan en cláusulas de tiempo con before.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 145, pág. 59 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-146",
@@ -10031,12 +10083,13 @@
    "D": "knowledge"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C «advice»: se da un consejo sobre cómo estudiar. A «research» y D «knowledge» no se «dan» así con on how to, y B «work» no encaja con ese sentido.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 146, pág. 60 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-147",
@@ -10051,12 +10104,13 @@
    "D": "to make"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C «making»: tras la preposición «for» va un gerundio, y se fabrica joyería con plata. A y D usan infinitivo después de for. B «doing» no es el verbo adecuado para joyería.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 147, pág. 60 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-148",
@@ -10071,12 +10125,13 @@
    "D": "ask - to give"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «ask – to give»: ask + persona + to + verbo (pedir a los maestros que den ayuda). A «make – to give» y C «have – to give» no admiten to. B «get – give» omite la estructura necesaria.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 148, pág. 60 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-149",
@@ -10091,12 +10146,13 @@
    "D": "most reliable"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta A «more reliable»: comparativo del adjetivo largo reliable antes del sustantivo car. B y D (most) son superlativos y C «more reliably» es adverbio, no adjetivo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 149, pág. 60 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-151",
@@ -10111,12 +10167,13 @@
    "D": "Even though her family's blessing"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C «With her family's blessing»: es un complemento que indica con qué apoyo viajó. A deja la frase incompleta como oración. B y D («because», «even though») necesitarían un sujeto y un verbo después.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 151, pág. 61 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-152",
@@ -10131,12 +10188,13 @@
    "D": "4"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C (3): «they might corrected» debe ser «might be corrected» (modal + be + participio, pasiva). 1, 2 y 4 están bien: «were made» es pasiva correcta y «before you get back» usa presente tras before.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 152, pág. 61 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-153",
@@ -10151,12 +10209,13 @@
    "D": "to study"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C «have studied»: «should have» + participio expresa reproche por algo que no se hizo en el pasado (reprobaron). A «studied» y D «to study» no llevan el auxiliar. B «study» sería un consejo sobre el futuro.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 153, pág. 61 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-154",
@@ -10171,12 +10230,13 @@
    "D": "Glancing"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta D «Glancing»: es una cláusula de participio que comparte sujeto con «she could see». A «To glance» indica propósito, B «Glance» es imperativo y C «In glance» no existe como estructura.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 154, pág. 61 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-155",
@@ -10191,11 +10251,12 @@
    "D": "4"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B (2): en una pregunta indirecta no se invierte: debe ser «if/whether you could call him». «Could you» conserva el orden de pregunta. 1, 3 y 4 están bien: «tell him where to meet you» es correcta.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 155, pág. 61 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-157",
@@ -10210,11 +10271,12 @@
    "D": "4"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta C (3): el relato está en pasado («when I was a child, I wanted»), así que debe decir «I liked». 1 «wanted» está en pasado y 2 «to be» y 4 «playing» son formas correctas.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 157, pág. 62 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-158",
@@ -10229,12 +10291,13 @@
    "D": "can"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B «must»: «must have gone» expresa una deducción casi segura (no estaba en casa, así que fue por su mamá). A «should» sería una obligación o expectativa, C «will» predice el futuro y D «can» no se usa así para deducir en pasado.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 158, pág. 62 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "A bizarre Jurassic maniraptoran from China with elongate ribbon-like feathers Recent coelurosaurian discoveries have greatly enriched our knowledge of the transition from dinosaurs to birds, but all reported taxa close to this transition are from relatively well known coelurosaurian groups. Here we report a new basal avialan, Epidexipteryx hui gen. et sp. nov., from the Middle to Late Jurassic of Inner Mongolia, China. This new species is characterized by an unexpected combination of characters seen in several different theropod groups, particularly the Oviraptorosauria. Phylogenetic analysis shows it to be the sister taxon to Epidendrosaurus, forming a new clade at the base of Avialae. Epidexipteryx also possesses two pairs of elongate ribbon-like tail feathers, and its limbs lack contour feathers for flight. This finding shows that a member of the avialan lineage experimented with integumentary ornamentation as early as the Middle to Late Jurassic, and provides further evidence relating to this aspect of the transition from non-avian theropods to birds. Fucheng Zhang.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim1-160",
@@ -10249,11 +10312,12 @@
    "D": "Whereas - although"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
+  "explicacion": "Correcta B «Although – while»: «Although» introduce una concesión (no me gustan, pero admito que estuvo bien) y «while» contrasta mi preferencia con la de Marco. A, C y D usan conectores que no encajan: «nevertheless» y «however» van entre oraciones y «whereas» no expresa aquí la concesión.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 160, pág. 62 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-001",
@@ -12057,12 +12121,13 @@
    "D": "Development of more effective health policies"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: el cierre del texto dice que se necesita un nuevo enfoque con dosis de refuerzo o una vacuna más eficaz. A: la cobertura ya era alta (89 % y 87 %) y aun así hubo brote. C y D: vigilancia y políticas de salud no se mencionan.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 116, pág. 97 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Mumps is back! In accord with the national goal of elimination of mumps in the United States by 2010, high rates of mumps vaccination were achieved by 2006, when 89% of preschoolers had received a single dose of mumps vaccine and 87% of adolescents had 2-dose coveerage. Despite this level of coverage, the largest outbreak of this viral infection in the past 2 decades, with a total of 6584 reported cases, occurred in that same year, with three-fouths of cases occurring during March-May. The epicenter of the outbreak was Iowa, and 85% of cases occurred in eight contiguous states in the Midwest. The highest incidence occurred among individuals aged 18-24 years, 83% of whom were attending college. A history of vaccination did not preclude the development of mumps; 63% of all cases and 84% of those among 18-24 year-old persons had received 2 vaccine doses. The resurgence of mumps has not been limited to the United States. For instance, almost 60,000 cases, mostly among young adults, had been reported in the United Kingdom in the previous year. It is clear that either a new approach, with administration of additional booster doses, or the development of a more effective vaccine is of urgent public health concern.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-117",
@@ -12077,12 +12142,13 @@
    "D": "There are mumps cases in young adults in United Kingdom"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D: en el Reino Unido se reportaron cerca de 60 000 casos, sobre todo en adultos jóvenes. A y C son falsas: sí hubo casos fuera de Estados Unidos y en el Reino Unido. B confunde: los 60 000 casos son británicos, no de Estados Unidos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 117, pág. 97 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Mumps is back! In accord with the national goal of elimination of mumps in the United States by 2010, high rates of mumps vaccination were achieved by 2006, when 89% of preschoolers had received a single dose of mumps vaccine and 87% of adolescents had 2-dose coveerage. Despite this level of coverage, the largest outbreak of this viral infection in the past 2 decades, with a total of 6584 reported cases, occurred in that same year, with three-fouths of cases occurring during March-May. The epicenter of the outbreak was Iowa, and 85% of cases occurred in eight contiguous states in the Midwest. The highest incidence occurred among individuals aged 18-24 years, 83% of whom were attending college. A history of vaccination did not preclude the development of mumps; 63% of all cases and 84% of those among 18-24 year-old persons had received 2 vaccine doses. The resurgence of mumps has not been limited to the United States. For instance, almost 60,000 cases, mostly among young adults, had been reported in the United Kingdom in the previous year. It is clear that either a new approach, with administration of additional booster doses, or the development of a more effective vaccine is of urgent public health concern.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-118",
@@ -12097,12 +12163,13 @@
    "D": "Individuals who receive two doses of vaccine do not develop mumps"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: el 63 % de los casos tenía dos dosis, o sea, haber sido vacunado no evita un brote. A: el 63 % no es la cobertura, es la parte de enfermos que ya estaba vacunada. C: el texto no da esa recomendación. D es falsa por el mismo 63 %.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 118, pág. 97 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Mumps is back! In accord with the national goal of elimination of mumps in the United States by 2010, high rates of mumps vaccination were achieved by 2006, when 89% of preschoolers had received a single dose of mumps vaccine and 87% of adolescents had 2-dose coveerage. Despite this level of coverage, the largest outbreak of this viral infection in the past 2 decades, with a total of 6584 reported cases, occurred in that same year, with three-fouths of cases occurring during March-May. The epicenter of the outbreak was Iowa, and 85% of cases occurred in eight contiguous states in the Midwest. The highest incidence occurred among individuals aged 18-24 years, 83% of whom were attending college. A history of vaccination did not preclude the development of mumps; 63% of all cases and 84% of those among 18-24 year-old persons had received 2 vaccine doses. The resurgence of mumps has not been limited to the United States. For instance, almost 60,000 cases, mostly among young adults, had been reported in the United Kingdom in the previous year. It is clear that either a new approach, with administration of additional booster doses, or the development of a more effective vaccine is of urgent public health concern.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-119",
@@ -12117,12 +12184,13 @@
    "D": "There is a new mode-locked laser based on new synchronization"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: pasar «del laboratorio a instalaciones reales» significa poder usar esta tecnología en instalaciones en funcionamiento. A repite la frase sin explicarla. C: no hay sincronía entre instalaciones y laboratorio. D: no se presenta un láser nuevo, sino técnicas para sincronizar.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 119, pág. 98 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Drift-free Femtosecond Timing Synchronization of Remote Optical and Microwave Sources Femtosecond mode-locked lasers have revolutionized many fields of science and engineering. Because of their ultralow noise, it has been anticipated that mode-locked lasers would synchronize large-scale scientific facilities requiring extremely high timing accuracy. However, the lack of long- term stable synchronization techniques has hindered the realization of pervasive synchronization with such lasers. Here we present a comprehensive set of new techniques for long-term stable synchronization of optical and microwave sources over long distances. We use ultralow-noise optical pulse trains generated from mode-locked lasers as the timing signals, then distribute them by means of timing-stabilized fibre links and, finally, synchronize the delivered timing signals with the optical and microwave sources being targeted. Using these techniques, we demonstrate, for the first time, that remotely located lasers and microwave sources can be synchronized with less than 10-fs precision over more than 10 h. This drift-free operation is an important milestone in transitioning mode-locked laser-based synchronization from the laboratory into real-world facilities. K. Jungwon, et al. Nature Photonics",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-120",
@@ -12137,12 +12205,13 @@
    "D": "Comprehension techniques for optical and microwave sources over long distances"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: el tema central son las nuevas técnicas para sincronizar de forma estable y a largo plazo fuentes ópticas y de microondas. A omite lo nuevo y la estabilidad. C no habla de técnicas. D usa «comprehension», que no tiene que ver con el texto.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 120, pág. 98 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Drift-free Femtosecond Timing Synchronization of Remote Optical and Microwave Sources Femtosecond mode-locked lasers have revolutionized many fields of science and engineering. Because of their ultralow noise, it has been anticipated that mode-locked lasers would synchronize large-scale scientific facilities requiring extremely high timing accuracy. However, the lack of long- term stable synchronization techniques has hindered the realization of pervasive synchronization with such lasers. Here we present a comprehensive set of new techniques for long-term stable synchronization of optical and microwave sources over long distances. We use ultralow-noise optical pulse trains generated from mode-locked lasers as the timing signals, then distribute them by means of timing-stabilized fibre links and, finally, synchronize the delivered timing signals with the optical and microwave sources being targeted. Using these techniques, we demonstrate, for the first time, that remotely located lasers and microwave sources can be synchronized with less than 10-fs precision over more than 10 h. This drift-free operation is an important milestone in transitioning mode-locked laser-based synchronization from the laboratory into real-world facilities. K. Jungwon, et al. Nature Photonics",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-121",
@@ -12157,12 +12226,13 @@
    "D": "The lack of long-term synchronization techniques"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D: «the lack of long-term stable synchronization techniques» impidió la sincronización generalizada. A y C dicen lo contrario: las técnicas estables son la solución. B repite el problema sin dar la causa.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 121, pág. 98 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Drift-free Femtosecond Timing Synchronization of Remote Optical and Microwave Sources Femtosecond mode-locked lasers have revolutionized many fields of science and engineering. Because of their ultralow noise, it has been anticipated that mode-locked lasers would synchronize large-scale scientific facilities requiring extremely high timing accuracy. However, the lack of long- term stable synchronization techniques has hindered the realization of pervasive synchronization with such lasers. Here we present a comprehensive set of new techniques for long-term stable synchronization of optical and microwave sources over long distances. We use ultralow-noise optical pulse trains generated from mode-locked lasers as the timing signals, then distribute them by means of timing-stabilized fibre links and, finally, synchronize the delivered timing signals with the optical and microwave sources being targeted. Using these techniques, we demonstrate, for the first time, that remotely located lasers and microwave sources can be synchronized with less than 10-fs precision over more than 10 h. This drift-free operation is an important milestone in transitioning mode-locked laser-based synchronization from the laboratory into real-world facilities. K. Jungwon, et al. Nature Photonics",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-122",
@@ -12177,12 +12247,13 @@
    "D": "Despite distance lasers and microwave sources can be accurately synchronized"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D: con estas técnicas se logra sincronizar con exactitud láseres y fuentes de microondas aunque estén lejos. A: confunde la precisión (menos de 10 fs) con una cualidad de los láseres. B invierte el sentido. C: los 10 fs miden precisión, no la ubicación.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 122, pág. 98 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Drift-free Femtosecond Timing Synchronization of Remote Optical and Microwave Sources Femtosecond mode-locked lasers have revolutionized many fields of science and engineering. Because of their ultralow noise, it has been anticipated that mode-locked lasers would synchronize large-scale scientific facilities requiring extremely high timing accuracy. However, the lack of long- term stable synchronization techniques has hindered the realization of pervasive synchronization with such lasers. Here we present a comprehensive set of new techniques for long-term stable synchronization of optical and microwave sources over long distances. We use ultralow-noise optical pulse trains generated from mode-locked lasers as the timing signals, then distribute them by means of timing-stabilized fibre links and, finally, synchronize the delivered timing signals with the optical and microwave sources being targeted. Using these techniques, we demonstrate, for the first time, that remotely located lasers and microwave sources can be synchronized with less than 10-fs precision over more than 10 h. This drift-free operation is an important milestone in transitioning mode-locked laser-based synchronization from the laboratory into real-world facilities. K. Jungwon, et al. Nature Photonics",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-123",
@@ -12217,12 +12288,13 @@
    "D": "are not reliable vegetarians so we should fear them"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: dice que el nombre alude a su aspecto, no a su carácter, y que puede ser imponente; por eso los visitantes deben ser cautelosos. A: no propone destruirlo. C: no habla de extinción. D: dice que es mayormente vegetariano.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 125, pág. 99 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "[1] The grizzly bear is one of the largest North American brown bears. [2] It's classified with the carnivores. [3] Contrarily, the grizzly bear is largely vegetarian and rarely eats flesh. [4] During the summer these bears are avid fishers, and comb the waters of mountain streams and rivers to catch salmons swimming upstream. Even though the name refers to the bear's appearance rather than to its temper, it can be an imposing and even terrifying beast. Tragic confrontations between people and the grizzly have led to its reputation as an animal to be feared and even destroyed. The grizzly plays a big role in the legends of the North American pioneers, and today visitors to national parks must be wary when they enter the grizzly's habitat. Text adapted from the National Geographic Magazine In the Rocky Mountains, frosted long hairs on the shoulders give this brown bear a 'grizzled' appearance, and thus the name grizzly bear.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-126",
@@ -12237,12 +12309,13 @@
    "D": "Language is very common in the human race"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: el lenguaje evolucionó junto con otros rasgos humanos, como fabricar herramientas y aprender, y por eso no debe estudiarse aislado. A: que perros y simios aprendan palabras muestra que no es exclusivo, no explica su importancia. C y D no aparecen en el texto.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 126, pág. 100 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Being Human: Language: a social history of words Language evolved as part of a uniquely human group of traits, the interdependence of which calls for an integrated approach to the study of brain function, argue Eörs Szathmáry and Szabolcs Számadó. Our ability to communicate using language is often cited as the element that sets us apart from other animals. Although language is not uniquely human in all aspects - dogs and apes, for example, can learn the meaning of many words - it almost certainly merits special status. This is because, more than any other attribute, language was probably key to the development of the set of traits that makes humans unique. The evolution of language probably occurred in concert with the evolution of many of the other traits we associate with being human, such as the ability to fashion tools or a strong propensity to learn. If this is true, it suggests that we shouldn't be trying to understand one characteristically human trait in isolation from the others. Moreover, instead of the brain being a collection of separate modules, each dedicated to a specific trait or capacity, humans are likely to have a complex cognitive architecture that is highly interconnected on multiple levels. Enhanced communication would have aided humans at least as far back as the Late Pleistocene, around 120,000 years ago. By this point, humans were proficient at hunting large game. Indeed, the advantages that groups of hunters would have derived from better communication may have helped drive the evolution of language at first. But language was almost certainly later co-opted for a wide array of activities. The diversity of behaviours that appeared during the Late Pleistocene, including fishing, use of pigments, and tool and weapon making, as well as the rate at which they emerged, suggest that by the time humans acquired the full set, they could also communicate using complex language. Eörs Szathmáry y Szabolcs Számadó. \"Being Human: Language: a social history of words\".",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-127",
@@ -12257,12 +12330,13 @@
    "D": "To fashion tools and to learn"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D: además del lenguaje, el texto menciona la capacidad de fabricar herramientas y una fuerte propensión a aprender. A y C (cultivar, vestirse y cocinar) no se mencionan. B: cazar en grupo ya existía como ventaja que impulsó el lenguaje, no como otra capacidad evolutiva aparte.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 127, pág. 100 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Being Human: Language: a social history of words Language evolved as part of a uniquely human group of traits, the interdependence of which calls for an integrated approach to the study of brain function, argue Eörs Szathmáry and Szabolcs Számadó. Our ability to communicate using language is often cited as the element that sets us apart from other animals. Although language is not uniquely human in all aspects - dogs and apes, for example, can learn the meaning of many words - it almost certainly merits special status. This is because, more than any other attribute, language was probably key to the development of the set of traits that makes humans unique. The evolution of language probably occurred in concert with the evolution of many of the other traits we associate with being human, such as the ability to fashion tools or a strong propensity to learn. If this is true, it suggests that we shouldn't be trying to understand one characteristically human trait in isolation from the others. Moreover, instead of the brain being a collection of separate modules, each dedicated to a specific trait or capacity, humans are likely to have a complex cognitive architecture that is highly interconnected on multiple levels. Enhanced communication would have aided humans at least as far back as the Late Pleistocene, around 120,000 years ago. By this point, humans were proficient at hunting large game. Indeed, the advantages that groups of hunters would have derived from better communication may have helped drive the evolution of language at first. But language was almost certainly later co-opted for a wide array of activities. The diversity of behaviours that appeared during the Late Pleistocene, including fishing, use of pigments, and tool and weapon making, as well as the rate at which they emerged, suggest that by the time humans acquired the full set, they could also communicate using complex language. Eörs Szathmáry y Szabolcs Számadó. \"Being Human: Language: a social history of words\".",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-128",
@@ -12277,12 +12351,13 @@
    "D": "Group hunting and communication helped language evolution"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D: las ventajas de comunicarse mejor al cazar en grupo pudieron impulsar la evolución del lenguaje. A invierte la relación (dice que el lenguaje ayudó a cazar). B afirma que el lenguaje fue «la clave» de la caza, algo más fuerte de lo que dice el texto. C añade población, que no se menciona.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 128, pág. 100 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Being Human: Language: a social history of words Language evolved as part of a uniquely human group of traits, the interdependence of which calls for an integrated approach to the study of brain function, argue Eörs Szathmáry and Szabolcs Számadó. Our ability to communicate using language is often cited as the element that sets us apart from other animals. Although language is not uniquely human in all aspects - dogs and apes, for example, can learn the meaning of many words - it almost certainly merits special status. This is because, more than any other attribute, language was probably key to the development of the set of traits that makes humans unique. The evolution of language probably occurred in concert with the evolution of many of the other traits we associate with being human, such as the ability to fashion tools or a strong propensity to learn. If this is true, it suggests that we shouldn't be trying to understand one characteristically human trait in isolation from the others. Moreover, instead of the brain being a collection of separate modules, each dedicated to a specific trait or capacity, humans are likely to have a complex cognitive architecture that is highly interconnected on multiple levels. Enhanced communication would have aided humans at least as far back as the Late Pleistocene, around 120,000 years ago. By this point, humans were proficient at hunting large game. Indeed, the advantages that groups of hunters would have derived from better communication may have helped drive the evolution of language at first. But language was almost certainly later co-opted for a wide array of activities. The diversity of behaviours that appeared during the Late Pleistocene, including fishing, use of pigments, and tool and weapon making, as well as the rate at which they emerged, suggest that by the time humans acquired the full set, they could also communicate using complex language. Eörs Szathmáry y Szabolcs Számadó. \"Being Human: Language: a social history of words\".",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-129",
@@ -12297,12 +12372,13 @@
    "D": "Some of them are seen in some apes suggesting the evolution of the human from a primate"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: según los autores, los rasgos humanos forman una arquitectura cognitiva compleja e interconectada en varios niveles. A es lo contrario (módulos separados). C y D hablan de generaciones y de simios, que el texto no plantea.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 129, pág. 101 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Being Human: Language: a social history of words Language evolved as part of a uniquely human group of traits, the interdependence of which calls for an integrated approach to the study of brain function, argue Eörs Szathmáry and Szabolcs Számadó. Our ability to communicate using language is often cited as the element that sets us apart from other animals. Although language is not uniquely human in all aspects - dogs and apes, for example, can learn the meaning of many words - it almost certainly merits special status. This is because, more than any other attribute, language was probably key to the development of the set of traits that makes humans unique. The evolution of language probably occurred in concert with the evolution of many of the other traits we associate with being human, such as the ability to fashion tools or a strong propensity to learn. If this is true, it suggests that we shouldn't be trying to understand one characteristically human trait in isolation from the others. Moreover, instead of the brain being a collection of separate modules, each dedicated to a specific trait or capacity, humans are likely to have a complex cognitive architecture that is highly interconnected on multiple levels. Enhanced communication would have aided humans at least as far back as the Late Pleistocene, around 120,000 years ago. By this point, humans were proficient at hunting large game. Indeed, the advantages that groups of hunters would have derived from better communication may have helped drive the evolution of language at first. But language was almost certainly later co-opted for a wide array of activities. The diversity of behaviours that appeared during the Late Pleistocene, including fishing, use of pigments, and tool and weapon making, as well as the rate at which they emerged, suggest that by the time humans acquired the full set, they could also communicate using complex language. Eörs Szathmáry y Szabolcs Számadó. \"Being Human: Language: a social history of words\".",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-130",
@@ -12317,12 +12393,13 @@
    "D": "Brain function is a unique human feature that made language evolve"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A: el lenguaje evolucionó junto con otros rasgos humanos. B: el enfoque integral aplica al cerebro, no «explica» la evolución del lenguaje. C: dice que no es exclusivo del humano en todos sus aspectos. D invierte la causa.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 130, pág. 101 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Being Human: Language: a social history of words Language evolved as part of a uniquely human group of traits, the interdependence of which calls for an integrated approach to the study of brain function, argue Eörs Szathmáry and Szabolcs Számadó. Our ability to communicate using language is often cited as the element that sets us apart from other animals. Although language is not uniquely human in all aspects - dogs and apes, for example, can learn the meaning of many words - it almost certainly merits special status. This is because, more than any other attribute, language was probably key to the development of the set of traits that makes humans unique. The evolution of language probably occurred in concert with the evolution of many of the other traits we associate with being human, such as the ability to fashion tools or a strong propensity to learn. If this is true, it suggests that we shouldn't be trying to understand one characteristically human trait in isolation from the others. Moreover, instead of the brain being a collection of separate modules, each dedicated to a specific trait or capacity, humans are likely to have a complex cognitive architecture that is highly interconnected on multiple levels. Enhanced communication would have aided humans at least as far back as the Late Pleistocene, around 120,000 years ago. By this point, humans were proficient at hunting large game. Indeed, the advantages that groups of hunters would have derived from better communication may have helped drive the evolution of language at first. But language was almost certainly later co-opted for a wide array of activities. The diversity of behaviours that appeared during the Late Pleistocene, including fishing, use of pigments, and tool and weapon making, as well as the rate at which they emerged, suggest that by the time humans acquired the full set, they could also communicate using complex language. Eörs Szathmáry y Szabolcs Számadó. \"Being Human: Language: a social history of words\".",
-  "leccion": "Academic vocabulary and contextual meaning"
+  "leccion": "Academic vocabulary and contextual meaning",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-131",
@@ -12337,11 +12414,12 @@
    "D": "Spread of exotic species"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D «Spread of exotic species»: el pasaje dice que la dispersión de especies exóticas provoca un empobrecimiento alarmante de la biodiversidad. A y C son procesos naturales y normales. B (Pangea artificial) es una comparación sobre el efecto, no la causa.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 131, pág. 101 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-132",
@@ -12356,12 +12434,13 @@
    "D": "There will be no debates"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C: dicen que el debate podría convertirse fácilmente en una disputa, como pasó con las pruebas nucleares o los transgénicos. A, B y D no coinciden: temen un rechazo fuerte del consumidor y no esperan moderación ni acuerdo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 132, pág. 102 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "About Food Irradiation All European food microbiologists are observing with interest the debate that is currently going in North America about food irradiation. Food professionals in Europe feel that it would be rather difficult to propose such a method of pasteurization to our consumers. Most European food and health officials fear that consumer reaction against food irradiations would be strong. Most feel that the debate could easily assume tones of a quarrel (as has been the case with nuclear testing, nuclear power plants, waste diposal, genetic engineering, and animal growth regulators, etc). European consumers are very attentive to what they eat and feel that food irradiation could bear some unknown risk; therefore, they may oppose this technique, whether or not scientific evidence demonstrates it to be safe. (People are very skeptical of the opinions of the experts nowadays.) Personally, I cannot disagree with Dean O. Cliver (ASM News, January 2996, p.1) when he states that 27C0-60 has a short half life and can be recycled if necessary. However, I would not be inclined to agree with him when he affirms that questions regarding food irradiation have been answered years ago... A. Zaccheo.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-133",
@@ -12376,12 +12455,13 @@
    "D": "There has been food irradiation for many years"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B: Cliver afirma que las preguntas sobre la irradiación de alimentos se respondieron hace años, y el autor dice que no lo comparte. Ojo: A (vida media corta y reciclable del Co-60) también se le atribuye a Cliver y el autor está de acuerdo con ella, así que la pregunta es ambigua; la clave de la fuente es B. C y D no aparecen en el texto.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 133, pág. 102 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "About Food Irradiation All European food microbiologists are observing with interest the debate that is currently going in North America about food irradiation. Food professionals in Europe feel that it would be rather difficult to propose such a method of pasteurization to our consumers. Most European food and health officials fear that consumer reaction against food irradiations would be strong. Most feel that the debate could easily assume tones of a quarrel (as has been the case with nuclear testing, nuclear power plants, waste diposal, genetic engineering, and animal growth regulators, etc). European consumers are very attentive to what they eat and feel that food irradiation could bear some unknown risk; therefore, they may oppose this technique, whether or not scientific evidence demonstrates it to be safe. (People are very skeptical of the opinions of the experts nowadays.) Personally, I cannot disagree with Dean O. Cliver (ASM News, January 2996, p.1) when he states that 27C0-60 has a short half life and can be recycled if necessary. However, I would not be inclined to agree with him when he affirms that questions regarding food irradiation have been answered years ago... A. Zaccheo.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-134",
@@ -12396,11 +12476,12 @@
    "D": "4, 1, 2, 3"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A (1, 3, 2, 4): primero la premisa («como hay receptores en la retina para la luz visible»), luego la hipótesis (puede haber receptores para otra radiación), después el hallazgo de un investigador y al final el límite («pero no pudo ubicar una zona específica»). B, C y D empiezan con el hallazgo o con «But», que no puede abrir el párrafo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 134, pág. 102 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-135",
@@ -12415,12 +12496,13 @@
    "D": "internalizing their motivations"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A: el texto dice que las personas aprenden sus conductas y que la conducta ocurre en un contexto social. C: el refuerzo positivo fortalece una conducta, pero el texto habla de recibirlo, no de percibirlo, y no es la fuente de toda conducta. B y D hablan de reflexión y motivaciones internas, que según el texto estas teorías no estudian.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 135, pág. 103 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Behavioral or learning theories differ from many other personality theories in one basic way. Instead of focusing on internal motivations, needs, and perceptions, they focus on specific observable behaviors. Behavioral theories state that people learn or acquire their behaviors. This learning process follows certain basic principles. For example, behavior can be increased or strengthened by receiving positive reinforcement. Behavioral theories encompass a vast array of different perspectives and applications. However, they all focus on behavior and how it is learned. More recently, greater attention has been given to the complex nature of social situations and how people react in them (Kazdin, 2001). This involves people's perceptions about different situations and their ability to distinguish between one and another. More credit is given to people's ability to think, discriminate, and make choices. This perspective in behavioral theory is frequently called social learning or social behavioral theory. Behavior is seen as occurring within a social context. C. Zastrow & K. Kirst-Ashman.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-136",
@@ -12435,12 +12517,13 @@
    "D": "not only - but also"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D «not only – but also»: es la estructura correlativa que suma dos elementos (no solo sinfonías, sino también óperas). A, B y C combinan las partes en un orden o con palabras que no forman esa estructura.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 136, pág. 103 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
   "contexto": "Behavioral or learning theories differ from many other personality theories in one basic way. Instead of focusing on internal motivations, needs, and perceptions, they focus on specific observable behaviors. Behavioral theories state that people learn or acquire their behaviors. This learning process follows certain basic principles. For example, behavior can be increased or strengthened by receiving positive reinforcement. Behavioral theories encompass a vast array of different perspectives and applications. However, they all focus on behavior and how it is learned. More recently, greater attention has been given to the complex nature of social situations and how people react in them (Kazdin, 2001). This involves people's perceptions about different situations and their ability to distinguish between one and another. More credit is given to people's ability to think, discriminate, and make choices. This perspective in behavioral theory is frequently called social learning or social behavioral theory. Behavior is seen as occurring within a social context. C. Zastrow & K. Kirst-Ashman.",
-  "leccion": "Academic reading: main idea, inference and evidence"
+  "leccion": "Academic reading: main idea, inference and evidence",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-137",
@@ -12455,11 +12538,12 @@
    "D": "chit-chat - pecking order"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C «small talk – hierarchy»: son expresiones de registro formal para una instrucción de oficina. A «gabfest» y B «tittle-tattle» son informales. D «chit-chat» y «pecking order» también lo son. Además, «structure given» y «governance» no encajan con lo que se debe descontinuar.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 137, pág. 103 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-138",
@@ -12474,11 +12558,12 @@
    "D": "but"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D «but»: «not only… but… also» es la estructura correlativa (no solo debe entenderse el sistema, sino que la información debe ser fácil de interpretar). A «even», B «however» y C «and» no completan esa estructura.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 138, pág. 104 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-140",
@@ -12493,11 +12578,12 @@
    "D": "4, 2, 3, 1"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C (3, 4, 1, 2): primero la introducción (pasos para competir), luego «the first thing», «after» y «finally». A, B y D empiezan por un paso intermedio o final, o ponen la introducción al final.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 140, pág. 104 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-141",
@@ -12512,11 +12598,12 @@
    "D": "put - on"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A «take – back»: «take it back to the bookstore» es devolverlo a la librería. B «bring – up», C «have – over» y D «put – on» no forman una expresión que signifique devolver algo.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 141, pág. 104 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-143",
@@ -12531,11 +12618,12 @@
    "D": "somewhat"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C «afterwards»: indica que la cena fue después de la obra. A «nevertheless» expresa contraste. B «when» necesitaría otra estructura. D «somewhat» significa «algo» y no sirve de conector.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 143, pág. 105 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-146",
@@ -12550,11 +12638,12 @@
    "D": "4"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C (3): «I'm wait» debe ser «I'm waiting» (presente continuo con un gerundio). 1 «finished… last week» (pasado) está bien, 2 «I'm» está bien y 4 «to get» sigue correctamente a «waiting».",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 146, pág. 105 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-150",
@@ -12569,11 +12658,12 @@
    "D": "get a lot"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C «get little or none»: «whereas» marca el contraste con «abundant water». A, B y D describen climas o abundancia, no la escasez de agua que contrasta.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 150, pág. 106 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-151",
@@ -12588,11 +12678,12 @@
    "D": "When their trek"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B «During their trek»: indica el momento de la caminata en que se mostraron las fotos. A y C hablan de que ya caminaron y D «When their trek» no forma una frase completa.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 151, pág. 107 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-152",
@@ -12607,11 +12698,12 @@
    "D": "be"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A «that is»: una cláusula de relativo con verbo (that is taught) se completa con «is taught». B «which» y C «that» solos dejan «taught» sin el auxiliar de la voz pasiva. D «be» no concuerda.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 152, pág. 107 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-153",
@@ -12626,11 +12718,12 @@
    "D": "because"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A «in order to»: expresa propósito seguido de verbo base. B «so that» necesita sujeto y verbo después. C «in spite of» significa «a pesar de». D «because» da una causa, no un propósito.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 153, pág. 107 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-154",
@@ -12645,11 +12738,12 @@
    "D": "support"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C «contradict»: según el principio de no contradicción, los motivos de argumentos incongruentes se contradicen entre sí. A «disregard», B «complement» y D «support» no expresan incompatibilidad.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 154, pág. 107 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-155",
@@ -12664,11 +12758,12 @@
    "D": "must be"
   },
   "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta D «must be»: expresa obligación con consecuencia (si no, no los acepta). A «are to be» es más una disposición que una exigencia. B «will be» es predicción. C «should be» es una recomendación y no justifica el «otherwise».",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 155, pág. 107 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-156",
@@ -12683,11 +12778,12 @@
    "D": "had been"
   },
   "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta A «have been»: «I have been trying… for the last hour» es presente perfecto continuo, para una acción que empezó en el pasado y sigue. B «am» y C «was» no llevan el gerundio con duración. D «had been» ubica la acción antes de otro momento pasado.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 156, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-157",
@@ -12702,11 +12798,12 @@
    "D": "has"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C «has not yet»: el sujeto «the natural history» es singular, así que va «has»; «not yet» indica que todavía no se escribe. A y B «have» no concuerdan. D «has» sin negación diría que sí se escribió, lo que contradice el texto.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 157, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-158",
@@ -12721,11 +12818,12 @@
    "D": "4"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C (3): «be grew» debe ser «be grown» (voz pasiva con participio). 1 «can't», 2 «be» y 4 «it is» están bien.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 158, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-159",
@@ -12740,11 +12838,12 @@
    "D": "4"
   },
   "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta B (2): «people… works» debe ser «work», porque people es plural. 1 «a lot of», 3 «attend» y 4 «in the evening» están correctos.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 159, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "sim2-160",
@@ -12759,11 +12858,12 @@
    "D": "4"
   },
   "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
+  "explicacion": "Correcta C (3): «people is» debe ser «people are», porque people es plural. 1 «cannot», 2 «be solved» y 4 «aware» están bien.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 160, pág. 108 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "English grammar: tense, agreement and connectors"
+  "leccion": "English grammar: tense, agreement and connectors",
+  "explicacion_manual": true
  },
  {
   "id": "paa-012",
