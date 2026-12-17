@@ -12,6 +12,7 @@ const RUTAS = [
   [/^#\/errores$/, () => viewErrores()],
   [/^#\/anki$/, () => viewAnki()],
   [/^#\/biblioteca$/, () => viewBiblioteca()],
+  [/^#\/entrar$/, () => viewEntrar()],
   [/^#\/sync$/, () => viewSync()],
   [/^#\/cuenta$/, () => viewCuenta()],
   [/^#\/progreso$/, () => viewProgreso()],
@@ -21,6 +22,7 @@ const RUTAS = [
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
   const hash = location.hash || '#/';
+  if (requiereLogin()) return viewEntrar();   // sin sesión: pantalla de inicio de sesión, sea cual sea el enlace
   for (const [re, fn] of RUTAS) { const m = hash.match(re); if (m) return fn(m); }
   viewDashboard();
 }

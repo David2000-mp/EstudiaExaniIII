@@ -36,7 +36,7 @@ async function viewCuenta() {
     cuenta ? listaDispositivos(cfg) : '',
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
-      cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) viewCuenta(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
+      cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
       h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema')),
   ];
   page('#/cuenta', h('h1', {}, 'Mi cuenta'), sesion,

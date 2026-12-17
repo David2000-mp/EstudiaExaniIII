@@ -314,3 +314,4 @@ details.subtema>summary .nm{font-weight:700;color:var(--primary-d)}details.subte
 .codigo{font:700 1.3rem ui-monospace,monospace;letter-spacing:.06em;background:#f3f0ff;padding:10px 14px;border-radius:10px;display:inline-block;user-select:all}
 .dispositivos{padding-left:18px;line-height:1.7}
 .cuenta-card{border:1px solid var(--line,#ddd);border-radius:14px;padding:14px 16px;margin:10px 0}
+main.entrar{max-width:520px;margin:5vh auto}

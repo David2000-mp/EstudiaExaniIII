@@ -3,6 +3,9 @@
 const SYNC_LS = 'exani-sync';
 const syncCfg = () => { try { return JSON.parse(localStorage.getItem(SYNC_LS)) || null; } catch (e) { return null; } };
 const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) : localStorage.removeItem(SYNC_LS));
+// Sin sesión se muestra la pantalla de inicio de sesión. «Continuar sin cuenta» vale solo por esta visita (sessionStorage); sin sessionStorage no se exige.
+const sinCuentaEstaVisita = () => { try { return typeof sessionStorage === 'undefined' || !!sessionStorage.getItem('exani-sinCuenta'); } catch (e) { return true; } };
+const requiereLogin = () => !syncCfg() && !sinCuentaEstaVisita();
 A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args, token) {
@@ -108,7 +111,7 @@ function listaDispositivos(cfg) {
 async function recogeSesionOAuth() {
   if (!/^#(access_token|error)=/.test(location.hash)) return false;
   const p = new URLSearchParams(location.hash.slice(1));
-  history.replaceState(null, '', location.pathname + location.search + '#/sync');   // los tokens no se quedan en la barra ni en el historial
+  history.replaceState(null, '', location.pathname + location.search + '#/cuenta');   // los tokens no se quedan en la barra ni en el historial
   if (p.get('error')) { A.sync.error = 'Google no permitió entrar: ' + (p.get('error_description') || p.get('error')); return true; }
   try {
     const r = await fetch(`${SYNC_URL}/auth/v1/user`, { headers: { apikey: SYNC_KEY, Authorization: 'Bearer ' + p.get('access_token') } });
@@ -122,7 +125,7 @@ async function recogeSesionOAuth() {
 const urlApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
 
 // Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
-function entrarCorreo(msg) {
+function entrarCorreo(msg, alTerminar = () => viewSync()) {
   const correo = h('input', { type: 'email', placeholder: 'tu@correo.com', autocomplete: 'email', inputmode: 'email', 'aria-label': 'Correo' });
   const codigo = h('input', { type: 'text', placeholder: 'Código del correo', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '10', 'aria-label': 'Código del correo' });
   const limpio = () => correo.value.trim().toLowerCase();
@@ -140,7 +143,7 @@ function entrarCorreo(msg) {
       const viejo = syncCfg() || {};
       syncGuarda(sesionDe(j, { id: viejo.id, nombre: viejo.nombre, ultima: 0 }));
       if (!(await sincronizar())) { const e = A.sync.error; syncGuarda(null); msg.textContent = 'Entraste, pero no se pudo sincronizar: ' + e; return; }
-      viewSync();
+      alTerminar();
     } catch (e) { msg.textContent = 'No se pudo entrar: ' + e.message; }
   } }, 'Entrar');
   const google = h('button', { class: 'btn', onclick: () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; } }, 'Entrar con Google');
@@ -155,7 +158,18 @@ function cerrarSesion() {
   if (!cfg || !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) return false;
   if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
   syncGuarda(null);
+  try { sessionStorage.removeItem('exani-sinCuenta'); } catch (e) { /* sin sessionStorage */ }   // al cerrar sesión vuelve la pantalla de inicio
   return true;
+}
+
+// Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.
+function viewEntrar() {
+  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
+  mount(A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', { class: 'entrar' },
+    h('section', { class: 'hero' }, h('h1', {}, 'Estudia Exani III'), h('p', {}, 'Tu preparación para el EXANI-III. Entra con tu cuenta y tu progreso te sigue en el celular y en la computadora.')),
+    entrarCorreo(msg, () => render()), msg,
+    h('p', {}, h('button', { class: 'btn alt', onclick: () => { try { sessionStorage.setItem('exani-sinCuenta', '1'); } catch (e) { /* sin sessionStorage */ } render(); } }, 'Continuar sin cuenta')),
+    h('p', { class: 'muted' }, 'Sin cuenta, tu progreso se queda solo en este dispositivo y esta pantalla volverá a aparecer la próxima vez que abras la app.')));
 }
 
 function viewSync() {
@@ -177,7 +191,7 @@ function viewSync() {
       h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.')]),
     listaDispositivos(cfg),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
-      h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) viewSync(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
+      h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
   ] : [
     entrarCorreo(msg),
     h('details', {}, h('summary', {}, 'Avanzado: sincronizar con un código secreto, sin correo'),
