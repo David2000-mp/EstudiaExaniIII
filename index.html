@@ -1831,6 +1831,7 @@ function viewSync() {
   };
   const cuenta = cfg && cfg.modo === 'cuenta';
   const cuerpo = cfg ? [
+    ...(cuenta ? [] : [h('div', { class: 'cuenta-card' }, h('h2', {}, 'Pasar a una cuenta'), h('p', {}, 'Ahora sincronizas con un código. Entra con Google o con tu correo y tu progreso, el de aquí y el de la nube, pasa a tu cuenta sin perder nada.'), entrarCorreo(msg))]),
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
     ...(cuenta ? [h('p', {}, 'Sesión iniciada como ', h('b', {}, cfg.email), '. En otro dispositivo, entra con este mismo correo.')] : [
       h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
