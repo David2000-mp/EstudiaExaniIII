@@ -12,6 +12,7 @@ const RUTAS = [
   [/^#\/errores$/, () => viewErrores()],
   [/^#\/anki$/, () => viewAnki()],
   [/^#\/biblioteca$/, () => viewBiblioteca()],
+  [/^#\/sync$/, () => viewSync()],
   [/^#\/progreso$/, () => viewProgreso()],
   [/^#?\/?$/, () => viewDashboard()],
 ];
@@ -58,6 +59,11 @@ async function boot() {
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
+  // Cualquier cambio de progreso programa una sincronización; al abrir o volver a la app también se sincroniza.
+  const put0 = A.store.put.bind(A.store);
+  A.store.put = (...a) => { const r = put0(...a); programaSync(); return r; };
+  if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
+  sincronizar();
   window.addEventListener('hashchange', render);
   registrarSw();
   render();

@@ -297,3 +297,12 @@ test('repaso_flow_rates_cards_saves_each_rating_and_aprender_explains_why_the_te
   assert.equal(Object.keys(guardado).length, 1, 'la calificación se guarda al instante');
   assert.equal(Object.values(guardado)[0].dias, 1);
 });
+
+test('sync_screen_is_reachable_from_mas_and_offers_creating_or_entering_a_code', async () => {
+  const { app, render } = await boot();
+  await render('#/mas');
+  assert.ok(textOf(app).includes('Sincronizar'), 'Más enlaza a Sincronizar');
+  await render('#/sync');
+  const t = textOf(app);
+  for (const s of ['Sincronizar dispositivos', 'Crear código y sincronizar', 'Conectar con este código']) assert.ok(t.includes(s), s);
+});

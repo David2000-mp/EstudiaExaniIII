@@ -1,0 +1,79 @@
+// Sincronización: unir el progreso de este dispositivo con el de la nube (Supabase) usando un código secreto.
+// El código vive solo en localStorage (no en el respaldo JSON). Límite conocido: desmarcar una lección como leída en un dispositivo no se propaga.
+const SYNC_LS = 'exani-sync';
+const syncCfg = () => { try { return JSON.parse(localStorage.getItem(SYNC_LS)) || null; } catch (e) { return null; } };
+const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) : localStorage.removeItem(SYNC_LS));
+A.sync = { enCurso: false, aplicando: false, error: '', timer: null };
+
+async function rpc(nombre, args) {
+  const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  if (!r.ok) throw new Error('El servidor respondió ' + r.status);
+  return r.json();
+}
+async function snapshotLocal() {
+  const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
+  return { state: A.state, leidos: A.leidos, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
+}
+async function aplicaLocal(m) {
+  A.sync.aplicando = true;
+  try {
+    A.state = m.state; A.leidos = m.leidos; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+    await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos);
+    await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
+    if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
+    for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
+  } finally { A.sync.aplicando = false; }
+}
+
+// Trae lo de la nube, lo une con lo local, guarda el resultado en ambos lados. Reintenta si otro dispositivo escribió mientras tanto.
+async function sincronizar() {
+  const cfg = syncCfg();
+  if (!cfg || A.sync.enCurso) return false;
+  A.sync.enCurso = true; A.sync.error = '';
+  try {
+    const clave = await claveDe(cfg.codigo);
+    for (let intento = 0; intento < 3; intento++) {
+      const remoto = await rpc('exani_sync_get', { p_clave: clave });
+      const unido = unirSnapshots(await snapshotLocal(), remoto && remoto.datos);
+      await aplicaLocal(unido);
+      const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
+      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); return true; }
+    }
+    throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
+  } catch (e) { A.sync.error = e.message || String(e); return false; }
+  finally { A.sync.enCurso = false; }
+}
+// Tras cualquier cambio de progreso, sincroniza 15 s después (junta varios cambios en una sola subida).
+function programaSync() {
+  if (!syncCfg() || A.sync.aplicando) return;
+  clearTimeout(A.sync.timer);
+  A.sync.timer = setTimeout(sincronizar, 15000);
+}
+
+function viewSync() {
+  const cfg = syncCfg();
+  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
+  const entrada = h('input', { type: 'text', placeholder: 'XXXX-XXXX-XXXX-XXXX-XXXX', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' });
+  const conecta = async (codigo) => {
+    msg.textContent = 'Sincronizando…';
+    syncGuarda({ codigo, ultima: 0 });
+    const ok = await sincronizar();
+    if (!ok) { syncGuarda(null); msg.textContent = 'No se pudo conectar: ' + A.sync.error; return; }
+    viewSync();
+  };
+  const cuerpo = cfg ? [
+    h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
+    h('p', {}, 'Tu código para conectar otros dispositivos:'), h('p', { class: 'codigo' }, cfg.codigo.match(/.{4}/g).join('-')),
+    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña: quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
+      h('button', { class: 'btn alt', onclick: () => { if (confirm('Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) { syncGuarda(null); viewSync(); } } }, 'Desconectar este dispositivo')),
+  ] : [
+    h('h2', {}, 'Primer dispositivo'), h('p', {}, 'Crea un código y sube tu progreso actual.'),
+    h('button', { class: 'btn', onclick: () => conecta(normalizaCodigo(generaCodigo())) }, 'Crear código y sincronizar'),
+    h('h2', {}, 'Otro dispositivo'), h('p', {}, 'Escribe el código que creaste en el primer dispositivo. Se unirá su progreso con el de aquí, sin borrar nada.'),
+    h('div', { class: 'form' }, entrada, h('button', { class: 'btn alt', onclick: () => { const c = normalizaCodigo(entrada.value); if (!c) { msg.textContent = 'El código debe tener 20 letras y números.'; return; } conecta(c); } }, 'Conectar con este código')),
+  ];
+  page('#/sync', h('h1', {}, 'Sincronizar dispositivos'),
+    h('p', {}, 'Tu progreso (respuestas, repasos, lecciones leídas, simulacros) se une entre tu celular y tu computadora. Sigue funcionando sin conexión: se sincroniza cuando hay internet.'),
+    ...cuerpo, msg);
+}
