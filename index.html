@@ -556,22 +556,17 @@ function tarjetasVencidas(srs, now) {
 
 ;
 // Sincronización entre dispositivos. El código de sincronización nunca sale del dispositivo: al servidor solo llega su SHA-256.
-// Este archivo es lógica pura (unir datos, códigos); la red y la pantalla están en ui/sync.js.
-const SYNC_URL = 'https://kzcbdjqsmgevmwmbwigd.supabase.co';
-const SYNC_KEY = 'sb_publishable_fwN5NioPzeINu8rtGTvX1Q_nGbmVrDC';   // clave pública por diseño: el acceso lo limitan las dos funciones SQL
+// Este archivo es lógica pura (unir datos, códigos); la red y la pantalla están en ui/sync.js.const SYNC_URL = 'https://kzcbdjqsmgevmwmbwigd.supabase.co';const SYNC_KEY = 'sb_publishable_fwN5NioPzeINu8rtGTvX1Q_nGbmVrDC';   // clave pública por diseño: el acceso lo limitan las dos funciones SQL
 
-const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // sin 0/O/1/I para poder dictarlo
-function generaCodigo() {
+const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // sin 0/O/1/I para poder dictarlofunction generaCodigo() {
   const b = crypto.getRandomValues(new Uint8Array(20));
   const c = Array.from(b, (x) => ALFABETO[x % 32]).join('');
   return c.match(/.{4}/g).join('-');   // 100 bits
 }
-// -> código en mayúsculas sin guiones, o null si no es válido
-function normalizaCodigo(s) {
+// -> código en mayúsculas sin guiones, o null si no es válidofunction normalizaCodigo(s) {
   const c = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   return c.length === 20 && [...c].every((x) => ALFABETO.includes(x)) ? c : null;
-}
-async function claveDe(codigoNormalizado) {
+}async function claveDe(codigoNormalizado) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('exani-sync:' + codigoNormalizado));
   return Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, '0')).join('');
 }
@@ -580,19 +575,33 @@ const DAY = 86400000;
 const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
 
 // Une dos copias del progreso sin perder nada de ninguna. `a` es la local (gana los empates) y `b` la remota.
-// Forma: {state:{intentos,log}, leidos, tarjetaSrs, ankiEdits, fechaExamen, hist}
-function unirSnapshots(a, b) {
+// Forma: {state:{intentos,log}, leidos, leidosTs, tarjetaSrs, ankiEdits, fechaExamen, hist}function unirSnapshots(a, b) {
   a = a || {}; b = b || {};
-  const intentos = { ...((b.state || {}).intentos || {}) };
-  for (const [id, v] of Object.entries((a.state || {}).intentos || {})) if (!intentos[id] || (v.ultimo || 0) >= (intentos[id].ultimo || 0)) intentos[id] = v;
+  // 1) El registro de respuestas se une sin duplicar; 2) los intentos de cada pregunta se recalculan repitiendo ese registro,
+  //    así lo contestado en dos dispositivos suma en vez de pisarse.
   const vistos = new Set(), log = [];
   for (const e of [...((a.state || {}).log || []), ...((b.state || {}).log || [])]) { const k = e.id + '|' + e.now; if (!vistos.has(k)) { vistos.add(k); log.push(e); } }
   log.sort((x, y) => x.now - y.now);
+  const intentos = { ...((b.state || {}).intentos || {}) };   // preguntas sin registro (datos antiguos): gana el intento más reciente
+  for (const [id, v] of Object.entries((a.state || {}).intentos || {})) if (!intentos[id] || (v.ultimo || 0) >= (intentos[id].ultimo || 0)) intentos[id] = v;
+  const porId = {};
+  for (const e of log) (porId[e.id] ||= []).push(e);
+  for (const [id, es] of Object.entries(porId)) {
+    let st = { intentos: {}, log: [] };
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now });
+    intentos[id] = st.intentos[id];
+  }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
   for (const [id, s] of Object.entries(a.tarjetaSrs || {})) if (!tarjetaSrs[id] || ultimoRepaso(s) >= ultimoRepaso(tarjetaSrs[id])) tarjetaSrs[id] = s;
-  const leidos = {};
-  for (const [k, v] of Object.entries({ ...(b.leidos || {}), ...(a.leidos || {}) })) if (v) leidos[k] = v;
-  return { state: { intentos, log }, leidos, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  // Lecciones leídas: cada marca lleva su hora; gana la más reciente, así desmarcar una lección también se propaga. Sin hora (datos antiguos): leída si lo está en alguno.
+  const leidos = {}, leidosTs = {};
+  for (const k of new Set([...Object.keys(a.leidos || {}), ...Object.keys(b.leidos || {})])) {
+    const ta = (a.leidosTs || {})[k] || 0, tb = (b.leidosTs || {})[k] || 0, va = !!(a.leidos || {})[k], vb = !!(b.leidos || {})[k];
+    const [v, t] = ta > tb ? [va, ta] : tb > ta ? [vb, tb] : [va || vb, ta];
+    if (v || t) leidos[k] = v;
+    if (t) leidosTs[k] = t;
+  }
+  return { state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 
@@ -1364,6 +1373,8 @@ function viewAprender(areaPedida, tema, leccion) {
     const chip = h('span', { class: 'chip leido-chip' });
     const boton = h('button', { class: 'btn alt', onclick: async () => {
       A.leidos[k] = !A.leidos[k];
+      (A.leidosTs = A.leidosTs || {})[k] = Date.now();
+      await A.store.put('config', 'leidosTs', A.leidosTs);
       await A.store.put('config', 'leidos', A.leidos);
       refrescar();
     } });
@@ -1613,7 +1624,7 @@ function viewBiblioteca() {
 const SYNC_LS = 'exani-sync';
 const syncCfg = () => { try { return JSON.parse(localStorage.getItem(SYNC_LS)) || null; } catch (e) { return null; } };
 const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) : localStorage.removeItem(SYNC_LS));
-A.sync = { enCurso: false, aplicando: false, error: '', timer: null };
+A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args) {
   const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
@@ -1622,13 +1633,13 @@ async function rpc(nombre, args) {
 }
 async function snapshotLocal() {
   const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { state: A.state, leidos: A.leidos, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
+  return { state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
 }
 async function aplicaLocal(m) {
   A.sync.aplicando = true;
   try {
-    A.state = m.state; A.leidos = m.leidos; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
-    await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos);
+    A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+    await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
     if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
@@ -1647,10 +1658,15 @@ async function sincronizar() {
       const unido = unirSnapshots(await snapshotLocal(), remoto && remoto.datos);
       await aplicaLocal(unido);
       const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
-      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); return true; }
+      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); A.sync.fallos = 0; return true; }
     }
     throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
-  } catch (e) { A.sync.error = e.message || String(e); return false; }
+  } catch (e) {
+    A.sync.error = (e.message || String(e)) + ' Si el servidor estaba dormido, vuelve a intentarlo en un minuto.';
+    // Sin conexión o servidor dormido: reintenta solo, esperando cada vez más (1, 2, 4, 8 y 16 min), sin perder nada porque todo queda local.
+    if (A.sync.fallos < 5) { clearTimeout(A.sync.timer); A.sync.timer = setTimeout(sincronizar, 60000 * 2 ** A.sync.fallos); A.sync.fallos += 1; }
+    return false;
+  }
   finally { A.sync.enCurso = false; }
 }
 // Tras cualquier cambio de progreso, sincroniza 15 s después (junta varios cambios en una sola subida).
@@ -1658,6 +1674,14 @@ function programaSync() {
   if (!syncCfg() || A.sync.aplicando) return;
   clearTimeout(A.sync.timer);
   A.sync.timer = setTimeout(sincronizar, 15000);
+}
+
+// El código se muestra oculto: hay que pulsar para verlo o copiarlo, para que no quede a la vista de quien mire la pantalla.
+function codigoCaja(codigo) {
+  const txt = h('span', { class: 'codigo' }, '••••-••••-••••-••••-••••'); let visible = false;
+  const ver = h('button', { class: 'btn alt', onclick: () => { visible = !visible; txt.textContent = visible ? codigo : '••••-••••-••••-••••-••••'; ver.textContent = visible ? 'Ocultar' : 'Mostrar'; } }, 'Mostrar');
+  const copia = h('button', { class: 'btn alt', onclick: async () => { try { await navigator.clipboard.writeText(codigo); copia.textContent = 'Copiado'; } catch (e) { copia.textContent = 'No se pudo copiar'; } } }, 'Copiar');
+  return h('div', { class: 'row' }, txt, ver, copia);
 }
 
 function viewSync() {
@@ -1673,8 +1697,8 @@ function viewSync() {
   };
   const cuerpo = cfg ? [
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
-    h('p', {}, 'Tu código para conectar otros dispositivos:'), h('p', { class: 'codigo' }, cfg.codigo.match(/.{4}/g).join('-')),
-    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña: quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON.'),
+    h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
+    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.'),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
       h('button', { class: 'btn alt', onclick: () => { if (confirm('Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) { syncGuarda(null); viewSync(); } } }, 'Desconectar este dispositivo')),
   ] : [
@@ -1747,6 +1771,7 @@ async function boot() {
   let migrado = false;
   for (const [viejo, nuevo] of Object.entries(FUSION)) { const kv = 'metodologia|Método|' + viejo; if (A.leidos[kv]) { A.leidos['metodologia|Método|' + nuevo] = A.leidos[kv]; delete A.leidos[kv]; migrado = true; } }
   if (migrado) await A.store.put('config', 'leidos', A.leidos);
+  A.leidosTs = (await A.store.get('config', 'leidosTs')) || {};   // cuándo se marcó o desmarcó cada lección (para sincronizar)
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo

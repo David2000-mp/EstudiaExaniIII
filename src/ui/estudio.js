@@ -89,6 +89,8 @@ function viewAprender(areaPedida, tema, leccion) {
     const chip = h('span', { class: 'chip leido-chip' });
     const boton = h('button', { class: 'btn alt', onclick: async () => {
       A.leidos[k] = !A.leidos[k];
+      (A.leidosTs = A.leidosTs || {})[k] = Date.now();
+      await A.store.put('config', 'leidosTs', A.leidosTs);
       await A.store.put('config', 'leidos', A.leidos);
       refrescar();
     } });

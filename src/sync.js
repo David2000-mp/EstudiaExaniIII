@@ -1,5 +1,6 @@
 // Sincronización entre dispositivos. El código de sincronización nunca sale del dispositivo: al servidor solo llega su SHA-256.
 // Este archivo es lógica pura (unir datos, códigos); la red y la pantalla están en ui/sync.js.
+import { recordAttempt } from './srs.js';
 export const SYNC_URL = 'https://kzcbdjqsmgevmwmbwigd.supabase.co';
 export const SYNC_KEY = 'sb_publishable_fwN5NioPzeINu8rtGTvX1Q_nGbmVrDC';   // clave pública por diseño: el acceso lo limitan las dos funciones SQL
 
@@ -23,18 +24,33 @@ const DAY = 86400000;
 const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
 
 // Une dos copias del progreso sin perder nada de ninguna. `a` es la local (gana los empates) y `b` la remota.
-// Forma: {state:{intentos,log}, leidos, tarjetaSrs, ankiEdits, fechaExamen, hist}
+// Forma: {state:{intentos,log}, leidos, leidosTs, tarjetaSrs, ankiEdits, fechaExamen, hist}
 export function unirSnapshots(a, b) {
   a = a || {}; b = b || {};
-  const intentos = { ...((b.state || {}).intentos || {}) };
-  for (const [id, v] of Object.entries((a.state || {}).intentos || {})) if (!intentos[id] || (v.ultimo || 0) >= (intentos[id].ultimo || 0)) intentos[id] = v;
+  // 1) El registro de respuestas se une sin duplicar; 2) los intentos de cada pregunta se recalculan repitiendo ese registro,
+  //    así lo contestado en dos dispositivos suma en vez de pisarse.
   const vistos = new Set(), log = [];
   for (const e of [...((a.state || {}).log || []), ...((b.state || {}).log || [])]) { const k = e.id + '|' + e.now; if (!vistos.has(k)) { vistos.add(k); log.push(e); } }
   log.sort((x, y) => x.now - y.now);
+  const intentos = { ...((b.state || {}).intentos || {}) };   // preguntas sin registro (datos antiguos): gana el intento más reciente
+  for (const [id, v] of Object.entries((a.state || {}).intentos || {})) if (!intentos[id] || (v.ultimo || 0) >= (intentos[id].ultimo || 0)) intentos[id] = v;
+  const porId = {};
+  for (const e of log) (porId[e.id] ||= []).push(e);
+  for (const [id, es] of Object.entries(porId)) {
+    let st = { intentos: {}, log: [] };
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now });
+    intentos[id] = st.intentos[id];
+  }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
   for (const [id, s] of Object.entries(a.tarjetaSrs || {})) if (!tarjetaSrs[id] || ultimoRepaso(s) >= ultimoRepaso(tarjetaSrs[id])) tarjetaSrs[id] = s;
-  const leidos = {};
-  for (const [k, v] of Object.entries({ ...(b.leidos || {}), ...(a.leidos || {}) })) if (v) leidos[k] = v;
-  return { state: { intentos, log }, leidos, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  // Lecciones leídas: cada marca lleva su hora; gana la más reciente, así desmarcar una lección también se propaga. Sin hora (datos antiguos): leída si lo está en alguno.
+  const leidos = {}, leidosTs = {};
+  for (const k of new Set([...Object.keys(a.leidos || {}), ...Object.keys(b.leidos || {})])) {
+    const ta = (a.leidosTs || {})[k] || 0, tb = (b.leidosTs || {})[k] || 0, va = !!(a.leidos || {})[k], vb = !!(b.leidos || {})[k];
+    const [v, t] = ta > tb ? [va, ta] : tb > ta ? [vb, tb] : [va || vb, ta];
+    if (v || t) leidos[k] = v;
+    if (t) leidosTs[k] = t;
+  }
+  return { state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }

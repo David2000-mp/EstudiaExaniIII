@@ -31,3 +31,21 @@ test('merging_unions_read_lessons_keeps_the_latest_reviewed_card_and_local_edits
   assert.equal(m.fechaExamen, '2027-01-14'); assert.deepEqual(Object.keys(m.hist).sort(), ['hist-1', 'hist-2']);
   assert.deepEqual(unirSnapshots(null, null).state, { intentos: {}, log: [] });
 });
+
+test('answering_the_same_question_on_both_devices_adds_up_instead_of_overwriting', () => {
+  const log1 = [{ id: 'q1', correcta: false, ms: 10, now: 100 }], log2 = [{ id: 'q1', correcta: true, ms: 20, now: 200 }];
+  const tel = { state: { intentos: { q1: { aciertos: 0, errores: 1, ultimo: 100, tiempoTotal: 10 } }, log: log1 } };
+  const pc = { state: { intentos: { q1: { aciertos: 1, errores: 0, ultimo: 200, tiempoTotal: 20 } }, log: log2 } };
+  for (const m of [unirSnapshots(tel, pc), unirSnapshots(pc, tel)]) {
+    assert.equal(m.state.intentos.q1.aciertos, 1); assert.equal(m.state.intentos.q1.errores, 1); assert.equal(m.state.intentos.q1.tiempoTotal, 30);
+  }
+  assert.deepEqual(unirSnapshots(tel, pc).state.intentos, unirSnapshots(pc, tel).state.intentos, 'el resultado no depende de qué dispositivo une');
+});
+test('unmarking_a_lesson_as_read_propagates_when_it_is_the_most_recent_action', () => {
+  const tel = { leidos: { L: false }, leidosTs: { L: 200 } }, pc = { leidos: { L: true }, leidosTs: { L: 100 } };
+  assert.equal(unirSnapshots(tel, pc).leidos.L, false); assert.equal(unirSnapshots(pc, tel).leidos.L, false);
+  const marca = { leidos: { L: true }, leidosTs: { L: 300 } };
+  assert.equal(unirSnapshots(tel, marca).leidos.L, true, 'volver a marcarla después gana');
+  assert.equal(unirSnapshots({ leidos: { X: true } }, { leidos: {} }).leidos.X, true, 'datos antiguos sin hora: se conserva la lectura');
+  assert.equal(unirSnapshots({ leidos: { L: false } }, { leidos: {} }).leidos.L, undefined, 'un «no leído» sin hora no deja rastro');
+});

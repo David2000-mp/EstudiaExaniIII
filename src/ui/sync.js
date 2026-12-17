@@ -3,7 +3,7 @@
 const SYNC_LS = 'exani-sync';
 const syncCfg = () => { try { return JSON.parse(localStorage.getItem(SYNC_LS)) || null; } catch (e) { return null; } };
 const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) : localStorage.removeItem(SYNC_LS));
-A.sync = { enCurso: false, aplicando: false, error: '', timer: null };
+A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args) {
   const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
@@ -12,13 +12,13 @@ async function rpc(nombre, args) {
 }
 async function snapshotLocal() {
   const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { state: A.state, leidos: A.leidos, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
+  return { state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
 }
 async function aplicaLocal(m) {
   A.sync.aplicando = true;
   try {
-    A.state = m.state; A.leidos = m.leidos; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
-    await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos);
+    A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+    await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
     if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
@@ -37,10 +37,15 @@ async function sincronizar() {
       const unido = unirSnapshots(await snapshotLocal(), remoto && remoto.datos);
       await aplicaLocal(unido);
       const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
-      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); return true; }
+      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); A.sync.fallos = 0; return true; }
     }
     throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
-  } catch (e) { A.sync.error = e.message || String(e); return false; }
+  } catch (e) {
+    A.sync.error = (e.message || String(e)) + ' Si el servidor estaba dormido, vuelve a intentarlo en un minuto.';
+    // Sin conexión o servidor dormido: reintenta solo, esperando cada vez más (1, 2, 4, 8 y 16 min), sin perder nada porque todo queda local.
+    if (A.sync.fallos < 5) { clearTimeout(A.sync.timer); A.sync.timer = setTimeout(sincronizar, 60000 * 2 ** A.sync.fallos); A.sync.fallos += 1; }
+    return false;
+  }
   finally { A.sync.enCurso = false; }
 }
 // Tras cualquier cambio de progreso, sincroniza 15 s después (junta varios cambios en una sola subida).
@@ -48,6 +53,14 @@ function programaSync() {
   if (!syncCfg() || A.sync.aplicando) return;
   clearTimeout(A.sync.timer);
   A.sync.timer = setTimeout(sincronizar, 15000);
+}
+
+// El código se muestra oculto: hay que pulsar para verlo o copiarlo, para que no quede a la vista de quien mire la pantalla.
+function codigoCaja(codigo) {
+  const txt = h('span', { class: 'codigo' }, '••••-••••-••••-••••-••••'); let visible = false;
+  const ver = h('button', { class: 'btn alt', onclick: () => { visible = !visible; txt.textContent = visible ? codigo : '••••-••••-••••-••••-••••'; ver.textContent = visible ? 'Ocultar' : 'Mostrar'; } }, 'Mostrar');
+  const copia = h('button', { class: 'btn alt', onclick: async () => { try { await navigator.clipboard.writeText(codigo); copia.textContent = 'Copiado'; } catch (e) { copia.textContent = 'No se pudo copiar'; } } }, 'Copiar');
+  return h('div', { class: 'row' }, txt, ver, copia);
 }
 
 function viewSync() {
@@ -63,8 +76,8 @@ function viewSync() {
   };
   const cuerpo = cfg ? [
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
-    h('p', {}, 'Tu código para conectar otros dispositivos:'), h('p', { class: 'codigo' }, cfg.codigo.match(/.{4}/g).join('-')),
-    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña: quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON.'),
+    h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
+    h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.'),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
       h('button', { class: 'btn alt', onclick: () => { if (confirm('Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) { syncGuarda(null); viewSync(); } } }, 'Desconectar este dispositivo')),
   ] : [
