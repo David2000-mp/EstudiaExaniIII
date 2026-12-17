@@ -10,6 +10,20 @@ async function verificaSesion() {
 }
 const fechaCorta = (t) => (t ? new Date(t).toLocaleString() : '—');
 
+// Borra el progreso de esta cuenta en la nube (solo los datos de esta app; el inicio de sesión se comparte con otras apps y no se toca) y cierra la sesión aquí.
+async function borrarDatosNube() {
+  if (!confirm('Se borra tu progreso guardado en la nube y se cierra tu sesión en este dispositivo. Lo que hay aquí se conserva. Tu inicio de sesión (correo o Google) no se borra. ¿Continuar?')) return;
+  try { await rpc('exani_cuenta_borrar', {}, await tokenCuenta()); }
+  catch (e) { A.sync.error = 'No se pudieron borrar los datos: ' + e.message; return viewCuenta(); }
+  cerrarSesion(false); A.sync.error = ''; A.sync.info = 'Tus datos de la nube se borraron y se cerró tu sesión. Lo que hay en este dispositivo se conserva.';
+  render();
+}
+// Quita la copia guardada de la app y recarga para traer la última versión. No toca tu progreso (IndexedDB) ni tu sesión.
+async function actualizaApp() {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) if (k.startsWith('estudia-exani-')) await caches.delete(k); } catch (e) { /* sin service worker */ }
+  location.reload();
+}
+
 async function viewCuenta() {
   const cfg = syncCfg(), cuenta = !!cfg && cfg.modo === 'cuenta', now = Date.now();
   const total = A.state.log.length, aciertos = A.state.log.filter((e) => e.correcta).length;
@@ -37,7 +51,9 @@ async function viewCuenta() {
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
       cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
-      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema')),
+      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema'),
+      cuenta ? h('button', { class: 'btn alt', onclick: borrarDatosNube }, 'Borrar mis datos de la nube') : ''),
+    h('p', { class: 'muted' }, 'Versión de la app: ' + BUILD_ID + ' · ', h('button', { class: 'btn alt', onclick: actualizaApp }, 'Actualizar la app ahora')),
   ];
   page('#/cuenta', h('h1', {}, 'Mi cuenta'), sesion,
     h('h2', {}, 'Tus estadísticas'),

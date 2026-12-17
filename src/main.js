@@ -19,6 +19,8 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
+const BUILD_ID = '__BUILD__';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
   const hash = location.hash || '#/';

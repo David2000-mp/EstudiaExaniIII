@@ -312,7 +312,7 @@ test('cuenta_screen_shows_session_state_stats_and_settings_and_is_reachable_from
   await render('#/mas'); assert.ok(textOf(app).includes('Mi cuenta'), 'Más enlaza a Mi cuenta');
   await render('#/cuenta');
   const t = textOf(app);
-  for (const s of ['Mi cuenta', 'Sin sesión', 'Iniciar sesión', 'Tus estadísticas', 'días seguidos estudiando', 'lecciones leídas', 'Ajustes', 'Fecha de tu examen']) assert.ok(t.includes(s), s);
+  for (const s of ['Mi cuenta', 'Sin sesión', 'Iniciar sesión', 'Tus estadísticas', 'días seguidos estudiando', 'lecciones leídas', 'Ajustes', 'Fecha de tu examen', 'Versión de la app', 'Actualizar la app ahora']) assert.ok(t.includes(s), s);
 });
 
 test('login_screen_offers_google_email_code_and_continuing_without_an_account', async () => {

@@ -1,0 +1,16 @@
+# Corre las pruebas en cada subida y en cada pull request, para que un cambio no rompa la app sin que nadie lo vea.
+name: tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node build.js
+      - run: node --test

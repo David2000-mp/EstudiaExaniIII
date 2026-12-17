@@ -54,8 +54,8 @@ async function main() {
   }
   const html = inline(rd('src/index.template.html'), {
     js: bundleModules(files.map(rd)), css: rd('src/styles.css'), json, images });
-  fs.writeFileSync(path.join(root, 'index.html'), html);
   const version = crypto.createHash('sha1').update(html).digest('hex').slice(0, 10);   // cada build distinto = caché nueva
+  fs.writeFileSync(path.join(root, 'index.html'), html.replaceAll('__BUILD__', version));   // la versión también se ve en Mi cuenta
   fs.writeFileSync(path.join(root, 'sw.js'), rd('src/sw.template.js').replaceAll("__VERSION__", version));
   if (process.argv.includes('--dist')) {          // salida mínima para publicar (Vercel): solo lo que la app necesita
     const dist = path.join(root, 'dist');

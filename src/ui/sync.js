@@ -6,7 +6,7 @@ const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) 
 // Sin sesión se muestra la pantalla de inicio de sesión. «Continuar sin cuenta» vale solo por esta visita (sessionStorage); sin sessionStorage no se exige.
 const sinCuentaEstaVisita = () => { try { return typeof sessionStorage === 'undefined' || !!sessionStorage.getItem('exani-sinCuenta'); } catch (e) { return true; } };
 const requiereLogin = () => !syncCfg() && !sinCuentaEstaVisita();
-A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
+A.sync = { enCurso: false, aplicando: false, error: '', info: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args, token) {
   const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(args) });
@@ -118,6 +118,8 @@ async function recogeSesionOAuth() {
   if (!/^#(access_token|error)=/.test(location.hash)) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname + location.search + '#/cuenta');   // los tokens no se quedan en la barra ni en el historial
+  const inicio = +localStorage.getItem('exani-oauth') || 0; localStorage.removeItem('exani-oauth');
+  if (p.get('access_token') && (!inicio || Date.now() - inicio > 600000)) { A.sync.error = 'Se ignoró un enlace de inicio de sesión que no empezaste tú. Si querías entrar, pulsa «Entrar con Google».'; return true; }
   if (p.get('error')) { A.sync.error = 'Google no permitió entrar: ' + (p.get('error_description') || p.get('error')); return true; }
   try {
     const r = await fetch(`${SYNC_URL}/auth/v1/user`, { headers: { apikey: SYNC_KEY, Authorization: 'Bearer ' + p.get('access_token') } });
@@ -128,7 +130,7 @@ async function recogeSesionOAuth() {
   } catch (e) { A.sync.error = 'No se pudo entrar con Google: ' + e.message; }
   return true;
 }
-const entrarGoogle = () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; };
+const entrarGoogle = () => { try { localStorage.setItem('exani-oauth', String(Date.now())); } catch (e) { /* sin localStorage */ } location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; };
 const urlApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
 
 // Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
@@ -160,10 +162,10 @@ function entrarCorreo(msg, alTerminar = () => viewSync()) {
 }
 
 // Cierra la sesión (o desconecta el código) en este dispositivo tras confirmar. Devuelve true si se cerró. Tu progreso local y el de la nube se conservan.
-function cerrarSesion() {
+function cerrarSesion(confirmar = true) {
   const cfg = syncCfg(), cuenta = !!cfg && cfg.modo === 'cuenta';
-  if (!cfg || !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) return false;
-  if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
+  if (!cfg || (confirmar && !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.'))) return false;
+  if (cuenta) authFetch('logout?scope=local', {}, cfg.access).catch(() => {});   // revoca SOLO la sesión de este dispositivo (scope=local): el usuario se comparte con otras apps y un cierre global las desconectaría. Sin red, igual se cierra aquí
   syncGuarda(null);
   try { sessionStorage.removeItem('exani-sinCuenta'); } catch (e) { /* sin sessionStorage */ }   // al cerrar sesión vuelve la pantalla de inicio
   return true;
@@ -186,7 +188,7 @@ function popupCuenta() {
 
 // Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.
 function viewEntrar() {
-  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
+  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : A.sync.info);
   mount(A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', { class: 'entrar' },
     h('section', { class: 'hero' }, h('h1', {}, 'Estudia Exani III'), h('p', {}, 'Tu preparación para el EXANI-III. Entra con tu cuenta y tu progreso te sigue en el celular y en la computadora.')),
     entrarCorreo(msg, () => render()), msg,

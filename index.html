@@ -1655,7 +1655,7 @@ const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) 
 // Sin sesión se muestra la pantalla de inicio de sesión. «Continuar sin cuenta» vale solo por esta visita (sessionStorage); sin sessionStorage no se exige.
 const sinCuentaEstaVisita = () => { try { return typeof sessionStorage === 'undefined' || !!sessionStorage.getItem('exani-sinCuenta'); } catch (e) { return true; } };
 const requiereLogin = () => !syncCfg() && !sinCuentaEstaVisita();
-A.sync = { enCurso: false, aplicando: false, error: '', timer: null, fallos: 0 };
+A.sync = { enCurso: false, aplicando: false, error: '', info: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args, token) {
   const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(args) });
@@ -1767,6 +1767,8 @@ async function recogeSesionOAuth() {
   if (!/^#(access_token|error)=/.test(location.hash)) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   history.replaceState(null, '', location.pathname + location.search + '#/cuenta');   // los tokens no se quedan en la barra ni en el historial
+  const inicio = +localStorage.getItem('exani-oauth') || 0; localStorage.removeItem('exani-oauth');
+  if (p.get('access_token') && (!inicio || Date.now() - inicio > 600000)) { A.sync.error = 'Se ignoró un enlace de inicio de sesión que no empezaste tú. Si querías entrar, pulsa «Entrar con Google».'; return true; }
   if (p.get('error')) { A.sync.error = 'Google no permitió entrar: ' + (p.get('error_description') || p.get('error')); return true; }
   try {
     const r = await fetch(`${SYNC_URL}/auth/v1/user`, { headers: { apikey: SYNC_KEY, Authorization: 'Bearer ' + p.get('access_token') } });
@@ -1777,7 +1779,7 @@ async function recogeSesionOAuth() {
   } catch (e) { A.sync.error = 'No se pudo entrar con Google: ' + e.message; }
   return true;
 }
-const entrarGoogle = () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; };
+const entrarGoogle = () => { try { localStorage.setItem('exani-oauth', String(Date.now())); } catch (e) { /* sin localStorage */ } location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; };
 const urlApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
 
 // Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
@@ -1809,10 +1811,10 @@ function entrarCorreo(msg, alTerminar = () => viewSync()) {
 }
 
 // Cierra la sesión (o desconecta el código) en este dispositivo tras confirmar. Devuelve true si se cerró. Tu progreso local y el de la nube se conservan.
-function cerrarSesion() {
+function cerrarSesion(confirmar = true) {
   const cfg = syncCfg(), cuenta = !!cfg && cfg.modo === 'cuenta';
-  if (!cfg || !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) return false;
-  if (cuenta) authFetch('logout', {}, cfg.access).catch(() => {});   // revoca la sesión en el servidor; si no hay red, igual se cierra aquí
+  if (!cfg || (confirmar && !confirm(cuenta ? 'Se cerrará tu sesión en este dispositivo. Tu progreso aquí y en la nube se conserva.' : 'Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.'))) return false;
+  if (cuenta) authFetch('logout?scope=local', {}, cfg.access).catch(() => {});   // revoca SOLO la sesión de este dispositivo (scope=local): el usuario se comparte con otras apps y un cierre global las desconectaría. Sin red, igual se cierra aquí
   syncGuarda(null);
   try { sessionStorage.removeItem('exani-sinCuenta'); } catch (e) { /* sin sessionStorage */ }   // al cerrar sesión vuelve la pantalla de inicio
   return true;
@@ -1835,7 +1837,7 @@ function popupCuenta() {
 
 // Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.
 function viewEntrar() {
-  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
+  const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : A.sync.info);
   mount(A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', { class: 'entrar' },
     h('section', { class: 'hero' }, h('h1', {}, 'Estudia Exani III'), h('p', {}, 'Tu preparación para el EXANI-III. Entra con tu cuenta y tu progreso te sigue en el celular y en la computadora.')),
     entrarCorreo(msg, () => render()), msg,
@@ -1890,6 +1892,20 @@ async function verificaSesion() {
 }
 const fechaCorta = (t) => (t ? new Date(t).toLocaleString() : '—');
 
+// Borra el progreso de esta cuenta en la nube (solo los datos de esta app; el inicio de sesión se comparte con otras apps y no se toca) y cierra la sesión aquí.
+async function borrarDatosNube() {
+  if (!confirm('Se borra tu progreso guardado en la nube y se cierra tu sesión en este dispositivo. Lo que hay aquí se conserva. Tu inicio de sesión (correo o Google) no se borra. ¿Continuar?')) return;
+  try { await rpc('exani_cuenta_borrar', {}, await tokenCuenta()); }
+  catch (e) { A.sync.error = 'No se pudieron borrar los datos: ' + e.message; return viewCuenta(); }
+  cerrarSesion(false); A.sync.error = ''; A.sync.info = 'Tus datos de la nube se borraron y se cerró tu sesión. Lo que hay en este dispositivo se conserva.';
+  render();
+}
+// Quita la copia guardada de la app y recarga para traer la última versión. No toca tu progreso (IndexedDB) ni tu sesión.
+async function actualizaApp() {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) if (k.startsWith('estudia-exani-')) await caches.delete(k); } catch (e) { /* sin service worker */ }
+  location.reload();
+}
+
 async function viewCuenta() {
   const cfg = syncCfg(), cuenta = !!cfg && cfg.modo === 'cuenta', now = Date.now();
   const total = A.state.log.length, aciertos = A.state.log.filter((e) => e.correcta).length;
@@ -1917,7 +1933,9 @@ async function viewCuenta() {
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
       cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
-      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema')),
+      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema'),
+      cuenta ? h('button', { class: 'btn alt', onclick: borrarDatosNube }, 'Borrar mis datos de la nube') : ''),
+    h('p', { class: 'muted' }, 'Versión de la app: ' + BUILD_ID + ' · ', h('button', { class: 'btn alt', onclick: actualizaApp }, 'Actualizar la app ahora')),
   ];
   page('#/cuenta', h('h1', {}, 'Mi cuenta'), sesion,
     h('h2', {}, 'Tus estadísticas'),
@@ -1954,6 +1972,8 @@ const RUTAS = [
   [/^#\/progreso$/, () => viewProgreso()],
   [/^#?\/?$/, () => viewDashboard()],
 ];
+
+const BUILD_ID = '3b3aa3a4b9';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
