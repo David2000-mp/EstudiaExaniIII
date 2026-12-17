@@ -1886,8 +1886,10 @@ async function viewCuenta() {
     h('h2', {}, 'Ajustes'), ...ajustes, msg,
     h('p', { class: 'muted' }, 'Las puntuaciones son estimaciones de práctica con tus propias respuestas; no son una calificación oficial de Ceneval.'));
 
-  if (cuenta) verificaSesion().then((u) => { estado.textContent = 'Verificada con el servidor ✓ · Entraste con ' + (PROVEEDOR[(u.app_metadata || {}).provider] || (u.app_metadata || {}).provider || 'tu cuenta') + ' · Cuenta creada: ' + fechaCorta(u.created_at); })
-    .catch((e) => { estado.textContent = '⚠ ' + e.message; });
+  if (cuenta) verificaSesion().then((u) => {
+    const m = (u.app_metadata || {}), metodos = (m.providers && m.providers.length ? m.providers : [m.provider]).filter(Boolean).map((x) => PROVEEDOR[x] || x).join(' y ');
+    estado.textContent = 'Verificada con el servidor ✓ · Métodos de acceso de tu cuenta: ' + (metodos || '—') + ' · Cuenta creada: ' + fechaCorta(u.created_at);
+  }).catch((e) => { estado.textContent = '⚠ ' + e.message; });
 }
 
 ;
