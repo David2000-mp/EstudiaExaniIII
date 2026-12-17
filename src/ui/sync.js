@@ -128,6 +128,7 @@ async function recogeSesionOAuth() {
   } catch (e) { A.sync.error = 'No se pudo entrar con Google: ' + e.message; }
   return true;
 }
+const entrarGoogle = () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; };
 const urlApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
 
 // Entrar con correo: se pide un código, llega por email y se escribe aquí. Funciona igual en el primer dispositivo y en los demás.
@@ -152,7 +153,7 @@ function entrarCorreo(msg, alTerminar = () => viewSync()) {
       alTerminar();
     } catch (e) { msg.textContent = 'No se pudo entrar: ' + e.message; }
   } }, 'Entrar');
-  const google = h('button', { class: 'btn', onclick: () => { location.href = `${SYNC_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(urlApp())}`; } }, 'Entrar con Google');
+  const google = h('button', { class: 'btn', onclick: entrarGoogle }, 'Entrar con Google');
   return h('div', {}, h('h2', {}, 'Entrar con Google'), h('p', {}, 'Un toque con tu cuenta de Google. Hazlo igual en cada dispositivo y todos compartirán tu progreso.'), google,
     h('h2', {}, 'O con un código por correo'), h('p', {}, 'Escribe tu correo, te llega un código y entras.'),
     h('div', { class: 'form' }, correo, pide), h('div', { class: 'form' }, codigo, entra));
@@ -166,6 +167,21 @@ function cerrarSesion() {
   syncGuarda(null);
   try { sessionStorage.removeItem('exani-sinCuenta'); } catch (e) { /* sin sessionStorage */ }   // al cerrar sesión vuelve la pantalla de inicio
   return true;
+}
+
+// Pop-up al abrir la app: si este dispositivo sincroniza con un código (sin cuenta), avisa y ofrece pasar a Google. «Ahora no» lo oculta hasta la próxima visita.
+function popupCuenta() {
+  const cfg = syncCfg();
+  if (!cfg || cfg.modo === 'cuenta') return;
+  try { if (sessionStorage.getItem('exani-popupCuenta')) return; } catch (e) { return; }   // sin sessionStorage no se muestra
+  const cierra = () => { try { sessionStorage.setItem('exani-popupCuenta', '1'); } catch (e) { /* nada */ } capa.remove(); };
+  const principal = h('button', { class: 'btn', onclick: () => { cierra(); entrarGoogle(); } }, 'Entrar con Google');
+  const capa = h('div', { class: 'popup-fondo', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Iniciar sesión con Google' },
+    h('div', { class: 'popup' }, h('h2', {}, 'Ya sincronizas con un código'),
+      h('p', {}, 'Este dispositivo no tiene una cuenta. Entra con tu cuenta de Google: tu progreso pasa a ella sin perder nada y el código se borra de la nube, para que nadie más pueda usarlo.'),
+      h('div', { class: 'row' }, principal, h('button', { class: 'btn alt', onclick: () => { cierra(); location.hash = '#/sync'; } }, 'Usar correo'), h('button', { class: 'btn alt', onclick: cierra }, 'Ahora no'))));
+  document.body.appendChild(capa);
+  principal.focus();
 }
 
 // Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.

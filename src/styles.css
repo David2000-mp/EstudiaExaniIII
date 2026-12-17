@@ -315,3 +315,6 @@ details.subtema>summary .nm{font-weight:700;color:var(--primary-d)}details.subte
 .dispositivos{padding-left:18px;line-height:1.7}
 .cuenta-card{border:1px solid var(--line,#ddd);border-radius:14px;padding:14px 16px;margin:10px 0}
 main.entrar{max-width:520px;margin:5vh auto}
+.popup-fondo{position:fixed;inset:0;background:rgba(20,20,40,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.popup{background:#fff;border-radius:20px;padding:22px 24px;max-width:440px;box-shadow:var(--shadow)}
+.popup h2{margin-top:0}

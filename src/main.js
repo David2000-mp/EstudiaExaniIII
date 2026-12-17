@@ -71,5 +71,6 @@ async function boot() {
   window.addEventListener('hashchange', render);
   registrarSw();
   render();
+  popupCuenta();
 }
 boot();
