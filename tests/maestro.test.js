@@ -81,7 +81,7 @@ test('maestro_exercises_became_multiple_choice_questions_with_the_maestro_answer
   ['A', 'B', 'C', 'D'].forEach((l) => assert.ok(por(l) >= 25 && por(l) <= 45, `letra ${l}: ${por(l)}`));
   // respuesta del Maestro tal cual y procedimiento como explicación
   const q = mq.find((x) => x.id === 'mae-04-1');
-  assert.equal(q.opciones[q.clave], '$680'); assert.match(q.explicacion, /800×0\.85=680/);
+  assert.equal(q.opciones[q.clave], '$680'); assert.match(q.explicacion, /800 × 0\.85 = \$680/);
   assert.ok(mq.filter((x) => /Cálculo/.test(x.tema)).every((x) => /complementario/i.test(x.subarea)), 'el cálculo queda fuera de la mezcla del simulacro');
   // ya hay preguntas en lecciones que antes tenían 0
   const n = (t) => bank.filter((x) => x.leccion === t).length;
