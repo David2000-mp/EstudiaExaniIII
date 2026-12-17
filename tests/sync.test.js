@@ -73,3 +73,13 @@ test('merge_is_order_independent_repeatable_and_never_loses_answers_over_random_
     assert.equal(ab.state.log.length, claves.size, 'ninguna respuesta se pierde ni se duplica, semilla ' + s);
   }
 });
+
+test('merging_keeps_every_connected_device_with_its_most_recent_sighting', () => {
+  const a = { dispositivos: { tel: { nombre: 'Android · Chrome', ultima: 500 }, pc: { nombre: 'Windows · Chrome', ultima: 100 } } };
+  const b = { dispositivos: { pc: { nombre: 'Mi PC', ultima: 900 }, ipad: { nombre: 'iPad · Safari', ultima: 300 } } };
+  const m = unirSnapshots(a, b), m2 = unirSnapshots(b, a);
+  assert.deepEqual(Object.keys(m.dispositivos).sort(), ['ipad', 'pc', 'tel']);
+  assert.equal(m.dispositivos.pc.nombre, 'Mi PC', 'gana la vista más reciente (nombre incluido)');
+  assert.deepEqual(m.dispositivos, m2.dispositivos);
+  assert.deepEqual(unirSnapshots(null, null).dispositivos, {});
+});

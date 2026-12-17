@@ -51,6 +51,16 @@ export function unirSnapshots(a, b) {
     if (v || t) leidos[k] = v;
     if (t) leidosTs[k] = t;
   }
-  return { state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  const dispositivos = { ...(b.dispositivos || {}) };
+  for (const [id, d] of Object.entries(a.dispositivos || {})) if (!dispositivos[id] || d.ultima >= dispositivos[id].ultima) dispositivos[id] = d;
+  return { dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
+}
+
+// Nombre legible de este dispositivo a partir del navegador, p. ej. "Android · Chrome". El usuario puede cambiarlo.
+export function nombreDispositivo(ua) {
+  ua = String(ua || '');
+  const so = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Dispositivo';
+  const nav = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\/|CriOS/.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+  return nav ? `${so} · ${nav}` : so;
 }

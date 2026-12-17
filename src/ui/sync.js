@@ -32,17 +32,20 @@ async function guardaLocal(m) {
 
 // Trae lo de la nube, lo une con lo local, guarda el resultado en ambos lados. Reintenta si otro dispositivo escribió mientras tanto.
 async function sincronizar() {
-  const cfg = syncCfg();
+  let cfg = syncCfg();
   if (!cfg || A.sync.enCurso) return false;
+  if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {
     const clave = await claveDe(cfg.codigo);
     for (let intento = 0; intento < 3; intento++) {
       const remoto = await rpc('exani_sync_get', { p_clave: clave });
-      const unido = uneYAsigna(await leeExtras(), remoto && remoto.datos);
+      const extras = await leeExtras();
+      extras.dispositivos = { ...(cfg.dispositivos || {}), [cfg.id]: { nombre: cfg.nombre || nombreDispositivo(navigator.userAgent), ultima: Date.now() } };
+      const unido = uneYAsigna(extras, remoto && remoto.datos);
       await guardaLocal(unido);
       const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
-      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); A.sync.fallos = 0; return true; }
+      if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now(), dispositivos: unido.dispositivos }); A.sync.fallos = 0; return true; }
     }
     throw new Error('Otro dispositivo escribió al mismo tiempo. Intenta de nuevo.');
   } catch (e) {
@@ -68,6 +71,17 @@ function codigoCaja(codigo) {
   return h('div', { class: 'row' }, txt, ver, copia);
 }
 
+// Lista de dispositivos que ya se sincronizaron con este código, con su última vez. «Esta» marca el dispositivo actual; el nombre se puede cambiar.
+function listaDispositivos(cfg) {
+  const ds = Object.entries(cfg.dispositivos || {}).sort((a, b) => b[1].ultima - a[1].ultima);
+  if (!ds.length) return h('p', { class: 'muted' }, 'Aún no hay dispositivos en la lista: pulsa «Sincronizar ahora».');
+  const nombre = h('input', { type: 'text', value: cfg.nombre || nombreDispositivo(navigator.userAgent), maxlength: '30', 'aria-label': 'Nombre de este dispositivo' });
+  const guarda = h('button', { class: 'btn alt', onclick: async () => { syncGuarda({ ...syncCfg(), nombre: nombre.value.trim() || nombreDispositivo(navigator.userAgent) }); await sincronizar(); viewSync(); } }, 'Guardar nombre');
+  return h('div', {}, h('h2', {}, `Dispositivos sincronizados (${ds.length})`),
+    h('ul', { class: 'dispositivos' }, ...ds.map(([id, d]) => h('li', {}, h('b', {}, d.nombre), id === cfg.id ? ' (este dispositivo)' : '', ' — última vez: ' + new Date(d.ultima).toLocaleString()))),
+    h('p', { class: 'muted' }, 'Nombre de este dispositivo:'), h('div', { class: 'form' }, nombre, guarda));
+}
+
 function viewSync() {
   const cfg = syncCfg();
   const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
@@ -83,6 +97,7 @@ function viewSync() {
     h('p', {}, h('b', {}, 'Sincronización activa. '), cfg.ultima ? 'Última vez: ' + new Date(cfg.ultima).toLocaleString() : 'Aún no se ha sincronizado.'),
     h('p', {}, 'Tu código para conectar otros dispositivos:'), codigoCaja(cfg.codigo.match(/.{4}/g).join('-')),
     h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.'),
+    listaDispositivos(cfg),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
       h('button', { class: 'btn alt', onclick: () => { if (confirm('Este dispositivo dejará de sincronizarse. Tu progreso aquí y en la nube se conserva.')) { syncGuarda(null); viewSync(); } } }, 'Desconectar este dispositivo')),
   ] : [

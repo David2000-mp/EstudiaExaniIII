@@ -312,3 +312,4 @@ details.subtema{margin:8px 0;border-left:3px solid var(--primary-soft);padding:2
 details.subtema>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:8px 2px}
 details.subtema>summary .nm{font-weight:700;color:var(--primary-d)}details.subtema>summary .ct{font-size:.82rem;color:var(--muted)}
 .codigo{font:700 1.3rem ui-monospace,monospace;letter-spacing:.06em;background:#f3f0ff;padding:10px 14px;border-radius:10px;display:inline-block;user-select:all}
+.dispositivos{padding-left:18px;line-height:1.7}
