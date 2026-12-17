@@ -31,7 +31,7 @@ export function unirSnapshots(a, b) {
   //    así lo contestado en dos dispositivos suma en vez de pisarse.
   const vistos = new Set(), log = [];
   for (const e of [...((a.state || {}).log || []), ...((b.state || {}).log || [])]) { const k = e.id + '|' + e.now; if (!vistos.has(k)) { vistos.add(k); log.push(e); } }
-  log.sort((x, y) => x.now - y.now);
+  log.sort((x, y) => x.now - y.now || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));   // empates por hora: orden fijo para que el resultado no dependa de qué dispositivo une
   const intentos = { ...((b.state || {}).intentos || {}) };   // preguntas sin registro (datos antiguos): gana el intento más reciente
   for (const [id, v] of Object.entries((a.state || {}).intentos || {})) if (!intentos[id] || (v.ultimo || 0) >= (intentos[id].ultimo || 0)) intentos[id] = v;
   const porId = {};

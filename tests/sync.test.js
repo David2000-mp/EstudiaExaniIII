@@ -49,3 +49,27 @@ test('unmarking_a_lesson_as_read_propagates_when_it_is_the_most_recent_action', 
   assert.equal(unirSnapshots({ leidos: { X: true } }, { leidos: {} }).leidos.X, true, 'datos antiguos sin hora: se conserva la lectura');
   assert.equal(unirSnapshots({ leidos: { L: false } }, { leidos: {} }).leidos.L, undefined, 'un «no leído» sin hora no deja rastro');
 });
+
+// Datos aleatorios: unir en cualquier orden o repetido nunca pierde ni cambia nada.
+function azar(sem) {
+  let x = sem; const r = () => ((x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const log = [], leidos = {}, leidosTs = {}, tarjetaSrs = {};
+  // el mismo (pregunta, hora) siempre es la misma respuesta, como en la vida real (una respuesta ocurre en un solo dispositivo)
+  for (let i = 0; i < 25; i++) { const id = 'q' + Math.floor(r() * 8), now = 1000 + Math.floor(r() * 40) * 10; log.push({ id, correcta: (id.charCodeAt(1) + now / 10) % 2 === 0, ms: 1 + ((id.charCodeAt(1) * now) % 90), now }); }
+  const u = [...new Map(log.map((e) => [e.id + '|' + e.now, e])).values()];
+  for (let i = 0; i < 6; i++) { const k = 'L' + Math.floor(r() * 5); leidosTs[k] = 100 + Math.floor(r() * 50); leidos[k] = r() > 0.5; }
+  for (let i = 0; i < 4; i++) tarjetaSrs['c' + Math.floor(r() * 5)] = { n: 1, dias: 1 + Math.floor(r() * 9), proximo: 1e9 + Math.floor(r() * 1e8) };
+  return { state: { intentos: {}, log: u }, leidos, leidosTs, tarjetaSrs, ankiEdits: {}, fechaExamen: '', hist: {} };
+}
+const ord = (o) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => (x < y ? -1 : 1)));
+const norm = (m) => JSON.stringify([m.state.log, ord(m.state.intentos), ord(m.leidos), ord(m.leidosTs), ord(m.tarjetaSrs)]);
+test('merge_is_order_independent_repeatable_and_never_loses_answers_over_random_data', () => {
+  for (let s = 1; s <= 200; s++) {
+    const [a, b, c] = [azar(s), azar(s * 7 + 1), azar(s * 13 + 5)];
+    assert.equal(norm(unirSnapshots(a, b)), norm(unirSnapshots(b, a)), 'conmutativa, semilla ' + s);
+    assert.equal(norm(unirSnapshots(unirSnapshots(a, b), c)), norm(unirSnapshots(a, unirSnapshots(b, c))), 'asociativa, semilla ' + s);
+    const ab = unirSnapshots(a, b); assert.equal(norm(unirSnapshots(ab, a)), norm(ab), 'idempotente, semilla ' + s);
+    const claves = new Set([...a.state.log, ...b.state.log].map((e) => e.id + '|' + e.now));
+    assert.equal(ab.state.log.length, claves.size, 'ninguna respuesta se pierde ni se duplica, semilla ' + s);
+  }
+});

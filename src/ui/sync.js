@@ -10,14 +10,19 @@ async function rpc(nombre, args) {
   if (!r.ok) throw new Error('El servidor respondió ' + r.status);
   return r.json();
 }
-async function snapshotLocal() {
+// Lo asíncrono (IndexedDB) se lee antes; el resto se toma, se une y se asigna SIN esperas en medio, para que ninguna respuesta tuya se cuele y se pierda.
+async function leeExtras() {
   const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', hist };
+  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '' };
 }
-async function aplicaLocal(m) {
+function uneYAsigna(extras, remoto) {
+  const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, ...extras }, remoto);
+  A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+  return m;
+}
+async function guardaLocal(m) {
   A.sync.aplicando = true;
   try {
-    A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
     await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
     if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
@@ -34,8 +39,8 @@ async function sincronizar() {
     const clave = await claveDe(cfg.codigo);
     for (let intento = 0; intento < 3; intento++) {
       const remoto = await rpc('exani_sync_get', { p_clave: clave });
-      const unido = unirSnapshots(await snapshotLocal(), remoto && remoto.datos);
-      await aplicaLocal(unido);
+      const unido = uneYAsigna(await leeExtras(), remoto && remoto.datos);
+      await guardaLocal(unido);
       const r = await rpc('exani_sync_put', { p_clave: clave, p_datos: unido, p_base: remoto ? remoto.actualizado : null });
       if (r.ok) { syncGuarda({ ...cfg, ultima: Date.now() }); A.sync.fallos = 0; return true; }
     }
