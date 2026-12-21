@@ -38,7 +38,7 @@ const go = (hash) => { location.hash = hash; };
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -65,6 +65,11 @@ function enlaceLeccion(q) {
   return u ? h('div', { class: 'repasa' }, h('a', { class: 'btn alt', href: `#/aula/aprender/${q.area}/${encodeURIComponent(u.tema)}` + (u.titulo ? '/' + encodeURIComponent(u.titulo) : '') }, u.etiqueta)) : null;
 }
 
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+// Texto con fracciones y exponentes dibujados como notación (solo en matemáticas).
+const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).map((p) => typeof p === 'string' ? p
+  : p.sup !== undefined ? h('sup', {}, p.sup) : h('span', { class: 'frac' }, h('span', {}, p.num), h('span', { class: 'den' }, p.den)));
+
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
 function questionView(q, { seleccion, revelar, onSelect } = {}) {
   const letras = Object.keys(q.opciones).sort();
@@ -75,13 +80,13 @@ function questionView(q, { seleccion, revelar, onSelect } = {}) {
       h('pre', { class: 'ctx' }, q.contexto)) : null,
     q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
-    h('p', { class: 'enun' }, q.enunciado),
+    h('p', { class: 'enun' }, mate(q.enunciado, q.area)),
     h('div', { class: 'ops' }, letras.map((l) => {
       let cls = 'op';
       if (revelar) cls += l === q.clave ? ' ok' : l === seleccion ? ' mal' : '';
       else if (l === seleccion) cls += ' sel';
       return h('button', { class: cls, disabled: revelar ? true : null, onclick: () => onSelect && onSelect(l) },
-        h('b', {}, l + ') '), q.opciones[l]);
+        h('b', {}, l + ') '), mate(q.opciones[l], q.area));
     })),
     revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
       /^Sin explicación/.test(q.explicacion || '') ? 'Esta pregunta no trae explicación en su fuente.' : q.explicacion,

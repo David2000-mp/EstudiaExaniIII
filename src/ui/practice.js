@@ -1,28 +1,33 @@
 // Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
-function runPractice(preguntas, { titulo, volver, alTerminar }) {
+// sinAyuda (mini examen): no hay retroalimentación hasta el final. Cuenta igual para el dominio.
+function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false }) {
   let i = 0;
   let sel = null;
   let t0 = Date.now();
-  const aciertos = [];
+  const aciertos = [], elegidas = [];
+  const registra = async (q) => {
+    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now() });
+    aciertos.push(sel === q.clave); elegidas.push(sel);
+    await persist();
+  };
   const paint = () => {
     if (i >= preguntas.length) {
       const ok = aciertos.filter(Boolean).length;
       page('#/practica', h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`),
         h('p', {}, 'Las respuestas falladas se guardaron en el laboratorio de errores.'),
-        h('a', { class: 'btn', href: volver || '#/practica' }, 'Volver'));
+        h('a', { class: 'btn', href: volver || '#/practica' }, 'Volver'),
+        sinAyuda ? preguntas.map((q, k) => questionView(q, { seleccion: elegidas[k], revelar: true })) : null);
       if (alTerminar) alTerminar(ok);
       return;
     }
     const q = preguntas[i];
     page('#/practica', h('h1', {}, titulo), h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
-      questionView(q, { seleccion: sel, revelar: sel !== null, onSelect: async (l) => {
+      questionView(q, { seleccion: sel, revelar: !sinAyuda && sel !== null, onSelect: async (l) => {
         sel = l;
-        A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: l === q.clave, ms: Date.now() - t0, now: Date.now() });
-        aciertos.push(l === q.clave);
-        await persist();
+        if (!sinAyuda) await registra(q);
         paint();
       } }),
-      sel !== null ? h('button', { class: 'btn', onclick: () => { i += 1; sel = null; t0 = Date.now(); paint(); } },
+      sel !== null ? h('button', { class: 'btn', onclick: async () => { if (sinAyuda) await registra(q); i += 1; sel = null; t0 = Date.now(); paint(); } },
         i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado') : null);
   };
   paint();
@@ -46,7 +51,7 @@ function viewPractica() {
     temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), temas.map((t) => h('option', { value: t }, t)));
   };
   const info = h('p', { class: 'muted' }, '');
-  page('#/practica', h('h1', {}, 'Practicar'),
+  page('#/practica', h('h1', {}, 'Práctica libre'),
     h('div', { class: 'form' }, areaSel, temaSel, difSel, nSel,
       h('button', { class: 'btn', onclick: () => {
         const pool = A.bank.filter((q) => (!areaSel.value || q.area === areaSel.value) && (!temaSel.value || q.tema === temaSel.value)
@@ -63,6 +68,7 @@ function viewErrores() {
   const byId = new Map(A.bank.map((q) => [q.id, q]));
   const pend = Object.entries(A.state.intentos).filter(([, v]) => v.proximoRepaso !== null);
   page('#/errores', h('h1', {}, 'Laboratorio de errores'),
+    h('p', { class: 'muted' }, 'Aquí corriges las preguntas que fallaste. Las tarjetas (Estudiar › Repasar) son otra cosa: sirven para recordar contenido.'),
     h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
     ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
       { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),

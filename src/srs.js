@@ -3,7 +3,7 @@ export const INTERVALOS_DIAS = [1, 3, 7, 14];
 
 export function emptyState() { return { intentos: {}, log: [] }; }
 
-// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta en repaso -> sube 1 -> 3 -> 7 -> 14 -> graduada.
+// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube 1 -> 3 -> 7 -> 14 -> graduada.
 export function recordAttempt(state, { preguntaId, correcta, ms, now }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
@@ -11,7 +11,7 @@ export function recordAttempt(state, { preguntaId, correcta, ms, now }) {
   if (!correcta) {
     cur.nivel = 0;
     cur.proximoRepaso = now + INTERVALOS_DIAS[0] * DAY_MS;
-  } else if (prev.nivel !== null && prev.proximoRepaso !== null) {
+  } else if (prev.nivel !== null && prev.proximoRepaso !== null && now >= prev.proximoRepaso) {   // antes de su fecha no avanza
     const next = prev.nivel + 1;
     if (next < INTERVALOS_DIAS.length) {
       cur.nivel = next;

@@ -349,3 +349,25 @@ main.entrar{max-width:520px;margin:5vh auto}
   .estacion.inicio .nodo,.estacion.meta .nodo{margin-left:0}
   .estacion.inicio .tarjeta-ruta,.estacion.meta .tarjeta-ruta{text-align:left}
 }
+
+/* Aprender como recorrido: una lección a la vez */
+.indicadores{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:.93rem;margin:4px 0}
+details.temario{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 14px;margin:10px 0}
+details.temario>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--primary-d)}
+.lec-link{display:flex;gap:10px;align-items:baseline;padding:8px 14px;text-decoration:none;color:inherit;border-radius:8px;min-height:36px}
+.lec-link .nm{flex:1}.lec-link small{color:var(--muted)}.lec-link.actual{background:var(--primary-soft);font-weight:700}
+.leccion-actual{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin:12px 0}
+.leccion-actual .tit{margin:8px 0 0}.leccion-actual .etiqueta{display:inline-block;background:var(--primary-soft);color:var(--primary-d)}
+.leccion-actual details.seccion{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.leccion-actual details.seccion>summary{display:flex;gap:10px;cursor:pointer;padding:12px 0;font-weight:700}
+.leccion-actual details.seccion>summary .nm{flex:1}.leccion-actual details.seccion>summary small{color:var(--muted);font-weight:500}
+details.fuentes{margin:12px 0;font-size:.92rem}details.fuentes>summary{cursor:pointer;color:var(--muted)}
+.row.secundarias{opacity:.85;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.92em;margin:0 2px}
+.frac .den{border-top:1px solid currentColor;padding:0 3px}
+.popup{position:relative}.popup .cerrar{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1}
+.btn.chico{padding:5px 12px;font-size:.85rem}
+.leccionhead .indicadores+p{margin:4px 0}
+.leccionhead h2{margin-top:0}
+.leccionhead .miga{color:var(--muted);font-weight:600}
+@media (max-width:640px){.leccionhead .em{display:none}}

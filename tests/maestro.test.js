@@ -54,7 +54,7 @@ test('the_33_image_only_pages_are_transcribed_to_text_in_the_library', () => {
 });
 
 test('questions_are_tagged_by_lesson_and_every_tag_points_to_an_existing_lesson', () => {
-  const titulos = new Set(mae.map((p) => p.titulo));
+  const titulos = new Set(Object.values(L).flatMap((l) => (l.profundizacion || []).map((p) => p.titulo)));
   const tag = bank.filter((q) => q.leccion);
   assert.ok(tag.length > 450, 'hay ' + tag.length);
   tag.forEach((q) => assert.ok(titulos.has(q.leccion), `${q.id}: «${q.leccion}» no es una lección`));

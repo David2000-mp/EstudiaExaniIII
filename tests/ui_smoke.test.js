@@ -49,7 +49,7 @@ async function boot() {
 test('every_route_renders_with_its_heading', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
-  const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Practicar'], ['#/simulacro', 'Simulacro EXANI-III'],
+  const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacro EXANI-III'],
     ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'], ['#/ruta', 'Mi ruta de estudio'],
     ['#/aula/aprender', 'Aula de estudio'], ['#/aula/aprender/matematico', 'Aritmética'], ['#/aula/practicar', 'Aula de estudio'],
     ['#/aula/practicar/lectora', 'Interpretación'], ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
@@ -90,7 +90,7 @@ test('exam_flow_completes_and_never_shows_an_official_score', async () => {
 test('study_check_and_anki_download_do_not_throw', async () => {
   const { app, render } = await boot();
   await render('#/aula/practicar/metodologia');
-  const comprobar = findAll(app, (n) => n.tag === 'button' && /^Comprobar/.test(textOf(n)));
+  const comprobar = findAll(app, (n) => n.tag === 'button' && /^Mini examen/.test(textOf(n)));
   assert.ok(comprobar.length >= 4, 'cada tema con ≥5 preguntas ofrece comprobación');
   comprobar[0].click(); await tick();
   assert.ok(textOf(app).includes('Pregunta 1 de 5'), 'la comprobación presenta 5 preguntas');
@@ -105,11 +105,11 @@ test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   assert.ok(txt.includes('Etapa 1') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
   assert.ok(txt.includes('Divisibilidad, MCD y mcm'));
   assert.ok(txt.includes('Fuente:'), 'la lección debe citar su fuente');
-  await render('#/aula/aprender/redaccion');
+  await render('#/aula/aprender/redaccion/' + encodeURIComponent('Gramatical y semántica'));
   assert.ok(textOf(app).includes('Uso del gerundio'));
   await render('#/aula/practicar/matematico');
   const cal = findAll(app, (n) => n.className.includes('prow') && /Cálculo/.test(textOf(n)))[0];
-  findAll(cal, (n) => n.tag === 'button' && /^Comprobar/.test(textOf(n)))[0].click(); await tick();
+  findAll(cal, (n) => n.tag === 'button' && /^Mini examen/.test(textOf(n)))[0].click(); await tick();
   assert.ok(textOf(app).includes('Pregunta 1 de 5'), 'con ≥5 preguntas la comprobación debe estar disponible');
 });
 
@@ -125,16 +125,15 @@ test('figures_are_shown_as_text_and_line_references_get_a_note', async () => {
   assert.ok(findAll(app, (n) => n.tag === 'pre' && /^ {0,2}1  /m.test(textOf(n))).length > 0, 'el pasaje debe mostrar sus líneas numeradas');
 });
 
-test('lessons_have_a_profundizar_tab_with_the_worked_explanations_and_english_is_covered', async () => {
+test('a_deep_dive_lesson_is_one_screen_with_its_steps_and_non_official_warning', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""');
-  await render('#/aula/aprender/matematico/' + encodeURIComponent('Aritmética'));
+  await render('#/aula/aprender/matematico/' + encodeURIComponent('Aritmética') + '/' + encodeURIComponent('Fracciones, razones y proporcionalidad'));
   const txt = textOf(app);
-  assert.ok(txt.includes('Fracciones equivalentes y simplificación') && txt.includes('Paso 1. Busca un divisor común'), 'la profundización va dentro del tema, sin pestañas');
-  assert.ok(/complementario/i.test(txt) && /no (es|son) (material )?oficial|no oficial/i.test(txt), 'debe indicar que es material complementario no oficial');
-  assert.equal(findAll(app, (n) => n.tag === 'button' && /Profundizar/.test(textOf(n))).length, 0, 'ya no hay pestañas por lección');
-  await render('#/aula/aprender/ingles');
-  assert.ok(textOf(app).includes('Voz pasiva'), 'el tema de inglés debe mostrar su profundización');
+  assert.ok(txt.includes('Fracciones equivalentes y simplificación') && txt.includes('Paso 1. Busca un divisor común'));
+  assert.ok(/complementario/i.test(txt) && /no oficial|no es oficial/i.test(txt), 'debe indicar que es material complementario no oficial');
+  assert.equal(findAll(app, (n) => n.className.includes('leccion-actual')).length, 1, 'una sola lección en pantalla');
+  await render('#/aula/aprender/ingles/' + encodeURIComponent('Redacción de reportes y ensayos'));
   assert.ok(textOf(app).includes('Redacción de reportes y ensayos'));
 });
 
@@ -145,30 +144,47 @@ test('library_text_is_reflowed_so_pdf_line_breaks_do_not_look_broken', async () 
   assert.equal(r, 'Los antónimos son conceptos que expresan ideas opuestas o contrastantes.' + NL + NL + 'Segundo párrafo.' + NL + '- viñeta uno' + NL + '- viñeta dos');
 });
 
-test('aula_is_a_thematic_study_path_with_stages_numbering_next_step_and_lesson_navigation', async () => {
+test('aula_plan_shows_the_single_action_of_today_and_aprender_is_one_lesson_at_a_time', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""');
   await render('#/aula');
+  assert.ok(textOf(app).includes('Haz el diagnóstico'), 'sin línea base, lo de hoy es el diagnóstico');
+  await render('#/');
+  assert.ok(textOf(app).includes('Haz el diagnóstico'), 'Inicio propone lo mismo que Plan');
+  A("A.state = [...A.bank.filter((q) => q.area === 'metodologia').slice(0, 6)].reduce((s, q) => recordAttempt(s, { preguntaId: q.id, correcta: true, ms: 1, now: Date.now() }), A.state)");
+  await render('#/aula');
   const txt = textOf(app);
-  assert.ok(/Tu siguiente paso/.test(txt) && /Aprende/.test(txt) && /Practica/.test(txt) && /Comprueba/.test(txt), 'el plan da 3 pasos concretos');
-  // Estudiar son solo 3 bloques, no una ventana por tema
+  assert.ok(/Tu siguiente paso/.test(txt) && /Aprende/.test(txt) && /Practica/.test(txt) && /Mini examen/.test(txt), 'el plan da 3 pasos concretos');
   const tabs = findAll(app, (n) => n.tag === 'a' && n.className.includes('btn') && /^#\/aula(\/aprender|\/practicar)?$/.test(n.attrs.href || ''));
   assert.deepEqual([...new Set(tabs.map((n) => n.attrs.href))], ['#/aula', '#/aula/aprender', '#/aula/practicar']);
-  assert.equal(findAll(app, (n) => n.tag === 'a' && /temarow/.test(n.className)).length, 0, 'ya no hay una ventana por tema');
-  // todos los temas en lista, en orden temático: un grupo por tema oficial y una fila por lección
-  const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(app, (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
-  const filas = () => findAll(app, (n) => n.tag === 'details' && n.className === 'tema').length;
+  const temario = () => findAll(app, (n) => n.tag === 'details' && n.className.includes('temario'))[0];
+  const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(temario(), (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
+  const filas = () => findAll(temario(), (n) => n.tag === 'a' && n.attrs['data-fino']).length;
   assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
-  assert.ok(filas() >= 45, 'Matemáticas debe listar sus lecciones una por una: ' + filas());
+  assert.ok(filas() >= 45, 'el temario lista las lecciones: ' + filas());
+  assert.equal(temario().attrs.open, undefined, 'el temario llega cerrado');
+  assert.equal(findAll(app, (n) => n.className.includes('leccion-actual')).length, 1);
   assert.deepEqual(await grupos('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
-  assert.deepEqual((await grupos('metodologia')).slice(0, 2), ['Paradigmas de la investigación', 'Construcción del conocimiento científico']);
-  assert.ok(filas() >= 25, 'Metodología debe listar todos sus temas: ' + filas());
-  const nombres = findAll(app, (n) => n.tag === 'summary' && n.attrs['data-fino']).map((n) => n.attrs['data-fino']);
-  for (const t of ['muestreo', 'validez', 'consentimiento', 'hipótesis', 'cuestionarios']) assert.ok(nombres.some((x) => x.toLowerCase().includes(t)), 'falta un tema de metodología sobre ' + t);
-  // un enlace antiguo a un tema abre su lección
   await render('#/aula/matematico/' + encodeURIComponent('Cálculo'));
-  const abierto = findAll(app, (n) => n.tag === 'details' && n.className === 'tema' && n.attrs.open !== undefined);
-  assert.ok(abierto.some((n) => n.children[0].attrs['data-tema'] === 'Cálculo'), 'el tema pedido llega abierto');
+  assert.ok(textOf(findAll(app, (n) => n.className.includes('leccion-actual'))[0]).includes('Derivadas'), 'un enlace antiguo abre la lección del tema');
+  const botones = findAll(app, (n) => n.tag === 'button').map(textOf);
+  assert.ok(botones.some((b) => /^Practicar \d+/.test(b)) && botones.some((b) => /^Mini examen/.test(b)), 'acciones al final de la lección');
+  assert.ok(findAll(app, (n) => n.tag === 'a' && /Siguiente lección/.test(textOf(n))).length === 1);
+  assert.ok(textOf(app).includes('no cambia tu dominio') && /Lectura: \d+\/\d+/.test(textOf(app)));
+});
+
+test('the_mini_exam_gives_no_feedback_until_the_end', async () => {
+  const { app, A } = await boot();
+  A('A.aviso = ""');
+  A("runPractice(A.bank.filter((q) => q.id.startsWith('bco-met')).slice(0, 2), { titulo: 'mini', sinAyuda: true })");
+  await tick();
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  assert.ok(!textOf(app).includes('Fuente:'), 'sin retroalimentación al contestar');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Siguiente')[0].click(); await tick();
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Ver resultado')[0].click(); await tick();
+  assert.ok(textOf(app).includes('Resultado:') && textOf(app).includes('Fuente:'), 'al final se revisa todo');
+  assert.equal(A('A.state.log.length'), 2);
 });
 
 test('progress_table_lists_every_topic_including_practica_extra_in_study_order', async () => {
@@ -210,7 +226,7 @@ test('feedback_links_to_the_lesson_and_hides_the_missing_explanation_boilerplate
   assert.ok(!txt.includes('Sin explicación en el PDF'), 'no mostrar el texto técnico de la importación');
   const a = findAll(app, (n) => n.tag === 'a' && /Repasa la lección/.test(textOf(n)))[0];
   await render(a.attrs.href);
-  const abiertas = findAll(app, (n) => n.tag === 'details' && n.className === 'tema' && n.attrs.open !== undefined).map((n) => n.children[0].attrs['data-fino']);
+  const abiertas = findAll(app, (n) => n.className.includes('leccion-actual')).map((n) => n.attrs['data-fino']);
   assert.deepEqual(abiertas, ['Porcentajes y variaciones sucesivas'], 'el enlace abre justo esa lección');
 });
 
@@ -288,7 +304,8 @@ test('repaso_flow_rates_cards_saves_each_rating_and_aprender_explains_why_the_te
   const { app, render, A } = await boot();
   await render('#/aula/aprender/metodologia');
   assert.ok(textOf(app).includes('Por qué este tema'), 'cada tema explica su lugar en la ruta');
-  assert.ok(textOf(app).includes('Repaso espaciado de hoy'), 'banner de repaso');
+  await render('#/aula');
+  assert.ok(textOf(app).includes('Tarjetas de hoy'), 'el aviso de tarjetas vive en Plan');
   await render('#/aula/repaso');
   findAll(app, (n) => n.tag === 'button' && /^Empezar/.test(textOf(n)))[0].click(); await tick();
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Mostrar respuesta')[0].click(); await tick();

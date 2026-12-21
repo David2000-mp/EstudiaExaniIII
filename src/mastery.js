@@ -45,12 +45,25 @@ export function areaStats(state, bank) {
 
 export function studyRecommendation(state, bank, now) {
   const vencidas = dueQuestions(state, now);
-  if (vencidas.length) return { tipo: 'repaso', n: vencidas.length, motivo: `Tienes ${vencidas.length} pregunta(s) por repasar en el laboratorio de errores.` };
+  if (vencidas.length) return { tipo: 'repaso', n: vencidas.length, motivo: `Tienes ${vencidas.length} ${vencidas.length === 1 ? 'pregunta' : 'preguntas'} por repasar en el laboratorio de errores.` };
   const stats = areaStats(state, bank);
   const conDatos = Object.entries(stats).filter(([a, s]) => a !== 'extra' && s.respondidas >= MIN_PARA_RECOMENDAR);
   if (!conDatos.length) return { tipo: 'diagnostico', motivo: 'Aún no hay datos suficientes: haz una práctica corta en cada área.' };
   const [area, s] = conDatos.sort((x, y) => x[1].precision - y[1].precision)[0];
   return { tipo: 'practica', area, motivo: `Tu precisión más baja es en ${area} (${Math.round(s.precision * 100)} %).` };
+}
+
+// Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema sin dominar, tema más flojo.
+// temas: [[area, tema]] en el orden de la ruta.
+export function queHacerHoy(state, bank, temas, now) {
+  const vencidas = dueQuestions(state, now);
+  if (vencidas.length) return { tipo: 'repaso', n: vencidas.length };
+  if (state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
+  const filas = temas.map(([area, tema]) => ({ area, tema, ...topicMastery(state, bank, area, tema) }));
+  const pendiente = filas.find((f) => f.estado !== 'dominado');
+  if (pendiente) return { tipo: 'tema', area: pendiente.area, tema: pendiente.tema };
+  const debil = filas.filter((f) => f.respondidas >= MIN_PARA_RECOMENDAR).sort((a, b) => a.precision - b.precision)[0];
+  return debil && debil.precision < 1 ? { tipo: 'debil', area: debil.area, tema: debil.tema, precision: debil.precision } : { tipo: 'simulacro' };
 }
 
 // Días de estudio: cuántos días distintos (hora local) tienen al menos una respuesta, y cuántos seguidos llevas hasta hoy.

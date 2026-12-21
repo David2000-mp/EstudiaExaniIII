@@ -11,9 +11,10 @@ async function viewDashboard() {
   const total = A.state.log.length;
   const aciertos = A.state.log.filter((e) => e.correcta).length;
   const horas = A.state.log.reduce((s, e) => s + e.ms, 0) / 3600000;
-  const temas = temasConPreguntas();
+  const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t));   // los mismos que cuenta Mi ruta
+  const distintas = new Set(A.state.log.map((e) => e.id)).size;
+  const hoy = accionHoy(now);
   const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
-  const rec = studyRecommendation(A.state, A.bank, now);
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewDashboard(); } });
@@ -21,25 +22,27 @@ async function viewDashboard() {
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
-      h('p', {}, `${saludo} ${total ? `Llevas ${total} ${total === 1 ? 'pregunta contestada' : 'preguntas contestadas'}.` : 'Empecemos con una práctica corta.'}`),
-      h('p', {}, h('b', {}, 'Hoy te sugiero: '), rec.motivo),
+      h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'respuesta', 'respuestas')}.` : 'Empecemos por saber dónde estás.'}`),
+      h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
-      h('a', { class: 'btn', href: rec.tipo === 'repaso' ? '#/errores' : '#/practica' }, 'Empezar')),
+      hoy.boton()),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
-      h('div', { class: 'tile' }, h('big', {}, total), 'preguntas contestadas'),
+      h('div', { class: 'tile' }, h('big', {}, total), 'respuestas (incluye repeticiones)'),
+      h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
       h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
       h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
       h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
     h('h2', {}, 'Tu avance por área'),
     h('div', { class: 'areas' }, Object.keys(AREA_NOMBRE).filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };
+      const delArea = A.bank.filter((q) => q.area === a), unicas = delArea.filter((q) => A.state.intentos[q.id]).length;
       return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, style: 'text-decoration:none;color:inherit' },
         h('div', { class: 't' }, h('span', { class: 'em' }, AREA_ICON[a]), AREA_NOMBRE[a]),
-        h('div', { class: 'n' }, s.respondidas ? `${s.respondidas} contestadas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
+        h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'respuesta', 'respuestas')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
-    h('p', { class: 'muted' }, 'Un tema se domina al contestar bien (80 % o más) las últimas 5 preguntas distintas.'));
+    h('p', { class: 'muted' }, 'Un tema se domina con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
 }
 
 async function viewProgreso() {
@@ -59,7 +62,7 @@ async function viewProgreso() {
     h('h2', {}, 'Temas'),
     h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', {}, m.respondidas ? m.respondidas : '—'), h('td', {}, m.respondidas ? pct(m.precision) : '—')); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', {}, m.respondidas ? m.respondidas : '—'), h('td', {}, m.respondidas ? pct(m.precision) : '—')); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;

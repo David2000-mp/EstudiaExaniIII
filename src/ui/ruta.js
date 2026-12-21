@@ -26,20 +26,24 @@ async function popupDiagnostico(area = null) {
       h('button', { class: 'btn alt', onclick: async () => { await A.store.put('config', 'sinDiagnostico', true); capa.cierra(); } }, 'No volver a preguntar')));
 }
 
-// Al abrir un tema que aún no empiezas: propone la ruta (leer → practicar → comprobar). Una vez por tema.
-async function popupRutaTema(area, tema) {
-  if (hayPopup() || estadoTema(area, tema).estado !== 'sin-iniciar') return;
-  const vistos = (await A.store.get('config', 'rutaVista')) || {}, k = area + '|' + tema;
-  if (vistos[k]) return;
-  vistos[k] = Date.now(); await A.store.put('config', 'rutaVista', vistos);
+// La ruta de un tema (leer → practicar → mini examen). Sola, solo la primera vez que abres un tema sin empezar; o al pulsar «Ver ruta del tema».
+async function popupRutaTema(area, tema, pedida = false) {
+  if (hayPopup()) return;
+  if (!pedida) {
+    if (estadoTema(area, tema).estado !== 'sin-iniciar') return;
+    const vistos = (await A.store.get('config', 'rutaVista')) || {}, k = area + '|' + tema;
+    if (vistos[k]) return;
+    vistos[k] = Date.now(); await A.store.put('config', 'rutaVista', vistos);
+  }
   const nLec = filasDeTema(area, tema).length, nPreg = nPreguntas(area, tema);
-  const capa = ventana('Tema nuevo: ' + tema, 'Ruta de estudio del tema',
-    h('p', {}, 'Te propongo esta ruta para dominarlo:'),
+  const capa = ventana('Ruta del tema: ' + tema, 'Ruta de estudio del tema',
+    h('button', { class: 'cerrar', 'aria-label': 'Cerrar', onclick: () => capa.cierra() }, '×'),
+    h('p', {}, 'Te propongo este camino:'),
     h('ol', { class: 'ruta-pasos' },
-      h('li', {}, nLec ? `Lee ${nLec === 1 ? 'la lección' : 'las ' + nLec + ' lecciones'} y márcalas como leídas.` : 'Repasa la teoría en la Biblioteca (aún no tiene lección escrita).'),
-      h('li', {}, nPreg ? 'Practica 10 preguntas y revisa por qué fallaste.' : 'Este tema aún no tiene preguntas; pasa al siguiente.'),
-      h('li', {}, nPreg >= 5 ? 'Contesta «Comprobar 5»: cuando aciertes, el tema cuenta como dominado.' : 'Vuelve a él cuando haya más práctica.')),
-    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => capa.cierra() }, 'Empezar'), h('a', { class: 'btn alt', href: '#/ruta', onclick: () => capa.cierra() }, 'Ver mi ruta completa')));
+      h('li', {}, nLec ? `Lee las lecciones de una en una (hay ${nLec}).` : 'Repasa la teoría en la Biblioteca (aún no tiene lección escrita).'),
+      h('li', {}, nPreg ? 'Practica después de cada lección y revisa por qué fallaste.' : 'Este tema aún no tiene preguntas; pasa al siguiente.'),
+      h('li', {}, nPreg >= 5 ? 'El tema queda dominado con 4 de tus últimas 5 preguntas distintas correctas, practicando o en mini examen.' : 'Vuelve a él cuando haya más práctica.')),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => capa.cierra() }, 'Empezar'), h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'), h('a', { class: 'btn alt', href: '#/ruta', onclick: () => capa.cierra() }, 'Ver mi ruta completa')));
 }
 
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
@@ -59,8 +63,7 @@ async function viewRuta() {
         h('div', { class: 'ruta-tit' }, h('b', {}, AREA_NOMBRE[a.area]), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
-        h('div', { class: 'puntos' }, rutaPlana(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('a', { class: 'punto ' + e, href: enlaceTema(a.area, t), title: `${t} · ${ESTADO_TXT[e].trim()}` }); })),
-        a.estado === 'actual' ? h('a', { class: 'btn', href: enlaceTema(a.area, primerPendiente(a.area)) }, 'Seguir: ' + primerPendiente(a.area)) : null));
+        h('div', { class: 'puntos' }, rutaPlana(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('a', { class: 'punto ' + e, href: enlaceTema(a.area, t), title: `${t} · ${ESTADO_TXT[e].trim()}` }); }))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
@@ -69,5 +72,6 @@ async function viewRuta() {
       h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Hoy'), h('div', { class: 'muted' }, 'Aquí empieza tu ruta'))),
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
+    h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
     h('p', { class: 'muted' }, 'El avance cuenta temas dominados con tus respuestas; no es una calificación oficial de Ceneval.'));
 }
