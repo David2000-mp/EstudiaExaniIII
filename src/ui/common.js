@@ -38,7 +38,7 @@ const go = (hash) => { location.hash = hash; };
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -71,12 +71,12 @@ const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).
   : p.sup !== undefined ? h('sup', {}, p.sup) : h('span', { class: 'frac' }, h('span', {}, p.num), h('span', { class: 'den' }, p.den)));
 
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
-function questionView(q, { seleccion, revelar, onSelect } = {}) {
+function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
   const letras = Object.keys(q.opciones).sort();
   return h('section', { class: 'q' },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
-    q.contexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
+    q.contexto && !sinTexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
       h('pre', { class: 'ctx' }, q.contexto)) : null,
     q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,

@@ -1,6 +1,6 @@
 // Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
 // sinAyuda (mini examen): no hay retroalimentación hasta el final. Cuenta igual para el dominio.
-function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false }) {
+function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, seccion = '#/practica', texto = null }) {
   let i = 0;
   let sel = null;
   let t0 = Date.now();
@@ -10,25 +10,29 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false }
     aciertos.push(sel === q.clave); elegidas.push(sel);
     await persist();
   };
+  const conTexto = (...cuerpo) => texto ? [h('div', { class: 'con-texto' }, texto, h('div', {}, ...cuerpo))] : cuerpo;
+  // Si «Volver» apunta a la pantalla donde ya estás no hay cambio de dirección: se vuelve a dibujar.
+  const salir = () => h('a', { class: 'btn', href: volver || '#/practica', onclick: () => { if (location.hash === (volver || '#/practica')) render(); } }, 'Volver');
   const paint = () => {
     if (i >= preguntas.length) {
       const ok = aciertos.filter(Boolean).length;
-      page('#/practica', h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`),
-        h('p', {}, 'Las respuestas falladas se guardaron en el laboratorio de errores.'),
-        h('a', { class: 'btn', href: volver || '#/practica' }, 'Volver'),
-        sinAyuda ? preguntas.map((q, k) => questionView(q, { seleccion: elegidas[k], revelar: true })) : null);
+      page(seccion, h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`),
+        h('p', {}, 'Las respuestas falladas se guardaron en el laboratorio de errores.'), salir(),
+        ...(sinAyuda ? conTexto(preguntas.map((q, k) => questionView(q, { seleccion: elegidas[k], revelar: true, sinTexto: !!texto }))) : []));
       if (alTerminar) alTerminar(ok);
       return;
     }
     const q = preguntas[i];
-    page('#/practica', h('h1', {}, titulo), h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
-      questionView(q, { seleccion: sel, revelar: !sinAyuda && sel !== null, onSelect: async (l) => {
+    const caja = texto && texto.children[0], pos = caja ? caja.scrollTop : 0;   // el pasaje no pierde el sitio al redibujar
+    page(seccion, h('h1', {}, titulo), ...conTexto(h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
+      questionView(q, { seleccion: sel, sinTexto: !!texto, revelar: !sinAyuda && sel !== null, onSelect: async (l) => {
         sel = l;
         if (!sinAyuda) await registra(q);
         paint();
       } }),
       sel !== null ? h('button', { class: 'btn', onclick: async () => { if (sinAyuda) await registra(q); i += 1; sel = null; t0 = Date.now(); paint(); } },
-        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado') : null);
+        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado') : null));
+    if (caja) caja.scrollTop = pos;
   };
   paint();
 }

@@ -49,7 +49,7 @@ async function boot() {
 test('every_route_renders_with_its_heading', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
-  const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacro EXANI-III'],
+  const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Práctica libre'], ['#/lectura', 'Comprensión lectora'], ['#/simulacro', 'Simulacro EXANI-III'],
     ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'], ['#/ruta', 'Mi ruta de estudio'],
     ['#/aula/aprender', 'Aula de estudio'], ['#/aula/aprender/matematico', 'Aritmética'], ['#/aula/practicar', 'Aula de estudio'],
     ['#/aula/practicar/lectora', 'Interpretación'], ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
@@ -345,4 +345,45 @@ test('the_diagnostic_button_in_simulacro_starts_the_diagnostic', async () => {
   await render('#/simulacro');
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar diagnóstico')[0].click(); await tick(); await tick();
   assert.ok(textOf(app).includes('sección 1 de'), 'el botón debe abrir el examen de diagnóstico');
+});
+
+test('reading_section_groups_every_question_under_its_text_without_repeats', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  assert.equal(A('textosLectura(A.bank).textos.length'), 18);
+  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 27);
+  assert.equal(A("textosLectura(A.bank).textos.find((t) => t.id === 'sim1-086').preguntas.length"), 3, 'el texto repetido en dos simulacros cuenta una vez');
+  await render('#/lectura');
+  const txt = textOf(app);
+  for (const s of ['Comprensión lectora', 'El mal fotógrafo', 'vacunación', 'Sin leer', 'Fragmentos cortos']) assert.ok(txt.includes(s), s);
+  assert.equal(findAll(app, (n) => n.className.includes('texto-card')).length, 18);
+  assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/lectura' && textOf(n) === 'Lectura').length === 1, 'está en el menú');
+});
+
+test('a_text_is_shown_once_while_answering_all_its_questions', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/lectura/bco-lec-12');
+  const pasajes = () => findAll(app, (n) => n.tag === 'pre' && n.className === 'ctx');
+  assert.equal(pasajes().length, 1);
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Contestar las 4 preguntas')[0].click(); await tick();
+  const primero = pasajes()[0];
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Siguiente')[0].click(); await tick();
+  assert.ok(textOf(app).includes('Pregunta 2 de 4'));
+  assert.equal(pasajes().length, 1, 'el pasaje no se repite');
+  assert.equal(pasajes()[0], primero, 'es el mismo bloque: no pierde el sitio al contestar');
+});
+
+test('the_back_button_after_practicing_returns_to_the_same_screen', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/lectura/bco-lec-21');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Contestar las 3 preguntas')[0].click(); await tick();
+  for (let i = 0; i < 3; i++) {
+    findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+    findAll(app, (n) => n.tag === 'button' && /^(Siguiente|Ver resultado)$/.test(textOf(n)))[0].click(); await tick();
+  }
+  findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Volver')[0].click(); await tick();
+  assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Contestar las 3 preguntas').length === 1, 'Volver regresa al texto aunque la dirección no cambie');
 });

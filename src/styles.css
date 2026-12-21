@@ -371,3 +371,13 @@ details.fuentes{margin:12px 0;font-size:.92rem}details.fuentes>summary{cursor:po
 .leccionhead h2{margin-top:0}
 .leccionhead .miga{color:var(--muted);font-weight:600}
 @media (max-width:640px){.leccionhead .em{display:none}}
+
+/* Lectura: el pasaje una sola vez, junto a sus preguntas */
+.habilidades,.textos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.habilidad,.texto-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit}
+.texto-card:hover{border-color:var(--primary)}.texto-card small,.habilidad small{color:var(--muted)}.texto-card .badge{align-self:flex-start}
+.lectura-texto .ctx{max-height:none;font-size:1.02rem}
+.con-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.con-texto .texto-fijo{position:sticky;top:70px}.con-texto .texto-fijo .ctx{max-height:calc(100vh - 110px);margin:0}
+@media (max-width:800px){.con-texto{grid-template-columns:1fr}.con-texto .texto-fijo{position:static}.con-texto .texto-fijo .ctx{max-height:38vh}}
+@media (max-width:640px){nav a{white-space:normal;line-height:1.15;font-size:.72rem;display:flex;align-items:center;justify-content:center}}
