@@ -322,3 +322,10 @@ test('login_screen_offers_google_email_code_and_continuing_without_an_account', 
   for (const s of ['Estudia Exani III', 'Entrar con Google', 'Enviarme un código', 'Continuar sin cuenta', 'solo en este dispositivo']) assert.ok(t.includes(s), s);
   assert.ok(!t.includes('Estudiar'), 'la pantalla de inicio de sesión no muestra la navegación');
 });
+
+test('the_diagnostic_button_in_simulacro_starts_the_diagnostic', async () => {
+  const { app, render } = await boot();
+  await render('#/simulacro');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar diagnóstico')[0].click(); await tick(); await tick();
+  assert.ok(textOf(app).includes('sección 1 de'), 'el botón debe abrir el examen de diagnóstico');
+});

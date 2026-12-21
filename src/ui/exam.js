@@ -89,7 +89,7 @@ async function viewSimulacro() {
     h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
     h('h2', {}, 'Diagnóstico por temas'),
     h('p', {}, `3 preguntas de cada tema (unas ${armaDiagnostico(A.bank, A.state.intentos, 3, 1).total}), cronometrado y por áreas. Al terminar te dice en qué temas necesitas estudiar más y te lleva directo a ellos. Tus respuestas también alimentan tu progreso.`),
-    h('button', { class: 'btn', onclick: diagnosticoTemas }, 'Iniciar diagnóstico'),
+    h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, 'Iniciar diagnóstico'),
     h('h2', {}, 'Examen por tema'),
     h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
     selectorExamenTema());
