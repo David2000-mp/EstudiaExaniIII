@@ -51,13 +51,18 @@ async function popupRutaTema(area, tema, pedida = false) {
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 // Temario dentro de la ruta: cada tema se despliega con sus lecciones y lleva directo a la primera sin leer.
 const faltanDeTema = (a, t) => filasDeTema(a, t).filter((f) => !(A.leidos || {})[claveLeido(a, t, f.titulo)]);
+const enlaceVideo = (v) => h('a', { class: 'video-link', href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, '▶ Video: ' + v.titulo);
 function temaDeRuta(a, t) {
+  const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
   const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = faltanDeTema(a, t);
   return h('li', {}, h('details', {},
     h('summary', {}, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, (filas.length ? `${filas.length - faltan.length}/${filas.length} leídas · ` : '') + ESTADO_TXT[e].trim())),
     faltan.length ? h('a', { class: 'btn chico', href: enlaceLecc(a, t, faltan[0].titulo) }, 'Ir a la lección que falta') : h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'),
+    videos.filter((v) => !v.leccion).map(enlaceVideo),
     filas.map((f) => { const leida = !faltan.includes(f);
-      return h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo)); })));
+      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo)),
+        videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
+    videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }
 
 async function viewRuta() {

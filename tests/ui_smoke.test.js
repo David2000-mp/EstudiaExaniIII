@@ -479,7 +479,8 @@ test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', asyn
   await render('#/aula/aprender/lectora');
   assert.equal(enlaces().length, 0);
   await render('#/ruta');
-  assert.equal(enlaces().length, 1, 'el curso completo solo en Mi ruta');
+  assert.equal(enlaces().length, A('A.videos.length'), 'Mi ruta enlaza todos los videos');
+  assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 1, 'el curso completo, una sola vez');
   assert.equal(A('A.state.log.length'), 0);
 });
 
