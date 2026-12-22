@@ -15,7 +15,27 @@ function buildFromSess(sess) {
     return { seed: sess.seed, secciones, faltantes: {}, mezcla };
   }
   const bp = OFFICIAL_BLUEPRINT.filter((b) => !sess.solo || b.area === sess.solo).map((b) => ({ ...b, minutos: sess.minutos[b.area] }));  // sess.solo: examen de una sola sección
-  return buildExam(A.bank, bp, sess.seed);
+  const byId = new Map(A.bank.map((q) => [q.id, q]));
+  if (sess.ids) {   // las preguntas quedan fijas por id: aunque cambie el banco, se revisa o reanuda el mismo examen
+    const mezcla = {}, faltantes = {};
+    const secciones = bp.map((b) => {
+      const preguntas = (sess.ids[b.area] || []).map((id) => byId.get(id)).filter(Boolean);
+      preguntas.forEach((q) => { mezcla[q.origen] = (mezcla[q.origen] || 0) + 1; });
+      if (preguntas.length < b.n) faltantes[b.area] = b.n - preguntas.length;
+      return { area: b.area, preguntas, minutos: b.minutos };
+    });
+    return { seed: sess.seed, secciones, faltantes, mezcla };
+  }
+  const ex = buildExam(A.bank, bp, sess.seed);
+  // Guardados antes de tener ids: si el banco cambió, la semilla da otras preguntas. Mandan las contestadas y marcadas.
+  const tocadas = Object.keys({ ...sess.resp, ...sess.marc }).map((id) => byId.get(id)).filter(Boolean);
+  const dentro = new Set(ex.secciones.flatMap((s) => s.preguntas));
+  if (tocadas.every((q) => dentro.has(q))) return ex;
+  ex.secciones.forEach((s) => {
+    const mias = tocadas.filter((q) => q.area === s.area);
+    s.preguntas = sess.soloTocadas ? mias : [...mias, ...s.preguntas.filter((q) => !mias.includes(q))].slice(0, 30);
+  });
+  return { ...ex, parcial: !!sess.soloTocadas };
 }
 
 const TEMA_MIN = 5, TEMA_MAX = 20;  // un examen de tema necesita al menos 5 preguntas; con más se toman hasta 20 al azar
@@ -123,6 +143,7 @@ async function viewSimulacro() {
 
 function resumeExam(sess) {
   EX = { sess, exam: buildFromSess(sess), timer: null };
+  if (!sess.tema && !sess.diag && !sess.ids) { sess.ids = Object.fromEntries(EX.exam.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)])); saveSess(); }
   paintExam();
 }
 
@@ -176,7 +197,7 @@ async function finishExam() {
   if (sess.diag) await fijaTema(null);   // un diagnóstico nuevo reordena la ruta
   if (sess.parte) { A.diagPartes = { ...A.diagPartes, [sess.parte]: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes); }
   await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
-    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
+    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
   page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
@@ -223,7 +244,7 @@ async function viewRevision(id, filtro = 'todas') {
     return page('#/simulacro', h('h1', {}, 'Revisión del simulacro'), h('p', { class: 'aviso' }, 'Este simulacro se presentó antes de que se guardaran las respuestas para revisarlas.'),
       h('a', { class: 'btn', href: '#/progreso' }, 'Volver a Progreso'));
   }
-  const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema, diag: reg.diag });
+  const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema, diag: reg.diag, ids: reg.ids, resp: reg.resp, marc: reg.marc, soloTocadas: true });
   const pasa = (q) => {
     const r = reg.resp[q.id];
     return filtro === 'falladas' ? !!r && r !== q.clave : filtro === 'blanco' ? !r : filtro === 'marcadas' ? !!(reg.marc && reg.marc[q.id]) : true;
@@ -245,6 +266,7 @@ async function viewRevision(id, filtro = 'todas') {
   page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
     h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.diag ? ' · diagnóstico por temas' : reg.tema ? ` · tema: ${reg.tema.tema} · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
       : (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`)),
+    exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
     h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Progreso')));
