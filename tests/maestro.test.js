@@ -41,10 +41,10 @@ test('paa_questions_are_labeled_material_have_keys_and_checked_answers', () => {
   assert.ok(!paa.some((q) => /[√∑∫]/.test(q.enunciado + Object.values(q.opciones).join(' '))), 'sin símbolos perdidos');
 });
 
-test('the_33_image_only_pages_are_transcribed_to_text_in_the_library', () => {
+test('the_39_image_only_pages_are_transcribed_to_text_in_the_library', () => {
   const d = bib.find((x) => /solo imagen/.test(x.titulo));
-  assert.equal(d.secciones.length, 33);
-  for (const n of [20, 22, 23, 30, 31, 33, 35, 36, 37, 39, 41, 43, 48, 53, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76, 77, 78, 79, 82, 86, 87, 88, 152, 154]) {
+  assert.equal(d.secciones.length, 39);
+  for (const n of [15, 26, 42, 89, 90, 141, 20, 22, 23, 30, 31, 33, 35, 36, 37, 39, 41, 43, 48, 53, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76, 77, 78, 79, 82, 86, 87, 88, 152, 154]) {
     assert.ok(d.secciones.some((s) => s.titulo.startsWith(`Pág. ${n} `)), 'falta la página ' + n);
   }
   const t = d.secciones.map((s) => s.texto).join('\n');
@@ -100,4 +100,14 @@ test('handwritten_explanations_cover_math_and_metodologia_and_match_the_key', ()
   const sin = bank.filter((q) => /^Sin explicación/.test(q.explicacion)).length;
   assert.ok(sin < 310, 'quedan ' + sin);
   assert.ok(!bank.some((q) => q.id === 'sim4-031'), 'se quitó la pregunta cuya clave enseña un error de español');
+});
+
+test('every_paa_key_matches_the_answer_table_of_the_pdf', () => {
+  // tabla «Respuestas» de EXAMENLOGICOMATEMATICASEXANIIII.pdf, reactivos 1 a 100
+  const tabla = 'DEDECBCDEDEDBDEEDBECCCEDEEAACDBCBCAEBCECCDBEECDBEACDCABCDCADBCDEDCDDACCDDBCDBDABBEDCCAEAECCADAEBCEAE';
+  const paa = bank.filter((q) => q.id.startsWith('paa-'));
+  assert.equal(paa.length, 94);
+  paa.forEach((q) => assert.equal(q.clave, tabla[+q.id.slice(4) - 1], q.id));
+  // 37 y 45 traen la clave mal en el PDF; 48, 50, 59 y 98 dependen del dibujo
+  [37, 45, 48, 50, 59, 98].forEach((n) => assert.ok(!paa.some((q) => +q.id.slice(4) === n), 'paa ' + n));
 });
