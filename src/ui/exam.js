@@ -229,6 +229,7 @@ function tablaDiagnostico(qs, resp) {
   const filas = resumenDiagnostico(qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
   return h('div', {}, h('h2', {}, 'Qué estudiar'),
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} temas necesitan trabajo. Empieza por los primeros.` : 'Todos los temas salieron bien. Sigue practicando para afianzarlos.'),
+    qs.some((q) => !resp[q.id]) ? h('p', { class: 'aviso' }, `${qs.filter((q) => !resp[q.id]).length} en blanco: aquí cuentan como fallo, pero no cuentan para tu ruta.`) : null,
     h('p', { class: 'muted' }, 'Son pocas preguntas por tema: es una señal para priorizar, no una medida exacta. Los temas que fallas ya quedan en tu laboratorio de errores.'),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`),
