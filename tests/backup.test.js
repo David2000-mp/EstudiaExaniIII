@@ -27,3 +27,11 @@ for (const [name, bad] of [['corrupt_json', '{no es json'], ['wrong_version', JS
     assert.deepEqual(await s.get('intentos', 'q1'), { errores: 2 });
   });
 }
+test('import_rejects_an_empty_backup_without_wiping_progress', async () => {
+  const s = await seeded();
+  for (const bad of [JSON.stringify({ version: 1, data: {} }), JSON.stringify({ version: 1, data: { intentos: {}, sesiones: {} } })]) {
+    const r = await importBackup(s, bad);
+    assert.equal(r.ok, false);
+    assert.deepEqual(await s.get('intentos', 'q1'), { errores: 2 });
+  }
+});

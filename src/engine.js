@@ -45,7 +45,7 @@ export function buildExam(bank, blueprint, seed) {
 // Devuelve ids por área (misma semilla = mismo examen). intentos: { [preguntaId]: … } del estado del alumno.
 export function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null) {
   const rand = rng(seed), porTema = new Map();
-  for (const q of bank) if (q.area !== 'extra' && (!soloArea || q.area === soloArea)) { const k = q.area + '\u0000' + q.tema; (porTema.get(k) || porTema.set(k, []).get(k)).push(q); }
+  for (const q of bank) if (q.area !== 'extra' && !/^Práctica mixta/.test(q.tema) && (!soloArea || q.area === soloArea)) { const k = q.area + '\u0000' + q.tema; (porTema.get(k) || porTema.set(k, []).get(k)).push(q); }
   const ids = {}; let total = 0;
   for (const qs of porTema.values()) {
     if (qs.length < 2) continue;   // shortcut: un tema con una sola pregunta no diagnostica nada; se omite
