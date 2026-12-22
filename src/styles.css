@@ -400,10 +400,15 @@ details.fuentes{margin:12px 0;font-size:.92rem}details.fuentes>summary{cursor:po
 
 mark{background:#fde68a;color:inherit;border-radius:3px;cursor:pointer}
 .herramientas .abrir,.herramientas .subrayar{position:fixed;right:14px;z-index:30;margin:0;box-shadow:var(--shadow)}
-.herramientas .abrir{bottom:16px;padding:9px 16px;font-size:.9rem}.herramientas .subrayar{bottom:68px;background:#fde68a;color:#422006}
+.herramientas .abrir{bottom:16px;padding:9px 16px;font-size:.9rem;touch-action:none;cursor:grab;user-select:none}
+mark.nota{background:#bae6fd}mark.duda{background:#fecaca}
+.herramientas .menu{position:fixed;z-index:32;min-width:190px;max-width:260px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:4px}
+.herramientas .menu p{margin:0;padding:8px 10px;border-bottom:1px solid var(--line)}
+.herramientas .menu button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}
+.herramientas .menu button:hover,.herramientas .menu button:focus-visible{background:var(--primary-soft)}.herramientas .subrayar{bottom:68px;background:#fde68a;color:#422006}
 .herramientas [hidden]{display:none}
 .herramientas .panel{position:fixed;right:14px;bottom:68px;z-index:31;width:min(360px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px}
-.herramientas .pestanas{gap:4px;align-items:center;flex-wrap:nowrap}.herramientas .pestanas .btn{margin:0;padding:6px 10px;font-size:.85rem}.herramientas .cerrar{margin-left:auto;border:0;background:none;font-size:1.6rem;cursor:pointer;min-width:40px}
+.herramientas .pestanas{touch-action:none;cursor:move;gap:4px;align-items:center;flex-wrap:nowrap}.herramientas .pestanas .btn{margin:0;padding:6px 8px;font-size:.8rem}.herramientas .asa{padding:4px 6px;font-size:1.2rem;color:var(--muted)}.herramientas .cerrar{margin-left:auto;border:0;background:none;font-size:1.6rem;cursor:pointer;min-width:40px}
 .herramientas textarea,.calc input{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:8px 0;border:1px solid var(--line);border-radius:10px}
 .calc output{display:block;min-height:1.6em;font-weight:700;font-size:1.2rem;text-align:right;overflow-wrap:anywhere}
 .teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.teclas button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:inherit;font:inherit;cursor:pointer}

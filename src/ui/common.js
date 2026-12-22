@@ -107,7 +107,7 @@ const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
 function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
   const letras = Object.keys(q.opciones).sort();
-  return h('section', { class: 'q' },
+  return h('section', { class: 'q', 'data-marca': 'preg|' + q.id, 'data-titulo': 'Pregunta de ' + q.tema },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
     q.contexto && !sinTexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
