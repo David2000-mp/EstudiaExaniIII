@@ -22,9 +22,18 @@ function h(tag, attrs, ...kids) {
 // Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
 function mount(...nodes) {
   const app = document.getElementById('app');
-  app.replaceChildren(...nodes.filter(Boolean));
   const ruta = location.hash || '#/';
+  const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
+  app.replaceChildren(...nodes.filter(Boolean));
+  if (antes) devuelveFoco(app, antes);
   if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
+}
+// Redibujar borra el control enfocado: el teclado sigue en su gemelo; si quedó desactivado (ya respondiste), en el paso siguiente.
+function devuelveFoco(app, antes) {
+  const f = [...app.querySelectorAll('button:not([disabled]),a[href],input,select,summary')];
+  const destino = f.find((e) => e.tagName === antes.tagName && e.textContent === antes.textContent)
+    || f.find((e) => e.classList.contains('op') || /^(Siguiente|Ver resultado|Mostrar respuesta)$/.test(e.textContent) || e.closest('.califica'));
+  if (destino) destino.focus({ preventScroll: true });
 }
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
