@@ -726,3 +726,34 @@ test('my_notes_lists_notes_highlights_and_doubts', async () => {
   const txt = textOf(app);
   for (const s of ['Lección X', 'mi nota', 'Subrayados', 'texto subrayado', 'Dudas', 'no entiendo', 'Ir a esa pantalla']) assert.ok(txt.includes(s), s);
 });
+
+test('saved_note_links_only_lead_to_screens_of_the_app', async () => {
+  const { app, render, A } = await boot();
+  A(`A.apuntes = { general: { titulo: 'x', nota: 'n', ruta: 'javascript:alert(1)', ts: 1, marcas: [{ t: '', n: 0, tipo: 'duda', c: '?' }] }, otra: { titulo: 'y', nota: 'n', ruta: '#/aula', ts: 2, marcas: [] } }`);
+  await render('#/notas');
+  const enlaces = [...findAll(app, (n) => n.tag === 'a'), ...findAll(A('pestanaDudas()'), (n) => n.tag === 'a')].map((a) => a.attrs.href);
+  assert.ok(enlaces.includes('#/aula'));
+  assert.ok(!enlaces.some((e) => String(e).startsWith('javascript:')), enlaces.join(' '));
+});
+
+test('pomodoro_alternates_study_and_breaks_with_a_long_one_every_fourth', async () => {
+  const { A } = await boot();
+  const fases = A(`(() => { pomodoro(true); const out = []; for (let i = 0; i < 8; i++) { reloj.fin = 1; tic(); out.push(reloj.fase + ':' + reloj.resto / 60000); } return out.join(' '); })()`);
+  assert.equal(fases, 'corto:5 estudio:25 corto:5 estudio:25 corto:5 estudio:25 largo:15 estudio:25');
+  assert.equal(A('reloj.hechos'), 4);
+  assert.ok(A('reloj.fin > Date.now()'), 'la siguiente fase arranca sola');
+});
+
+test('a_plain_timer_stops_when_it_ends', async () => {
+  const { A } = await boot();
+  A('reloj.fin = 1; tic()');
+  assert.deepEqual([A('reloj.fin'), A('reloj.resto')], [0, 0]);
+});
+
+test('a_button_dragged_off_a_smaller_screen_comes_back_when_the_panel_closes', async () => {
+  const { A } = await boot();
+  const left = A(`(() => { window.innerWidth = 375; window.innerHeight = 812; document.body = document.body || { style: {} }; document.body.style = document.body.style || {};
+    const boton = { style: { left: '397px' }, offsetWidth: 44, offsetHeight: 44, offsetLeft: 397, offsetTop: 504 };
+    HERR.caja = { children: [null, boton, { style: {}, offsetHeight: 0 }] }; HERR.abierto = false; acomoda(); return boton.style.left; })()`);
+  assert.equal(left, '327px');
+});
