@@ -639,3 +639,22 @@ test('every_question_offers_video_and_deck_when_failed', async () => {
   const o = JSON.parse(r);
   assert.deepEqual([o.sin, o.cortos, o.errores], [{}, {}, []], r);
 });
+
+test('free_practice_builds_one_deck_from_the_most_failed_topics', async () => {
+  const { app, render, A } = await boot();
+  await render('#/practica');
+  assert.ok(textOf(app).includes('Aún no tienes fallos'));
+  A(`(() => {
+    const de = (tema) => A.bank.filter((q) => q.tema === tema);
+    const [a, b, c] = [de('Álgebra'), de('Vocabulario'), de('Aritmética')];
+    const contesta = (q, correcta) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta, ms: 0, now: Date.now() }); };
+    b.slice(0, 3).forEach((q) => contesta(q, false));
+    a.slice(0, 1).forEach((q) => contesta(q, false));
+    c.slice(0, 1).forEach((q) => { contesta(q, false); contesta(q, true); });
+  })()`);
+  assert.equal(A('temasMasFallados().map((t) => t.tema + ":" + t.falladas.length).join()'), 'Vocabulario:3,Álgebra:1', 'lo ya corregido sale');
+  assert.equal(A('mazoConjunto(temasMasFallados()).length'), 8);
+  assert.equal(A('new Set(mazoConjunto(temasMasFallados()).map((q) => q.id)).size'), 8);
+  await render('#/practica');
+  assert.ok(textOf(app).includes('Practicar el mazo (8 preguntas)') && textOf(app).includes('Descargar para Anki'));
+});

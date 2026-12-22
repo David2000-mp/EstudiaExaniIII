@@ -1272,12 +1272,15 @@ function mazoDeFallo(q) {
   // Temas con menos de 5: se completa con la misma área (primero su subárea).
   const relleno = sample(A.bank.filter((p) => p.area === q.area && p.tema !== q.tema && sirve(p)), Infinity)
     .sort((a, b) => (b.subarea === q.subarea) - (a.subarea === q.subarea));
-  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map((p) => ({
+  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map(tarjetaDePregunta);
+}
+function tarjetaDePregunta(p) {
+  return {
     area: p.area, tema: p.tema, dificultad: p.dificultad, origen: p.origen, explicacion: p.explicacion, tags: ['Repaso_de_fallos'],
     frente: [ORIGEN_ETIQUETA[p.origen], p.contexto, p.figura && 'Figura: ' + p.figura, p.enunciado,
       Object.keys(p.opciones).sort().map((l) => l + ') ' + p.opciones[l]).join('\n')].filter(Boolean).join('\n\n'),
     reverso: p.clave + ') ' + p.opciones[p.clave],
-  }));
+  };
 }
 // Tras fallar: el video del tema y el mazo para repasarlo.
 function videosDeFallo(q) {
@@ -1491,6 +1494,40 @@ function sample(arr, n) {
   return a.slice(0, n);
 }
 
+// Temas con más preguntas falladas (cuenta la última respuesta de cada una, venga de simulacros, lecciones o práctica):
+// al corregirlas, el tema baja o sale. Devuelve hasta 5 temas.
+function temasMasFallados() {
+  const ultima = new Map(A.state.log.map((e) => [e.id, e.correcta]));
+  const temas = new Map();
+  for (const q of A.bank) {
+    if (!ultima.has(q.id)) continue;
+    const k = q.area + '|' + q.tema, t = temas.get(k) || { area: q.area, tema: q.tema, falladas: [], contestadas: 0 };
+    t.contestadas++;
+    if (!ultima.get(q.id)) t.falladas.push(q);
+    temas.set(k, t);
+  }
+  return [...temas.values()].filter((t) => t.falladas.length)
+    .sort((a, b) => b.falladas.length - a.falladas.length || b.falladas.length / b.contestadas - a.falladas.length / a.contestadas).slice(0, 5);
+}
+// Mazo conjunto: 4 por tema, primero las falladas y luego otras del mismo tema que aún no fallas.
+function mazoConjunto(temas) {
+  return temas.flatMap((t) => {
+    const falladas = new Set(t.falladas);
+    return [...sample(t.falladas, 4), ...sample(A.bank.filter((q) => q.area === t.area && q.tema === t.tema && !falladas.has(q)), 4)].slice(0, 4);
+  });
+}
+function bloqueFallados() {
+  const temas = temasMasFallados();
+  if (!temas.length) return h('section', {}, h('h2', {}, 'Tus temas con más fallos'), h('p', { class: 'muted' }, 'Aún no tienes fallos. Contesta un simulacro o practica y aquí se arma tu mazo.'));
+  const mazo = mazoConjunto(temas);
+  return h('section', {}, h('h2', {}, 'Tus temas con más fallos'),
+    h('p', { class: 'muted' }, 'Se detectan solos con tu última respuesta a cada pregunta: simulacros, lecciones y práctica.'),
+    h('ul', {}, temas.map((t) => h('li', {}, `${AREA_NOMBRE[t.area] || t.area} · ${t.tema}: ${t.falladas.length} de ${plural(t.contestadas, 'contestada', 'contestadas')} mal`))),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: () => runPractice(sample(mazo, mazo.length), { titulo: 'Mazo de tus fallos' }) }, `Practicar el mazo (${mazo.length} preguntas)`),
+      h('button', { class: 'btn alt', onclick: () => descargaAnki(toAnkiTxt(mazo.filter((p) => p.figura || !figuraSvg(p.id)).map(tarjetaDePregunta), { incluirExplicacion: true }), 'mazo_de_mis_fallos.txt') }, 'Descargar para Anki')));
+}
+
 function viewPractica() {
   const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
     Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
@@ -1504,6 +1541,7 @@ function viewPractica() {
   };
   const info = h('p', { class: 'muted' }, '');
   page('#/practica', h('h1', {}, 'Práctica libre'),
+    bloqueFallados(), h('h2', {}, 'Elige tú'),
     h('div', { class: 'form' }, areaSel, temaSel, difSel, nSel,
       h('button', { class: 'btn', onclick: () => {
         const pool = A.bank.filter((q) => (!areaSel.value || q.area === areaSel.value) && (!temaSel.value || q.tema === temaSel.value)
@@ -3258,7 +3296,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '0eae4491a5';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '4142c9cb86';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

@@ -108,12 +108,15 @@ function mazoDeFallo(q) {
   // Temas con menos de 5: se completa con la misma área (primero su subárea).
   const relleno = sample(A.bank.filter((p) => p.area === q.area && p.tema !== q.tema && sirve(p)), Infinity)
     .sort((a, b) => (b.subarea === q.subarea) - (a.subarea === q.subarea));
-  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map((p) => ({
+  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map(tarjetaDePregunta);
+}
+function tarjetaDePregunta(p) {
+  return {
     area: p.area, tema: p.tema, dificultad: p.dificultad, origen: p.origen, explicacion: p.explicacion, tags: ['Repaso_de_fallos'],
     frente: [ORIGEN_ETIQUETA[p.origen], p.contexto, p.figura && 'Figura: ' + p.figura, p.enunciado,
       Object.keys(p.opciones).sort().map((l) => l + ') ' + p.opciones[l]).join('\n')].filter(Boolean).join('\n\n'),
     reverso: p.clave + ') ' + p.opciones[p.clave],
-  }));
+  };
 }
 // Tras fallar: el video del tema y el mazo para repasarlo.
 function videosDeFallo(q) {
