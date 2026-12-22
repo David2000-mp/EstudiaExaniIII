@@ -9,6 +9,7 @@ const estadoTema = (a, t) => topicMastery(A.state, A.bank, a, t);
 function estadoVisible(a, t) {
   const pool = new Set(A.bank.filter((q) => q.area === a && q.tema === t).map((q) => q.id));
   const flojo = dueQuestions(A.state, Date.now(), A.bank).some((id) => pool.has(id)) || temasDebiles(A.state, A.bank).some((x) => x.area === a && x.tema === t);
+  if (A.reprobados && A.reprobados.has(a + '|' + t)) return 'no-aprobado';
   return flojo ? 'por-reforzar' : estadoTema(a, t).estado;
 }
 const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];

@@ -43,12 +43,16 @@ function modal(capa, cierra) {
   const b = capa.querySelector && capa.querySelector('button');
   if (b) b.focus();
 }
-// Temas cuyo examen ya se aprobó (80 % o más), según el historial guardado.
+// Temas aprobados (80 % o más) y no aprobados en el examen final, según el historial guardado: manda lo más reciente.
 async function cargaAprobados() {
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v);
-  A.aprobados = new Set(hist.filter((v) => v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL)
-    .map((v) => v.tema.area + '|' + v.tema.tema));
-  fijaAprobados(A.aprobados);
+  A.aprobados = new Set(); A.reprobados = new Set();
+  const marca = (k, ok) => { (ok ? A.aprobados : A.reprobados).add(k); (ok ? A.reprobados : A.aprobados).delete(k); };
+  for (const v of hist.sort((a, b) => a.fecha - b.fecha)) {
+    if (v.temas) Object.entries(v.temas).forEach(([k, r]) => marca(k, r.aprobado));
+    else if (v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
+  }
+  fijaAprobados(A.aprobados, A.reprobados);
 }
 // Sin preguntas suficientes para un examen, la lectura se marca libremente.
 const puedeMarcar = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));

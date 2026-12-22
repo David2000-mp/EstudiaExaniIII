@@ -565,3 +565,24 @@ test('a_lesson_cannot_be_marked_read_before_passing_the_topic_exam', async () =>
   await render(ruta);
   assert.ok(marcar().attrs.disabled === undefined);
 });
+
+test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {
+  const { app, render, A } = await boot();
+  const r = A(`(() => {
+    const uno = armaFinal(), ids = Object.values(uno).flat();
+    const temas = new Set(ids.map((id) => A.bank.find((q) => q.id === id)).map((q) => q.area + '|' + q.tema));
+    const falla = 'lectora|Interpretación';
+    const dos = armaFinal(new Set(ids), new Set([falla])), ids2 = Object.values(dos).flat();
+    return { n: ids.length, unicas: new Set(ids).size, temas: temas.size, areas: Object.keys(dos).join(), n2: ids2.length, repetidas: ids2.filter((id) => ids.includes(id)).length };
+  })()`);
+  assert.equal(r.n, 150); assert.equal(r.unicas, 150); assert.equal(r.temas, 21);
+  assert.equal(r.areas, 'lectora'); assert.equal(r.n2, 10); assert.equal(r.repetidas, 0);
+  await A("examenFinal()"); await tick();
+  assert.ok(A('!!A.sesion.final'));
+  await render('#/simulacro');
+  A("EX.sess.secIdx = EX.exam.secciones.length; finishExam()"); await tick(); await tick();
+  assert.ok(textOf(app).includes('No aprobado'));
+  assert.equal(A('A.reprobados.size'), 21);
+  await render('#/ruta');
+  assert.ok(textOf(app).includes('No aprobado'), 'Mi ruta los marca');
+});
