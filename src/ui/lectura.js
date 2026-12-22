@@ -33,7 +33,7 @@ function avanceDe(preguntas) {
   return { hechas: hechas.length, bien: hechas.filter((q) => ultima.get(q.id)).length };
 }
 
-const pasajeFijo = (contexto) => h('div', { class: 'texto-fijo' }, h('pre', { class: 'ctx' }, contexto));
+const pasajeFijo = (contexto) => h('div', { class: 'texto-fijo', 'data-marca': 'txt|' + contexto.slice(0, 80), 'data-titulo': 'Lectura: ' + contexto.slice(0, 40) + '…' }, h('pre', { class: 'ctx' }, contexto));
 const insignia = (origen) => h('span', { class: 'badge ' + origen }, ORIGEN_ETIQUETA[origen]);
 
 function viewLectura() {

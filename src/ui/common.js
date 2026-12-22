@@ -26,6 +26,7 @@ function mount(...nodes) {
   const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
   app.replaceChildren(...nodes.filter(Boolean));
   if (antes) devuelveFoco(app, antes);
+  refrescaHerramientas();
   if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
 }
 // Redibujar borra el control enfocado: el teclado sigue en su gemelo; si quedó desactivado (ya respondiste), en el paso siguiente.
@@ -106,7 +107,7 @@ const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
 function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
   const letras = Object.keys(q.opciones).sort();
-  return h('section', { class: 'q' },
+  return h('section', { class: 'q', 'data-marca': 'preg|' + q.id, 'data-titulo': 'Pregunta de ' + q.tema },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
     q.contexto && !sinTexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
