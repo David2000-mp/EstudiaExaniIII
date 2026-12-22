@@ -94,6 +94,18 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
       enlaceLeccion(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
 }
 
+// Videos de apoyo: enlaces externos (sin reproductor incrustado). Verlos no cambia el dominio.
+function cajaVideos(videos) {
+  return videos.length ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Te cuesta? Video de apoyo'),
+    videos.map((v) => h('p', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id, target: '_blank', rel: 'noopener noreferrer' }, v.titulo), h('small', { class: 'muted' }, ` · ${v.canal} (YouTube)`))),
+    h('p', { class: 'muted' }, 'Video externo · no oficial. Necesita internet.')) : null;
+}
+// El de la lección; si no tiene, el general del tema (en el resumen del tema, hasta 2 de cualquiera).
+function videosDe(area, tema, leccion) {
+  const delTema = (A.videos || []).filter((v) => v.area === area && v.tema === tema), propios = delTema.filter((v) => v.leccion === leccion.titulo);
+  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).slice(0, 2);
+}
+
 function barra(valor, etiqueta) {
   return h('div', { class: 'barra' }, h('span', {}, etiqueta),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(valor * 100)}%` })), h('em', {}, pct(valor)));

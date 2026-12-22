@@ -51,7 +51,7 @@ function avisoActualizacion() {
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
-  A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || [];
+  A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
   try { A.store = await createIdbStore(); }
   catch (e) {
     A.store = createMemoryStore();

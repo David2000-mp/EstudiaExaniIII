@@ -466,3 +466,25 @@ test('progress_saved_by_the_previous_version_still_renders_and_resumes', async (
   }
   assert.ok(textOf(app).includes('sección 1 de 1'));
 });
+
+test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', async () => {
+  const { app, render, A } = await boot();
+  const enlaces = () => findAll(app, (n) => n.tag === 'a' && String(n.attrs.href).startsWith('https://www.youtube.com/watch?v='));
+  await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método') + '/' + encodeURIComponent('Población, muestra y tipos de muestreo'));
+  assert.deepEqual(enlaces().map((a) => a.attrs.href.slice(-11)), ['QDt-a_IIMRY']);
+  assert.equal(enlaces()[0].attrs.rel, 'noopener noreferrer');
+  assert.ok(textOf(app).includes('no oficial'));
+  await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método') + '/' + encodeURIComponent('Niveles de medición'));
+  assert.equal(enlaces()[0].attrs.href.slice(-11), 'jf-JXqEsTYA', 'sin video propio: el general del tema');
+  await render('#/aula/aprender/lectora');
+  assert.equal(enlaces().length, 0);
+  await render('#/ruta');
+  assert.equal(enlaces().length, 1, 'el curso completo solo en Mi ruta');
+  assert.equal(A('A.state.log.length'), 0);
+});
+
+test('every_support_video_points_to_an_existing_topic_and_lesson', async () => {
+  const { A } = await boot();
+  const malos = A("A.videos.filter((v) => v.tema && (!rutaPlana(v.area).includes(v.tema) || (v.leccion && !filasDeTema(v.area, v.tema).some((f) => f.titulo === v.leccion)))).map((v) => v.id).join()");
+  assert.equal(malos, '');
+});
