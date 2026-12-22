@@ -30,6 +30,8 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 70px}
 .btn.alt{background:#fff;color:var(--primary-d);border:1.5px solid var(--primary);box-shadow:none}
 .btn.alt:hover{background:var(--primary-soft)}
 .btn[disabled]{opacity:.4;cursor:default;transform:none}
+.btn.grande{display:flex;justify-content:center;width:100%;box-sizing:border-box;margin:6px 0 10px;padding:16px 24px;font-size:1.15rem}
+.btn.mini-sig{padding:5px 12px;font-size:.82rem;border-width:1px}
 .form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 select,input[type=file]{max-width:100%}
 select,input[type=number],input[type=date],input:not([type]){padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
