@@ -69,7 +69,7 @@ const go = (hash) => { location.hash = hash; };
 // Con hora, para que la sincronización sepa cuál fecha es la más reciente.
 async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
 
-const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
+const MAS = [['#/notas', 'Mis notas', 'Tus notas, subrayados, dudas y dibujos en un solo lugar.'], ['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
   const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];

@@ -716,3 +716,13 @@ test('by_topic_lists_every_subtopic_and_marks_where_you_are', async () => {
   await render('#/aula/practicar/redaccion');
   assert.ok(marcado().includes(segunda), 'recuerda el último subtema abierto');
 });
+
+test('my_notes_lists_notes_highlights_and_doubts', async () => {
+  const { app, render, A } = await boot();
+  await render('#/notas');
+  assert.ok(textOf(app).includes('Todavía no tienes apuntes'));
+  A("A.apuntes = { 'lec|x': { titulo: 'Lección X', ruta: '#/aula', ts: 1, nota: 'mi nota', marcas: [{ t: 'texto subrayado', n: 0 }, { t: 'con duda', n: 0, tipo: 'duda', c: 'no entiendo' }] } }");
+  await render('#/notas');
+  const txt = textOf(app);
+  for (const s of ['Lección X', 'mi nota', 'Subrayados', 'texto subrayado', 'Dudas', 'no entiendo', 'Ir a esa pantalla']) assert.ok(txt.includes(s), s);
+});
