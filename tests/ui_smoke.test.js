@@ -704,3 +704,15 @@ test('a_route_card_opens_the_area_where_you_are', async () => {
   await render(enlace.attrs.href);
   assert.ok(findAll(app, (n) => n.className === 'leccion-actual').length, 'abre una lección, no una portada');
 });
+
+test('by_topic_lists_every_subtopic_and_marks_where_you_are', async () => {
+  const { app, render, A } = await boot();
+  const marcado = () => findAll(app, (n) => n.className === 'lec-link actual').map(textOf).join('|');
+  await render('#/aula/practicar/redaccion');
+  assert.equal(findAll(app, (n) => n.className.includes('subtemas')).length, A("rutaPlana('redaccion').length"));
+  assert.ok(marcado().includes('Vas aquí'));
+  const segunda = A("filasDeTema('redaccion', 'Ortográfica')[1].titulo");
+  await render('#/aula/aprender/redaccion/' + encodeURIComponent('Ortográfica') + '/' + encodeURIComponent(segunda));
+  await render('#/aula/practicar/redaccion');
+  assert.ok(marcado().includes(segunda), 'recuerda el último subtema abierto');
+});

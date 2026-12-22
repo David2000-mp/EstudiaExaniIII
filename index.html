@@ -356,6 +356,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
 .tarjeta-ruta .bar{margin:6px 0}
 .tarjeta-ruta.abre{cursor:pointer}.ir-area{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.subtemas{grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box}.subtemas .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.subtemas .lec-link .nm{flex:1;min-width:0;overflow-wrap:anywhere}.subtemas .lec-link.actual{font-weight:700;color:var(--primary-d)}
 .videos{padding:0 14px 8px}.videos .video-link{display:flex;align-items:center;min-height:44px;color:var(--primary-d)}
 .temas-ruta{list-style:none;margin:8px 0 0;padding:0}
 .temas-ruta summary,.temas-ruta .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line);cursor:pointer}
@@ -2201,6 +2202,19 @@ function filasDeTema(area, t) {
   return filas;
 }
 
+// En qué subtema vas: el último que abriste; si no has abierto ninguno, el primero sin leer.
+function leccionActual(area, t) {
+  const filas = filasDeTema(area, t), ultima = (A.ultima || {})[area + '|' + t];
+  return filas.find((f) => f.titulo === ultima) || filas.find((f) => !(A.leidos || {})[claveLeido(area, t, f.titulo)]) || filas[0];
+}
+function subtemas(area, t) {
+  const filas = filasDeTema(area, t), aqui = leccionActual(area, t);
+  return filas.length ? h('details', { class: 'mas subtemas' }, h('summary', {}, `Subtemas (${filas.length}) · vas en: ${aqui.titulo}`),
+    h('div', {}, filas.map((f) => h('a', { class: 'lec-link' + (f === aqui || f.titulo === aqui.titulo ? ' actual' : ''), href: enlaceLecc(area, t, f.titulo) },
+      h('span', { class: 'ok' }, (A.leidos || {})[claveLeido(area, t, f.titulo)] ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+      f.titulo === aqui.titulo ? h('span', { class: 'chip en-progreso' }, 'Vas aquí') : null)))) : null;
+}
+
 // Agrupa las lecciones de profundización por su campo «grupo» (si lo tienen), respetando el orden.
 const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
@@ -2219,6 +2233,7 @@ function viewAprender(areaPedida, tema, leccion) {
   const leida = (tm, f) => !!A.leidos[claveLeido(area, tm, f.titulo)];
   const f = filas.find((x) => x.titulo === leccion) || filas.find((x) => !leida(t, x)) || filas[0];
   const volver = f ? enlaceLecc(area, t, f.titulo) : enlaceTema(area, t);
+  if (f && (A.ultima || (A.ultima = {}))[area + '|' + t] !== f.titulo) { A.ultima[area + '|' + t] = f.titulo; A.store.put('config', 'ultima', A.ultima); }
   const m = estadoTema(area, t);
   const marca = async (valor) => {
     if (valor && !puedeMarcar(area, t)) return;
@@ -2331,7 +2346,8 @@ function viewPracticarTemas(areaPedida) {
     return h('div', { class: 'prow' },
       h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
       h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
-      h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))));
+      h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))),
+      subtemas(area, t));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
@@ -2633,10 +2649,9 @@ async function viewRuta() {
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
     : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
     : `Te faltan ${plan.temasPendientes} temas: unos ${plan.porSemana} por semana para llegar listo.`;
-  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y su primera lección sin leer.
+  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
-    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], filas = filasDeTema(a, t);
-    const f = filas.find((x) => !(A.leidos || {})[claveLeido(a, t, x.titulo)]) || filas[0];
+    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
   const estacion = (a, i) => {
@@ -3338,7 +3353,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '40e6147b5c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '711aa406eb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
@@ -3388,6 +3403,7 @@ async function boot() {
   await cargaAprobados();
   A.apuntes = (await A.store.get('config', 'apuntes')) || {};
   A.leidosTs = (await A.store.get('config', 'leidosTs')) || {};   // cuándo se marcó o desmarcó cada lección (para sincronizar)
+  A.ultima = (await A.store.get('config', 'ultima')) || {};   // última lección abierta de cada tema (solo en este dispositivo)
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo

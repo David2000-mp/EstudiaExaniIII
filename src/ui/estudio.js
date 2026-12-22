@@ -124,6 +124,19 @@ function filasDeTema(area, t) {
   return filas;
 }
 
+// En qué subtema vas: el último que abriste; si no has abierto ninguno, el primero sin leer.
+function leccionActual(area, t) {
+  const filas = filasDeTema(area, t), ultima = (A.ultima || {})[area + '|' + t];
+  return filas.find((f) => f.titulo === ultima) || filas.find((f) => !(A.leidos || {})[claveLeido(area, t, f.titulo)]) || filas[0];
+}
+function subtemas(area, t) {
+  const filas = filasDeTema(area, t), aqui = leccionActual(area, t);
+  return filas.length ? h('details', { class: 'mas subtemas' }, h('summary', {}, `Subtemas (${filas.length}) · vas en: ${aqui.titulo}`),
+    h('div', {}, filas.map((f) => h('a', { class: 'lec-link' + (f === aqui || f.titulo === aqui.titulo ? ' actual' : ''), href: enlaceLecc(area, t, f.titulo) },
+      h('span', { class: 'ok' }, (A.leidos || {})[claveLeido(area, t, f.titulo)] ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+      f.titulo === aqui.titulo ? h('span', { class: 'chip en-progreso' }, 'Vas aquí') : null)))) : null;
+}
+
 // Agrupa las lecciones de profundización por su campo «grupo» (si lo tienen), respetando el orden.
 const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
@@ -142,6 +155,7 @@ function viewAprender(areaPedida, tema, leccion) {
   const leida = (tm, f) => !!A.leidos[claveLeido(area, tm, f.titulo)];
   const f = filas.find((x) => x.titulo === leccion) || filas.find((x) => !leida(t, x)) || filas[0];
   const volver = f ? enlaceLecc(area, t, f.titulo) : enlaceTema(area, t);
+  if (f && (A.ultima || (A.ultima = {}))[area + '|' + t] !== f.titulo) { A.ultima[area + '|' + t] = f.titulo; A.store.put('config', 'ultima', A.ultima); }
   const m = estadoTema(area, t);
   const marca = async (valor) => {
     if (valor && !puedeMarcar(area, t)) return;
@@ -254,7 +268,8 @@ function viewPracticarTemas(areaPedida) {
     return h('div', { class: 'prow' },
       h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
       h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
-      h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))));
+      h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))),
+      subtemas(area, t));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,

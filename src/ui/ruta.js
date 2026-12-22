@@ -90,10 +90,9 @@ async function viewRuta() {
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
     : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
     : `Te faltan ${plan.temasPendientes} temas: unos ${plan.porSemana} por semana para llegar listo.`;
-  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y su primera lección sin leer.
+  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
-    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], filas = filasDeTema(a, t);
-    const f = filas.find((x) => !(A.leidos || {})[claveLeido(a, t, x.titulo)]) || filas[0];
+    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
   const estacion = (a, i) => {
