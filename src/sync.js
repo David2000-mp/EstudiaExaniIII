@@ -68,6 +68,10 @@ export function unirSnapshots(a, b) {
     fechaExamen, hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 
+// shortcut: los dibujos viajan dentro del progreso sincronizado (el servidor rechaza más de 1 MB); si hacen falta más, guardarlos aparte.
+export const DIBUJO_MAX = 300000;
+export const cabeDibujo = (apuntes) => Object.values(apuntes || {}).reduce((s, v) => s + (v.trazos ? JSON.stringify(v.trazos).length : 0), 0) < DIBUJO_MAX;
+
 // Nombre legible de este dispositivo a partir del navegador, p. ej. "Android · Chrome". El usuario puede cambiarlo.
 export function nombreDispositivo(ua) {
   ua = String(ua || '');
