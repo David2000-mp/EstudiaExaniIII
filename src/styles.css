@@ -419,3 +419,4 @@ mark.nota{background:#bae6fd}mark.duda{background:#fecaca}
 .herramientas .panel.grande{width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px)}
 .dibujo canvas{display:block;width:min(100%,calc((100vh - 340px) * .75));min-width:240px;aspect-ratio:3/4;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair}
 .dibujo .row,.dibujo .colores{gap:6px}.apunte canvas.mini{width:120px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.dibujada svg{display:block;width:100%;height:auto;margin:0 auto 8px;background:#fff;border-radius:8px}.figura p{margin:0}

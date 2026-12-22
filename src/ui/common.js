@@ -105,6 +105,13 @@ const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).
   : p.sup !== undefined ? h('sup', {}, p.sup) : h('span', { class: 'frac' }, h('span', {}, p.num), h('span', { class: 'den' }, p.den)));
 
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
+function cajaFigura(q) {
+  const svg = figuraSvg(q.id), texto = [h('b', {}, 'Figura: '), q.figura];
+  if (!svg) return h('div', { class: 'figura' }, texto);
+  const dibujo = h('div', { class: 'dibujada' });
+  dibujo.innerHTML = svg;   // SVG fijo de figuras.js, nunca texto del usuario
+  return h('div', { class: 'figura' }, dibujo, h('p', {}, texto));
+}
 function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
   const letras = Object.keys(q.opciones).sort();
   return h('section', { class: 'q', 'data-marca': 'preg|' + q.id, 'data-titulo': 'Pregunta de ' + q.tema },
@@ -112,7 +119,7 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
     q.contexto && !sinTexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
       h('pre', { class: 'ctx' }, q.contexto)) : null,
-    q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
+    q.figura ? cajaFigura(q) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
     h('p', { class: 'enun' }, mate(q.enunciado, q.area)),
     h('div', { class: 'ops' }, letras.map((l) => {
