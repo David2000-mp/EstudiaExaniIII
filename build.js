@@ -26,7 +26,7 @@ export function bundleModules(sources) {
 
 // Orden de dependencias; los archivos que aún no existen se omiten.
 export const ORDER = ['src/schema.js', 'src/mate.js', 'src/engine.js', 'src/store.js', 'src/backup.js', 'src/srs.js', 'src/sync.js',
-  'src/mastery.js', 'src/calc.js', 'src/anki.js', 'src/ui/common.js', 'src/ui/dashboard.js', 'src/ui/practice.js',
+  'src/mastery.js', 'src/calc.js', 'src/figuras.js', 'src/anki.js', 'src/ui/common.js', 'src/ui/dashboard.js', 'src/ui/practice.js',
   'src/ui/exam.js', 'src/ui/study.js', 'src/ui/estudio.js', 'src/ui/lectura.js', 'src/ui/ruta.js', 'src/ui/anki.js', 'src/ui/library.js', 'src/ui/sync.js', 'src/ui/cuenta.js', 'src/ui/herramientas.js', 'src/main.js'];
 
 async function main() {
