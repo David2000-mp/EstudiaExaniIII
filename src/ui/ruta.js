@@ -51,6 +51,20 @@ async function popupRutaTema(area, tema, pedida = false) {
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 // Temario dentro de la ruta: cada tema se despliega con sus lecciones y lleva directo a la primera sin leer.
 const enlaceVideo = (v) => h('a', { class: 'video-link', href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, '▶ Video: ' + v.titulo);
+// Sección «Videos»: todos los videos de apoyo, por materia y tema (los generales de la materia al final de ella).
+function viewVideos() {
+  const grupos = ORDEN_AREAS.map((a) => {
+    const delArea = (A.videos || []).filter((v) => v.area === a);
+    const temas = [...new Set([...rutaPlana(a), ...delArea.map((v) => v.tema)])].filter((t) => t && delArea.some((v) => v.tema === t));
+    const generales = delArea.filter((v) => !v.tema);
+    return delArea.length ? h('details', { class: 'grupo' }, h('summary', {}, h('span', { class: 'nm' }, AREA_NOMBRE[a]), h('span', { class: 'ct' }, plural(delArea.length, 'video', 'videos'))),
+      h('div', { class: 'videos' }, temas.map((t) => [h('h3', {}, t), delArea.filter((v) => v.tema === t).map(enlaceVideo)]),
+        generales.length ? [h('h3', {}, 'De toda la materia'), generales.map(enlaceVideo)] : null)) : null;
+  });
+  page('#/videos', h('h1', {}, 'Videos de apoyo'),
+    h('p', { class: 'muted' }, 'Elige materia y tema. Son videos externos de YouTube, no oficiales; necesitan internet y verlos no cambia tu dominio.'), grupos);
+}
+
 function temaDeRuta(a, t) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
   const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = filas.filter((f) => !(A.leidos || {})[claveLeido(a, t, f.titulo)]);

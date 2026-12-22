@@ -355,6 +355,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .estacion.meta .nodo{background:var(--primary);border-color:var(--primary);color:#fff}
 .ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
 .tarjeta-ruta .bar{margin:6px 0}
+.videos .video-link{display:flex;align-items:center;min-height:44px;color:var(--primary-d)}
 .temas-ruta{list-style:none;margin:8px 0 0;padding:0}
 .temas-ruta summary,.temas-ruta .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line);cursor:pointer}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}
@@ -1236,7 +1237,7 @@ async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Dat
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -2177,7 +2178,6 @@ const enlaceLecc = (area, tema, titulo) => enlaceTema(area, tema) + '/' + encode
 function filasDeTema(area, t) {
   const lec = A.lecciones[area + '|' + t] || {};
   const filas = [];
-  if ((lec.secciones || []).length) filas.push({ titulo: 'Resumen del tema', origen: 'Resumen', secciones: lec.secciones, fuente: null, prof: false });
   (lec.profundizacion || []).forEach((p) => filas.push({ titulo: p.titulo, origen: origenLeccion(p.fuente), secciones: p.secciones, fuente: p.fuente, grupo: p.grupo, prof: true }));
   return filas;
 }
@@ -2258,12 +2258,12 @@ function viewAprender(areaPedida, tema, leccion) {
       h('h3', { class: 'tit' }, f.titulo),
       h('p', { class: 'muted' }, `Lección ${i + 1} de ${filas.length} · ${minutosDe(f.secciones)} min`),
       f.prof && /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? h('p', { class: 'aviso-compl' }, 'Material complementario: no es oficial de Ceneval y algunos contenidos amplían el temario.') : null,
+      cajaVideos(videosDe(area, t, f), true),
       bloques,
       h('details', { class: 'fuentes' }, h('summary', {}, 'Fuentes y origen'),
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
       h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, bloqueada ? 'Para marcarla, aprueba el examen del tema con 80 % o más. Marcarla no cambia tu dominio.' : 'Organiza tu lectura; no cambia tu dominio.'), bloqueada ? examenBoton() : null),
-      cajaVideos(videosDe(area, t, f)),
       h('h3', {}, '¿Y ahora?'),
       h('div', { class: 'row acciones' },
         pool.length ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + (f.prof ? f.titulo : t), volver }) }, `Practicar ${Math.min(10, pool.length)} de lo que acabas de ver`)
@@ -2351,13 +2351,13 @@ function viewMapa() {
       const sueltasC = A.tarjetas.filter((c) => c.area === a && c.tema === t && c.tipo !== 'problema' && !titulos.includes(c.leccion || c.subtema)).length;
       const filaSueltas = sueltasQ.length || sueltasC ? fila(3, 'Sin lección asignada', { preg: sueltasQ, tarj: sueltasC, accion: practicar(sueltasQ, t + ' (sin lección)') }) : null;
       const filaMazo = mazo ? fila(3, 'Mazo del tema: teoría, tips y fórmulas', { tarj: mazo, enlace: '#/anki' }) : null;
-      return h('details', { class: 'mnodo' }, h('summary', {}, fila(2, t, { lec: (lec.secciones || []).length ? 1 + prof.length : prof.length, preg, tarj, enlace: enlaceTema(a, t), accion: practicar(preg, t) })), filaSueltas, ...hojas);
+      return h('details', { class: 'mnodo' }, h('summary', {}, fila(2, t, { lec: prof.length, preg, tarj, enlace: enlaceTema(a, t), accion: practicar(preg, t) })), filaSueltas, ...hojas);
     });
     const titArea = new Set(temas.flatMap((t) => ((A.lecciones[a + '|' + t] || {}).profundizacion || []).map((p) => p.titulo)));
     const mixtas = A.bank.filter((q) => q.area === a && !temas.includes(q.tema) && !titArea.has(q.leccion));
     const filaMixta = mixtas.length ? fila(2, 'Práctica mixta o sin lección', { preg: mixtas, accion: practicar(mixtas, 'mixta') }) : null;
     return h('details', { class: 'mnodo', open: a === (areasConRuta()[0]) },
-      h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + ((l.secciones || []).length ? 1 : 0) + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas, filaMixta);
+      h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas, filaMixta);
   });
   paginaEstudio('mapa', h('p', { class: 'muted' }, 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
     h('div', { class: 'mhead' }, h('span', {}), h('span', {}, 'Lec.'), h('span', {}, 'Preg.'), h('span', {}, 'Tarj.'), h('span', {}, 'Hechas'), h('span', {})), h('div', { class: 'mapa' }, arbol));
@@ -2573,6 +2573,20 @@ async function popupRutaTema(area, tema, pedida = false) {
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 // Temario dentro de la ruta: cada tema se despliega con sus lecciones y lleva directo a la primera sin leer.
 const enlaceVideo = (v) => h('a', { class: 'video-link', href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, '▶ Video: ' + v.titulo);
+// Sección «Videos»: todos los videos de apoyo, por materia y tema (los generales de la materia al final de ella).
+function viewVideos() {
+  const grupos = ORDEN_AREAS.map((a) => {
+    const delArea = (A.videos || []).filter((v) => v.area === a);
+    const temas = [...new Set([...rutaPlana(a), ...delArea.map((v) => v.tema)])].filter((t) => t && delArea.some((v) => v.tema === t));
+    const generales = delArea.filter((v) => !v.tema);
+    return delArea.length ? h('details', { class: 'grupo' }, h('summary', {}, h('span', { class: 'nm' }, AREA_NOMBRE[a]), h('span', { class: 'ct' }, plural(delArea.length, 'video', 'videos'))),
+      h('div', { class: 'videos' }, temas.map((t) => [h('h3', {}, t), delArea.filter((v) => v.tema === t).map(enlaceVideo)]),
+        generales.length ? [h('h3', {}, 'De toda la materia'), generales.map(enlaceVideo)] : null)) : null;
+  });
+  page('#/videos', h('h1', {}, 'Videos de apoyo'),
+    h('p', { class: 'muted' }, 'Elige materia y tema. Son videos externos de YouTube, no oficiales; necesitan internet y verlos no cambia tu dominio.'), grupos);
+}
+
 function temaDeRuta(a, t) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
   const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = filas.filter((f) => !(A.leidos || {})[claveLeido(a, t, f.titulo)]);
@@ -3280,6 +3294,7 @@ const RUTAS = [
   [/^#\/aula\/([^/]+)\/(.+)$/, (m) => viewAprender(m[1], decodeURIComponent(m[2]))], // enlaces antiguos a un tema
   [/^#\/aula$/, () => viewPlan()],
   [/^#\/practica$/, () => viewPractica()],
+  [/^#\/videos$/, () => viewVideos()],
   [/^#\/lectura$/, () => viewLectura()],
   [/^#\/lectura\/(.+)$/, (m) => viewTexto(decodeURIComponent(m[1]))],
   [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
@@ -3296,7 +3311,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '4142c9cb86';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '1e10002fcf';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

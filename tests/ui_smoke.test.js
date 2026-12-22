@@ -103,10 +103,11 @@ test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   await render('#/aula/aprender/matematico');
   const txt = textOf(app);
   assert.ok(txt.includes('Etapa 1') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
-  assert.ok(txt.includes('Divisibilidad, MCD y mcm'));
+  assert.ok(txt.includes('Jerarquía de operaciones y números enteros'));
+  assert.ok(!txt.includes('Resumen del tema'), 'ya no hay resúmenes, solo las lecciones');
   assert.ok(txt.includes('Fuente:'), 'la lección debe citar su fuente');
   await render('#/aula/aprender/redaccion/' + encodeURIComponent('Gramatical y semántica'));
-  assert.ok(textOf(app).includes('Uso del gerundio'));
+  assert.ok(textOf(app).includes('Gerundio y gerundio de posterioridad'));
   await render('#/aula/practicar/matematico');
   const cal = findAll(app, (n) => n.className.includes('prow') && /Cálculo/.test(textOf(n)))[0];
   findAll(cal, (n) => n.tag === 'button' && /^Mini examen/.test(textOf(n)))[0].click(); await tick();
@@ -657,4 +658,12 @@ test('free_practice_builds_one_deck_from_the_most_failed_topics', async () => {
   assert.equal(A('new Set(mazoConjunto(temasMasFallados()).map((q) => q.id)).size'), 8);
   await render('#/practica');
   assert.ok(textOf(app).includes('Practicar el mazo (8 preguntas)') && textOf(app).includes('Descargar para Anki'));
+});
+
+test('videos_section_lists_every_video_by_area_and_topic', async () => {
+  const { app, render, A } = await boot();
+  await render('#/videos');
+  const enlaces = findAll(app, (n) => n.tag === 'a' && String(n.attrs.href).includes('youtube.com/watch'));
+  assert.equal(enlaces.length, A('A.videos.length'));
+  assert.ok(textOf(app).includes('Videos de apoyo') && textOf(app).includes('Trigonometría') && textOf(app).includes('Vocabulario'));
 });
