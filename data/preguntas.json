@@ -7351,6 +7351,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Un triángulo rectángulo tiene catetos de 6 y 8. Su hipotenusa mide",
+  "figura": "Triángulo rectángulo con catetos 6 y 8.",
   "opciones": {
    "A": "14",
    "B": "12",
@@ -7391,6 +7392,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Trigonometría",
   "enunciado": "En un triángulo rectángulo de catetos 6 y 8, el seno del ángulo opuesto al cateto de 6 es",
+  "figura": "Triángulo rectángulo con catetos 6 y 8; θ es el ángulo opuesto al cateto de 6.",
   "opciones": {
    "A": "3/5",
    "B": "4/5",
@@ -8421,6 +8423,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Práctica mixta (simulacro)",
   "enunciado": "En un avión los asientos están dispuestos de la siguiente manera: empezando por la izquierda, hay 2 asientos contiguos, luego un pasillo y luego 3 asientos contiguos. Si usted tiene el lugar consecutivo número 123, entonces le tocará...",
+  "figura": "Filas del avión: 2 asientos a la izquierda, pasillo y 3 asientos a la derecha.",
   "opciones": {
    "A": "pasillo lado derecho",
    "B": "ventanilla lado izquierdo",
@@ -9469,7 +9472,7 @@
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
   "tema": "Planteamiento del problema",
-  "enunciado": "Relacione el tipo de estudio con el alcance planteado en las preguntas de investigación. Tipo de estudio Pregunta de investigación 1. Exploratorio 2. Correlacional 3. Explicativo a) ¿Cuánto tiempo dedican los niños a ver televisión?, ¿los niños prefieren ver los programas solos o con sus padres?, ¿en qué medida les interesa a los niños ver programas con alto contenido bélico? b) ¿Se han hecho estudios para conocer la influencia que tienen los programas de televisión con alto contenido bélico?, ¿quiénes son los investigadores que han estudiado los aspectos negativos de la televisión en los niños? c) ¿Qué efectos tiene que los niños vean programas con alto contenido bélico?, ¿a qué se deben esos efectos?, ¿por qué a los los niños les gusta ver ese tipo de programas? d) ¿Existe relación entre el control que los padres tienen sobre los niños y el tiempo que pasan viendo programas con alto contenido bélico?, ¿a mayor exposición a programas de alto contenido bélico habrá mayor número de manifestaciones agresivas en los niños?",
+  "enunciado": "Relacione el tipo de estudio con el alcance planteado en las preguntas de investigación.\nTipo de estudio:\n1. Exploratorio\n2. Correlacional\n3. Explicativo\na) ¿Cuánto tiempo dedican los niños a ver televisión?, ¿los niños prefieren ver los programas solos o con sus padres?, ¿en qué medida les interesa a los niños ver programas con alto contenido bélico?\nb) ¿Se han hecho estudios para conocer la influencia que tienen los programas de televisión con alto contenido bélico?, ¿quiénes son los investigadores que han estudiado los aspectos negativos de la televisión en los niños?\nc) ¿Qué efectos tiene que los niños vean programas con alto contenido bélico?, ¿a qué se deben esos efectos?, ¿por qué a los los niños les gusta ver ese tipo de programas?\nd) ¿Existe relación entre el control que los padres tienen sobre los niños y el tiempo que pasan viendo programas con alto contenido bélico?, ¿a mayor exposición a programas de alto contenido bélico habrá mayor número de manifestaciones agresivas en los niños?",
   "opciones": {
    "A": "1c, 2d, 3a",
    "B": "1b, 2c, 3a",
@@ -9551,8 +9554,8 @@
   "area": "lectora",
   "subarea": "Ámbito de estudio",
   "tema": "Interpretación",
-  "contexto": "Compañía    2001     2002\n1          103.3    103.9\n2            4.8      5.1\n3            5.9      6.0\n4          1.081      1.9",
   "enunciado": "Se reporta el capital que han aumentado algunas compañías de un grupo corporativo, de 2001 a 2002. ¿Cuál de ellas tuvo el mayor crecimiento porcentual?",
+  "figura": "Capital por compañía en 2001 y 2002: 1) 103.3 y 103.9; 2) 4.8 y 5.1; 3) 5.9 y 6.0; 4) 1.081 y 1.9.",
   "opciones": {
    "A": "1",
    "B": "2",
@@ -9652,7 +9655,8 @@
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
   "tema": "Resultados",
-  "enunciado": "En un estudio donde se analizó la relación entre el estilo de crianza y el maltrato infantil, se obtuvieron los siguientes resultados. Seleccione la opción que contiene una afirmación válida. Estilo de crianza Episodios de maltrato Bajo (1 a 3) Moderado (4 a 6) Alto (más de 6) Tolerante 10% 70% 20% Democrático 60% 20% 20% Autoritario 10% 40% 50%",
+  "enunciado": "En un estudio donde se analizó la relación entre el estilo de crianza y el maltrato infantil, se obtuvieron los siguientes resultados. Seleccione la opción que contiene una afirmación válida.",
+  "figura": "Episodios de maltrato (bajo, moderado, alto) por estilo de crianza: tolerante 10, 70 y 20 %; democrático 60, 20 y 20 %; autoritario 10, 40 y 50 %.",
   "opciones": {
    "A": "Los niños con estilo de crianza tolerante son los que reciben menos maltrato",
    "B": "El porcentaje más alto de maltrato infantil se observa en el estilo tolerante",
@@ -10538,6 +10542,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Si el puente que aparece en el centro de esta fotografía aérea mide 0.4 cm en la fotografía y 22 m en la realidad, ¿cuál es la escala de la fotografía?",
+  "figura": "Esquema de un puente que cruza un río en el centro de una fotografía aérea.",
   "opciones": {
    "A": "1:880",
    "B": "1:55",
@@ -11955,7 +11960,7 @@
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
   "tema": "Método",
-  "enunciado": "Relacione cada tipo de investigación con su ejemplo. Investigación Ejemplo 1. Histórica 2. Descriptiva 3. Correlacional a) En entrevistas realizadas a profesores de educación primaria, se descubrió que estos atribuyen el mal clima laboral al exceso de trabajo b) Entre mayor es el nivel de auto-eficacia parental mayor es el involucramiento de los padres en las actividades escolares c) En una escuela se aplicó una encuesta para averiguar las preferencias electorales de los adolescentes d) Los patrones crianza de los hijos ha estado relacionada con los diferentes momentos por los que ha atravesado la economía",
+  "enunciado": "Relacione cada tipo de investigación con su ejemplo.\nTipo:\n1. Histórica\n2. Descriptiva\n3. Correlacional\na) En entrevistas realizadas a profesores de educación primaria, se descubrió que estos atribuyen el mal clima laboral al exceso de trabajo\nb) Entre mayor es el nivel de auto-eficacia parental mayor es el involucramiento de los padres en las actividades escolares\nc) En una escuela se aplicó una encuesta para averiguar las preferencias electorales de los adolescentes\nd) Los patrones crianza de los hijos ha estado relacionada con los diferentes momentos por los que ha atravesado la economía",
   "opciones": {
    "A": "1a, 2b, 3c",
    "B": "1b, 2a, 3d",
@@ -11995,7 +12000,8 @@
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
   "tema": "Resultados",
-  "enunciado": "Calcule la media de las amortizaciones en el periodo 1983-1988. Año Amortizaciones Intereses Total 1983 33,507.80 6,468.80 39,976.60 1984 3,618.00 7,611.10 11,229.10 1985 4,050.10 7,601.00 11,651.10 1986 4,782.10 6,130.80 10,912.90 1987 6,573.50 5,700.30 12,273.80 1988 9,258.70 6,353.00 15,611.70",
+  "enunciado": "Calcule la media de las amortizaciones en el periodo 1983-1988.",
+  "figura": "Amortizaciones por año: 1983: 33,507.80; 1984: 3,618.00; 1985: 4,050.10; 1986: 4,782.10; 1987: 6,573.50; 1988: 9,258.70.",
   "opciones": {
    "A": "10,288.37",
    "B": "10,298.37",
@@ -14238,6 +14244,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Práctica mixta (simulacro)",
   "enunciado": "Si un reloj marca las 13 horas con 55 minutos y las manecillas son intercambiadas, el reloj marcará las:",
+  "figura": "Reloj de manecillas que marca la 1:55.",
   "opciones": {
    "A": "13:05",
    "B": "13:10",
@@ -16619,6 +16626,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?",
+  "figura": "Rectas paralelas r y s cortadas por una transversal; los dos ángulos están entre las paralelas, del mismo lado.",
   "opciones": {
    "A": "124°",
    "B": "56°",
@@ -16679,6 +16687,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Área de un paralelogramo con base 9 y altura 4.",
+  "figura": "Paralelogramo de base 9 y altura 4.",
   "opciones": {
    "A": "13 unidades²",
    "B": "36 unidades²",
@@ -16699,6 +16708,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Área de trapecio con bases 6 y 10 y altura 5.",
+  "figura": "Trapecio con bases 6 y 10 y altura 5.",
   "opciones": {
    "A": "80 unidades²",
    "B": "30 unidades²",
@@ -16779,6 +16789,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Volumen de cilindro r=3, h=2.",
+  "figura": "Cilindro de radio 3 y altura 2.",
   "opciones": {
    "A": "18π unidades³",
    "B": "12π unidades³",
@@ -16799,6 +16810,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Trigonometría",
   "enunciado": "En un triángulo 3-4-5, si el lado opuesto mide 4, ¿cuál es el seno?",
+  "figura": "Triángulo rectángulo de lados 3, 4 y 5; θ es el ángulo opuesto al lado de 4.",
   "opciones": {
    "A": "3/5",
    "B": "4/3",
@@ -18309,6 +18321,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?",
+  "figura": "Dos triángulos semejantes: al lado de 5 cm del pequeño le corresponde el de 15 cm del grande; al de 7 cm le corresponde el que se busca.",
   "opciones": {
    "A": "10 cm",
    "B": "14 cm",
@@ -20661,6 +20674,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Álgebra",
   "enunciado": "¿Cuál gráfica representa un sistema de ecuaciones 2 × 2 con infinitas soluciones?",
+  "figura": "Tres gráficas: A, rectas paralelas; B, rectas que se cruzan; C, una sola recta.",
   "opciones": {
    "A": "Dos rectas paralelas",
    "B": "Dos rectas que se cruzan en un punto",
@@ -20740,6 +20754,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Trigonometría",
   "enunciado": "Despegan 2 aviones del mismo aeropuerto formando un ángulo de 140 grados. Después de un tiempo, uno está a 190 km del aeropuerto y el otro a 210 km. ¿Qué expresión permite calcular la distancia entre ellos?",
+  "figura": "El aeropuerto y los dos aviones, a 190 km y 210 km, con un ángulo de 140° entre sus rumbos.",
   "opciones": {
    "A": "x = √(190² + 210²)",
    "B": "x = 210·sen 140 / sen 20",
@@ -20759,6 +20774,7 @@
   "subarea": "Comprensión de lo matemático",
   "tema": "Geometría",
   "enunciado": "Dos cruceros parten del mismo muelle: uno al oeste a 72 km/h y otro al sur a 96 km/h. Sus radares permiten comunicarse hasta 720 km. ¿Cuántas horas como máximo podrán comunicarse?",
+  "figura": "Desde el muelle, un crucero va al oeste y otro al sur.",
   "opciones": {
    "A": "4",
    "B": "6",

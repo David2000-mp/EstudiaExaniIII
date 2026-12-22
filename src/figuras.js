@@ -26,7 +26,62 @@ function cara(matriz, puntos, tono) {
 }
 const UNO = [[.5, .5]], TRES = [[.25, .25], [.5, .5], [.75, .75]], CINCO = [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]];
 
+// Tabla: la primera fila es el encabezado; anchos en píxeles.
+function tabla(filas, anchos) {
+  const w = anchos.reduce((a, b) => a + b, 0), alto = 28;
+  let s = trazo(`M10 10h${w}v${filas.length * alto}h${-w}ZM10 ${10 + alto}h${w}`);
+  filas.forEach((f, j) => { let x = 10; f.forEach((c, i) => { s += letra(x + anchos[i] / 2, 29 + j * alto, c, j ? ' font-size="14"' : ' font-size="14" font-weight="bold"'); x += anchos[i]; }); });
+  return lienzoSvg(w + 20, filas.length * alto + 20, s);
+}
+const rectangulo = (x, y, w, hh, extra = '') => trazo(`M${x} ${y}h${w}v${hh}h${-w}Z`, extra);
+const rectoEn = (x, y) => trazo(`M${x} ${y}v-14h14`);   // ángulo recto con el vértice en (x + 14, y)
+const rectoIzq = (x, y) => trazo(`M${x} ${y - 14}h14v14`);   // vértice en (x, y)
+const triangulo = (base, lado, hip) => trazo('M40 180H240V30Z') + rectoEn(226, 180) + letra(140, 205, base) + letra(262, 110, lado) + letra(126, 96, hip);
+const cilindro = (x, y, r, hh) => trazo(`M${x - r} ${y}a${r} ${r / 4} 0 0 0 ${2 * r} 0a${r} ${r / 4} 0 0 0 ${-2 * r} 0v${hh}a${r} ${r / 4} 0 0 0 ${2 * r} 0v${-hh}`);
+
 const FIGURAS = {
+  'paep-III-03': () => lienzoSvg(340, 200, trazo('M20 160H320') + trazo('M40 160L280 60V160') + trazo('M280 60H320') + rectoEn(266, 160) + letra(302, 115, '5 m') + letra(160, 183, '12 m') + letra(145, 100, 'rampa')),
+  'paep-IV-13': () => lienzoSvg(360, 260, cilindro(90, 60, 50, 80) + letra(160, 105, '10 cm') + letra(90, 42, 'r = 5 cm') +
+    trazo('M220 40a50 12 0 0 0 100 0a50 12 0 0 0-100 0L270 220L320 40') + letra(338, 135, '30 cm') + letra(270, 20, 'r = 5 cm') + letra(90, 250, 'Columna A') + letra(270, 250, 'Columna B')),
+  'paep-V-04': () => {
+    let s = '';
+    [[19, 38], [16, 8], [13, 26], [10, 5], ['?', '?']].forEach(([a, b], i) => { const x = 10 + i * 70; s += rectangulo(x, 10, 56, 80) + trazo(`M${x} 50h56`) + letra(x + 28, 37, a) + letra(x + 28, 77, b); });
+    return lienzoSvg(362, 100, s);
+  },
+  'sim1-040': () => {
+    let s = '';
+    for (let f = 0; f < 3; f++) [20, 70, 180, 230, 280].forEach((x) => { s += rectangulo(x, 40 + f * 50, 40, 36, ' rx="6"'); });
+    return lienzoSvg(340, 200, s + letra(65, 25, 'izquierda') + letra(250, 25, 'derecha') + letra(145, 115, 'pasillo', ' transform="rotate(-90 145 110)"'));
+  },
+  'sim1-109': () => tabla([['Compañía', '2001', '2002'], ['1', '103.3', '103.9'], ['2', '4.8', '5.1'], ['3', '5.9', '6.0'], ['4', '1.081', '1.9']], [110, 80, 80]),
+  'sim1-115': () => tabla([['Estilo de crianza', 'Bajo (1 a 3)', 'Moderado (4 a 6)', 'Alto (más de 6)'], ['Tolerante', '10%', '70%', '20%'], ['Democrático', '60%', '20%', '20%'], ['Autoritario', '10%', '40%', '50%']], [130, 100, 130, 120]),
+  'sim2-005': () => lienzoSvg(360, 220, '<rect x="10" y="10" width="340" height="190" fill="#dcfce7"/><path d="M10 80C110 60 230 150 350 110V160C230 200 110 110 10 130Z" fill="#bae6fd"/>' +
+    trazo('M165 75V165M195 75V165', ' stroke-width="4"') + trazo('M180 20V200', ' stroke-dasharray="7 5"') + letra(268, 58, 'puente: 0.4 cm en la foto') + letra(268, 78, '22 m en la realidad') + letra(180, 215, 'Esquema, no es la fotografía original', ' font-size="12"')),
+  'sim2-103': () => tabla([['Año', 'Amortizaciones', 'Intereses', 'Total'], ['1983', '33,507.80', '6,468.80', '39,976.60'], ['1984', '3,618.00', '7,611.10', '11,229.10'], ['1985', '4,050.10', '7,601.00', '11,651.10'],
+    ['1986', '4,782.10', '6,130.80', '10,912.90'], ['1987', '6,573.50', '5,700.30', '12,273.80'], ['1988', '9,258.70', '6,353.00', '15,611.70']], [60, 130, 100, 100]),
+  'sim3-069': () => {
+    const mano = (grados, largo, ancho) => trazo(`M100 100L${Math.round(100 + largo * Math.sin(grados * Math.PI / 180))} ${Math.round(100 - largo * Math.cos(grados * Math.PI / 180))}`, ` stroke-width="${ancho}"`);
+    let s = '<circle cx="100" cy="100" r="88" fill="none" stroke="#111827" stroke-width="2"/>';
+    for (let n = 1; n <= 12; n++) s += letra(Math.round(100 + 72 * Math.sin(n * Math.PI / 6)), Math.round(105 - 72 * Math.cos(n * Math.PI / 6)), n, ' font-size="14"');
+    return lienzoSvg(200, 200, s + mano(57.5, 40, 6) + mano(330, 62, 3) + punto(100, 100));
+  },
+  'mat-006': () => lienzoSvg(290, 215, triangulo('8', '6', '?')),
+  'mat-008': () => lienzoSvg(290, 215, triangulo('8', '6', 'h') + trazo('M76 180a36 36 0 0 0-7-21') + letra(92, 172, 'θ')),
+  'mae-19-1': () => lienzoSvg(260, 230, trazo('M60 190H180V30Z') + rectoEn(166, 190) + letra(120, 215, '3') + letra(200, 115, '4') + letra(100, 108, '5') + trazo('M88 190a28 28 0 0 0-11-22') + letra(100, 178, 'θ')),
+  'mae-14-3': () => lienzoSvg(340, 220, trazo('M20 60H320M20 160H320') + trazo('M231 20L110 200') + letra(236, 86, '124°') + letra(168, 148, '?') + letra(10, 65, 'r') + letra(10, 165, 's')),
+  'mae-16-1': () => lienzoSvg(300, 190, trazo('M30 150H210L270 40H90Z') + trazo('M90 40V150', ' stroke-dasharray="5 4"') + rectoIzq(90, 150) + letra(120, 172, '9') + letra(78, 100, '4')),
+  'mae-16-2': () => lienzoSvg(300, 200, trazo('M30 150H270L230 50H86Z') + trazo('M86 50V150', ' stroke-dasharray="5 4"') + rectoIzq(86, 150) + letra(158, 38, '6') + letra(150, 175, '10') + letra(74, 105, '5')),
+  'mae-18-2': () => lienzoSvg(240, 190, cilindro(100, 50, 70, 90) + trazo('M100 50H170', ' stroke-dasharray="4 3"') + letra(135, 45, 'r = 3') + letra(195, 100, 'h = 2')),
+  'mae-55-1': () => lienzoSvg(400, 220, trazo('M20 180H90L50 120Z') + trazo('M160 180H370L250 0Z', ' transform="translate(0 8)"') + letra(55, 200, '5') + letra(20, 150, '7') + letra(265, 210, '15') + letra(190, 100, '?')),
+  'bco-mat-20': () => {
+    const ejesXY = (x) => trazo(`M${x} 20V120H${x + 110}`, ' stroke-opacity=".5"');
+    return lienzoSvg(420, 150, ejesXY(15) + trazo('M20 90L105 30M35 115L120 55') + letra(70, 143, 'A') + ejesXY(155) + trazo('M160 30L260 110M160 110L260 30') + letra(210, 143, 'B') + ejesXY(295) + trazo('M300 110L400 30', ' stroke-width="5"') + letra(350, 143, 'C'));
+  },
+  'bco-mat-26': () => lienzoSvg(400, 210, trazo('M190 180H380') + trazo('M190 180L25 42') + trazo('M380 180L25 42', ' stroke-dasharray="6 5"') + trazo('M220 180a30 30 0 0 0-53-19') +
+    letra(205, 150, '140°') + letra(285, 200, '210 km') + letra(70, 125, '190 km') + letra(215, 95, 'x') + punto(190, 180) + punto(380, 180) + punto(25, 42) + letra(190, 202, 'aeropuerto', ' font-size="13"')),
+  'bco-mat-27': () => lienzoSvg(320, 230, trazo('M260 40H125') + trazo('M260 40V220') + trazo('M125 40L260 220', ' stroke-dasharray="6 5"') + trazo('M246 40v14h14') + punto(260, 40) + letra(272, 30, 'muelle') +
+    letra(180, 28, 'oeste: 72 km/h') + letra(206, 228, 'sur: 96 km/h') + letra(135, 140, 'hasta 720 km')),
+
   'paep-III-08': () => lienzoSvg(400, 300,
     trazo('M20 40H390M20 250H390') + letra(10, 45, 'r') + letra(10, 255, 's') +
     trazo('M97 40L329 250M307 40L12 250') +   // triángulos 4-5-7 y 6-7,5-10,5 (razón 1,5)
