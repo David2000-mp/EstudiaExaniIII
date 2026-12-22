@@ -33,19 +33,19 @@ export function topicMastery(state, bank, area, tema) {
 }
 
 // Subtema visto: en algún momento, 4 de sus últimas 5 preguntas distintas contestadas en exámenes estuvieron bien. Ya logrado, no se pierde.
-// Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Set de «área|lección».
+// Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Map «área|lección» -> cuándo se logró.
 export const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;
 export function subtemasVistos(hist, log, bank) {
   const byId = new Map(bank.map((q) => [q.id, q]));
   const respuestas = hist.flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
     .concat(log.filter((e) => e.ex).map((e) => ({ id: e.id, ok: e.correcta, now: e.now })));
-  const ultimas = new Map(), vistos = new Set();
+  const ultimas = new Map(), vistos = new Map();
   for (const r of respuestas.sort((a, b) => a.now - b.now)) {
     const q = byId.get(r.id);
     if (!q || !q.leccion) continue;
     const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
     m.delete(r.id); m.set(r.id, r.ok);
-    if (m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.add(k);
+    if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
   }
   return vistos;
 }
@@ -193,6 +193,20 @@ export function temasDebiles(state, bank) {
     if (precision < 0.6) out.push({ area, tema, precision, respondidas: log.length });
   }
   return out.sort((a, b) => a.precision - b.precision || b.respondidas - a.respondidas);
+}
+
+// Meta para llegar listo: lo que falta repartido hasta el examen, contra los subtemas logrados en los últimos 7 días.
+// temas/subtemas: cuántos faltan. logrados: cuándo se logró cada subtema visto. fecha: 'AAAA-MM-DD' o ''.
+export function metaEstudio({ temas, subtemas, logrados, fecha, now }) {
+  const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / DAY_MS) : null;
+  const ritmo = logrados.filter((t) => now - t < 7 * DAY_MS).length;
+  const base = { dias, ritmo, temas, subtemas, terminas: subtemas && ritmo ? now + Math.ceil(subtemas / ritmo * 7) * DAY_MS : null };
+  if (!temas && !subtemas) return { ...base, estado: 'listo' };
+  if (dias === null) return { ...base, estado: 'sin-fecha' };
+  if (dias <= 0) return { ...base, estado: 'pasada' };
+  const semanas = Math.max(1, dias / 7), subSemana = Math.ceil(subtemas / semanas);
+  return { ...base, temasDia: temas / dias, temasSemana: Math.ceil(temas / semanas), subDia: Math.ceil(subtemas / dias), subSemana,
+    estado: ritmo >= subSemana ? 'a-tiempo' : 'atrasado' };
 }
 
 // Mi ruta de estudio: áreas en orden (la primera sin terminar es «actual»), temas que faltan y, con fecha de examen, cuántos por semana.

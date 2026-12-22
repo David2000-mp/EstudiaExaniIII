@@ -824,17 +824,17 @@ let aprobados = null, reprobados = null;function fijaAprobados(set, no = null) 
 }
 
 // Subtema visto: en algún momento, 4 de sus últimas 5 preguntas distintas contestadas en exámenes estuvieron bien. Ya logrado, no se pierde.
-// Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Set de «área|lección».const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;function subtemasVistos(hist, log, bank) {
+// Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Map «área|lección» -> cuándo se logró.const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;function subtemasVistos(hist, log, bank) {
   const byId = new Map(bank.map((q) => [q.id, q]));
   const respuestas = hist.flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
     .concat(log.filter((e) => e.ex).map((e) => ({ id: e.id, ok: e.correcta, now: e.now })));
-  const ultimas = new Map(), vistos = new Set();
+  const ultimas = new Map(), vistos = new Map();
   for (const r of respuestas.sort((a, b) => a.now - b.now)) {
     const q = byId.get(r.id);
     if (!q || !q.leccion) continue;
     const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
     m.delete(r.id); m.set(r.id, r.ok);
-    if (m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.add(k);
+    if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
   }
   return vistos;
 }
@@ -966,6 +966,19 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
     if (precision < 0.6) out.push({ area, tema, precision, respondidas: log.length });
   }
   return out.sort((a, b) => a.precision - b.precision || b.respondidas - a.respondidas);
+}
+
+// Meta para llegar listo: lo que falta repartido hasta el examen, contra los subtemas logrados en los últimos 7 días.
+// temas/subtemas: cuántos faltan. logrados: cuándo se logró cada subtema visto. fecha: 'AAAA-MM-DD' o ''.function metaEstudio({ temas, subtemas, logrados, fecha, now }) {
+  const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / DAY_MS) : null;
+  const ritmo = logrados.filter((t) => now - t < 7 * DAY_MS).length;
+  const base = { dias, ritmo, temas, subtemas, terminas: subtemas && ritmo ? now + Math.ceil(subtemas / ritmo * 7) * DAY_MS : null };
+  if (!temas && !subtemas) return { ...base, estado: 'listo' };
+  if (dias === null) return { ...base, estado: 'sin-fecha' };
+  if (dias <= 0) return { ...base, estado: 'pasada' };
+  const semanas = Math.max(1, dias / 7), subSemana = Math.ceil(subtemas / semanas);
+  return { ...base, temasDia: temas / dias, temasSemana: Math.ceil(temas / semanas), subDia: Math.ceil(subtemas / dias), subSemana,
+    estado: ritmo >= subSemana ? 'a-tiempo' : 'atrasado' };
 }
 
 // Mi ruta de estudio: áreas en orden (la primera sin terminar es «actual»), temas que faltan y, con fecha de examen, cuántos por semana.
@@ -1503,6 +1516,7 @@ function tuAvance() {
 }
 
 async function viewProgreso() {
+  const meta = cajaMeta((await A.store.get('config', 'fechaExamen')) || '');
   const stats = areaStats(A.state, A.bank);
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -1514,7 +1528,7 @@ async function viewProgreso() {
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), tuAvance(),
+  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), meta, tuAvance(),
     h('h2', {}, 'Precisión por área'),
     Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),
@@ -2742,6 +2756,22 @@ function temaDeRuta(a, t) {
     videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }
 
+// Cuánto toca por día y por semana, y si el ritmo de los últimos 7 días alcanza. Se ve en Mi ruta y en Progreso.
+function cajaMeta(fecha) {
+  const temas = temasDeRuta(), filas = temas.flatMap(([a, t]) => filasDeTema(a, t).map((f) => a + '|' + f.titulo));
+  const m = metaEstudio({ temas: temas.filter(([a, t]) => estadoTema(a, t).estado !== 'dominado').length, subtemas: filas.filter((k) => !(A.vistos && A.vistos.has(k))).length,
+    logrados: filas.map((k) => A.vistos && A.vistos.get(k)).filter(Boolean), fecha, now: Date.now() });
+  const uno = (x) => x.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+  const veredicto = { listo: '¡Dominaste todos los temas! Mantén el repaso hasta el examen.', 'sin-fecha': 'Pon la fecha de tu examen para calcular tu meta diaria y semanal.',
+    pasada: 'La fecha de tu examen ya llegó: elige la siguiente.', 'a-tiempo': 'Vas a tiempo para llegar listo.',
+    atrasado: `Vas atrasado: esta semana necesitas ${plural(m.subSemana - m.ritmo, 'subtema más', 'subtemas más')}.` }[m.estado];
+  return h('div', { class: 'meta-estudio' }, h('p', {}, h('b', {}, veredicto)),
+    m.subDia === undefined ? null : h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Meta'), h('th', {}, 'Por día'), h('th', {}, 'Por semana'), h('th', {}, 'Te faltan')),
+      h('tr', {}, h('td', {}, 'Temas'), h('td', {}, uno(m.temasDia)), h('td', {}, String(m.temasSemana)), h('td', {}, String(m.temas))),
+      h('tr', {}, h('td', {}, 'Subtemas'), h('td', {}, String(m.subDia)), h('td', {}, String(m.subSemana)), h('td', {}, String(m.subtemas)))),
+    h('p', { class: 'muted' }, `En los últimos 7 días demostraste ${plural(m.ritmo, 'subtema', 'subtemas')}.` + (m.terminas && m.estado !== 'listo' ? ` A ese ritmo terminas el ${new Date(m.terminas).toLocaleDateString('es-MX')}.` : '')));
+}
+
 async function viewRuta() {
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
   // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
@@ -2750,10 +2780,6 @@ async function viewRuta() {
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
   const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewRuta(); } });
-  const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
-    : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
-    : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
-    : `Te faltan ${plan.temasPendientes} temas: unos ${plan.porSemana} por semana para llegar listo.`;
   // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
     const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
@@ -2771,7 +2797,7 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t)))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
-    h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
+    h('section', { class: 'hero' }, cajaMeta(fecha), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },
@@ -3551,7 +3577,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'a509fcc7bb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'd259713568';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

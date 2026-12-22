@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos, metaEstudio } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -49,10 +49,10 @@ test('a_subtopic_is_seen_only_with_4_of_5_answers_from_exams_and_is_not_lost_lat
   const examen = (fecha, resp) => ({ fecha, resp });
   const resp = (ids, l) => Object.fromEntries(ids.map((i) => ['q' + i, l]));
   // 4 preguntas de «uno» no bastan; «dos» no salió en el examen.
-  assert.deepEqual([...subtemasVistos([examen(1, resp([0, 1, 2, 3], 'A'))], [], bank)], []);
+  assert.deepEqual([...subtemasVistos([examen(1, resp([0, 1, 2, 3], 'A'))], [], bank).keys()], []);
   // Otro examen completa la quinta: 4 bien de 5.
   const hist = [examen(1, resp([0, 1, 2, 3], 'A')), examen(2, resp([4], 'B'))];
-  assert.deepEqual([...subtemasVistos(hist, [], bank)], ['a|uno']);
+  assert.deepEqual([...subtemasVistos(hist, [], bank).keys()], ['a|uno']);
   // Práctica con ayuda no cuenta; un examen sin ayuda («ex») sí.
   const practica = [6, 7, 8, 9, 10].map((i) => ({ id: 'q' + i, correcta: true, now: 3 }));
   assert.equal(subtemasVistos(hist, practica, bank).has('a|dos'), false);
@@ -72,4 +72,15 @@ test('an_exam_is_compared_only_with_the_previous_one_of_the_same_kind', () => {
   const dos = comparaExamen([final(1, 1, { 'a|x': { aciertos: 1, total: 4 } })], final(2, 2, { 'a|x': { aciertos: 4, total: 4 } }), () => null);
   assert.equal(dos.antes, null);
   assert.equal(dos.temas[0].tema, 'x');
+});
+
+test('the_goal_spreads_what_is_left_until_the_exam_and_checks_the_last_week', () => {
+  const now = new Date(2027, 0, 1, 12).getTime(), DIA = 86400000;
+  const base = { temas: 10, subtemas: 40, fecha: '2027-01-29', now };   // 28 días: 4 semanas
+  const lento = metaEstudio({ ...base, logrados: [now - DIA, now - 30 * DIA] });
+  assert.deepEqual([lento.subSemana, lento.temasSemana, lento.subDia, lento.ritmo, lento.estado], [10, 3, 2, 1, 'atrasado']);
+  assert.equal(metaEstudio({ ...base, logrados: Array(10).fill(now - DIA) }).estado, 'a-tiempo');
+  assert.equal(metaEstudio({ ...base, fecha: '', logrados: [] }).estado, 'sin-fecha');
+  assert.equal(metaEstudio({ ...base, fecha: '2026-12-01', logrados: [] }).estado, 'pasada');
+  assert.equal(metaEstudio({ temas: 0, subtemas: 0, fecha: '', now, logrados: [] }).estado, 'listo');
 });

@@ -556,7 +556,7 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   assert.ok(antes.length > 0);
   assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
   const [, , , area, tema, leccion] = antes[0].split('/').map(decodeURIComponent);
-  A(`A.vistos = new Set([${JSON.stringify(area)} + '|' + ${JSON.stringify(leccion)}])`);
+  A(`A.vistos = new Map([[${JSON.stringify(area)} + '|' + ${JSON.stringify(leccion)}, 1]])`);
   await render('#/ruta');
   assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
 });
@@ -568,7 +568,7 @@ test('a_lesson_is_not_marked_by_hand_it_offers_its_subtopic_exam_until_it_is_pas
   await render(ruta);
   assert.ok(!botones().includes('Marcar como leída'));
   assert.ok(botones().includes('Examen del subtema · 5'));
-  A("A.vistos = new Set(filasDeTema('metodologia', 'Método').map((f) => 'metodologia|' + f.titulo))");
+  A("A.vistos = new Map(filasDeTema('metodologia', 'Método').map((f) => ['metodologia|' + f.titulo, 1]))");
   await render(ruta);
   assert.ok(!botones().includes('Examen del subtema · 5'));
 });

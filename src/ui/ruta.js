@@ -78,6 +78,22 @@ function temaDeRuta(a, t) {
     videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }
 
+// Cuánto toca por día y por semana, y si el ritmo de los últimos 7 días alcanza. Se ve en Mi ruta y en Progreso.
+function cajaMeta(fecha) {
+  const temas = temasDeRuta(), filas = temas.flatMap(([a, t]) => filasDeTema(a, t).map((f) => a + '|' + f.titulo));
+  const m = metaEstudio({ temas: temas.filter(([a, t]) => estadoTema(a, t).estado !== 'dominado').length, subtemas: filas.filter((k) => !(A.vistos && A.vistos.has(k))).length,
+    logrados: filas.map((k) => A.vistos && A.vistos.get(k)).filter(Boolean), fecha, now: Date.now() });
+  const uno = (x) => x.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+  const veredicto = { listo: '¡Dominaste todos los temas! Mantén el repaso hasta el examen.', 'sin-fecha': 'Pon la fecha de tu examen para calcular tu meta diaria y semanal.',
+    pasada: 'La fecha de tu examen ya llegó: elige la siguiente.', 'a-tiempo': 'Vas a tiempo para llegar listo.',
+    atrasado: `Vas atrasado: esta semana necesitas ${plural(m.subSemana - m.ritmo, 'subtema más', 'subtemas más')}.` }[m.estado];
+  return h('div', { class: 'meta-estudio' }, h('p', {}, h('b', {}, veredicto)),
+    m.subDia === undefined ? null : h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Meta'), h('th', {}, 'Por día'), h('th', {}, 'Por semana'), h('th', {}, 'Te faltan')),
+      h('tr', {}, h('td', {}, 'Temas'), h('td', {}, uno(m.temasDia)), h('td', {}, String(m.temasSemana)), h('td', {}, String(m.temas))),
+      h('tr', {}, h('td', {}, 'Subtemas'), h('td', {}, String(m.subDia)), h('td', {}, String(m.subSemana)), h('td', {}, String(m.subtemas)))),
+    h('p', { class: 'muted' }, `En los últimos 7 días demostraste ${plural(m.ritmo, 'subtema', 'subtemas')}.` + (m.terminas && m.estado !== 'listo' ? ` A ese ritmo terminas el ${new Date(m.terminas).toLocaleDateString('es-MX')}.` : '')));
+}
+
 async function viewRuta() {
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
   // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
@@ -86,10 +102,6 @@ async function viewRuta() {
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
   const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewRuta(); } });
-  const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
-    : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
-    : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
-    : `Te faltan ${plan.temasPendientes} temas: unos ${plan.porSemana} por semana para llegar listo.`;
   // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
     const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
@@ -107,7 +119,7 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t)))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
-    h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
+    h('section', { class: 'hero' }, cajaMeta(fecha), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },
