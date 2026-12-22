@@ -59,7 +59,7 @@ async function viewCuenta() {
     h('h2', {}, 'Tus estadísticas'),
     h('div', { class: 'grid' }, tile(total, 'preguntas contestadas'), tile(total ? pct(aciertos / total) : '—', 'aciertos'), tile(dominados + ' / ' + temas.length, 'temas dominados'),
       tile(rachaDias(A.state.log, now), 'días seguidos estudiando'), tile(diasEstudiados(A.state.log), 'días de estudio'), tile(horas.toFixed(1) + ' h', 'tiempo respondiendo'),
-      tile(Object.values(A.leidos).filter(Boolean).length, 'lecciones leídas'), tile(Object.keys(A.tarjetaSrs).length, 'tarjetas en repaso'), tile(simulacros, 'simulacros presentados')),
+      tile(Object.keys(A.leidos).filter((k) => A.leidos[k] && !k.endsWith('|@paso')).length, 'lecciones leídas'), tile(Object.keys(A.tarjetaSrs).length, 'tarjetas en repaso'), tile(simulacros, 'simulacros presentados')),
     h('h2', {}, 'Ajustes'), ...ajustes, msg,
     h('p', { class: 'muted' }, 'Estas cifras salen de tus propias respuestas; no son una calificación oficial de Ceneval.'));
 

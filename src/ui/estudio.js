@@ -99,6 +99,24 @@ const claveLeido = (area, tema, titulo) => `${area}|${tema}|${titulo}`;
 const origenLeccion = (fuente) => (/MAESTRO/.test(fuente) ? 'Maestro' : /explicaciones_didacticas/.test(fuente) ? 'Guía didáctica' : 'Material');
 const enlaceLecc = (area, tema, titulo) => enlaceTema(area, tema) + '/' + encodeURIComponent(titulo);
 
+// Para pasar al siguiente tema desde la lección: examen corto del tema que dejas. Vale también tener ya aprobado el examen completo.
+// Se guarda junto a las lecciones leídas (así se sincroniza igual); temas sin preguntas suficientes pasan libres.
+const PASO_MAX = 10;
+const clavePaso = (area, t) => claveLeido(area, t, '@paso');
+const puedePasar = (area, t) => puedeMarcar(area, t) || !!(A.leidos || {})[clavePaso(area, t)];
+function examenCorto(area, t, siguiente) {
+  const pool = A.bank.filter((q) => q.area === area && q.tema === t), n = Math.min(PASO_MAX, pool.length), minimo = Math.ceil(n * DOMINIO_UMBRAL);
+  const regreso = enlaceTema(area, t);
+  runPractice(sample(pool, n), { titulo: 'Examen corto: ' + t, volver: regreso, sinAyuda: true, seccion: '#/aula', alTerminar: (ok) => {
+    if (ok < minimo) return h('div', { class: 'aviso' }, `No pasaste: necesitas ${minimo} de ${n}. Regresa a «${t}», repasa y vuelve a intentarlo.`);
+    const k = clavePaso(area, t);
+    A.leidos[k] = true;
+    (A.leidosTs = A.leidosTs || {})[k] = Date.now();
+    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos));
+    return h('div', {}, h('p', { class: 'aviso' }, 'Aprobado. Ya puedes pasar a «' + siguiente[0] + '».'), h('a', { class: 'btn', href: enlaceLecc(area, siguiente[0], siguiente[1].titulo) }, 'Ir a ' + siguiente[0] + ' →'));
+  } });
+}
+
 function filasDeTema(area, t) {
   const lec = A.lecciones[area + '|' + t] || {};
   const filas = [];
@@ -193,7 +211,9 @@ function viewAprender(areaPedida, tema, leccion) {
         pool.length ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + (f.prof ? f.titulo : t), volver }) }, `Practicar ${Math.min(10, pool.length)} de lo que acabas de ver`)
           : h('p', { class: 'muted' }, `Sin reactivos propios: se evalúa dentro del examen de ${t}.`),
         tarj.length ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [...new Set(tarj.map(lecDe))], nuevas: 5 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, tarj.length > 5 ? `Ver 5 tarjetas (hay ${tarj.length})` : `Ver ${plural(tarj.length, 'tarjeta', 'tarjetas')}`) : null,
-        sig ? h('a', { class: 'btn alt', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →') : null),
+        !sig ? null : sig[0] !== t && !puedePasar(area, t)
+          ? h('button', { class: 'btn', onclick: () => examenCorto(area, t, sig) }, `Examen corto para pasar a «${sig[0]}»`)
+          : h('a', { class: 'btn alt', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →')),
       h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
         pool.length >= 5 ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5') : null,
         examen)));

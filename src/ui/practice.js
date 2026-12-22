@@ -16,10 +16,10 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   const paint = () => {
     if (i >= preguntas.length) {
       const ok = aciertos.filter(Boolean).length;
-      page(seccion, h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`),
+      const extra = alTerminar ? alTerminar(ok) : null;
+      page(seccion, h('h1', {}, titulo), h('h2', {}, `Resultado: ${ok} de ${preguntas.length}`), extra || null,
         h('p', {}, 'Las respuestas falladas se guardaron en el laboratorio de errores.'), salir(),
         ...(sinAyuda ? conTexto(preguntas.map((q, k) => questionView(q, { seleccion: elegidas[k], revelar: true, sinTexto: !!texto }))) : []));
-      if (alTerminar) alTerminar(ok);
       return;
     }
     const q = preguntas[i];

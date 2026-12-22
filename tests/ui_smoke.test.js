@@ -667,3 +667,31 @@ test('videos_section_lists_every_video_by_area_and_topic', async () => {
   assert.equal(enlaces.length, A('A.videos.length'));
   assert.ok(textOf(app).includes('Videos de apoyo') && textOf(app).includes('Trigonometría') && textOf(app).includes('Vocabulario'));
 });
+
+test('moving_to_the_next_topic_requires_passing_a_short_exam', async () => {
+  const { app, render, A } = await boot();
+  const t = 'Identificación de información';
+  const ultima = A("filasDeTema('lectora', 'Identificación de información').at(-1).titulo");
+  const ruta = '#/aula/aprender/lectora/' + encodeURIComponent(t) + '/' + encodeURIComponent(ultima);
+  const boton = () => findAll(app, (n) => n.tag === 'button' && /^Examen corto para pasar/.test(textOf(n)))[0];
+  const presenta = async (bien) => {
+    await render(ruta);
+    boton().click(); await tick();
+    for (let i = 0; i < 10; i++) {
+      const enunciado = textOf(app);
+      const q = A('A.bank').find((x) => x.area === 'lectora' && x.tema === t && findAll(app, (n) => n.attrs['data-marca'] === 'preg|' + x.id).length);
+      const letras = Object.keys(q.opciones).sort();
+      const letra = bien ? q.clave : letras.find((l) => l !== q.clave);
+      findAll(app, (n) => n.className === 'op' || n.className === 'op sel')[letras.indexOf(letra)].click(); await tick();
+      findAll(app, (n) => n.tag === 'button' && /^(Siguiente|Ver resultado)$/.test(textOf(n)))[0].click(); await tick();
+    }
+  };
+  await presenta(false);
+  assert.ok(textOf(app).includes('No pasaste'));
+  await render(ruta);
+  assert.ok(boton(), 'sigue bloqueado');
+  await presenta(true);
+  assert.ok(textOf(app).includes('Aprobado'));
+  await render(ruta);
+  assert.ok(!boton() && textOf(app).includes('Siguiente lección'), 'ya puede pasar');
+});
