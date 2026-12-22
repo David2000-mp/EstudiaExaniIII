@@ -2237,14 +2237,13 @@
    "B": "Estaño.",
    "C": "Cobre.",
    "D": "Níquel.",
-   "E": "Bronce. q1 q2 r 2q1 2q2 2r 4q1 4q2 2q2 2q2 r q1 q2"
+   "E": "Bronce."
   },
   "clave": "E",
   "explicacion": "Correcta E: el bronce es aleación de cobre y estaño. A, B, C y D (aluminio, estaño, cobre, níquel) son elementos puros.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte IV, pregunta 24 del PDF (n.º 20 del Anexo 1), pág. 20 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
-  "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta\ndos cantidades, una en la Columna A y otra en la Columna B.\nDebe comparar ambas cantidades y marcar el espacio de la\nletra correspondiente en la hoja de respuestas, de acuerdo con\nlo siguiente:\n(A)\nsi la cantidad de la Columna A es mayor\n(B)\nsi la cantidad de la Columna B es mayor\n(C)\nsi ambas cantidades son iguales\n(D)\nsi la relación NO puede determinarse utilizando la\ninformación que se proporciona\nNotas:\n1.\nEn algunas preguntas la información referente a una o a\nambas cantidades que habrán de compararse está\nubicada arriba de ambas columnas.\n2.\nUn símbolo que aparezca en ambas columnas representa\nlo mismo en la Columna A que en la B.\n3.\nLas letras, tales como x, n, k, representan números\nreales.\n4.\nComo sólo hay cuatro opciones para la\nrespuesta, NUNCA MARQUE (E).\nEjemplos:\nColumna A    Columna B\nRespuestas\n3a + 2           2a + 3\nA\nB\nC\nD\nE\n2 (3)(2)                   2(3)+2(2)\nA\nB\nC\nD\nE\nao     bo\n180 - bo               bo\nA\nB\nC\nD\nE\nA\nB\nColumna A                         Columna B",
   "explicacion_manual": true
  },
  {
@@ -2992,7 +2991,7 @@
    "B": "4, 7, 3, 1, 5, 2, 6",
    "C": "4, 5, 7, 2, 6, 3, 1",
    "D": "3, 1, 4, 5, 2, 7, 6",
-   "E": "2, 6, 7, 1, 5, 3, 4 los artistas. comerciantes van y vienen entre nuestros países. de Bolívar; la pianista Teresa Carreño, que visita la capital mexicana en 1901; o más modestamente, Carreño, el autor del Manual de Urbanidad, leído por varias generaciones de mexicanos. (1854) y lo agasaja con un banquete. Venezuela se remonta a la Conquista con Diego de Ordaz, el compañero de Cortés que exploró el Orinoco. Castillo dejan en la memoria mexicana de los primeros días del siglo XIX su huella insurgente."
+   "E": "2, 6, 7, 1, 5, 3, 4"
   },
   "clave": "B",
   "explicacion": "Correcta B (4, 7, 3, 1, 5, 2, 6): «Una de las herramientas más valiosas para la localización de yacimientos arqueológicos ha sido proporcionada por la fotografía aérea, gracias a la cual es posible detectar diferencias topográficas no observables a ras del suelo». A, D y E abren con un verbo, una preposición o un fragmento sin sujeto. C pone «gracias a la cual» antes de nombrar la fotografía.",
@@ -3003,35 +3002,13 @@
   "leccion": "Orden lógico, precisión y economía expresiva"
  },
  {
-  "id": "paep-VI-08",
-  "etiqueta": 9,
-  "parte": "VI",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Comunicativa",
-  "enunciado": "Ordene estas frases:\n2. La historia de nuestras relaciones la siguen escribiendo\n3. En la Colonia, monjes, mineros, funcionarios y\n4. Entre ellos el escritor Felipe Larrazábal, el biógrafo\n5. Años después, Santa Ana recibe al General Páez\n6. La historia de las relaciones entre México y\n7. Bolívar, Codallos, Mariano Montilla y Juan Paz del\n¿Cuál de las siguientes alternativas presenta el orden correcto de las oraciones anteriores para formar un párrafo coherente?",
-  "opciones": {
-   "A": "1, 3, 4, 6, 2, 5",
-   "B": "2, 1, 6, 3, 4, 5",
-   "C": "5, 1, 3, 2, 6, 4",
-   "D": "5, 2, 3, 4, 1, 6",
-   "E": "5, 2, 6, 4, 1, 3 familia comunal. y lo doméstico. estructura monolítica. decisiones."
-  },
-  "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
-  "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 9 del PDF (n.º 8 del Anexo 1), pág. 27 (mapeo aproximado al temario EXANI-III)",
-  "origen": "adaptada",
-  "dificultad": "intermedia",
-  "leccion": "Conectores, cohesión y coherencia"
- },
- {
   "id": "paep-VI-09",
   "etiqueta": 10,
   "parte": "VI",
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Comunicativa",
-  "enunciado": "Ordene estas frases:\n1. De esta célula primigenia de la sociedad nació la\n2. La madre ocupó un ambiguo lugar, entre lo divino\n3. La familia fue hasta hace pocas décadas una\n4. El padre se convirtió en dueño y señor de las\n5. En nuestra época ha sufrido importantes cambios.\n¿Cuál de las siguientes alternativas presenta el orden correcto de las oraciones anteriores para formar un párrafo coherente?",
+  "enunciado": "Ordene estas frases:\n1. De esta célula primigenia de la sociedad nació la familia comunal.\n2. La madre ocupó un ambiguo lugar, entre lo divino y lo doméstico.\n3. La familia fue hasta hace pocas décadas una estructura monolítica.\n4. El padre se convirtió en dueño y señor de las decisiones.\n5. En nuestra época ha sufrido importantes cambios.\n¿Cuál de las siguientes alternativas presenta el orden correcto de las oraciones anteriores para formar un párrafo coherente?",
   "opciones": {
    "A": "2, 4, 1, 3, 5",
    "B": "3, 1, 5, 2, 4",
@@ -3047,36 +3024,13 @@
   "leccion": "Conectores, cohesión y coherencia"
  },
  {
-  "id": "paep-VI-10",
-  "etiqueta": 11,
-  "parte": "VI",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n2. Así es de que no vuelvas a molestarla.\n3. Faltan diez minutos a las 8:00 de la noche.\n4. Su encuentro fue adrede.\n5. Quedamos en venir el próximo lunes.\n6. Te lo digo de deveras.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas correctamente?",
-  "opciones": {
-   "A": "1, 3",
-   "B": "1, 5",
-   "C": "2, 4",
-   "D": "2, 5",
-   "E": "3, 4 estratosféricos. aniversario. celebrar el cumpleaños del director de la escuela."
-  },
-  "clave": "E",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
-  "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 11 del PDF (n.º 10 del Anexo 1), pág. 28 (mapeo aproximado al temario EXANI-III)",
-  "origen": "adaptada",
-  "dificultad": "intermedia",
-  "contexto": "Instrucciones: En esta sección se presentan preguntas sobre\noraciones correctas e incorrectas con el fin de ver su\ncapacidad para reconocer si todas las palabras están bien\nutilizadas o si alguna o algunas NO corresponden al uso\nacadémico del español. A continuación se presentan unos\nejemplos del tipo de oraciones.\nSon ejemplos de oraciones\nincorrectas:\nSon ejemplos de oraciones\ncorrectas:\nVi a mi amigo bajando del\navión.\nAl bajar yo del avión vi a mi\namigo.\nVi a mi amigo cuando él\nbajaba del avión.\nLa oración es incorrecta porque el uso de la palabra\n‘bajando’ NO da información suficiente para saber\nquién ejecuta la acción de bajar.\nAsistieron al evento\nveintiún personas.\nAsistieron al evento\nveintiuna personas.\nEsta oración tiene un error en la palabra ‘veintiún’ que\nestá en número singular, porque no concuerda con la\npalabra personas que tiene número plural.\nLa base fundamental de\nmi hipótesis es El\nContrato Social.\nLa base de mi hipótesis\nes El Contrato Social.\nLa palabra ‘base’ ya encierra el significado de algo\nfundamental, así que la oración es incorrecta porque el\nuso de la palabra ‘fundamental’ es redundante.\nSe presentaron ante la\nmédico para que les\ndiera el diagnóstico.\nSe presentaron ante la\nmédica para que les diera\nel diagnóstico.\nLa palabra ‘médica’ debe utilizarse en género femenino\npara referirse a una mujer profesionista de la medicina.\nTodos coincidieron de\nque la situación era\ncrítica.\nTodos coincidieron en\nque la situación era\ncrítica.\nDespués del verbo ‘coincidir’ debe ir siempre la\npreposición ‘en’. Se trata de un uso indiscutible de\nrégimen gramatical que exige la norma académica del\nespañol.",
-  "leccion": "Orden lógico, precisión y economía expresiva"
- },
- {
   "id": "paep-VI-11",
   "etiqueta": 12,
   "parte": "VI",
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Los precios de las acciones llegaron a niveles\n2. Próximamente la empresa celebrará su doceavo\n3. Conserva el ticket para hacer cualquier reclamación.\n4. Los ancianos vivían en una casucha deplorable.\n5. La sociedad de alumnos prepara un ambigú para\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas correctamente?",
+  "enunciado": "Lea estas oraciones:\n1. Los precios de las acciones llegaron a niveles estratosféricos.\n2. Próximamente la empresa celebrará su doceavo aniversario.\n3. Conserva el ticket para hacer cualquier reclamación.\n4. Los ancianos vivían en una casucha deplorable.\n5. La sociedad de alumnos prepara un ambigú para celebrar el cumpleaños del director de la escuela.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas correctamente?",
   "opciones": {
    "A": "1, 4",
    "B": "1, 5",
@@ -3099,13 +3053,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Cuando transcurran cinco años.\n2. Lo dijimos muy claro.\n3. Permaneciendo callados.\n4. Tratar de atender a sus necesidades.\n5. Por si acaso no vuelve.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
+  "enunciado": "Lea estas oraciones:\n1. Cuando transcurran cinco años.\n2. Lo dijimos muy claro.\n3. Permaneciendo callados.\n4. Tratar de atender a sus necesidades.\n5. Por si acaso no vuelve.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 su casa. oferta."
+   "E": "5"
   },
   "clave": "B",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3122,13 +3076,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Rosario ofreció una fiesta a Carolina en su casa.\n2. La tienda que buscas está al pasar el semáforo.\n3. A Diana se le olvidó la bolsa y Lola se la llevó a\n4. Compró un juguete para el niño que estaba en\n5. En esa tienda venden ropa a personas de segunda.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
+  "enunciado": "Lea estas oraciones:\n1. Rosario ofreció una fiesta a Carolina en su casa.\n2. La tienda que buscas está al pasar el semáforo.\n3. A Diana se le olvidó la bolsa y Lola se la llevó a su casa.\n4. Compró un juguete para el niño que estaba en oferta.\n5. En esa tienda venden ropa a personas de segunda.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 circulan demasiados trailers; prefiero la antigua."
+   "E": "5"
   },
   "clave": "B",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3145,13 +3099,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Te voy a desvelar un secreto.\n2. El día del debut, recibió muchos ramos de flores.\n3. Sus compañeros criticaron su patriotería.\n4. A todo precio quería saber la verdad.\n5. No me gusta ir a la capital por esa carretera porque\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
+  "enunciado": "Lea estas oraciones:\n1. Te voy a desvelar un secreto.\n2. El día del debut, recibió muchos ramos de flores.\n3. Sus compañeros criticaron su patriotería.\n4. A todo precio quería saber la verdad.\n5. No me gusta ir a la capital por esa carretera porque circulan demasiados trailers; prefiero la antigua.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada correctamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 ellos trabajadores de esa obra."
+   "E": "5"
   },
   "clave": "B",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3168,13 +3122,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Tanto el residente como los albañiles, todos\n2. Tenía gran talento y gracia.\n3. Por la disciplina se conoce a los esforzados.\n4. Cantando y bailando por la casa.\n5. ¡ Esfuérzate !\n¿Cuál de las siguientes alternativas se refiere a las dos expresiones que NO forman oraciones?",
+  "enunciado": "Lea estas oraciones:\n1. Tanto el residente como los albañiles, todos ellos trabajadores de esa obra.\n2. Tenía gran talento y gracia.\n3. Por la disciplina se conoce a los esforzados.\n4. Cantando y bailando por la casa.\n5. ¡ Esfuérzate !\n¿Cuál de las siguientes alternativas se refiere a las dos expresiones que NO forman oraciones?",
   "opciones": {
    "A": "1, 4",
    "B": "1, 5",
    "C": "2, 3",
    "D": "2, 5",
-   "E": "4, 5 un árbol. durísima. patio enorme."
+   "E": "4, 5"
   },
   "clave": "A",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3191,13 +3145,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Sofía solía escribir unas cartas larguísimas.\n2. Ese día amaneció haciendo un frío atroz.\n3. El hombre esperó pacientemente bajo la sombra de\n4. Silvestre considera que la prueba estuvo muy\n5. Para llegar al auditorio era necesario cruzar un\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. Sofía solía escribir unas cartas larguísimas.\n2. Ese día amaneció haciendo un frío atroz.\n3. El hombre esperó pacientemente bajo la sombra de un árbol.\n4. Silvestre considera que la prueba estuvo muy durísima.\n5. Para llegar al auditorio era necesario cruzar un patio enorme.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 calidad de los combustibles. nuestro país. anticipación."
+   "E": "5"
   },
   "clave": "D",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3214,13 +3168,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. La contaminación también se debe a la mala\n2. El país fabrica autopartes de buena calidad.\n3. La ciudadanía padece un verano ardiente.\n4. Van a aumentar la inversión extranjera en\n5. El recién nacido nació con tres semanas de\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. La contaminación también se debe a la mala calidad de los combustibles.\n2. El país fabrica autopartes de buena calidad.\n3. La ciudadanía padece un verano ardiente.\n4. Van a aumentar la inversión extranjera en nuestro país.\n5. El recién nacido nació con tres semanas de anticipación.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 retiro. sombra."
+   "E": "5"
   },
   "clave": "E",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3237,40 +3191,17 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Diana canceló su tarjeta de crédito rompiéndola.\n2. Encontrándose cansado, se quedó pensando en su\n3. Tú estás hablando y Lola está escribiendo.\n4. Ricardo llegó temprano estacionando su auto en la\n5. Salió de la habitación dando un portazo.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. Diana canceló su tarjeta de crédito rompiéndola.\n2. Encontrándose cansado, se quedó pensando en su retiro.\n3. Tú estás hablando y Lola está escribiendo.\n4. Ricardo llegó temprano estacionando su auto en la sombra.\n5. Salió de la habitación dando un portazo.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
   "opciones": {
    "A": "1, 4",
    "B": "1, 5",
    "C": "2, 3",
    "D": "2, 4",
-   "E": "5, 3 al individuo, volcando el camión. pereciendo las 223 personas a bordo."
+   "E": "5, 3"
   },
   "clave": "D",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 19 del PDF (n.º 18 del Anexo 1), pág. 29 (mapeo aproximado al temario EXANI-III)",
-  "origen": "adaptada",
-  "dificultad": "intermedia",
-  "contexto": "Instrucciones: En esta sección se presentan preguntas sobre\noraciones correctas e incorrectas con el fin de ver su\ncapacidad para reconocer si todas las palabras están bien\nutilizadas o si alguna o algunas NO corresponden al uso\nacadémico del español. A continuación se presentan unos\nejemplos del tipo de oraciones.\nSon ejemplos de oraciones\nincorrectas:\nSon ejemplos de oraciones\ncorrectas:\nVi a mi amigo bajando del\navión.\nAl bajar yo del avión vi a mi\namigo.\nVi a mi amigo cuando él\nbajaba del avión.\nLa oración es incorrecta porque el uso de la palabra\n‘bajando’ NO da información suficiente para saber\nquién ejecuta la acción de bajar.\nAsistieron al evento\nveintiún personas.\nAsistieron al evento\nveintiuna personas.\nEsta oración tiene un error en la palabra ‘veintiún’ que\nestá en número singular, porque no concuerda con la\npalabra personas que tiene número plural.\nLa base fundamental de\nmi hipótesis es El\nContrato Social.\nLa base de mi hipótesis\nes El Contrato Social.\nLa palabra ‘base’ ya encierra el significado de algo\nfundamental, así que la oración es incorrecta porque el\nuso de la palabra ‘fundamental’ es redundante.\nSe presentaron ante la\nmédico para que les\ndiera el diagnóstico.\nSe presentaron ante la\nmédica para que les diera\nel diagnóstico.\nLa palabra ‘médica’ debe utilizarse en género femenino\npara referirse a una mujer profesionista de la medicina.\nTodos coincidieron de\nque la situación era\ncrítica.\nTodos coincidieron en\nque la situación era\ncrítica.\nDespués del verbo ‘coincidir’ debe ir siempre la\npreposición ‘en’. Se trata de un uso indiscutible de\nrégimen gramatical que exige la norma académica del\nespañol.",
-  "leccion": "Orden lógico, precisión y economía expresiva"
- },
- {
-  "id": "paep-VI-19",
-  "etiqueta": 20,
-  "parte": "VI",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n2. Vimos un coche ardiendo.\n3. El conductor guió bruscamente para no atropellar\n4. El agua estaba hirviendo.\n5. Un avión tailandés se estrelló en mayo pasado\n6. ¡ Ustedes trabajando ! No lo puedo creer.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
-  "opciones": {
-   "A": "1, 3",
-   "B": "1, 5",
-   "C": "2, 4",
-   "D": "2, 5",
-   "E": "3, 4 parece muy interesante. menores de edad. ahora quiere vender. de contento."
-  },
-  "clave": "C",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
-  "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 20 del PDF (n.º 19 del Anexo 1), pág. 30 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: En esta sección se presentan preguntas sobre\noraciones correctas e incorrectas con el fin de ver su\ncapacidad para reconocer si todas las palabras están bien\nutilizadas o si alguna o algunas NO corresponden al uso\nacadémico del español. A continuación se presentan unos\nejemplos del tipo de oraciones.\nSon ejemplos de oraciones\nincorrectas:\nSon ejemplos de oraciones\ncorrectas:\nVi a mi amigo bajando del\navión.\nAl bajar yo del avión vi a mi\namigo.\nVi a mi amigo cuando él\nbajaba del avión.\nLa oración es incorrecta porque el uso de la palabra\n‘bajando’ NO da información suficiente para saber\nquién ejecuta la acción de bajar.\nAsistieron al evento\nveintiún personas.\nAsistieron al evento\nveintiuna personas.\nEsta oración tiene un error en la palabra ‘veintiún’ que\nestá en número singular, porque no concuerda con la\npalabra personas que tiene número plural.\nLa base fundamental de\nmi hipótesis es El\nContrato Social.\nLa base de mi hipótesis\nes El Contrato Social.\nLa palabra ‘base’ ya encierra el significado de algo\nfundamental, así que la oración es incorrecta porque el\nuso de la palabra ‘fundamental’ es redundante.\nSe presentaron ante la\nmédico para que les\ndiera el diagnóstico.\nSe presentaron ante la\nmédica para que les diera\nel diagnóstico.\nLa palabra ‘médica’ debe utilizarse en género femenino\npara referirse a una mujer profesionista de la medicina.\nTodos coincidieron de\nque la situación era\ncrítica.\nTodos coincidieron en\nque la situación era\ncrítica.\nDespués del verbo ‘coincidir’ debe ir siempre la\npreposición ‘en’. Se trata de un uso indiscutible de\nrégimen gramatical que exige la norma académica del\nespañol.",
@@ -3283,40 +3214,17 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Compré un libro sobre arquitectura medieval que me\n2. El Real Madrid, en su campo, ganó al Barcelona.\n3. No estamos obligados a expedir el permiso a\n4. Antonio tiene una casa con una fuente preciosa que\n5. Recibí una carta de mi amigo Pedro, la cual me llenó\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. Compré un libro sobre arquitectura medieval que me parece muy interesante.\n2. El Real Madrid, en su campo, ganó al Barcelona.\n3. No estamos obligados a expedir el permiso a menores de edad.\n4. Antonio tiene una casa con una fuente preciosa que ahora quiere vender.\n5. Recibí una carta de mi amigo Pedro, la cual me llenó de contento.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
   "opciones": {
    "A": "1, 3",
    "B": "1, 4",
    "C": "2, 3",
    "D": "2, 5",
-   "E": "4, 5 estudiantes cualquiera. el Vicerrector. dormir a la intemperie. oscuros, pues la luz le lastimaba."
+   "E": "4, 5"
   },
   "clave": "B",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
   "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 21 del PDF (n.º 20 del Anexo 1), pág. 30 (mapeo aproximado al temario EXANI-III)",
-  "origen": "adaptada",
-  "dificultad": "intermedia",
-  "contexto": "Instrucciones: En esta sección se presentan preguntas sobre\noraciones correctas e incorrectas con el fin de ver su\ncapacidad para reconocer si todas las palabras están bien\nutilizadas o si alguna o algunas NO corresponden al uso\nacadémico del español. A continuación se presentan unos\nejemplos del tipo de oraciones.\nSon ejemplos de oraciones\nincorrectas:\nSon ejemplos de oraciones\ncorrectas:\nVi a mi amigo bajando del\navión.\nAl bajar yo del avión vi a mi\namigo.\nVi a mi amigo cuando él\nbajaba del avión.\nLa oración es incorrecta porque el uso de la palabra\n‘bajando’ NO da información suficiente para saber\nquién ejecuta la acción de bajar.\nAsistieron al evento\nveintiún personas.\nAsistieron al evento\nveintiuna personas.\nEsta oración tiene un error en la palabra ‘veintiún’ que\nestá en número singular, porque no concuerda con la\npalabra personas que tiene número plural.\nLa base fundamental de\nmi hipótesis es El\nContrato Social.\nLa base de mi hipótesis\nes El Contrato Social.\nLa palabra ‘base’ ya encierra el significado de algo\nfundamental, así que la oración es incorrecta porque el\nuso de la palabra ‘fundamental’ es redundante.\nSe presentaron ante la\nmédico para que les\ndiera el diagnóstico.\nSe presentaron ante la\nmédica para que les diera\nel diagnóstico.\nLa palabra ‘médica’ debe utilizarse en género femenino\npara referirse a una mujer profesionista de la medicina.\nTodos coincidieron de\nque la situación era\ncrítica.\nTodos coincidieron en\nque la situación era\ncrítica.\nDespués del verbo ‘coincidir’ debe ir siempre la\npreposición ‘en’. Se trata de un uso indiscutible de\nrégimen gramatical que exige la norma académica del\nespañol.",
-  "leccion": "Orden lógico, precisión y economía expresiva"
- },
- {
-  "id": "paep-VI-21",
-  "etiqueta": 22,
-  "parte": "VI",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n2. Nada los hacía diferentes de los demás: eran unos\n3. Toma las llaves y llévaselas a Florencia.\n4. El Rector asistió a la ceremonia acompañado por\n5. Después del sismo, la gente, por temor, prefería\n6. Después de la operación tuvo que usar lentes\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
-  "opciones": {
-   "A": "1",
-   "B": "2",
-   "C": "3",
-   "D": "4",
-   "E": "5 manzanas. patio central. casa."
-  },
-  "clave": "A",
-  "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
-  "fuente": "EXAMENEXANNI-III.pdf, Parte VI, pregunta 22 del PDF (n.º 21 del Anexo 1), pág. 30 (mapeo aproximado al temario EXANI-III)",
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: En esta sección se presentan preguntas sobre\noraciones correctas e incorrectas con el fin de ver su\ncapacidad para reconocer si todas las palabras están bien\nutilizadas o si alguna o algunas NO corresponden al uso\nacadémico del español. A continuación se presentan unos\nejemplos del tipo de oraciones.\nSon ejemplos de oraciones\nincorrectas:\nSon ejemplos de oraciones\ncorrectas:\nVi a mi amigo bajando del\navión.\nAl bajar yo del avión vi a mi\namigo.\nVi a mi amigo cuando él\nbajaba del avión.\nLa oración es incorrecta porque el uso de la palabra\n‘bajando’ NO da información suficiente para saber\nquién ejecuta la acción de bajar.\nAsistieron al evento\nveintiún personas.\nAsistieron al evento\nveintiuna personas.\nEsta oración tiene un error en la palabra ‘veintiún’ que\nestá en número singular, porque no concuerda con la\npalabra personas que tiene número plural.\nLa base fundamental de\nmi hipótesis es El\nContrato Social.\nLa base de mi hipótesis\nes El Contrato Social.\nLa palabra ‘base’ ya encierra el significado de algo\nfundamental, así que la oración es incorrecta porque el\nuso de la palabra ‘fundamental’ es redundante.\nSe presentaron ante la\nmédico para que les\ndiera el diagnóstico.\nSe presentaron ante la\nmédica para que les diera\nel diagnóstico.\nLa palabra ‘médica’ debe utilizarse en género femenino\npara referirse a una mujer profesionista de la medicina.\nTodos coincidieron de\nque la situación era\ncrítica.\nTodos coincidieron en\nque la situación era\ncrítica.\nDespués del verbo ‘coincidir’ debe ir siempre la\npreposición ‘en’. Se trata de un uso indiscutible de\nrégimen gramatical que exige la norma académica del\nespañol.",
@@ -3329,13 +3237,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Tráeme dos kilos de manzanas del mercado.\n2. Cuando vayas al mercado cómprame dos kilos de\n3. Al atardecer cerraban las puertas que daban al\n4. Marcelo tomó la llave y el libro y se los llevó a su\n5. Marcelo tomó el libro y se los entregó a sus hijos.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. Tráeme dos kilos de manzanas del mercado.\n2. Cuando vayas al mercado cómprame dos kilos de manzanas.\n3. Al atardecer cerraban las puertas que daban al patio central.\n4. Marcelo tomó la llave y el libro y se los llevó a su casa.\n5. Marcelo tomó el libro y se los entregó a sus hijos.\n¿Cuál de las siguientes alternativas se refiere a la oración expresada incorrectamente?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
    "D": "4",
-   "E": "5 comida."
+   "E": "5"
   },
   "clave": "E",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3352,13 +3260,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Terminó su examen saliendo a jugar luego.\n2. Saludaba a sus amigos siempre sonriendo.\n3. Cuando llegué, María ya estaba sirviendo la\n4. No podré asistir a la fiesta estando enferma.\n5. Caminó de prisa pensando en llegar primero.\n¿Cuál de las siguientes alternativas se refiere a las tres oraciones expresadas correctamente?",
+  "enunciado": "Lea estas oraciones:\n1. Terminó su examen saliendo a jugar luego.\n2. Saludaba a sus amigos siempre sonriendo.\n3. Cuando llegué, María ya estaba sirviendo la comida.\n4. No podré asistir a la fiesta estando enferma.\n5. Caminó de prisa pensando en llegar primero.\n¿Cuál de las siguientes alternativas se refiere a las tres oraciones expresadas correctamente?",
   "opciones": {
    "A": "1, 3, 5",
    "B": "1, 4, 5",
    "C": "2, 3, 4",
    "D": "2, 3, 5",
-   "E": "2, 4, 5 de pan. público. autorización."
+   "E": "2, 4, 5"
   },
   "clave": "C",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3375,13 +3283,13 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. El pobre huérfano suplicaba le dieran una hogaza\n2. Temblando de miedo llegó a la casa.\n3. El sueldo de los funcionarios se obtiene del erario\n4. En un lapso de tres semanas le llegará la\n5. Pásame la baraja, es mi turno mezclar los naipes.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. El pobre huérfano suplicaba le dieran una hogaza de pan.\n2. Temblando de miedo llegó a la casa.\n3. El sueldo de los funcionarios se obtiene del erario público.\n4. En un lapso de tres semanas le llegará la autorización.\n5. Pásame la baraja, es mi turno mezclar los naipes.\n¿Cuál de las siguientes alternativas se refiere a las dos oraciones expresadas incorrectamente?",
   "opciones": {
    "A": "1, 2",
    "B": "1, 3",
    "C": "2, 5",
    "D": "3, 4",
-   "E": "4, 5 tropas."
+   "E": "4, 5"
   },
   "clave": "B",
   "explicacion": "Sin explicación en el examen original; clave tomada del Anexo 1 del examen PAEP.",
@@ -3398,7 +3306,7 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Gramatical y semántica",
-  "enunciado": "Ordene estas frases:\n1. Antonio estaba nadando con sus hermanos.\n2. El presidente caminaba pasando revista a las\n3. El coche se volcó rodándose por el barranco.\n4. El niño es feliz jugando.\n5. Los alumnos entraron al salón, sentándose luego.\n¿Cuál de las siguientes alternativas se refiere a las tres oraciones expresadas incorrectamente?",
+  "enunciado": "Lea estas oraciones:\n1. Antonio estaba nadando con sus hermanos.\n2. El presidente caminaba pasando revista a las tropas.\n3. El coche se volcó rodándose por el barranco.\n4. El niño es feliz jugando.\n5. Los alumnos entraron al salón, sentándose luego.\n¿Cuál de las siguientes alternativas se refiere a las tres oraciones expresadas incorrectamente?",
   "opciones": {
    "A": "1, 2, 4",
    "B": "2, 3, 4",
@@ -18666,7 +18574,7 @@
   "area": "redaccion",
   "subarea": "Estudio",
   "tema": "Comunicativa",
-  "enunciado": "Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.",
+  "enunciado": "Las cuatro oraciones dicen lo mismo. ¿Cuál lo expresa de forma más directa y concisa, sin rodeos?",
   "opciones": {
    "A": "En virtud de que llovía, se canceló el evento.",
    "B": "Como llovía, se canceló el evento.",

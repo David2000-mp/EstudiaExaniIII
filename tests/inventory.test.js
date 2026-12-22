@@ -9,10 +9,10 @@ const paep = bank.filter((q) => q.origen === 'adaptada');
 const get = (parte, etiqueta) => paep.find((q) => q.parte === parte && q.etiqueta === etiqueta);
 
 test('paep_real_questions_per_part_match_annex_1_rows', () => {
-  // Anexo 1: 26, 26, 20, 20, 28, 25, 25 filas. Se omiten 3 preguntas inutilizables en texto (IV #21, V #18 y V #25).
+  // Anexo 1: 26, 26, 20, 20, 28, 25, 25 filas. Se omiten 3 preguntas inutilizables en texto (IV #21, V #18 y V #25) y 4 de VI sin su oración 1 en el PDF (#9, #11, #20, #22).
   const n = (p) => paep.filter((q) => q.parte === p).length;
-  assert.deepEqual(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map(n), [26, 26, 20, 19, 26, 25, 25]);
-  assert.equal(paep.length, 167);
+  assert.deepEqual(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map(n), [26, 26, 20, 19, 26, 21, 25]);
+  assert.equal(paep.length, 163);
   assert.equal(paep.filter((q) => q.pendiente).length, 0, 'no debe quedar nada pendiente de transcribir');
 });
 
@@ -36,8 +36,8 @@ test('keys_agree_with_hand_computed_or_unambiguous_answers', () => {
 });
 
 test('key_letter_counts_match_annex_1_table_per_part', () => {
-  // Tabla "Secc1..Secc7" del Anexo 1 (A B C D E). Se descuentan las tres omitidas: IV #21 (clave D), V #18 (clave D) y V #25 (clave A).
-  const tabla = { I: [7, 4, 5, 5, 5], II: [4, 6, 6, 4, 6], III: [3, 6, 5, 3, 3], IV: [2, 6, 7, 2, 2], V: [3, 5, 5, 5, 8], VI: [6, 8, 3, 4, 4], VII: [6, 5, 4, 5, 5] };
+  // Tabla "Secc1..Secc7" del Anexo 1 (A B C D E). Se descuentan las tres omitidas: IV #21 (clave D), V #18 (clave D) y V #25 (clave A), y las cuatro de VI sin su oración 1 en el PDF (#9 y #11 clave E, #20 clave C, #22 clave A).
+  const tabla = { I: [7, 4, 5, 5, 5], II: [4, 6, 6, 4, 6], III: [3, 6, 5, 3, 3], IV: [2, 6, 7, 2, 2], V: [3, 5, 5, 5, 8], VI: [5, 8, 2, 4, 2], VII: [6, 5, 4, 5, 5] };
   for (const [p, esperado] of Object.entries(tabla)) {
     const got = 'ABCDE'.split('').map((l) => paep.filter((q) => q.parte === p && q.clave === l).length);
     assert.deepEqual(got, esperado, 'Parte ' + p);
