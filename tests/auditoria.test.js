@@ -1,0 +1,35 @@
+// Regresiones de la auditoría.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dueQuestions } from '../src/srs.js';
+import { queHacerHoy, avanceSemanal } from '../src/mastery.js';
+
+test('questions_removed_from_the_bank_never_block_today', () => {
+  const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
+  assert.deepEqual(dueQuestions(state, 2), ['retirada']);
+  assert.deepEqual(dueQuestions(state, 2, [{ id: 'otra' }]), []);
+  assert.notEqual(queHacerHoy(state, [], [], 2).tipo, 'repaso');
+});
+
+import fs from 'node:fs';
+test('no_two_lessons_of_a_topic_share_a_title', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('../data/lecciones.json', import.meta.url)));
+  for (const [k, v] of Object.entries(L)) { const t = (v.profundizacion || []).map((p) => p.titulo); assert.equal(new Set(t).size, t.length, k); }
+});
+
+import { unirSnapshots } from '../src/sync.js';
+test('the_latest_exam_date_wins_on_any_device', () => {
+  const vieja = { fechaExamen: '2027-05-01', fechaExamenTs: 1 }, nueva = { fechaExamen: '2027-06-15', fechaExamenTs: 2 };
+  assert.equal(unirSnapshots(vieja, nueva).fechaExamen, '2027-06-15');
+  assert.equal(unirSnapshots(nueva, vieja).fechaExamen, '2027-06-15');
+  assert.equal(unirSnapshots(vieja, { fechaExamen: '', fechaExamenTs: 3 }).fechaExamen, '');
+});
+
+test('weekly_progress_needs_enough_distinct_questions_and_ignores_repeats', () => {
+  const DIA = 86400000, now = 30 * DIA;
+  const bank = Array.from({ length: 10 }, (_, i) => ({ id: 'q' + i, area: 'matematico' }));
+  const log = bank.flatMap((q, i) => [{ id: q.id, correcta: i < 5, now: now - 8 * DIA }, { id: q.id, correcta: i < 8, now: now - DIA }]);
+  assert.deepEqual(avanceSemanal({ log }, bank, now), [{ area: 'matematico', antes: 0.5, ahora: 0.8, nAntes: 10, nAhora: 10 }]);
+  const repetida = Array(10).fill({ id: 'q0', correcta: true, now: now - DIA });
+  assert.deepEqual(avanceSemanal({ log: [...log.filter((e) => e.now < now - 7 * DIA), ...repetida] }, bank, now), []);
+});

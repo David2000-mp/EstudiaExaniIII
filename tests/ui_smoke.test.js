@@ -506,3 +506,18 @@ test('math_lessons_open_the_course_at_their_chapter_and_a_summary_never_repeats_
   assert.equal(A("videosDe('lectora', 'Interpretación', { titulo: 'Resumen del tema' }).length"), 1);
   assert.equal(A("videosDe('matematico', 'Trigonometría', { titulo: 'Resumen del tema' }).length"), 0);
 });
+
+test('a_saved_exam_keeps_its_questions_when_the_bank_changes', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const min = { matematico: 60 }, base = { seed: 7, minutos: min, solo: 'matematico' };
+    const antes = buildFromSess({ ...base, resp: {}, marc: {} }).secciones[0].preguntas.map((q) => q.id);
+    const fuera = A.bank.find((q) => q.area === 'matematico' && !antes.includes(q.id)).id;
+    const conIds = buildFromSess({ ...base, ids: { matematico: antes } });
+    A.bank = A.bank.filter((q) => q.id !== antes[0]);
+    const fijo = buildFromSess({ ...base, ids: { matematico: antes } }).secciones[0].preguntas.map((q) => q.id);
+    const viejo = buildFromSess({ ...base, resp: { [fuera]: 'A' }, marc: {}, soloTocadas: true });
+    return { igual: conIds.secciones[0].preguntas.length, fijo: fijo.join() === antes.slice(1).join(), viejo: viejo.secciones[0].preguntas.map((q) => q.id).join() === fuera, parcial: viejo.parcial };
+  })()`);
+  assert.equal(r.igual, 30); assert.ok(r.fijo); assert.ok(r.viejo); assert.ok(r.parcial);
+});

@@ -27,9 +27,11 @@ export function recordAttempt(state, { preguntaId, correcta, ms, now }) {
   };
 }
 
-export function dueQuestions(state, now) {
+// bank: los ids que ya no están en el banco no se ofrecen (su progreso se conserva).
+export function dueQuestions(state, now, bank) {
+  const hay = bank && new Set(bank.map((q) => q.id));
   return Object.entries(state.intentos)
-    .filter(([, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now)
+    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!hay || hay.has(id)))
     .sort(([, a], [, b]) => (b.errores - a.errores) || (a.proximoRepaso - b.proximoRepaso))
     .map(([id]) => id);
 }
