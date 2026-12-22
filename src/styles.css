@@ -40,6 +40,7 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hero{background:linear-gradient(135deg,#5b5bd6,#8b5cf6);color:#fff;border-radius:24px;padding:26px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
 .hero h1{margin:0 0 6px;font-size:1.9rem}
 .hero p{margin:6px 0 14px;opacity:.95}
+.hero p a{color:#fff}
 .hero .btn{background:#fff;color:var(--primary-d);box-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}
 .tile{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);color:var(--muted);font-size:.93rem}
