@@ -50,11 +50,10 @@ async function popupRutaTema(area, tema, pedida = false) {
 
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 // Temario dentro de la ruta: cada tema se despliega con sus lecciones y lleva directo a la primera sin leer.
-const faltanDeTema = (a, t) => filasDeTema(a, t).filter((f) => !(A.leidos || {})[claveLeido(a, t, f.titulo)]);
 const enlaceVideo = (v) => h('a', { class: 'video-link', href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, '▶ Video: ' + v.titulo);
 function temaDeRuta(a, t) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
-  const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = faltanDeTema(a, t);
+  const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = filas.filter((f) => !(A.leidos || {})[claveLeido(a, t, f.titulo)]);
   return h('li', {}, h('details', {},
     h('summary', {}, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, (filas.length ? `${filas.length - faltan.length}/${filas.length} leídas · ` : '') + ESTADO_TXT[e].trim())),
     faltan.length ? h('a', { class: 'btn chico', href: enlaceLecc(a, t, faltan[0].titulo) }, 'Ir a la lección que falta') : h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'),

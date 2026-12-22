@@ -548,6 +548,7 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   const saltos = () => findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Ir a la lección que falta').map((n) => n.attrs.href);
   const antes = saltos();
   assert.ok(antes.length > 0);
+  assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
   const [, , , area, tema, leccion] = antes[0].split('/').map(decodeURIComponent);
   A(`A.leidos = { [claveLeido(${JSON.stringify(area)}, ${JSON.stringify(tema)}, ${JSON.stringify(leccion)})]: true }`);
   await render('#/ruta');
