@@ -478,7 +478,7 @@ test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', asyn
   await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método') + '/' + encodeURIComponent('Niveles de medición'));
   assert.equal(enlaces()[0].attrs.href.slice(-11), 'jf-JXqEsTYA', 'sin video propio: el general del tema');
   await render('#/aula/aprender/lectora');
-  assert.equal(enlaces().length, 0);
+  assert.deepEqual(enlaces().map((a) => a.attrs.href.slice(-11)), ['iR0-03DZJGI'], 'al entrar al área: el video del primer tema');
   await render('#/ruta');
   assert.equal(enlaces().length, A('A.videos.length'), 'Mi ruta enlaza todos los videos');
   assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 1, 'el curso completo, una sola vez');
@@ -506,7 +506,8 @@ test('math_lessons_open_the_course_at_their_chapter_and_a_summary_never_repeats_
   await render('#/aula/aprender/matematico/' + encodeURIComponent('Aritmética') + '/' + encodeURIComponent('Porcentajes y variaciones sucesivas'));
   assert.deepEqual(findAll(app, (n) => n.tag === 'a' && String(n.attrs.href).includes('youtube.com/watch')).map((a) => a.attrs.href), ['https://www.youtube.com/watch?v=9CJ3NzV79eI&t=22850s']);
   assert.equal(A("videosDe('lectora', 'Interpretación', { titulo: 'Resumen del tema' }).length"), 1);
-  assert.equal(A("videosDe('matematico', 'Trigonometría', { titulo: 'Resumen del tema' }).length"), 0);
+  assert.equal(A("videosDe('matematico', 'Trigonometría', { titulo: 'Resumen del tema' }).length"), 1);
+  assert.equal(A("AREAS_RUTA.flatMap((a) => rutaPlana(a).filter((t) => !A.videos.some((v) => v.area === a && v.tema === t))).join()"), '', 'cada tema de la ruta tiene al menos un video');
 });
 
 test('a_saved_exam_keeps_its_questions_when_the_bank_changes', async () => {
