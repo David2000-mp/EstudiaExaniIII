@@ -186,7 +186,7 @@ function popupCuenta() {
       h('p', {}, 'Este dispositivo no tiene una cuenta. Entra con tu cuenta de Google: tu progreso pasa a ella sin perder nada y el código se borra de la nube, para que nadie más pueda usarlo.'),
       h('div', { class: 'row' }, principal, h('button', { class: 'btn alt', onclick: () => { cierra(); location.hash = '#/sync'; } }, 'Usar correo'), h('button', { class: 'btn alt', onclick: cierra }, 'Ahora no'))));
   document.body.appendChild(capa);
-  principal.focus();
+  modal(capa, cierra);
 }
 
 // Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.

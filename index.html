@@ -929,6 +929,14 @@ function devuelveFoco(app, antes) {
     || f.find((e) => e.classList.contains('op') || /^(Siguiente|Ver resultado|Mostrar respuesta)$/.test(e.textContent) || e.closest('.califica'));
   if (destino) destino.focus({ preventScroll: true });
 }
+// Ventana emergente: recibe el foco, se cierra con Escape y devuelve el foco a donde estaba.
+function modal(capa, cierra) {
+  const antes = document.activeElement;
+  const fin = () => { cierra(); if (antes && antes.isConnected && antes.focus) antes.focus(); };
+  if (capa.addEventListener) capa.addEventListener('keydown', (e) => { if (e.key === 'Escape') fin(); });
+  const b = capa.querySelector && capa.querySelector('button');
+  if (b) b.focus();
+}
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 // ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
@@ -2059,6 +2067,7 @@ function ventana(titulo, etiqueta, ...cuerpo) {
   const capa = h('div', { class: 'popup-fondo popup-ruta', role: 'dialog', 'aria-modal': 'true', 'aria-label': etiqueta }, h('div', { class: 'popup' }, h('h2', {}, titulo), ...cuerpo));
   capa.cierra = () => capa.remove();
   document.body.appendChild(capa);
+  modal(capa, capa.cierra);
   return capa;
 }
 
@@ -2360,7 +2369,7 @@ function popupCuenta() {
       h('p', {}, 'Este dispositivo no tiene una cuenta. Entra con tu cuenta de Google: tu progreso pasa a ella sin perder nada y el código se borra de la nube, para que nadie más pueda usarlo.'),
       h('div', { class: 'row' }, principal, h('button', { class: 'btn alt', onclick: () => { cierra(); location.hash = '#/sync'; } }, 'Usar correo'), h('button', { class: 'btn alt', onclick: cierra }, 'Ahora no'))));
   document.body.appendChild(capa);
-  principal.focus();
+  modal(capa, cierra);
 }
 
 // Pantalla de inicio de sesión: lo primero que se ve sin sesión. Reusa Google y el código por correo de entrarCorreo.
@@ -2504,7 +2513,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '9b9a0ad373';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '18e19044d8';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

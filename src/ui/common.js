@@ -35,6 +35,14 @@ function devuelveFoco(app, antes) {
     || f.find((e) => e.classList.contains('op') || /^(Siguiente|Ver resultado|Mostrar respuesta)$/.test(e.textContent) || e.closest('.califica'));
   if (destino) destino.focus({ preventScroll: true });
 }
+// Ventana emergente: recibe el foco, se cierra con Escape y devuelve el foco a donde estaba.
+function modal(capa, cierra) {
+  const antes = document.activeElement;
+  const fin = () => { cierra(); if (antes && antes.isConnected && antes.focus) antes.focus(); };
+  if (capa.addEventListener) capa.addEventListener('keydown', (e) => { if (e.key === 'Escape') fin(); });
+  const b = capa.querySelector && capa.querySelector('button');
+  if (b) b.focus();
+}
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 // ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».

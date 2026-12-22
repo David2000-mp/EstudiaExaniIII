@@ -9,6 +9,7 @@ function ventana(titulo, etiqueta, ...cuerpo) {
   const capa = h('div', { class: 'popup-fondo popup-ruta', role: 'dialog', 'aria-modal': 'true', 'aria-label': etiqueta }, h('div', { class: 'popup' }, h('h2', {}, titulo), ...cuerpo));
   capa.cierra = () => capa.remove();
   document.body.appendChild(capa);
+  modal(capa, capa.cierra);
   return capa;
 }
 
