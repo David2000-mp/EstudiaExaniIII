@@ -36,6 +36,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 70px}
 .btn.alt:hover{background:var(--primary-soft)}
 .btn[disabled]{opacity:.4;cursor:default;transform:none}
 .form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+select{max-width:100%}
 select,input[type=number],input[type=date],input:not([type]){padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(--primary)}
 .aviso{margin:14px 22px;padding:12px 16px;background:var(--warn-soft);border:1px solid #f1c968;border-radius:14px}
@@ -271,6 +272,8 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   table.apila td{border:0;padding:0}
   table.apila td:first-child{flex:0 0 100%;font-weight:600}
   table.apila td:last-child{margin-left:auto}
+  table.apila td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:500}
+  table.apila input{width:90px}
   .examhead{position:sticky;top:50px;z-index:4;background:var(--bg);padding:8px 0;flex-wrap:wrap}
   .lib-search input{width:100%}
   .leccionhead{gap:10px}
@@ -1088,9 +1091,9 @@ async function viewProgreso() {
     h('h2', {}, 'Precisión por área'),
     Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', {}, m.respondidas ? m.respondidas : '—'), h('td', {}, m.respondidas ? pct(m.precision) : '—')); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', { 'data-l': 'Respondidas' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
@@ -1189,10 +1192,10 @@ function viewErrores() {
     ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
       { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),
     h('h2', {}, 'En seguimiento'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
       pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
-        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', {}, v.errores),
-          h('td', {}, new Date(v.proximoRepaso).toLocaleDateString())); })));
+        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', { 'data-l': 'Errores' }, v.errores),
+          h('td', { 'data-l': 'Repaso' }, new Date(v.proximoRepaso).toLocaleDateString())); })));
 }
 
 ;
@@ -1323,9 +1326,9 @@ async function viewSimulacro() {
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
     h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', {}, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', {}, inputs[s.area]),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', { 'data-l': 'Preguntas' }, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', { 'data-l': 'Minutos' }, inputs[s.area]),
           h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); })),
     Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
       '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
@@ -2513,7 +2516,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '18e19044d8';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'df53b54183';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

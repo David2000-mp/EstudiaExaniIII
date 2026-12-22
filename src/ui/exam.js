@@ -125,9 +125,9 @@ async function viewSimulacro() {
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
     h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', {}, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', {}, inputs[s.area]),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', { 'data-l': 'Preguntas' }, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', { 'data-l': 'Minutos' }, inputs[s.area]),
           h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); })),
     Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
       '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
