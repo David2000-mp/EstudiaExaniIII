@@ -89,7 +89,7 @@ function viewPlan() {
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(dom / ts.length * 100)}%` })),
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Por tema'));
   });
-  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: 4 de las últimas 5 preguntas distintas correctas, practicando o en mini examen.'),
+  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: examen del tema aprobado (80 %) y 4 de las últimas 5 preguntas distintas correctas.'),
     tarjeta, temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
@@ -126,6 +126,7 @@ function viewAprender(areaPedida, tema, leccion) {
   const volver = f ? enlaceLecc(area, t, f.titulo) : enlaceTema(area, t);
   const m = estadoTema(area, t);
   const marca = async (valor) => {
+    if (valor && !puedeMarcar(area, t)) return;
     const k = claveLeido(area, t, f.titulo);
     A.leidos[k] = valor;
     (A.leidosTs = A.leidosTs || {})[k] = Date.now();
@@ -152,7 +153,8 @@ function viewAprender(areaPedida, tema, leccion) {
   const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${m.estado === 'dominado' ? 'dominado' : 'aún sin dominio'}`;
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
-  const examen = nTema >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
+  const examenBoton = () => nTema >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
+  const examen = examenBoton();
 
   let articulo;
   if (!f) {
@@ -173,7 +175,8 @@ function viewAprender(areaPedida, tema, leccion) {
         : h('div', { class: cls }, h('h3', {}, s.titulo), cuerpo);
     });
     const fuentes = [...new Map(f.secciones.map((s) => [s.fuente || f.fuente, s])).keys()].filter(Boolean);
-    const toggle = h('button', { class: 'btn alt', onclick: async () => { await marca(!leida(t, f)); viewAprender(area, t, f.titulo); } }, leida(t, f) ? 'Marcar como no leída' : 'Marcar como leída');
+    const bloqueada = !leida(t, f) && !puedeMarcar(area, t);
+    const toggle = h('button', { class: 'btn alt', disabled: bloqueada, onclick: async () => { await marca(!leida(t, f)); viewAprender(area, t, f.titulo); } }, leida(t, f) ? 'Marcar como no leída' : 'Marcar como leída');
     articulo = h('article', { class: 'leccion-actual', 'data-fino': f.titulo },
       h('span', { class: 'chip etiqueta' }, etiquetaLeccion(f)),
       h('h3', { class: 'tit' }, f.titulo),
@@ -183,7 +186,7 @@ function viewAprender(areaPedida, tema, leccion) {
       h('details', { class: 'fuentes' }, h('summary', {}, 'Fuentes y origen'),
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
-      h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, 'Organiza tu lectura; no cambia tu dominio.')),
+      h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, bloqueada ? 'Para marcarla, aprueba el examen del tema con 80 % o más. Marcarla no cambia tu dominio.' : 'Organiza tu lectura; no cambia tu dominio.'), bloqueada ? examenBoton() : null),
       cajaVideos(videosDe(area, t, f)),
       h('h3', {}, '¿Y ahora?'),
       h('div', { class: 'row acciones' },
@@ -218,15 +221,16 @@ function viewPracticarTemas(areaPedida) {
     const dueT = due.filter((id) => pool.some((q) => q.id === id));
     // Una sola acción principal según el estado del tema; las demás quedan en «Más opciones».
     const lecs = filasDeTema(area, t), porLeer = m.estado !== 'dominado' && lecs.some((x) => !(A.leidos || {})[claveLeido(area, t, x.titulo)]);
-    const tipo = dueT.length ? 'corregir' : lecs.length && (porLeer || !pool.length) ? 'aprender' : 'practicar';
+    const tipo = dueT.length ? 'corregir' : m.estado === 'en-progreso' && !puedeMarcar(area, t) ? 'examen' : lecs.length && (porLeer || !pool.length) ? 'aprender' : 'practicar';
+    const examen = (cls) => h('button', { class: cls, 'data-examen': t, 'data-principal': cls === 'btn' ? t : null, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`);
     const practicar = (cls, txt) => h('button', { class: cls, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
     const principal = tipo === 'corregir' ? h('button', { class: 'btn', 'data-principal': t, onclick: () => runPractice(dueT.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + t, volver }) }, `Corregir ${plural(dueT.length, 'error', 'errores')}`)
-      : tipo === 'aprender' ? h('a', { class: 'btn', 'data-principal': t, href: enlaceTema(area, t) }, m.estado === 'sin-iniciar' ? 'Aprender tema' : 'Continuar lección')
+      : tipo === 'examen' ? examen('btn') : tipo === 'aprender' ? h('a', { class: 'btn', 'data-principal': t, href: enlaceTema(area, t) }, m.estado === 'sin-iniciar' ? 'Aprender tema' : 'Continuar lección')
         : pool.length ? practicar('btn', m.estado === 'dominado' ? 'Repasar: 10 preguntas' : 'Practicar 10') : null;
     const otras = [
       pool.length && tipo !== 'practicar' ? practicar('btn alt', 'Practicar 10') : null,
       pool.length >= 5 ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + t, volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5') : h('span', { class: 'muted' }, 'faltan preguntas para un mini examen'),
-      pool.length >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen (${Math.min(TEMA_MAX, pool.length)})`) : null];
+      tipo === 'examen' ? h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Continuar lección') : pool.length >= TEMA_MIN ? examen('btn alt') : null];
     return h('div', { class: 'prow' },
       h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
       h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
@@ -234,7 +238,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el mini examen no te ayuda hasta el final. Las dos cuentan para el dominio: 4 de las últimas 5 preguntas distintas correctas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el mini examen no te ayuda hasta el final. Para dominar un tema aprueba su examen (80 %) y acierta 4 de las últimas 5 preguntas distintas.'), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.

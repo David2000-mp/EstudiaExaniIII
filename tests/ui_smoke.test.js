@@ -554,3 +554,14 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   await render('#/ruta');
   assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
 });
+
+test('a_lesson_cannot_be_marked_read_before_passing_the_topic_exam', async () => {
+  const { app, render, A } = await boot();
+  const marcar = () => findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Marcar como leída')[0];
+  const ruta = '#/aula/aprender/metodologia/' + encodeURIComponent('Método');
+  await render(ruta);
+  assert.ok(marcar().attrs.disabled !== undefined);
+  A("A.aprobados = new Set(['metodologia|Método'])");
+  await render(ruta);
+  assert.ok(marcar().attrs.disabled === undefined);
+});

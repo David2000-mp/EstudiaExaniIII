@@ -20,7 +20,18 @@ function ultimasDistintas(log) {
 }
 
 // Dominado = las 5 respuestas más recientes a preguntas DISTINTAS del tema, con >= 80 % de aciertos.
-export const topicMastery = (state, bank, area, tema) => poolMastery(state, bank, (q) => q.area === area && q.tema === tema);
+// Con exámenes registrados (la app), un tema con examen posible solo queda dominado si además se aprobó su examen.
+// Lo que ya estaba dominado antes de la regla se conserva. aprobados: Set de «área|tema».
+export const REGLA_EXAMEN_DESDE = Date.UTC(2026, 11, 23, 6);   // 23-dic-2026 00:00 en México
+let aprobados = null;
+export function fijaAprobados(set) { aprobados = set; }
+export function topicMastery(state, bank, area, tema) {
+  const del = (q) => q.area === area && q.tema === tema;
+  const m = poolMastery(state, bank, del);
+  if (m.estado !== 'dominado' || !aprobados || aprobados.has(area + '|' + tema) || bank.filter(del).length < DOMINIO_MIN_RESPUESTAS) return m;
+  const antes = { ...state, log: state.log.filter((e) => e.now < REGLA_EXAMEN_DESDE) };
+  return poolMastery(antes, bank, del).estado === 'dominado' ? m : { ...m, estado: 'en-progreso' };
+}
 
 // Mismo criterio sobre cualquier subconjunto de preguntas (p. ej. las de una lección: q.leccion === título).
 export function poolMastery(state, bank, filtro) {

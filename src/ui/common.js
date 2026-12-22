@@ -43,6 +43,15 @@ function modal(capa, cierra) {
   const b = capa.querySelector && capa.querySelector('button');
   if (b) b.focus();
 }
+// Temas cuyo examen ya se aprobó (80 % o más), según el historial guardado.
+async function cargaAprobados() {
+  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v);
+  A.aprobados = new Set(hist.filter((v) => v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL)
+    .map((v) => v.tema.area + '|' + v.tema.tema));
+  fijaAprobados(A.aprobados);
+}
+// Sin preguntas suficientes para un examen, la lectura se marca libremente.
+const puedeMarcar = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 // ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
