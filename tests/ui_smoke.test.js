@@ -498,7 +498,10 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
   assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA,Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
-  assert.ok([...ids('redaccion', 'Ortográfica')].every((x) => x.endsWith('=kOvp9hW3SYE')));
+  assert.deepEqual([...ids('redaccion', 'Ortográfica')], [
+    'Ortografía: b/v, g/j, c/s/z y h=r86WYlxbQqQ+hpWbnzxENHQ+C24GoR-H7CM+EDIvi3qJeJs',   // un video por cada grupo de letras
+    'Acentuación y puntuación=kOvp9hW3SYE',
+    'Puntuación, acentuación y ortografía=kOvp9hW3SYE']);
   assert.equal(A('new Set(A.videos.map((v) => v.id + v.tema + v.leccion)).size === A.videos.length'), true);
 });
 

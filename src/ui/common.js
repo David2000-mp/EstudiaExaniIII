@@ -176,7 +176,7 @@ function cajaVideos(videos, abierto) {
 // El de la lección; si no tiene, el general del tema (en el resumen del tema, hasta 2 de cualquiera).
 function videosDe(area, tema, leccion) {
   const delTema = (A.videos || []).filter((v) => v.area === area && v.tema === tema), propios = delTema.filter((v) => v.leccion === leccion.titulo);
-  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, 2);
+  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, propios.length ? 4 : 2);
 }
 
 function barra(valor, etiqueta) {
