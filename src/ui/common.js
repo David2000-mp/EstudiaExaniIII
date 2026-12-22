@@ -72,13 +72,15 @@ const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).
   : p.sup !== undefined ? h('sup', {}, p.sup) : h('span', { class: 'frac' }, h('span', {}, p.num), h('span', { class: 'den' }, p.den)));
 
 // Vista de una pregunta. opts: {seleccion, revelar, onSelect}
+// shortcut: se reconoce por su primera frase; si hay más tipos de instrucciones, mejor un campo propio en el banco.
+const esInstruccion = (c) => /^(Compara la cantidad|Decide si las oraciones)/.test(c);
 function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
   const letras = Object.keys(q.opciones).sort();
   return h('section', { class: 'q' },
     h('div', { class: 'meta' }, h('span', { class: 'badge ' + q.origen }, ORIGEN_ETIQUETA[q.origen]),
       ' ', AREA_NOMBRE[q.area] || q.area, ' · ', q.tema),
-    q.contexto && !sinTexto ? h('details', { open: true }, h('summary', {}, 'Texto / pasaje'),
-      h('pre', { class: 'ctx' }, q.contexto)) : null,
+    q.contexto && !sinTexto ? h('details', { open: !esInstruccion(q.contexto) }, h('summary', {}, esInstruccion(q.contexto) ? 'Instrucciones y ejemplos (toca para ver)' : 'Texto / pasaje'),
+      h('pre', { class: 'ctx' + (esInstruccion(q.contexto) ? ' ins' : '') }, q.contexto)) : null,
     q.figura ? h('div', { class: 'figura' }, h('b', {}, 'Figura: '), q.figura) : null,
     q.imagen ? h('img', { class: 'qimg', src: imgSrc(q.imagen), alt: 'Imagen de la pregunta' }) : null,
     h('p', { class: 'enun' }, mate(q.enunciado, q.area)),

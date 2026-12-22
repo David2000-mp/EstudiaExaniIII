@@ -101,7 +101,7 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .op.ok{background:var(--ok-soft);border-color:var(--ok)}.op.mal{background:var(--bad-soft);border-color:var(--bad)}
 .expl{margin-top:14px;padding:14px 16px;background:#f3f2fb;border-radius:14px;border:1px solid #dcd8f5}
 .figura{background:#f3f2fb;border:1px solid #dcd8f5;padding:10px 14px;margin:10px 0;border-radius:10px}
-.ctx{white-space:pre-wrap;font:inherit;background:#fbfaf3;padding:14px 16px;border-radius:12px;max-height:340px;overflow:auto;border:1px solid #efe9cf;line-height:1.55}
+.ctx.ins{max-height:none;font-size:1rem;line-height:1.7}.ctx{white-space:pre-wrap;font:inherit;background:#fbfaf3;padding:14px 16px;border-radius:12px;max-height:340px;overflow:auto;border:1px solid #efe9cf;line-height:1.55}
 details>summary{cursor:pointer;font-weight:650;color:var(--primary-d)}
 .card{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:8px 0;align-items:start}
 .card .campo{display:grid;gap:2px}.card .campo small{color:var(--muted,#667)}.card textarea{width:100%;min-height:56px;font:inherit;box-sizing:border-box}
