@@ -493,8 +493,16 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const { A } = await boot();
   const ids = (area, tema) => A(`filasDeTema('${area}', '${tema}').map((f) => f.titulo + '=' + videosDe('${area}', '${tema}', f).map((v) => v.id).join('+'))`);
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
-  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA');
+  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA,Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
   assert.ok([...ids('redaccion', 'Ortográfica')].every((x) => x.endsWith('=kOvp9hW3SYE')));
-  assert.equal(A('new Set(A.videos.map((v) => v.id)).size === A.videos.length'), true);
+  assert.equal(A('new Set(A.videos.map((v) => v.id + v.tema + v.leccion)).size === A.videos.length'), true);
+});
+
+test('math_lessons_open_the_course_at_their_chapter_and_a_summary_never_repeats_a_link', async () => {
+  const { app, render, A } = await boot();
+  await render('#/aula/aprender/matematico/' + encodeURIComponent('Aritmética') + '/' + encodeURIComponent('Porcentajes y variaciones sucesivas'));
+  assert.deepEqual(findAll(app, (n) => n.tag === 'a' && String(n.attrs.href).includes('youtube.com/watch')).map((a) => a.attrs.href), ['https://www.youtube.com/watch?v=9CJ3NzV79eI&t=22850s']);
+  assert.equal(A("videosDe('lectora', 'Interpretación', { titulo: 'Resumen del tema' }).length"), 1);
+  assert.equal(A("videosDe('matematico', 'Trigonometría', { titulo: 'Resumen del tema' }).length"), 0);
 });

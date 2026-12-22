@@ -97,13 +97,13 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
 // Videos de apoyo: enlaces externos (sin reproductor incrustado). Verlos no cambia el dominio.
 function cajaVideos(videos) {
   return videos.length ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Te cuesta? Video de apoyo'),
-    videos.map((v) => h('p', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id, target: '_blank', rel: 'noopener noreferrer' }, v.titulo), h('small', { class: 'muted' }, ` · ${v.canal} (YouTube)`))),
+    videos.map((v) => h('p', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, v.titulo), h('small', { class: 'muted' }, ` · ${v.canal} (YouTube)`))),
     h('p', { class: 'muted' }, 'Video externo · no oficial. Necesita internet.')) : null;
 }
 // El de la lección; si no tiene, el general del tema (en el resumen del tema, hasta 2 de cualquiera).
 function videosDe(area, tema, leccion) {
   const delTema = (A.videos || []).filter((v) => v.area === area && v.tema === tema), propios = delTema.filter((v) => v.leccion === leccion.titulo);
-  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).slice(0, 2);
+  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, 2);
 }
 
 function barra(valor, etiqueta) {
