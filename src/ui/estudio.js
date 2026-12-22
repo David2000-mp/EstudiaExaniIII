@@ -191,9 +191,9 @@ function viewAprender(areaPedida, tema, leccion) {
           : h('p', { class: 'muted' }, `Sin reactivos propios: se evalúa dentro del examen de ${t}.`),
         tarj.length ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [...new Set(tarj.map(lecDe))], nuevas: 5 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, tarj.length > 5 ? `Ver 5 tarjetas (hay ${tarj.length})` : `Ver ${plural(tarj.length, 'tarjeta', 'tarjetas')}`) : null,
         sig ? h('a', { class: 'btn alt', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →') : null),
-      h('div', { class: 'row secundarias' },
+      h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
         pool.length >= 5 ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5') : null,
-        examen));
+        examen)));
   }
 
   const restantes = ruta.flatMap((tm) => filasDeTema(area, tm).filter((x) => !leida(tm, x))).length;

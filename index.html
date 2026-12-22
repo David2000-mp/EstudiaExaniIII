@@ -382,7 +382,7 @@ details.temario>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(
 .leccion-actual details.seccion>summary{display:flex;gap:10px;cursor:pointer;padding:12px 0;font-weight:700}
 .leccion-actual details.seccion>summary .nm{flex:1}.leccion-actual details.seccion>summary small{color:var(--muted);font-weight:500}
 details.fuentes{margin:12px 0;font-size:.92rem}details.fuentes>summary{cursor:pointer;color:var(--muted)}
-.row.secundarias{opacity:.85;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.secundarias{opacity:.85;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.92em;margin:0 2px}
 .frac .den{border-top:1px solid currentColor;padding:0 3px}
 .popup{position:relative}.popup .cerrar{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1}
@@ -1857,9 +1857,9 @@ function viewAprender(areaPedida, tema, leccion) {
           : h('p', { class: 'muted' }, `Sin reactivos propios: se evalúa dentro del examen de ${t}.`),
         tarj.length ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [...new Set(tarj.map(lecDe))], nuevas: 5 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, tarj.length > 5 ? `Ver 5 tarjetas (hay ${tarj.length})` : `Ver ${plural(tarj.length, 'tarjeta', 'tarjetas')}`) : null,
         sig ? h('a', { class: 'btn alt', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →') : null),
-      h('div', { class: 'row secundarias' },
+      h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
         pool.length >= 5 ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5') : null,
-        examen));
+        examen)));
   }
 
   const restantes = ruta.flatMap((tm) => filasDeTema(area, tm).filter((x) => !leida(tm, x))).length;
@@ -2563,7 +2563,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '0abe271260';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'c5d0152353';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

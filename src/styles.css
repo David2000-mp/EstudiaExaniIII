@@ -376,7 +376,7 @@ details.temario>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(
 .leccion-actual details.seccion>summary{display:flex;gap:10px;cursor:pointer;padding:12px 0;font-weight:700}
 .leccion-actual details.seccion>summary .nm{flex:1}.leccion-actual details.seccion>summary small{color:var(--muted);font-weight:500}
 details.fuentes{margin:12px 0;font-size:.92rem}details.fuentes>summary{cursor:pointer;color:var(--muted)}
-.row.secundarias{opacity:.85;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.secundarias{opacity:.85;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.92em;margin:0 2px}
 .frac .den{border-top:1px solid currentColor;padding:0 3px}
 .popup{position:relative}.popup .cerrar{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1}
