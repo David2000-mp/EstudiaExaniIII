@@ -344,7 +344,7 @@ test('the_diagnostic_button_in_simulacro_starts_the_diagnostic', async () => {
   const { app, render } = await boot();
   await render('#/simulacro');
   findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar diagnóstico')[0].click(); await tick(); await tick();
-  assert.ok(textOf(app).includes('sección 1 de'), 'el botón debe abrir el examen de diagnóstico');
+  assert.ok(textOf(app).includes('Diagnóstico · Lectura'), 'el botón debe abrir el examen de diagnóstico');
 });
 
 test('reading_section_groups_every_question_under_its_text_without_repeats', async () => {
@@ -386,4 +386,83 @@ test('the_back_button_after_practicing_returns_to_the_same_screen', async () => 
   }
   findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Volver')[0].click(); await tick();
   assert.ok(findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Contestar las 3 preguntas').length === 1, 'Volver regresa al texto aunque la dirección no cambie');
+});
+
+test('free_practice_lists_the_topics_of_the_chosen_area', async () => {
+  const { app, render } = await boot();
+  await render('#/practica');
+  const [areaSel, temaSel] = findAll(app, (n) => n.tag === 'select');
+  areaSel.value = 'matematico'; areaSel.onchange();
+  assert.ok(findAll(temaSel, (n) => n.tag === 'option').some((o) => textOf(o) === 'Aritmética'));
+});
+
+test('my_route_names_every_topic', async () => {
+  const { app, render } = await boot();
+  await render('#/ruta');
+  assert.ok(textOf(app).includes('Probabilidad y estadística'));
+});
+
+test('exam_by_topic_offers_only_topics_of_the_route', async () => {
+  const { app, render } = await boot();
+  await render('#/simulacro');
+  const [areaSel, temaSel] = findAll(app, (n) => n.tag === 'select');
+  areaSel.value = 'matematico'; areaSel.onchange();
+  assert.ok(!textOf(temaSel).includes('Práctica mixta'));
+});
+
+const boton = (app, inicio) => findAll(app, (n) => n.tag === 'button' && textOf(n).startsWith(inicio))[0];
+const pausa = async () => { await tick(); await tick(); };
+
+test('the_diagnostic_comes_in_short_parts_that_can_be_continued_from_home', async () => {
+  const { app, render, A } = await boot();
+  await render('#/');
+  boton(app, 'Empezar diagnóstico').click(); await pausa();
+  await render('#/simulacro');
+  assert.ok(textOf(app).includes('Diagnóstico · Lectura'));
+  assert.equal(findAll(app, (n) => n.className.split(' ')[0] === 'qn').length, 9);
+  assert.equal(findAll(app, (n) => n.className.startsWith('clock')).length, 0, 'sin reloj: se puede pausar');
+  findAll(app, (n) => n.className === 'op')[0].click(); await pausa();
+
+  await render('#/');
+  boton(app, 'Continuar diagnóstico').click(); await pausa();
+  await render('#/simulacro');
+  assert.equal(findAll(app, (n) => n.className.startsWith('qn done')).length, 1, 'conserva la respuesta');
+
+  boton(app, 'Terminar sección').click(); await pausa();
+  assert.ok(textOf(app).includes('Resultado: diagnóstico de Lectura'));
+  assert.ok(boton(app, 'Seguir: Redacción'));
+  await render('#/');
+  assert.ok(textOf(app).includes('Completar diagnóstico (1 de 5)'));
+  assert.ok(textOf(app).includes('Estudiar este tema'), 'una parte terminada ya da un tema, aunque queden preguntas en blanco');
+});
+
+test('diagnostic_parts_cover_every_route_topic_once', async () => {
+  const { A } = await boot();
+  const temas = A('PARTES.flatMap((p) => temasDeParte(p).map((t) => p.area + "|" + t))');
+  assert.equal(temas.length, A('temasDeRuta().length'));
+  assert.equal(new Set(temas).size, temas.length);
+});
+
+test('the_diagnostic_never_breaks_in_areas_without_parts_nor_resets_progress', async () => {
+  const { A } = await boot();
+  await A("diagnosticoTemas('extra')");
+  A('A.diagPartes = { lectora: 1, redaccion: 1 }');
+  await A("diagnosticoTemas('lectora')");
+  assert.equal(A('Object.keys(A.diagPartes).join()'), 'lectora,redaccion');
+});
+
+test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
+  const { app, render, A } = await boot();
+  await A(`(async () => {
+    const q = A.bank.filter((x) => x.area === 'lectora').slice(0, 6);
+    A.state = { intentos: {}, log: [] };
+    for (const p of q) A.state = recordAttempt(A.state, { preguntaId: p.id, correcta: false, ms: 0, now: 1 });
+    A.sesion = { id: 1, seed: 1, minutos: { lectora: 14 }, solo: null, diag: { lectora: q.map((x) => x.id) }, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+    await A.store.put('sesiones', 'actual', A.sesion);
+  })()`);
+  for (const h of ['#/', '#/aula', '#/ruta', '#/progreso', '#/simulacro']) {
+    await render(h);
+    assert.ok(!/\bnull\b|\bundefined\b|\[object/.test(textOf(app)), h);
+  }
+  assert.ok(textOf(app).includes('sección 1 de 1'));
 });

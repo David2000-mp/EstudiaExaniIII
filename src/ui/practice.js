@@ -52,7 +52,7 @@ function viewPractica() {
   const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
   areaSel.onchange = () => {
     const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
-    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), temas.map((t) => h('option', { value: t }, t)));
+    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), ...temas.map((t) => h('option', { value: t }, t)));
   };
   const info = h('p', { class: 'muted' }, '');
   page('#/practica', h('h1', {}, 'Práctica libre'),

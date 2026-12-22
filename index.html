@@ -264,6 +264,13 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   .row{gap:8px}.row .btn{flex:1 1 auto;justify-content:center}
   input,select,textarea{font-size:16px;min-height:44px}
   table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  table.ajusta{display:table;white-space:normal}
+  table.apila{white-space:normal}
+  table.apila tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.apila tr:first-child{display:none}
+  table.apila td{border:0;padding:0}
+  table.apila td:first-child{flex:0 0 100%;font-weight:600}
+  table.apila td:last-child{margin-left:auto}
   .examhead{position:sticky;top:50px;z-index:4;background:var(--bg);padding:8px 0;flex-wrap:wrap}
   .lib-search input{width:100%}
   .leccionhead{gap:10px}
@@ -342,10 +349,11 @@ main.entrar{max-width:520px;margin:5vh auto}
 .estacion.meta .nodo{background:var(--primary);border-color:var(--primary);color:#fff}
 .ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
 .tarjeta-ruta .bar{margin:6px 0}
-.puntos{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.punto{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.temas-ruta{list-style:none;margin:8px 0 0;padding:0}
+.temas-ruta a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.temas-ruta .nm{flex:1;text-align:left}.temas-ruta small{color:var(--muted);white-space:nowrap}
+.punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
 .punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}
-.punto:hover{transform:scale(1.35)}
 @media(max-width:640px){
   .ruta::before{left:22px}
   .nodo{left:22px}
@@ -439,8 +447,7 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 }
 
 ;
-// shortcut: los minutos por sección son una propuesta (la guía no los fija); editables en la UI de simulacro.
-const OFFICIAL_BLUEPRINT = [
+// shortcut: los minutos por sección son una propuesta (la guía no los fija); editables en la UI de simulacro.const OFFICIAL_BLUEPRINT = [
   { area: 'metodologia', n: 30, minutos: 45 },
   { area: 'lectora', n: 30, minutos: 45 },
   { area: 'redaccion', n: 30, minutos: 30 },
@@ -466,8 +473,7 @@ function shuffle(arr, rand) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-function buildExam(bank, blueprint, seed) {
+}function buildExam(bank, blueprint, seed) {
   const rand = rng(seed);
   const faltantes = {};
   const secciones = blueprint.map(({ area, n, minutos }) => {
@@ -482,8 +488,7 @@ function buildExam(bank, blueprint, seed) {
 }
 
 // Diagnóstico por temas: n preguntas de CADA tema (sin la práctica extra ni temas de una sola pregunta), prefiriendo las que aún no has respondido.
-// Devuelve ids por área (misma semilla = mismo examen). intentos: { [preguntaId]: … } del estado del alumno.
-function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null) {
+// Devuelve ids por área (misma semilla = mismo examen). intentos: { [preguntaId]: … } del estado del alumno.function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null) {
   const rand = rng(seed), porTema = new Map();
   for (const q of bank) if (q.area !== 'extra' && !/^Práctica mixta/.test(q.tema) && (!soloArea || q.area === soloArea)) { const k = q.area + '\u0000' + q.tema; (porTema.get(k) || porTema.set(k, []).get(k)).push(q); }
   const ids = {}; let total = 0;
@@ -496,8 +501,7 @@ function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null) {
   return { ids, total };
 }
 
-// Solo aciertos por área: nunca una escala "oficial" estimada.
-function grade(exam, respuestas) {
+// Solo aciertos por área: nunca una escala "oficial" estimada.function grade(exam, respuestas) {
   const porArea = {};
   let aciertos = 0;
   let total = 0;
@@ -507,8 +511,7 @@ function grade(exam, respuestas) {
     if (!SIN_GLOBAL.includes(s.area)) { aciertos += ok; total += s.preguntas.length; }
   }
   return { porArea, global: { aciertos, total } };
-}
-function remainingMs(startedAt, durationMs, now) {
+}function remainingMs(startedAt, durationMs, now) {
   return Math.max(0, startedAt + durationMs - now);
 }
 
@@ -569,15 +572,13 @@ function remainingMs(startedAt, durationMs, now) {
 }
 
 ;
-const BACKUP_VERSION = 1;
-async function exportBackup(store) {
+const BACKUP_VERSION = 1;async function exportBackup(store) {
   const data = {};
   for (const name of await store.names()) data[name] = await store.all(name);
   return JSON.stringify({ version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data });
 }
 
-// Valida todo antes de escribir; si algo falla, el progreso actual no se toca.
-async function importBackup(store, json) {
+// Valida todo antes de escribir; si algo falla, el progreso actual no se toca.async function importBackup(store, json) {
   let obj;
   try { obj = JSON.parse(json); } catch (e) { return { ok: false, error: 'El archivo no es un JSON válido.' }; }
   if (!obj || obj.version !== BACKUP_VERSION) return { ok: false, error: 'Versión de respaldo no compatible.' };
@@ -689,7 +690,12 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
   }
   const dispositivos = { ...(b.dispositivos || {}) };
   for (const [id, d] of Object.entries(a.dispositivos || {})) if (!dispositivos[id] || d.ultima >= dispositivos[id].ultima) dispositivos[id] = d;
-  return { dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  // Partes del diagnóstico: la hora más reciente de cada una; «Repetir» (_reinicio) borra las anteriores en todos los dispositivos.
+  const diagPartes = { ...(b.diagPartes || {}) };
+  for (const [k, t] of Object.entries(a.diagPartes || {})) diagPartes[k] = Math.max(t, diagPartes[k] || 0);
+  for (const [k, t] of Object.entries(diagPartes)) if (k !== '_reinicio' && t <= (diagPartes._reinicio || 0)) delete diagPartes[k];
+  const temaEnCurso = [a.temaEnCurso, b.temaEnCurso].filter(Boolean).sort((x, y) => y.t - x.t)[0] || null;   // gana el cambio más reciente
+  return { diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 
@@ -709,18 +715,23 @@ function logOf(state, bank, filtro) {
   return state.log.filter((e) => byId.has(e.id) && filtro(byId.get(e.id)));
 }
 
+// Las respuestas más recientes a preguntas distintas (las que cuentan para el dominio y la prioridad).
+function ultimasDistintas(log) {
+  const vistos = new Set(), out = [];
+  for (let i = log.length - 1; i >= 0 && out.length < DOMINIO_MIN_RESPUESTAS; i--) {
+    if (vistos.has(log[i].id)) continue;
+    vistos.add(log[i].id);
+    out.push(log[i]);
+  }
+  return out;
+}
+
 // Dominado = las 5 respuestas más recientes a preguntas DISTINTAS del tema, con >= 80 % de aciertos.const topicMastery = (state, bank, area, tema) => poolMastery(state, bank, (q) => q.area === area && q.tema === tema);
 
 // Mismo criterio sobre cualquier subconjunto de preguntas (p. ej. las de una lección: q.leccion === título).function poolMastery(state, bank, filtro) {
   const log = logOf(state, bank, filtro);
   if (!log.length) return { estado: 'sin-iniciar', respondidas: 0, precision: 0 };
-  const vistos = new Set();
-  const recientes = [];
-  for (let i = log.length - 1; i >= 0 && recientes.length < DOMINIO_MIN_RESPUESTAS; i--) {
-    if (vistos.has(log[i].id)) continue;
-    vistos.add(log[i].id);
-    recientes.push(log[i]);
-  }
+  const recientes = ultimasDistintas(log);
   const precision = log.filter((e) => e.correcta).length / log.length;
   const okRecientes = recientes.filter((e) => e.correcta).length / DOMINIO_MIN_RESPUESTAS;
   const dominado = recientes.length === DOMINIO_MIN_RESPUESTAS && okRecientes >= DOMINIO_UMBRAL;
@@ -748,14 +759,37 @@ function logOf(state, bank, filtro) {
   return { tipo: 'practica', area, motivo: `Tu precisión más baja es en ${area} (${Math.round(s.precision * 100)} %).` };
 }
 
-// Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema sin dominar, tema más flojo.
-// temas: [[area, tema]] en el orden de la ruta.function queHacerHoy(state, bank, temas, now) {
+// Reactivos del examen que le tocan a un tema (aproximado). Inglés no entra al global.
+// shortcut: dentro de cada área se reparte por igual (salvo los dos bloques de Metodología); ajustar si hay un reparto oficial por tema.
+const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conocimiento científico'];const pesoTema = (area, tema, temasDelArea) => area === 'ingles' ? 0
+  : area === 'metodologia' ? (FUNDAMENTOS.includes(tema) ? 10 / 2 : 20 / 3) : 30 / temasDelArea;
+
+// Orden de estudio de lo que falta dominar: peso × (lo que falta). Sin respuestas, falta = 0.5.
+// Las áreas se turnan según esos puntos; dentro de un área se respeta la ruta (primero lo flojo o sin medir, para no saltarse requisitos).
+// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no se mueve del primer lugar hasta dominarlo.function ordenEstudio(state, bank, temas, enCurso) {
+  const cuantos = {};
+  temas.forEach(([a]) => { cuantos[a] = (cuantos[a] || 0) + 1; });
+  const filas = temas.map(([area, tema], i) => {
+    const log = logOf(state, bank, (q) => q.area === area && q.tema === tema), ult = ultimasDistintas(log);
+    const aciertos = ult.filter((e) => e.correcta).length, falta = 1 - (aciertos + 1) / (ult.length + 2);
+    return { area, tema, i, aciertos, n: ult.length, falta, puntos: pesoTema(area, tema, cuantos[area]) * falta, ...topicMastery(state, bank, area, tema) };
+  }).filter((f) => f.estado !== 'dominado');
+  const porRuta = {};
+  [...filas].sort((x, y) => (x.falta < 0.5) - (y.falta < 0.5) || x.i - y.i).forEach((f) => (porRuta[f.area] ||= []).push(f));
+  const orden = [...filas].sort((x, y) => y.puntos - x.puntos || x.i - y.i).map((f) => porRuta[f.area].shift());
+  const k = orden.findIndex((f) => f.area + '|' + f.tema === enCurso);
+  if (k > 0) orden.unshift(...orden.splice(k, 1));
+  return orden;
+}
+
+// Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema por prioridad, tema más flojo.
+// temas: [[area, tema]] en el orden de la ruta.function queHacerHoy(state, bank, temas, now, enCurso, diagnosticado) {
   const vencidas = dueQuestions(state, now);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length };
-  if (state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
-  const filas = temas.map(([area, tema]) => ({ area, tema, ...topicMastery(state, bank, area, tema) }));
-  const pendiente = filas.find((f) => f.estado !== 'dominado');
+  if (!diagnosticado && state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
+  const [pendiente] = ordenEstudio(state, bank, temas, enCurso);
   if (pendiente) return { tipo: 'tema', area: pendiente.area, tema: pendiente.tema };
+  const filas = temas.map(([area, tema]) => ({ area, tema, ...topicMastery(state, bank, area, tema) }));
   const debil = filas.filter((f) => f.respondidas >= MIN_PARA_RECOMENDAR).sort((a, b) => a.precision - b.precision)[0];
   return debil && debil.precision < 1 ? { tipo: 'debil', area: debil.area, tema: debil.tema, precision: debil.precision } : { tipo: 'simulacro' };
 }
@@ -981,7 +1015,7 @@ async function viewDashboard() {
       h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'respuesta', 'respuestas')}.` : 'Empecemos por saber dónde estás.'}`),
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
-      hoy.boton()),
+      hoy.boton(), completarDiagnostico()),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
       h('div', { class: 'tile' }, h('big', {}, total), 'respuestas (incluye repeticiones)'),
@@ -1093,7 +1127,7 @@ function viewPractica() {
   const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
   areaSel.onchange = () => {
     const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
-    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), temas.map((t) => h('option', { value: t }, t)));
+    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), ...temas.map((t) => h('option', { value: t }, t)));
   };
   const info = h('p', { class: 'muted' }, '');
   page('#/practica', h('h1', {}, 'Práctica libre'),
@@ -1157,25 +1191,50 @@ async function examenTema(area, tema, n = TEMA_MAX) {
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
   const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids }, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
 }
 
-// Diagnóstico por temas: 3 preguntas de cada tema (prefiere las que no has respondido), con tiempo, y al final te dice qué temas estudiar.
+// Diagnóstico por temas en partes cortas: 3 preguntas por tema, sin reloj (se puede pausar) y con resultado al terminar cada parte.
+// Matemáticas va en dos mitades; inglés es opcional porque no entra al global.
+const PARTES = [{ id: 'lectora', nombre: 'Lectura', area: 'lectora' }, { id: 'redaccion', nombre: 'Redacción', area: 'redaccion' },
+  { id: 'metodologia', nombre: 'Metodología', area: 'metodologia' }, { id: 'mat1', nombre: 'Matemáticas 1', area: 'matematico', desde: 0, hasta: 4 },
+  { id: 'mat2', nombre: 'Matemáticas 2', area: 'matematico', desde: 4 }, { id: 'ingles', nombre: 'Inglés', area: 'ingles', opcional: true }];
+const temasDeParte = (p) => rutaPlana(p.area).slice(p.desde || 0, p.hasta);
+const preguntasDeParte = (p) => temasDeParte(p).length * 3;
+const parteHecha = (p) => !!(A.diagPartes || {})[p.id];
+const partesObligatorias = () => PARTES.filter((p) => !p.opcional);
+const partesHechas = () => partesObligatorias().filter(parteHecha).length;
+const siguienteParte = (area = null) => PARTES.find((p) => (!area || p.area === area) && !parteHecha(p));
+const diagPendiente = () => !!(A.sesion && !A.sesion.fin && A.sesion.diag);
+
+// Sin parte pendiente (todas hechas) se repite desde la primera; las preguntas no vistas van primero.
 async function diagnosticoTemas(area = null) {
   const actual = await A.store.get('sesiones', 'actual');
-  if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
-  const seed = Date.now() % 1000003, d = armaDiagnostico(A.bank, A.state.intentos, 3, seed, area);
+  if (actual && !actual.fin) {
+    if (actual.diag) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
+    if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
+  }
+  if (area && !PARTES.some((p) => p.area === area)) return;   // «Práctica extra» no se diagnostica
+  // Un área ya medida se repite sin tocar las demás; solo «Repetir diagnóstico» (todo hecho) reinicia.
+  let parte = siguienteParte(area) || (area && PARTES.find((p) => p.area === area));
+  if (!parte) {
+    A.diagPartes = { _reinicio: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes);
+    parte = siguienteParte();
+  }
+  const temas = temasDeParte(parte), seed = Date.now() % 1000003;
+  const d = armaDiagnostico(A.bank.filter((q) => temas.includes(q.tema)), A.state.intentos, 3, seed, parte.area);
   if (!d.total) return;
-  const minutos = Object.fromEntries(Object.entries(d.ids).map(([a, ids]) => [a, Math.max(5, Math.ceil(ids.length * 1.5))]));
-  const sess = { id: Date.now(), seed, minutos, solo: null, diag: d.ids, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed, minutos: { [parte.area]: Math.ceil(d.total * 1.5) }, solo: null, diag: d.ids, parte: parte.id, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
 }
 
 // Selector «Examen por tema» del Simulacro.
 function selectorExamenTema() {
-  const temas = temasConPreguntas().filter(([a, t]) => nPreguntas(a, t) >= TEMA_MIN);
+  const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t) && nPreguntas(a, t) >= TEMA_MIN);
   const areas = ORDEN_AREAS.filter((a) => temas.some(([x]) => x === a));
   const areaSel = h('select', {}, areas.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
   const temaSel = h('select', {});
@@ -1199,6 +1258,7 @@ async function viewSimulacro() {
     const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
     await A.store.put('config', 'minutos', m);
     const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+    A.sesion = sess;
     await A.store.put('sesiones', 'actual', sess);
     resumeExam(sess);
   };
@@ -1215,8 +1275,8 @@ async function viewSimulacro() {
     h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
     h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
     h('h2', {}, 'Diagnóstico por temas'),
-    h('p', {}, `3 preguntas de cada tema (unas ${armaDiagnostico(A.bank, A.state.intentos, 3, 1).total}), cronometrado y por áreas. Al terminar te dice en qué temas necesitas estudiar más y te lleva directo a ellos. Tus respuestas también alimentan tu progreso.`),
-    h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, 'Iniciar diagnóstico'),
+    h('p', {}, `3 preguntas de cada tema, en partes cortas y sin reloj: puedes salir y continuar después. Al terminar cada parte se ajusta tu ruta. Llevas ${partesHechas()} de ${partesObligatorias().length} partes.`),
+    h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, siguienteParte() ? 'Iniciar diagnóstico' : 'Repetir diagnóstico'),
     h('h2', {}, 'Examen por tema'),
     h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
     selectorExamenTema());
@@ -1240,7 +1300,7 @@ function paintExam() {
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
-  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte ? null : clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
     h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
       class: 'qn' + (sess.resp[x.id] ? ' done' : '') + (sess.marc[x.id] ? ' flag' : '') + (k === sess.qIdx ? ' cur' : ''),
@@ -1273,32 +1333,44 @@ async function finishExam() {
     if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
   }
   await persist();
+  A.sesion = sess;
+  if (sess.diag) await fijaTema(null);   // un diagnóstico nuevo reordena la ruta
+  if (sess.parte) { A.diagPartes = { ...A.diagPartes, [sess.parte]: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes); }
   await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
     solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
-  page('#/simulacro', h('h1', {}, sess.diag ? 'Resultado del diagnóstico' : sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
+  page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
+    sess.parte ? despuesDeParte() : null,
     h('a', { class: 'btn', href: `#/simulacro/revision/${sess.id}` }, 'Revisar mis respuestas'), ' ',
     h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio'), ' ',
     h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo examen'));
 }
 
+// Los dos caminos tras una parte: estudiar lo primero de la ruta o medir la siguiente.
+function despuesDeParte() {
+  const paso = siguientePaso(), parte = siguienteParte();
+  return h('div', { class: 'row' }, paso ? h('a', { class: 'btn', href: enlaceTema(...paso) }, 'Estudiar ' + paso[1]) : null,
+    parte ? h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Seguir: ${parte.nombre} (${preguntasDeParte(parte)} preguntas)`) : null);
+}
+
 // Revisión de un simulacro ya presentado: todas las preguntas con tu respuesta, la correcta, la explicación y la lección para repasar.
-// Una fila por tema (peor primero) con su nivel y el botón para estudiarlo. Los temas con pocas preguntas dan una señal, no un veredicto.
+// Una fila por tema (en el orden de la ruta) con su nivel y el botón para estudiarlo. Los temas con pocas preguntas dan una señal, no un veredicto.
 const NIVEL_TXT = { estudiar: 'Estudiar', reforzar: 'Reforzar', bien: 'Bien' };
 function tablaDiagnostico(qs, resp) {
-  const filas = resumenDiagnostico(qs, resp), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
+  const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
+  const filas = resumenDiagnostico(qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
   return h('div', {}, h('h2', {}, 'Qué estudiar'),
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} temas necesitan trabajo. Empieza por los primeros.` : 'Todos los temas salieron bien. Sigue practicando para afianzarlos.'),
     h('p', { class: 'muted' }, 'Son pocas preguntas por tema: es una señal para priorizar, no una medida exacta. Los temas que fallas ya quedan en tu laboratorio de errores.'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Nivel'), h('th', {}, '')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`),
         h('td', {}, h('span', { class: 'chip ' + (f.nivel === 'bien' ? 'dominado' : f.nivel === 'reforzar' ? 'en-progreso' : '') }, NIVEL_TXT[f.nivel])),
         h('td', {}, f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
@@ -1412,11 +1484,15 @@ function siguienteTema(area, tema) {
   const i = r.indexOf(tema);
   return i >= 0 && i + 1 < r.length ? r[i + 1] : null;
 }
+// La ruta personal: la misma regla para Inicio, Plan, Aprender, Mi ruta y el resultado del diagnóstico.
+const temasDeRuta = () => ORDEN_AREAS.filter((a) => a !== 'extra').flatMap((a) => rutaPlana(a).map((t) => [a, t]));
+const miOrden = () => ordenEstudio(A.state, A.bank, temasDeRuta(), temaActual());
+// Con hora, para que la sincronización sepa cuál es el más reciente.
+const temaActual = () => (A.temaEnCurso || {}).k;
+async function fijaTema(k) { A.temaEnCurso = { k, t: Date.now() }; await A.store.put('config', 'temaEnCurso', A.temaEnCurso); }
 function siguientePaso() {
-  for (const a of ORDEN_AREAS) for (const t of rutaPlana(a)) {
-    if (topicMastery(A.state, A.bank, a, t).estado !== 'dominado') return [a, t];
-  }
-  return null;
+  const [f] = miOrden();
+  return f ? [f.area, f.tema] : null;
 }
 
 // Exportar a Anki
@@ -1498,7 +1574,7 @@ const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
 const estadoTema = (a, t) => topicMastery(A.state, A.bank, a, t);
-const primerPendiente = (a) => rutaPlana(a).find((t) => estadoTema(a, t).estado !== 'dominado') || rutaPlana(a)[0];
+const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
   page('#/aula', h('h1', {}, 'Aula de estudio'),
@@ -1515,22 +1591,37 @@ function areaValida(area, preferida) {
 
 // Temas donde fallas con constancia (según tus últimas respuestas). Sale solo cuando mejoras; si aún no hay datos, invita al diagnóstico.
 function temasAReforzar() {
-  const d = temasDebiles(A.state, A.bank).slice(0, 5);
+  const orden = miOrden().map((f) => f.area + '|' + f.tema), pos = (x) => orden.indexOf(x.area + '|' + x.tema);
+  const d = temasDebiles(A.state, A.bank).sort((x, y) => pos(x) - pos(y)).slice(0, 5);
   if (!d.length) return A.state.log.length ? '' : h('p', { class: 'muted' }, 'Para saber en qué temas estudiar más, haz el ', h('a', { href: '#/simulacro' }, 'diagnóstico por temas'), '.');
   return h('section', {}, h('h2', {}, 'Temas a reforzar'),
     h('p', { class: 'muted' }, 'Según tus últimas respuestas. Cuando mejores, el tema sale de aquí.'),
     h('ul', {}, d.map((x) => h('li', {}, h('b', {}, x.tema), ` · ${AREA_NOMBRE[x.area]} · ${Math.round(x.precision * 100)} % en lo reciente `, h('a', { class: 'btn alt', href: enlaceTema(x.area, x.tema) }, 'Estudiar')))));
 }
 
+function porPrioridad({ area, tema }) {
+  const f = miOrden().find((x) => x.area === area && x.tema === tema);
+  const peso = area === 'ingles' ? 'No entra al global del examen' : `Pesa cerca de ${Math.round(pesoTema(area, tema, rutaPlana(area).length))} reactivos del examen`;
+  return `${peso} y ${f.n ? `acertaste ${f.aciertos} de tus últimas ${f.n}` : 'aún no lo has medido'}.`;
+}
+
+// Mientras falten partes (y ya se empezó), se ofrece completar el diagnóstico sin quitarle el lugar al siguiente paso.
+function completarDiagnostico() {
+  const n = partesHechas(), total = partesObligatorias().length;
+  return n && n < total && !diagPendiente() ? h('p', {}, h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Completar diagnóstico (${n} de ${total})`)) : null;
+}
+
 // «Qué toca hoy»: una sola regla (queHacerHoy) para Inicio y Plan.
 function accionHoy(now) {
-  const temas = ORDEN_AREAS.filter((a) => a !== 'extra').flatMap((a) => rutaPlana(a).map((t) => [a, t]));
-  const r = queHacerHoy(A.state, A.bank, temas, now);
+  const r = queHacerHoy(A.state, A.bank, temasDeRuta(), now, temaActual(), partesHechas() > 0);
+  if (r.tipo === 'tema' && temaActual() !== r.area + '|' + r.tema) fijaTema(r.area + '|' + r.tema);
   const enlace = (href, txt) => () => h('a', { class: 'btn', href }, txt);
   if (r.tipo === 'repaso') return { ...r, titulo: `Corrige ${plural(r.n, 'pregunta fallada', 'preguntas falladas')}`, motivo: 'Ya vencieron: corregirlas primero evita que se te olviden.', boton: enlace('#/errores', 'Corregir errores') };
-  if (r.tipo === 'diagnostico') return { ...r, titulo: 'Haz el diagnóstico', motivo: 'Aún no hay datos suficientes para saber en qué estás flojo.', boton: () => h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, 'Empezar diagnóstico') };
+  const diag = (txt) => () => h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, txt);
+  if (diagPendiente()) return { tipo: 'diagnostico', titulo: 'Termina la parte del diagnóstico que empezaste', motivo: `Llevas ${plural(Object.keys(A.sesion.resp).length, 'respuesta', 'respuestas')} guardadas.`, boton: diag('Continuar diagnóstico') };
+  if (r.tipo === 'diagnostico') { const p = siguienteParte() || PARTES[0]; return { ...r, titulo: 'Haz el diagnóstico', motivo: `Primera parte: ${p.nombre}, ${preguntasDeParte(p)} preguntas. Puedes pausar cuando quieras.`, boton: diag('Empezar diagnóstico') }; }
   if (r.tipo === 'simulacro') return { ...r, titulo: 'Haz un simulacro', motivo: 'Dominaste los temas de la ruta.', boton: enlace('#/simulacro', 'Ir a simulacros') };
-  return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : 'Es el primer tema de tu ruta que aún no dominas.', boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
+  return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : porPrioridad(r), boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
 }
 
 // Bloque 1: Plan. Un siguiente paso concreto (aprende → practica → comprueba) y el avance por área.
@@ -1546,7 +1637,7 @@ function viewPlan() {
       h('li', {}, h('b', {}, 'Mini examen: '), pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + t, volver, sinAyuda: true }) }, '5 preguntas sin ayuda') : `se necesitan 5 preguntas y hay ${pool.length}`))];
   }
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
-    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton()));
+    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico()));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), dom = ts.filter((t) => estadoTema(a, t).estado === 'dominado').length;
     const of = A.temario.find((x) => x.area === a);
@@ -1913,12 +2004,13 @@ function ventana(titulo, etiqueta, ...cuerpo) {
 
 // Sin avance (en todo o en el área que abres): ofrece el diagnóstico. Opcional; «No volver a preguntar» lo apaga para siempre.
 async function popupDiagnostico(area = null) {
+  if (area === 'extra') return;
   const clave = 'exani-diag-' + (area || 'todo');
-  if (aviso1(clave) || hayPopup() || tieneAvance(area) || await A.store.get('config', 'sinDiagnostico')) return;
+  if (aviso1(clave) || hayPopup() || tieneAvance(area) || diagPendiente() || await A.store.get('config', 'sinDiagnostico')) return;
   marca1(clave);
   const donde = area ? AREA_NOMBRE[area] : 'tu preparación';
   const capa = ventana('¿Empiezas con un diagnóstico?', 'Diagnóstico por temas',
-    h('p', {}, `Aún no tienes avance en ${donde}. Un diagnóstico corto (3 preguntas por tema) me dice en qué temas estás flojo y arma tu ruta desde ahí. Es opcional.`),
+    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 3 preguntas por tema, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
     h('div', { class: 'row' },
       h('button', { class: 'btn', 'data-diag': 'si', onclick: () => { capa.cierra(); diagnosticoTemas(area); } }, 'Hacer el diagnóstico'),
       h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'),
@@ -1948,7 +2040,11 @@ async function popupRutaTema(area, tema, pedida = false) {
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 async function viewRuta() {
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
-  const plan = planRuta(AREAS_RUTA.filter((a) => rutaPlana(a).length).map((a) => ({ area: a, temas: rutaPlana(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
+  // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
+  const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
+  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
+  const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
   const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewRuta(); } });
   const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
@@ -1962,11 +2058,12 @@ async function viewRuta() {
         h('div', { class: 'ruta-tit' }, h('b', {}, AREA_NOMBRE[a.area]), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
-        h('div', { class: 'puntos' }, rutaPlana(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('a', { class: 'punto ' + e, href: enlaceTema(a.area, t), title: `${t} · ${ESTADO_TXT[e].trim()}` }); }))));
+        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },
       h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Hoy'), h('div', { class: 'muted' }, 'Aquí empieza tu ruta'))),
       plan.areas.map(estacion),
@@ -2053,8 +2150,9 @@ async function leeExtras() {
   return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '' };
 }
 function uneYAsigna(extras, remoto) {
-  const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, ...extras }, remoto);
+  const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, diagPartes: A.diagPartes, temaEnCurso: A.temaEnCurso, ...extras }, remoto);
   A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+  A.diagPartes = m.diagPartes; A.temaEnCurso = m.temaEnCurso;
   return m;
 }
 async function guardaLocal(m) {
@@ -2062,6 +2160,7 @@ async function guardaLocal(m) {
   try {
     await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
+    await A.store.put('config', 'diagPartes', A.diagPartes); await A.store.put('config', 'temaEnCurso', A.temaEnCurso);
     if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
   } finally { A.sync.aplicando = false; }
@@ -2343,7 +2442,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '96b546201e';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '534b813858';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
@@ -2387,6 +2486,9 @@ async function boot() {
   let migrado = false;
   for (const [viejo, nuevo] of Object.entries(FUSION)) { const kv = 'metodologia|Método|' + viejo; if (A.leidos[kv]) { A.leidos['metodologia|Método|' + nuevo] = A.leidos[kv]; delete A.leidos[kv]; migrado = true; } }
   if (migrado) await A.store.put('config', 'leidos', A.leidos);
+  A.temaEnCurso = (await A.store.get('config', 'temaEnCurso')) || null;
+  A.diagPartes = (await A.store.get('config', 'diagPartes')) || {};
+  A.sesion = (await A.store.get('sesiones', 'actual')) || null;
   A.leidosTs = (await A.store.get('config', 'leidosTs')) || {};   // cuándo se marcó o desmarcó cada lección (para sincronizar)
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas

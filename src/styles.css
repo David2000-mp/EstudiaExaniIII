@@ -258,6 +258,13 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   .row{gap:8px}.row .btn{flex:1 1 auto;justify-content:center}
   input,select,textarea{font-size:16px;min-height:44px}
   table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  table.ajusta{display:table;white-space:normal}
+  table.apila{white-space:normal}
+  table.apila tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.apila tr:first-child{display:none}
+  table.apila td{border:0;padding:0}
+  table.apila td:first-child{flex:0 0 100%;font-weight:600}
+  table.apila td:last-child{margin-left:auto}
   .examhead{position:sticky;top:50px;z-index:4;background:var(--bg);padding:8px 0;flex-wrap:wrap}
   .lib-search input{width:100%}
   .leccionhead{gap:10px}
@@ -336,10 +343,11 @@ main.entrar{max-width:520px;margin:5vh auto}
 .estacion.meta .nodo{background:var(--primary);border-color:var(--primary);color:#fff}
 .ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
 .tarjeta-ruta .bar{margin:6px 0}
-.puntos{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.punto{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.temas-ruta{list-style:none;margin:8px 0 0;padding:0}
+.temas-ruta a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.temas-ruta .nm{flex:1;text-align:left}.temas-ruta small{color:var(--muted);white-space:nowrap}
+.punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
 .punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}
-.punto:hover{transform:scale(1.35)}
 @media(max-width:640px){
   .ruta::before{left:22px}
   .nodo{left:22px}

@@ -37,8 +37,9 @@ async function leeExtras() {
   return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '' };
 }
 function uneYAsigna(extras, remoto) {
-  const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, ...extras }, remoto);
+  const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, diagPartes: A.diagPartes, temaEnCurso: A.temaEnCurso, ...extras }, remoto);
   A.state = m.state; A.leidos = m.leidos; A.leidosTs = m.leidosTs; A.tarjetaSrs = m.tarjetaSrs; A.ankiEdits = m.ankiEdits;
+  A.diagPartes = m.diagPartes; A.temaEnCurso = m.temaEnCurso;
   return m;
 }
 async function guardaLocal(m) {
@@ -46,6 +47,7 @@ async function guardaLocal(m) {
   try {
     await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
+    await A.store.put('config', 'diagPartes', A.diagPartes); await A.store.put('config', 'temaEnCurso', A.temaEnCurso);
     if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
   } finally { A.sync.aplicando = false; }

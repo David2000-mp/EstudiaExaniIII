@@ -5,7 +5,7 @@ const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
 const estadoTema = (a, t) => topicMastery(A.state, A.bank, a, t);
-const primerPendiente = (a) => rutaPlana(a).find((t) => estadoTema(a, t).estado !== 'dominado') || rutaPlana(a)[0];
+const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
   page('#/aula', h('h1', {}, 'Aula de estudio'),
@@ -22,22 +22,37 @@ function areaValida(area, preferida) {
 
 // Temas donde fallas con constancia (según tus últimas respuestas). Sale solo cuando mejoras; si aún no hay datos, invita al diagnóstico.
 function temasAReforzar() {
-  const d = temasDebiles(A.state, A.bank).slice(0, 5);
+  const orden = miOrden().map((f) => f.area + '|' + f.tema), pos = (x) => orden.indexOf(x.area + '|' + x.tema);
+  const d = temasDebiles(A.state, A.bank).sort((x, y) => pos(x) - pos(y)).slice(0, 5);
   if (!d.length) return A.state.log.length ? '' : h('p', { class: 'muted' }, 'Para saber en qué temas estudiar más, haz el ', h('a', { href: '#/simulacro' }, 'diagnóstico por temas'), '.');
   return h('section', {}, h('h2', {}, 'Temas a reforzar'),
     h('p', { class: 'muted' }, 'Según tus últimas respuestas. Cuando mejores, el tema sale de aquí.'),
     h('ul', {}, d.map((x) => h('li', {}, h('b', {}, x.tema), ` · ${AREA_NOMBRE[x.area]} · ${Math.round(x.precision * 100)} % en lo reciente `, h('a', { class: 'btn alt', href: enlaceTema(x.area, x.tema) }, 'Estudiar')))));
 }
 
+function porPrioridad({ area, tema }) {
+  const f = miOrden().find((x) => x.area === area && x.tema === tema);
+  const peso = area === 'ingles' ? 'No entra al global del examen' : `Pesa cerca de ${Math.round(pesoTema(area, tema, rutaPlana(area).length))} reactivos del examen`;
+  return `${peso} y ${f.n ? `acertaste ${f.aciertos} de tus últimas ${f.n}` : 'aún no lo has medido'}.`;
+}
+
+// Mientras falten partes (y ya se empezó), se ofrece completar el diagnóstico sin quitarle el lugar al siguiente paso.
+function completarDiagnostico() {
+  const n = partesHechas(), total = partesObligatorias().length;
+  return n && n < total && !diagPendiente() ? h('p', {}, h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Completar diagnóstico (${n} de ${total})`)) : null;
+}
+
 // «Qué toca hoy»: una sola regla (queHacerHoy) para Inicio y Plan.
 function accionHoy(now) {
-  const temas = ORDEN_AREAS.filter((a) => a !== 'extra').flatMap((a) => rutaPlana(a).map((t) => [a, t]));
-  const r = queHacerHoy(A.state, A.bank, temas, now);
+  const r = queHacerHoy(A.state, A.bank, temasDeRuta(), now, temaActual(), partesHechas() > 0);
+  if (r.tipo === 'tema' && temaActual() !== r.area + '|' + r.tema) fijaTema(r.area + '|' + r.tema);
   const enlace = (href, txt) => () => h('a', { class: 'btn', href }, txt);
   if (r.tipo === 'repaso') return { ...r, titulo: `Corrige ${plural(r.n, 'pregunta fallada', 'preguntas falladas')}`, motivo: 'Ya vencieron: corregirlas primero evita que se te olviden.', boton: enlace('#/errores', 'Corregir errores') };
-  if (r.tipo === 'diagnostico') return { ...r, titulo: 'Haz el diagnóstico', motivo: 'Aún no hay datos suficientes para saber en qué estás flojo.', boton: () => h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, 'Empezar diagnóstico') };
+  const diag = (txt) => () => h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, txt);
+  if (diagPendiente()) return { tipo: 'diagnostico', titulo: 'Termina la parte del diagnóstico que empezaste', motivo: `Llevas ${plural(Object.keys(A.sesion.resp).length, 'respuesta', 'respuestas')} guardadas.`, boton: diag('Continuar diagnóstico') };
+  if (r.tipo === 'diagnostico') { const p = siguienteParte() || PARTES[0]; return { ...r, titulo: 'Haz el diagnóstico', motivo: `Primera parte: ${p.nombre}, ${preguntasDeParte(p)} preguntas. Puedes pausar cuando quieras.`, boton: diag('Empezar diagnóstico') }; }
   if (r.tipo === 'simulacro') return { ...r, titulo: 'Haz un simulacro', motivo: 'Dominaste los temas de la ruta.', boton: enlace('#/simulacro', 'Ir a simulacros') };
-  return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : 'Es el primer tema de tu ruta que aún no dominas.', boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
+  return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : porPrioridad(r), boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
 }
 
 // Bloque 1: Plan. Un siguiente paso concreto (aprende → practica → comprueba) y el avance por área.
@@ -53,7 +68,7 @@ function viewPlan() {
       h('li', {}, h('b', {}, 'Mini examen: '), pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + t, volver, sinAyuda: true }) }, '5 preguntas sin ayuda') : `se necesitan 5 preguntas y hay ${pool.length}`))];
   }
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
-    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton()));
+    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico()));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), dom = ts.filter((t) => estadoTema(a, t).estado === 'dominado').length;
     const of = A.temario.find((x) => x.area === a);

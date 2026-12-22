@@ -30,25 +30,50 @@ async function examenTema(area, tema, n = TEMA_MAX) {
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
   const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids }, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
 }
 
-// Diagnóstico por temas: 3 preguntas de cada tema (prefiere las que no has respondido), con tiempo, y al final te dice qué temas estudiar.
+// Diagnóstico por temas en partes cortas: 3 preguntas por tema, sin reloj (se puede pausar) y con resultado al terminar cada parte.
+// Matemáticas va en dos mitades; inglés es opcional porque no entra al global.
+const PARTES = [{ id: 'lectora', nombre: 'Lectura', area: 'lectora' }, { id: 'redaccion', nombre: 'Redacción', area: 'redaccion' },
+  { id: 'metodologia', nombre: 'Metodología', area: 'metodologia' }, { id: 'mat1', nombre: 'Matemáticas 1', area: 'matematico', desde: 0, hasta: 4 },
+  { id: 'mat2', nombre: 'Matemáticas 2', area: 'matematico', desde: 4 }, { id: 'ingles', nombre: 'Inglés', area: 'ingles', opcional: true }];
+const temasDeParte = (p) => rutaPlana(p.area).slice(p.desde || 0, p.hasta);
+const preguntasDeParte = (p) => temasDeParte(p).length * 3;
+const parteHecha = (p) => !!(A.diagPartes || {})[p.id];
+const partesObligatorias = () => PARTES.filter((p) => !p.opcional);
+const partesHechas = () => partesObligatorias().filter(parteHecha).length;
+const siguienteParte = (area = null) => PARTES.find((p) => (!area || p.area === area) && !parteHecha(p));
+const diagPendiente = () => !!(A.sesion && !A.sesion.fin && A.sesion.diag);
+
+// Sin parte pendiente (todas hechas) se repite desde la primera; las preguntas no vistas van primero.
 async function diagnosticoTemas(area = null) {
   const actual = await A.store.get('sesiones', 'actual');
-  if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
-  const seed = Date.now() % 1000003, d = armaDiagnostico(A.bank, A.state.intentos, 3, seed, area);
+  if (actual && !actual.fin) {
+    if (actual.diag) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
+    if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
+  }
+  if (area && !PARTES.some((p) => p.area === area)) return;   // «Práctica extra» no se diagnostica
+  // Un área ya medida se repite sin tocar las demás; solo «Repetir diagnóstico» (todo hecho) reinicia.
+  let parte = siguienteParte(area) || (area && PARTES.find((p) => p.area === area));
+  if (!parte) {
+    A.diagPartes = { _reinicio: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes);
+    parte = siguienteParte();
+  }
+  const temas = temasDeParte(parte), seed = Date.now() % 1000003;
+  const d = armaDiagnostico(A.bank.filter((q) => temas.includes(q.tema)), A.state.intentos, 3, seed, parte.area);
   if (!d.total) return;
-  const minutos = Object.fromEntries(Object.entries(d.ids).map(([a, ids]) => [a, Math.max(5, Math.ceil(ids.length * 1.5))]));
-  const sess = { id: Date.now(), seed, minutos, solo: null, diag: d.ids, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed, minutos: { [parte.area]: Math.ceil(d.total * 1.5) }, solo: null, diag: d.ids, parte: parte.id, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
 }
 
 // Selector «Examen por tema» del Simulacro.
 function selectorExamenTema() {
-  const temas = temasConPreguntas().filter(([a, t]) => nPreguntas(a, t) >= TEMA_MIN);
+  const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t) && nPreguntas(a, t) >= TEMA_MIN);
   const areas = ORDEN_AREAS.filter((a) => temas.some(([x]) => x === a));
   const areaSel = h('select', {}, areas.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
   const temaSel = h('select', {});
@@ -72,6 +97,7 @@ async function viewSimulacro() {
     const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
     await A.store.put('config', 'minutos', m);
     const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+    A.sesion = sess;
     await A.store.put('sesiones', 'actual', sess);
     resumeExam(sess);
   };
@@ -88,8 +114,8 @@ async function viewSimulacro() {
     h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
     h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
     h('h2', {}, 'Diagnóstico por temas'),
-    h('p', {}, `3 preguntas de cada tema (unas ${armaDiagnostico(A.bank, A.state.intentos, 3, 1).total}), cronometrado y por áreas. Al terminar te dice en qué temas necesitas estudiar más y te lleva directo a ellos. Tus respuestas también alimentan tu progreso.`),
-    h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, 'Iniciar diagnóstico'),
+    h('p', {}, `3 preguntas de cada tema, en partes cortas y sin reloj: puedes salir y continuar después. Al terminar cada parte se ajusta tu ruta. Llevas ${partesHechas()} de ${partesObligatorias().length} partes.`),
+    h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, siguienteParte() ? 'Iniciar diagnóstico' : 'Repetir diagnóstico'),
     h('h2', {}, 'Examen por tema'),
     h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
     selectorExamenTema());
@@ -113,7 +139,7 @@ function paintExam() {
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
-  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte ? null : clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
     h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
       class: 'qn' + (sess.resp[x.id] ? ' done' : '') + (sess.marc[x.id] ? ' flag' : '') + (k === sess.qIdx ? ' cur' : ''),
@@ -146,32 +172,44 @@ async function finishExam() {
     if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
   }
   await persist();
+  A.sesion = sess;
+  if (sess.diag) await fijaTema(null);   // un diagnóstico nuevo reordena la ruta
+  if (sess.parte) { A.diagPartes = { ...A.diagPartes, [sess.parte]: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes); }
   await A.store.put('sesiones', 'hist-' + sess.id, { fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
     solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'actual', sess);
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
-  page('#/simulacro', h('h1', {}, sess.diag ? 'Resultado del diagnóstico' : sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
+  page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? 'Resultado del tema: ' + sess.tema.tema : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
+    sess.parte ? despuesDeParte() : null,
     h('a', { class: 'btn', href: `#/simulacro/revision/${sess.id}` }, 'Revisar mis respuestas'), ' ',
     h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio'), ' ',
     h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo examen'));
 }
 
+// Los dos caminos tras una parte: estudiar lo primero de la ruta o medir la siguiente.
+function despuesDeParte() {
+  const paso = siguientePaso(), parte = siguienteParte();
+  return h('div', { class: 'row' }, paso ? h('a', { class: 'btn', href: enlaceTema(...paso) }, 'Estudiar ' + paso[1]) : null,
+    parte ? h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Seguir: ${parte.nombre} (${preguntasDeParte(parte)} preguntas)`) : null);
+}
+
 // Revisión de un simulacro ya presentado: todas las preguntas con tu respuesta, la correcta, la explicación y la lección para repasar.
-// Una fila por tema (peor primero) con su nivel y el botón para estudiarlo. Los temas con pocas preguntas dan una señal, no un veredicto.
+// Una fila por tema (en el orden de la ruta) con su nivel y el botón para estudiarlo. Los temas con pocas preguntas dan una señal, no un veredicto.
 const NIVEL_TXT = { estudiar: 'Estudiar', reforzar: 'Reforzar', bien: 'Bien' };
 function tablaDiagnostico(qs, resp) {
-  const filas = resumenDiagnostico(qs, resp), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
+  const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
+  const filas = resumenDiagnostico(qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
   return h('div', {}, h('h2', {}, 'Qué estudiar'),
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} temas necesitan trabajo. Empieza por los primeros.` : 'Todos los temas salieron bien. Sigue practicando para afianzarlos.'),
     h('p', { class: 'muted' }, 'Son pocas preguntas por tema: es una señal para priorizar, no una medida exacta. Los temas que fallas ya quedan en tu laboratorio de errores.'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Nivel'), h('th', {}, '')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`),
         h('td', {}, h('span', { class: 'chip ' + (f.nivel === 'bien' ? 'dominado' : f.nivel === 'reforzar' ? 'en-progreso' : '') }, NIVEL_TXT[f.nivel])),
         h('td', {}, f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: enlaceTema(f.area, f.tema) }, 'Estudiar'))))));

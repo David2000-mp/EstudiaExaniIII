@@ -14,12 +14,13 @@ function ventana(titulo, etiqueta, ...cuerpo) {
 
 // Sin avance (en todo o en el área que abres): ofrece el diagnóstico. Opcional; «No volver a preguntar» lo apaga para siempre.
 async function popupDiagnostico(area = null) {
+  if (area === 'extra') return;
   const clave = 'exani-diag-' + (area || 'todo');
-  if (aviso1(clave) || hayPopup() || tieneAvance(area) || await A.store.get('config', 'sinDiagnostico')) return;
+  if (aviso1(clave) || hayPopup() || tieneAvance(area) || diagPendiente() || await A.store.get('config', 'sinDiagnostico')) return;
   marca1(clave);
   const donde = area ? AREA_NOMBRE[area] : 'tu preparación';
   const capa = ventana('¿Empiezas con un diagnóstico?', 'Diagnóstico por temas',
-    h('p', {}, `Aún no tienes avance en ${donde}. Un diagnóstico corto (3 preguntas por tema) me dice en qué temas estás flojo y arma tu ruta desde ahí. Es opcional.`),
+    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 3 preguntas por tema, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
     h('div', { class: 'row' },
       h('button', { class: 'btn', 'data-diag': 'si', onclick: () => { capa.cierra(); diagnosticoTemas(area); } }, 'Hacer el diagnóstico'),
       h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'),
@@ -49,7 +50,11 @@ async function popupRutaTema(area, tema, pedida = false) {
 const RUTA_HOY = { completa: 'Completa', actual: 'Estás aquí', siguiente: 'Siguiente' };
 async function viewRuta() {
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
-  const plan = planRuta(AREAS_RUTA.filter((a) => rutaPlana(a).length).map((a) => ({ area: a, temas: rutaPlana(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
+  // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
+  const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
+  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
+  const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
   const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewRuta(); } });
   const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
@@ -63,11 +68,12 @@ async function viewRuta() {
         h('div', { class: 'ruta-tit' }, h('b', {}, AREA_NOMBRE[a.area]), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
-        h('div', { class: 'puntos' }, rutaPlana(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('a', { class: 'punto ' + e, href: enlaceTema(a.area, t), title: `${t} · ${ESTADO_TXT[e].trim()}` }); }))));
+        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },
       h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Hoy'), h('div', { class: 'muted' }, 'Aquí empieza tu ruta'))),
       plan.areas.map(estacion),

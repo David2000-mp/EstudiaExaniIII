@@ -70,11 +70,15 @@ function siguienteTema(area, tema) {
   const i = r.indexOf(tema);
   return i >= 0 && i + 1 < r.length ? r[i + 1] : null;
 }
+// La ruta personal: la misma regla para Inicio, Plan, Aprender, Mi ruta y el resultado del diagnóstico.
+const temasDeRuta = () => ORDEN_AREAS.filter((a) => a !== 'extra').flatMap((a) => rutaPlana(a).map((t) => [a, t]));
+const miOrden = () => ordenEstudio(A.state, A.bank, temasDeRuta(), temaActual());
+// Con hora, para que la sincronización sepa cuál es el más reciente.
+const temaActual = () => (A.temaEnCurso || {}).k;
+async function fijaTema(k) { A.temaEnCurso = { k, t: Date.now() }; await A.store.put('config', 'temaEnCurso', A.temaEnCurso); }
 function siguientePaso() {
-  for (const a of ORDEN_AREAS) for (const t of rutaPlana(a)) {
-    if (topicMastery(A.state, A.bank, a, t).estado !== 'dominado') return [a, t];
-  }
-  return null;
+  const [f] = miOrden();
+  return f ? [f.area, f.tema] : null;
 }
 
 // Exportar a Anki

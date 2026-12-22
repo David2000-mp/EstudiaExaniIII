@@ -53,7 +53,12 @@ export function unirSnapshots(a, b) {
   }
   const dispositivos = { ...(b.dispositivos || {}) };
   for (const [id, d] of Object.entries(a.dispositivos || {})) if (!dispositivos[id] || d.ultima >= dispositivos[id].ultima) dispositivos[id] = d;
-  return { dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  // Partes del diagnóstico: la hora más reciente de cada una; «Repetir» (_reinicio) borra las anteriores en todos los dispositivos.
+  const diagPartes = { ...(b.diagPartes || {}) };
+  for (const [k, t] of Object.entries(a.diagPartes || {})) diagPartes[k] = Math.max(t, diagPartes[k] || 0);
+  for (const [k, t] of Object.entries(diagPartes)) if (k !== '_reinicio' && t <= (diagPartes._reinicio || 0)) delete diagPartes[k];
+  const temaEnCurso = [a.temaEnCurso, b.temaEnCurso].filter(Boolean).sort((x, y) => y.t - x.t)[0] || null;   // gana el cambio más reciente
+  return { diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 
