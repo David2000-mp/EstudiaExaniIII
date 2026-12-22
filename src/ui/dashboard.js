@@ -45,6 +45,22 @@ async function viewDashboard() {
     h('p', { class: 'muted' }, 'Un tema se domina con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
 }
 
+// Solo aciertos propios: nada de calificaciones estimadas.
+function tuAvance() {
+  const cambios = avanceSemanal(A.state, A.bank, Date.now()).filter((c) => c.area !== 'extra');
+  const fuertes = temasConPreguntas(true).filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').map(([, t]) => t);
+  const flojo = temasDebiles(A.state, A.bank)[0];
+  return h('div', {}, h('h2', {}, 'Tu avance'),
+    h('h3', {}, 'Últimos 7 días contra los 7 anteriores'),
+    cambios.length ? h('ul', {}, cambios.map((c) => h('li', {}, `${AREA_NOMBRE[c.area]}: ${pct(c.antes)} → ${pct(c.ahora)} (${c.nAhora} y ${c.nAntes} preguntas)`)))
+      : h('p', { class: 'muted' }, `Aún no hay suficiente para comparar: hacen falta ${AVANCE_MIN} preguntas distintas de un área en cada semana.`),
+    h('h3', {}, 'Tus puntos fuertes'),
+    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno: un tema cuenta con 4 de tus últimas 5 preguntas distintas correctas.'),
+    h('h3', {}, 'Lo que más te conviene reforzar'),
+    flojo ? h('p', {}, flojo.tema + ' · ', h('a', { href: enlaceTema(flojo.area, flojo.tema) }, 'Estudiar este tema'))
+      : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
+}
+
 async function viewProgreso() {
   const stats = areaStats(A.state, A.bank);
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
@@ -57,7 +73,7 @@ async function viewProgreso() {
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'),
+  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), tuAvance(),
     h('h2', {}, 'Precisión por área'),
     Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),

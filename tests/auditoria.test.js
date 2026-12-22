@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -23,4 +23,13 @@ test('the_latest_exam_date_wins_on_any_device', () => {
   assert.equal(unirSnapshots(vieja, nueva).fechaExamen, '2027-06-15');
   assert.equal(unirSnapshots(nueva, vieja).fechaExamen, '2027-06-15');
   assert.equal(unirSnapshots(vieja, { fechaExamen: '', fechaExamenTs: 3 }).fechaExamen, '');
+});
+
+test('weekly_progress_needs_enough_distinct_questions_and_ignores_repeats', () => {
+  const DIA = 86400000, now = 30 * DIA;
+  const bank = Array.from({ length: 10 }, (_, i) => ({ id: 'q' + i, area: 'matematico' }));
+  const log = bank.flatMap((q, i) => [{ id: q.id, correcta: i < 5, now: now - 8 * DIA }, { id: q.id, correcta: i < 8, now: now - DIA }]);
+  assert.deepEqual(avanceSemanal({ log }, bank, now), [{ area: 'matematico', antes: 0.5, ahora: 0.8, nAntes: 10, nAhora: 10 }]);
+  const repetida = Array(10).fill({ id: 'q0', correcta: true, now: now - DIA });
+  assert.deepEqual(avanceSemanal({ log: [...log.filter((e) => e.now < now - 7 * DIA), ...repetida] }, bank, now), []);
 });
