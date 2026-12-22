@@ -152,17 +152,75 @@ function pestanaCalculadora() {
     h('p', { class: 'muted' }, 'Ángulos en grados. En el examen real podrías no tener calculadora.'));
 }
 
+// Lienzo de 600×800 puntos. Cada trazo es [color, x, y, x, y…]; el color 'b' borra.
+const COLORES = [['n', '#111827', 'Negro'], ['a', '#1d4ed8', 'Azul'], ['r', '#dc2626', 'Rojo'], ['b', '#000', 'Borrador']];
+let conPluma = false;   // si hay lápiz, se ignora la palma y el dedo
+function pintaTrazos(ctx, trazos) {
+  ctx.clearRect(0, 0, 600, 800);
+  ctx.lineCap = ctx.lineJoin = 'round';
+  for (const [c, ...p] of trazos) {
+    ctx.globalCompositeOperation = c === 'b' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = (COLORES.find((x) => x[0] === c) || COLORES[0])[1];
+    ctx.lineWidth = c === 'b' ? 28 : 3;
+    ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+    for (let i = 0; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+    ctx.stroke();
+  }
+}
+function lienzo(z) {
+  let trazos = ((A.apuntes || {})[z.clave] || {}).trazos || [], actual = null;
+  const aviso = h('p', { class: 'muted', role: 'status' });
+  const c = h('canvas', { width: 600, height: 800, 'aria-label': 'Dibujo: ' + z.titulo, oncontextmenu: (ev) => ev.preventDefault() });
+  const ctx = c.getContext('2d');
+  const pinta = () => pintaTrazos(ctx, actual ? [...trazos, actual] : trazos);
+  const guarda = () => guardaApunte(z.clave, z.titulo, { trazos });
+  const punto = (ev) => { const r = c.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * 600 / r.width), Math.round((ev.clientY - r.top) * 800 / r.height)]; };
+  c.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'pen') conPluma = true;
+    if (ev.button > 0 || (conPluma && ev.pointerType === 'touch')) return;
+    if (HERR.color !== 'b' && !cabeDibujo(A.apuntes)) { aviso.textContent = 'Ya no caben más dibujos. Borra alguno para seguir.'; return; }
+    ev.preventDefault();
+    c.setPointerCapture(ev.pointerId);
+    actual = [HERR.color, ...punto(ev)];
+    pinta();
+  });
+  c.addEventListener('pointermove', (ev) => {
+    if (!actual || (conPluma && ev.pointerType === 'touch')) return;
+    const [x, y] = punto(ev), n = actual.length;
+    if (Math.hypot(x - actual[n - 2], y - actual[n - 1]) < 3) return;
+    actual.push(x, y);
+    pinta();
+  });
+  const termina = () => { if (!actual) return; trazos = [...trazos, actual]; actual = null; guarda(); };
+  c.addEventListener('pointerup', termina);
+  c.addEventListener('pointercancel', termina);
+  pinta();
+  const colores = h('div', { class: 'row colores' }, COLORES.map(([k, , nombre]) => h('button', { class: 'btn chico' + (k === HERR.color ? '' : ' alt'), 'aria-pressed': String(k === HERR.color), onclick: () => { HERR.color = k; pintaPanel(); } }, nombre)));
+  return h('div', { class: 'dibujo' }, colores, c,
+    h('div', { class: 'row' }, h('button', { class: 'btn alt chico', onclick: () => { trazos = trazos.slice(0, -1); guarda(); pinta(); } }, 'Deshacer'),
+      h('button', { class: 'btn alt chico', onclick: () => { if (trazos.length && confirm('¿Borrar todo el dibujo?')) { trazos = []; guarda(); pinta(); aviso.textContent = ''; } } }, 'Borrar todo')),
+    aviso);
+}
+function miniatura(trazos) {
+  const c = h('canvas', { width: 600, height: 800, class: 'mini', 'aria-label': 'Dibujo guardado' });
+  pintaTrazos(c.getContext('2d'), trazos);
+  return c;
+}
+
 function pestanaNotas() {
   const z = zonaNotas(), actual = (A.apuntes || {})[z.clave] || {};
   HERR.zona = z.clave;
   const area = h('textarea', { rows: 5, maxlength: 4000, 'aria-label': 'Nota: ' + z.titulo, placeholder: 'Escribe tu nota…', oninput: (e) => { guardaApunte(z.clave, z.titulo, { nota: e.target.value }); } });
   area.value = actual.nota || '';
-  const otras = Object.entries(A.apuntes || {}).filter(([k, v]) => v.nota && k !== z.clave || (v.marcas || []).some((m) => m.tipo !== 'duda')).sort((a, b) => b[1].ts - a[1].ts);
-  return h('div', {}, h('b', {}, z.titulo), area,
+  const otras = Object.entries(A.apuntes || {}).filter(([k, v]) => k !== z.clave && (v.nota || (v.trazos || []).length) || (v.marcas || []).some((m) => m.tipo !== 'duda')).sort((a, b) => b[1].ts - a[1].ts);
+  const modo = (dibujar, texto) => h('button', { class: 'btn chico' + (!!HERR.dibujar === dibujar ? '' : ' alt'), 'aria-pressed': String(!!HERR.dibujar === dibujar), onclick: () => { HERR.dibujar = dibujar; pintaPanel(); } }, texto);
+  return h('div', {}, h('b', {}, z.titulo),
+    h('div', { class: 'row' }, modo(false, 'Escribir'), modo(true, 'Dibujar'), h('button', { class: 'btn alt chico', 'aria-pressed': String(!!HERR.grande), onclick: () => { HERR.grande = !HERR.grande; pintaPanel(); } }, HERR.grande ? 'Reducir' : 'Ampliar')),
+    HERR.dibujar ? lienzo(z) : area,
     h('p', { class: 'muted' }, 'Se guarda solo. Para subrayar o anotar, selecciona texto y usa el clic derecho (en el celular, el botón «Opciones»).'),
     otras.length ? h('details', {}, h('summary', {}, `Mis otros apuntes (${otras.length})`), otras.map(([, v]) => h('div', { class: 'apunte' },
       v.ruta ? h('a', { href: v.ruta }, v.titulo) : h('b', {}, v.titulo),
-      v.nota ? h('p', {}, v.nota) : null, (v.marcas || []).filter((m) => m.tipo !== 'duda').map((m) => h('blockquote', {}, m.t, m.c ? h('p', {}, m.c) : null))))) : null);
+      v.nota ? h('p', {}, v.nota) : null, (v.trazos || []).length ? miniatura(v.trazos) : null, (v.marcas || []).filter((m) => m.tipo !== 'duda').map((m) => h('blockquote', {}, m.t, m.c ? h('p', {}, m.c) : null))))) : null);
 }
 
 const reloj = { fin: 0, resto: 25 * 60000, id: null };
@@ -189,12 +247,13 @@ function pestanaDudas() {
 }
 
 const PESTANAS = [['Calculadora', pestanaCalculadora], ['Notas', pestanaNotas], ['Dudas', pestanaDudas], ['Reloj', pestanaReloj]];
-const HERR = { abierto: false, pestana: 0, caja: null, menu: null };
+const HERR = { abierto: false, pestana: 0, caja: null, menu: null, color: 'n', dibujar: false, grande: false };
 function abrePestana(i) { HERR.abierto = true; HERR.pestana = i; pintaPanel(); }
 function pintaPanel() {
   const panel = HERR.caja.children[2], abrir = HERR.caja.children[1];
   panel.hidden = !HERR.abierto;
   if (!HERR.abierto) return panel.replaceChildren();
+  panel.classList.toggle('grande', HERR.grande && HERR.pestana === 1);
   panel.replaceChildren(
     h('div', { class: 'row pestanas', title: 'Arrastra para mover' }, h('span', { class: 'asa', 'aria-hidden': 'true' }, '⠿'), PESTANAS.map(([n], k) => h('button', { class: 'btn chico' + (k === HERR.pestana ? '' : ' alt'), 'aria-pressed': String(k === HERR.pestana), onclick: () => { HERR.pestana = k; pintaPanel(); } }, n)),
       h('button', { class: 'cerrar', 'aria-label': 'Cerrar herramientas', onclick: () => { HERR.abierto = false; pintaPanel(); abrir.focus(); } }, '×')),
