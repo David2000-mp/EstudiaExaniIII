@@ -307,8 +307,9 @@ function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
     const c = q[0], srs = A.tarjetaSrs, now = Date.now();
     const nueva = !srs[c.id];
     const califica = async (cal) => {
-      srs[c.id] = programaTarjeta(srs[c.id], cal, Date.now());
-      await A.store.put('config', 'tarjetaSrs', srs);   // se guarda en cada tarjeta, no al final
+      const act = A.tarjetaSrs;   // una sincronización pudo reemplazarlo mientras pensabas
+      act[c.id] = programaTarjeta(act[c.id], cal, Date.now());
+      await A.store.put('config', 'tarjetaSrs', act);   // se guarda en cada tarjeta, no al final
       q.shift(); hechas += 1;
       if (cal === 1) { again += 1; q.push(c); }
       revelada = false; paint();
