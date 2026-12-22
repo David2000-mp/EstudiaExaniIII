@@ -90,12 +90,18 @@ async function viewRuta() {
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
     : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
     : `Te faltan ${plan.temasPendientes} temas: unos ${plan.porSemana} por semana para llegar listo.`;
+  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y su primera lección sin leer.
+  const dondeVoy = (a) => {
+    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], filas = filasDeTema(a, t);
+    const f = filas.find((x) => !(A.leidos || {})[claveLeido(a, t, x.titulo)]) || filas[0];
+    return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
+  };
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
-      h('div', { class: 'tarjeta-ruta' },
-        h('div', { class: 'ruta-tit' }, h('b', {}, AREA_NOMBRE[a.area]), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
+      h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,summary,details'))) location.hash = dondeVoy(a.area); } },
+        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
         cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),

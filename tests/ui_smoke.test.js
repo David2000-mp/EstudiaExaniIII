@@ -695,3 +695,12 @@ test('moving_to_the_next_topic_requires_passing_a_short_exam', async () => {
   await render(ruta);
   assert.ok(!boton() && textOf(app).includes('Siguiente lección'), 'ya puede pasar');
 });
+
+test('a_route_card_opens_the_area_where_you_are', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const enlace = findAll(app, (n) => n.className === 'ir-area' && textOf(n).includes('Comprensión lectora'))[0];
+  assert.ok(enlace.attrs.href.startsWith('#/aula/aprender/lectora/') && enlace.attrs.href.split('/').length === 6);
+  await render(enlace.attrs.href);
+  assert.ok(findAll(app, (n) => n.className === 'leccion-actual').length, 'abre una lección, no una portada');
+});

@@ -349,7 +349,8 @@ main.entrar{max-width:520px;margin:5vh auto}
 .estacion.meta .nodo{background:var(--primary);border-color:var(--primary);color:#fff}
 .ruta-tit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
 .tarjeta-ruta .bar{margin:6px 0}
-.videos .video-link{display:flex;align-items:center;min-height:44px;color:var(--primary-d)}
+.tarjeta-ruta.abre{cursor:pointer}.ir-area{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.videos{padding:0 14px 8px}.videos .video-link{display:flex;align-items:center;min-height:44px;color:var(--primary-d)}
 .temas-ruta{list-style:none;margin:8px 0 0;padding:0}
 .temas-ruta summary,.temas-ruta .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line);cursor:pointer}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}
