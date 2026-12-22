@@ -785,3 +785,14 @@ test('a_button_dragged_off_a_smaller_screen_comes_back_when_the_panel_closes', a
     HERR.caja = { children: [null, boton, { style: {}, offsetHeight: 0 }] }; HERR.abierto = false; acomoda(); return boton.style.left; })()`);
   assert.equal(left, '327px');
 });
+
+test('a_new_mock_exam_uses_unseen_questions_first', async () => {
+  const { app, render, A } = await boot();
+  A("A.state.intentos = Object.fromEntries(A.bank.filter((q) => q.area === 'metodologia').slice(30).map((q) => [q.id, {}]))");
+  await render('#/simulacro');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar simulacro')[0].click();
+  await tick();
+  const [ids, libres] = [A('A.sesion.ids.metodologia'), A("A.bank.filter((q) => q.area === 'metodologia').slice(0, 30).map((q) => q.id)")];
+  assert.equal(ids.length, 30);
+  assert.deepEqual([...ids].sort(), [...libres].sort());
+});

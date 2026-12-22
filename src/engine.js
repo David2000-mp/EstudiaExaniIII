@@ -27,11 +27,13 @@ function shuffle(arr, rand) {
   return a;
 }
 
-export function buildExam(bank, blueprint, seed) {
+// vistas: ids que ya salieron; solo se repiten cuando no quedan preguntas nuevas en el área.
+export function buildExam(bank, blueprint, seed, vistas = new Set()) {
   const rand = rng(seed);
   const faltantes = {};
   const secciones = blueprint.map(({ area, n, minutos }) => {
-    const pool = shuffle(bank.filter((q) => q.area === area), rand);
+    const mezclado = shuffle(bank.filter((q) => q.area === area), rand);
+    const pool = [...mezclado.filter((q) => !vistas.has(q.id)), ...mezclado.filter((q) => vistas.has(q.id))];
     const preguntas = pool.slice(0, n);
     if (preguntas.length < n) faltantes[area] = n - preguntas.length;
     return { area, preguntas, minutos };
