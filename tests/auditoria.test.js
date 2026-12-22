@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, topicMastery, fijaAprobados, REGLA_EXAMEN_DESDE } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -32,4 +32,15 @@ test('weekly_progress_needs_enough_distinct_questions_and_ignores_repeats', () =
   assert.deepEqual(avanceSemanal({ log }, bank, now), [{ area: 'matematico', antes: 0.5, ahora: 0.8, nAntes: 10, nAhora: 10 }]);
   const repetida = Array(10).fill({ id: 'q0', correcta: true, now: now - DIA });
   assert.deepEqual(avanceSemanal({ log: [...log.filter((e) => e.now < now - 7 * DIA), ...repetida] }, bank, now), []);
+});
+
+test('a_topic_needs_its_exam_passed_to_be_mastered_but_old_mastery_stays', () => {
+  const bank = Array.from({ length: 5 }, (_, i) => ({ id: 'q' + i, area: 'a', tema: 't' }));
+  const log = (now) => ({ log: bank.map((q) => ({ id: q.id, correcta: true, now })) });
+  fijaAprobados(new Set());
+  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE + 1), bank, 'a', 't').estado, 'en-progreso');
+  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE - 1), bank, 'a', 't').estado, 'dominado');
+  fijaAprobados(new Set(['a|t']));
+  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE + 1), bank, 'a', 't').estado, 'dominado');
+  fijaAprobados(null);
 });

@@ -22,13 +22,13 @@ async function viewDashboard() {
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
-      h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'respuesta', 'respuestas')}.` : 'Empecemos por saber dónde estás.'}`),
+      h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'intento', 'intentos')}.` : 'Empecemos por saber dónde estás.'}`),
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
-      h('div', { class: 'tile' }, h('big', {}, total), 'respuestas (incluye repeticiones)'),
+      h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
       h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
       h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
       h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
@@ -39,10 +39,10 @@ async function viewDashboard() {
       const delArea = A.bank.filter((q) => q.area === a), unicas = delArea.filter((q) => A.state.intentos[q.id]).length;
       return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, style: 'text-decoration:none;color:inherit' },
         h('div', { class: 't' }, h('span', { class: 'em' }, AREA_ICON[a]), AREA_NOMBRE[a]),
-        h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'respuesta', 'respuestas')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
+        h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'intento', 'intentos')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
-    h('p', { class: 'muted' }, 'Un tema se domina con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
+    h('p', { class: 'muted' }, 'Un tema se domina al aprobar su examen (80 %) con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
 }
 
 // Solo aciertos propios: nada de calificaciones estimadas.
@@ -55,7 +55,7 @@ function tuAvance() {
     cambios.length ? h('ul', {}, cambios.map((c) => h('li', {}, `${AREA_NOMBRE[c.area]}: ${pct(c.antes)} → ${pct(c.ahora)} (${c.nAhora} y ${c.nAntes} preguntas)`)))
       : h('p', { class: 'muted' }, `Aún no hay suficiente para comparar: hacen falta ${AVANCE_MIN} preguntas distintas de un área en cada semana.`),
     h('h3', {}, 'Tus puntos fuertes'),
-    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno: un tema cuenta con 4 de tus últimas 5 preguntas distintas correctas.'),
+    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno: un tema cuenta al aprobar su examen (80 %).'),
     h('h3', {}, 'Lo que más te conviene reforzar'),
     flojo ? h('p', {}, flojo.tema + ' · ', h('a', { href: enlaceTema(flojo.area, flojo.tema) }, 'Estudiar este tema'))
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
@@ -77,15 +77,15 @@ async function viewProgreso() {
     h('h2', {}, 'Precisión por área'),
     Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),
-    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Intentos'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', { 'data-l': 'Respondidas' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + estadoVisible(a, t) }, ESTADO_TXT[estadoVisible(a, t)])), h('td', { 'data-l': 'Intentos' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
       const area = v.solo || (v.tema && v.tema.area) || null, ra = area && v.resultado.porArea[area];
       const pa = ra ? (ra.total ? ra.aciertos / ra.total : 0) : p;
-      return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, v.diag ? 'Diagnóstico por temas' : v.tema ? 'Tema: ' + v.tema.tema : area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
+      return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, v.final ? `Examen final · vuelta ${v.ronda}` : v.diag ? 'Diagnóstico por temas' : v.tema ? 'Tema: ' + v.tema.tema : area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, ra ? `${ra.aciertos}/${ra.total}` : `${g.aciertos}/${g.total}`),
         v.resp ? h('a', { class: 'btn alt', href: '#/simulacro/revision/' + k.slice(5) }, 'Revisar') : h('span', { class: 'muted' }, 'sin revisión'));
     })) : h('p', { class: 'muted' }, 'Ninguno todavía.'),

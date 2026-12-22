@@ -51,6 +51,7 @@ async function guardaLocal(m) {
     if (m.fechaExamen || m.fechaExamenTs) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     if (m.fechaExamenTs) await A.store.put('config', 'fechaExamenTs', m.fechaExamenTs);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
+    await cargaAprobados();
   } finally { A.sync.aplicando = false; }
 }
 

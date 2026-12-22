@@ -479,7 +479,8 @@ test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', asyn
   await render('#/aula/aprender/lectora');
   assert.equal(enlaces().length, 0);
   await render('#/ruta');
-  assert.equal(enlaces().length, 1, 'el curso completo solo en Mi ruta');
+  assert.equal(enlaces().length, A('A.videos.length'), 'Mi ruta enlaza todos los videos');
+  assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 1, 'el curso completo, una sola vez');
   assert.equal(A('A.state.log.length'), 0);
 });
 
@@ -520,4 +521,68 @@ test('a_saved_exam_keeps_its_questions_when_the_bank_changes', async () => {
     return { igual: conIds.secciones[0].preguntas.length, fijo: fijo.join() === antes.slice(1).join(), viejo: viejo.secciones[0].preguntas.map((q) => q.id).join() === fuera, parcial: viejo.parcial };
   })()`);
   assert.equal(r.igual, 30); assert.ok(r.fijo); assert.ok(r.viejo); assert.ok(r.parcial);
+});
+
+test('each_topic_offers_one_main_action', async () => {
+  const { app, render } = await boot();
+  await render('#/aula/practicar/metodologia');
+  const filas = findAll(app, (n) => n.className === 'prow');
+  assert.ok(filas.length > 0);
+  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-principal']).length, 1);
+  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-principal'])[0]), /Aprender tema/);
+});
+
+test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const q = A.bank.find((x) => x.area === 'metodologia'), antes = estadoVisible(q.area, q.tema);
+    A.state = { ...A.state, intentos: { [q.id]: { errores: 1, proximoRepaso: 1, nivel: 0 } } };
+    return [antes, estadoVisible(q.area, q.tema), estadoTema(q.area, q.tema).estado];
+  })()`);
+  assert.equal(r.join(), 'sin-iniciar,por-reforzar,sin-iniciar');
+});
+
+test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const saltos = () => findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Ir a la lección que falta').map((n) => n.attrs.href);
+  const antes = saltos();
+  assert.ok(antes.length > 0);
+  assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
+  const [, , , area, tema, leccion] = antes[0].split('/').map(decodeURIComponent);
+  A(`A.leidos = { [claveLeido(${JSON.stringify(area)}, ${JSON.stringify(tema)}, ${JSON.stringify(leccion)})]: true }`);
+  await render('#/ruta');
+  assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
+});
+
+test('a_lesson_cannot_be_marked_read_before_passing_the_topic_exam', async () => {
+  const { app, render, A } = await boot();
+  const marcar = () => findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Marcar como leída')[0];
+  const ruta = '#/aula/aprender/metodologia/' + encodeURIComponent('Método');
+  await render(ruta);
+  assert.ok(marcar().attrs.disabled !== undefined);
+  A("A.aprobados = new Set(['metodologia|Método'])");
+  await render(ruta);
+  assert.ok(marcar().attrs.disabled === undefined);
+});
+
+test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {
+  const { app, render, A } = await boot();
+  const r = A(`(() => {
+    const uno = armaFinal(), ids = Object.values(uno).flat();
+    const temas = new Set(ids.map((id) => A.bank.find((q) => q.id === id)).map((q) => q.area + '|' + q.tema));
+    const falla = 'lectora|Interpretación';
+    const dos = armaFinal(new Set(ids), new Set([falla])), ids2 = Object.values(dos).flat();
+    return { n: ids.length, unicas: new Set(ids).size, temas: temas.size, areas: Object.keys(dos).join(), n2: ids2.length, repetidas: ids2.filter((id) => ids.includes(id)).length };
+  })()`);
+  assert.equal(r.n, 150); assert.equal(r.unicas, 150); assert.equal(r.temas, 21);
+  assert.equal(r.areas, 'lectora'); assert.equal(r.n2, 10); assert.equal(r.repetidas, 0);
+  await A("examenFinal()"); await tick();
+  assert.ok(A('!!A.sesion.final'));
+  await render('#/simulacro');
+  A("EX.sess.secIdx = EX.exam.secciones.length; finishExam()"); await tick(); await tick();
+  assert.ok(textOf(app).includes('No aprobado'));
+  assert.equal(A('A.reprobados.size'), 21);
+  await render('#/ruta');
+  assert.ok(textOf(app).includes('No aprobado'), 'Mi ruta los marca');
 });
