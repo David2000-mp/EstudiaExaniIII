@@ -1236,10 +1236,10 @@ const go = (hash) => { location.hash = hash; };
 // Con hora, para que la sincronización sepa cuál fecha es la más reciente.
 async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
 
-const MAS = [['#/notas', 'Mis notas', 'Tus notas, subrayados, dudas y dibujos en un solo lugar.'], ['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
+const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/notas', 'Mis notas'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -3374,7 +3374,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '4ff7bc0bf3';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '4eda6a1b6a';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
