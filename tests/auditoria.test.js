@@ -16,3 +16,11 @@ test('no_two_lessons_of_a_topic_share_a_title', () => {
   const L = JSON.parse(fs.readFileSync(new URL('../data/lecciones.json', import.meta.url)));
   for (const [k, v] of Object.entries(L)) { const t = (v.profundizacion || []).map((p) => p.titulo); assert.equal(new Set(t).size, t.length, k); }
 });
+
+import { unirSnapshots } from '../src/sync.js';
+test('the_latest_exam_date_wins_on_any_device', () => {
+  const vieja = { fechaExamen: '2027-05-01', fechaExamenTs: 1 }, nueva = { fechaExamen: '2027-06-15', fechaExamenTs: 2 };
+  assert.equal(unirSnapshots(vieja, nueva).fechaExamen, '2027-06-15');
+  assert.equal(unirSnapshots(nueva, vieja).fechaExamen, '2027-06-15');
+  assert.equal(unirSnapshots(vieja, { fechaExamen: '', fechaExamenTs: 3 }).fechaExamen, '');
+});

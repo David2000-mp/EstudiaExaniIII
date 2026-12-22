@@ -698,8 +698,11 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
   for (const [k, t] of Object.entries(a.diagPartes || {})) diagPartes[k] = Math.max(t, diagPartes[k] || 0);
   for (const [k, t] of Object.entries(diagPartes)) if (k !== '_reinicio' && t <= (diagPartes._reinicio || 0)) delete diagPartes[k];
   const temaEnCurso = [a.temaEnCurso, b.temaEnCurso].filter(Boolean).sort((x, y) => y.t - x.t)[0] || null;   // gana el cambio más reciente
-  return { diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
-    fechaExamen: a.fechaExamen || b.fechaExamen || '', hist: { ...(b.hist || {}), ...(a.hist || {}) } };
+  // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
+  const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
+  const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
+  return { ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+    fechaExamen, hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 
 // Nombre legible de este dispositivo a partir del navegador, p. ej. "Android · Chrome". El usuario puede cambiarlo.function nombreDispositivo(ua) {
@@ -926,6 +929,8 @@ function fmtTime(ms) {
 }
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
+// Con hora, para que la sincronización sepa cuál fecha es la más reciente.
+async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
@@ -1022,7 +1027,7 @@ async function viewDashboard() {
   const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
-  const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewDashboard(); } });
+  const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
 
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
@@ -2062,7 +2067,7 @@ async function viewRuta() {
   const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
-  const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewRuta(); } });
+  const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewRuta(); } });
   const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
     : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'
@@ -2165,7 +2170,7 @@ async function tokenCuenta() {
 // Lo asíncrono (IndexedDB) se lee antes; el resto se toma, se une y se asigna SIN esperas en medio, para que ninguna respuesta tuya se cuele y se pierda.
 async function leeExtras() {
   const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '' };
+  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', fechaExamenTs: (await A.store.get('config', 'fechaExamenTs')) || 0 };
 }
 function uneYAsigna(extras, remoto) {
   const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, diagPartes: A.diagPartes, temaEnCurso: A.temaEnCurso, ...extras }, remoto);
@@ -2179,7 +2184,8 @@ async function guardaLocal(m) {
     await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
     await A.store.put('config', 'diagPartes', A.diagPartes); await A.store.put('config', 'temaEnCurso', A.temaEnCurso);
-    if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
+    if (m.fechaExamen || m.fechaExamenTs) await A.store.put('config', 'fechaExamen', m.fechaExamen);
+    if (m.fechaExamenTs) await A.store.put('config', 'fechaExamenTs', m.fechaExamenTs);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
   } finally { A.sync.aplicando = false; }
 }
@@ -2412,7 +2418,7 @@ async function viewCuenta() {
 
   const tile = (grande, texto) => h('div', { class: 'tile' }, h('big', {}, grande), texto);
   const ajustes = [
-    h('div', { class: 'form' }, h('label', {}, 'Fecha de tu examen: ', h('input', { type: 'date', value: fecha, onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewCuenta(); } }))),
+    h('div', { class: 'form' }, h('label', {}, 'Fecha de tu examen: ', h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewCuenta(); } }))),
     cuenta ? listaDispositivos(cfg) : '',
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
@@ -2460,7 +2466,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '7797d9f1ab';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '5cecec4a83';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

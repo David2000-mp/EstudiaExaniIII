@@ -55,7 +55,7 @@ async function viewRuta() {
   const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
-  const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewRuta(); } });
+  const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewRuta(); } });
   const ritmo = plan.dias === null ? 'Pon la fecha de tu examen y calculo cuántos temas te tocan por semana.'
     : plan.dias < 0 ? 'La fecha de tu examen ya pasó: elige la siguiente.'
     : plan.temasPendientes === 0 ? '¡Dominaste todos los temas! Mantén el repaso hasta el examen.'

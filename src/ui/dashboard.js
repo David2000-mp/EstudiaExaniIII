@@ -17,7 +17,7 @@ async function viewDashboard() {
   const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
-  const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await A.store.put('config', 'fechaExamen', e.target.value); viewDashboard(); } });
+  const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
 
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';

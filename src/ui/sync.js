@@ -34,7 +34,7 @@ async function tokenCuenta() {
 // Lo asíncrono (IndexedDB) se lee antes; el resto se toma, se une y se asigna SIN esperas en medio, para que ninguna respuesta tuya se cuele y se pierda.
 async function leeExtras() {
   const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '' };
+  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', fechaExamenTs: (await A.store.get('config', 'fechaExamenTs')) || 0 };
 }
 function uneYAsigna(extras, remoto) {
   const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, diagPartes: A.diagPartes, temaEnCurso: A.temaEnCurso, ...extras }, remoto);
@@ -48,7 +48,8 @@ async function guardaLocal(m) {
     await A.store.put('intentos', 'state', A.state); await A.store.put('config', 'leidos', A.leidos); await A.store.put('config', 'leidosTs', A.leidosTs);
     await A.store.put('config', 'tarjetaSrs', A.tarjetaSrs); await A.store.put('config', 'ankiEdits', A.ankiEdits);
     await A.store.put('config', 'diagPartes', A.diagPartes); await A.store.put('config', 'temaEnCurso', A.temaEnCurso);
-    if (m.fechaExamen) await A.store.put('config', 'fechaExamen', m.fechaExamen);
+    if (m.fechaExamen || m.fechaExamenTs) await A.store.put('config', 'fechaExamen', m.fechaExamen);
+    if (m.fechaExamenTs) await A.store.put('config', 'fechaExamenTs', m.fechaExamenTs);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
   } finally { A.sync.aplicando = false; }
 }
