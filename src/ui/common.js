@@ -99,6 +99,26 @@ function enlaceLeccion(q) {
   return u ? h('div', { class: 'repasa' }, h('a', { class: 'btn alt', href: `#/aula/aprender/${q.area}/${encodeURIComponent(u.tema)}` + (u.titulo ? '/' + encodeURIComponent(u.titulo) : '') }, u.etiqueta)) : null;
 }
 
+// Mazo para Anki de un fallo: la pregunta fallada y otras del mismo tema (primero de su lección), hasta 5.
+// Las que dependen de un dibujo sin descripción se saltan: la tarjeta es solo texto.
+function mazoDeFallo(q) {
+  const sirve = (p) => p.figura || !figuraSvg(p.id);
+  const otras = sample(A.bank.filter((p) => p.id !== q.id && p.area === q.area && p.tema === q.tema && sirve(p)), Infinity)
+    .sort((a, b) => (b.leccion === q.leccion) - (a.leccion === q.leccion));
+  return [q, ...otras].filter(sirve).slice(0, 5).map((p) => ({
+    area: p.area, tema: p.tema, dificultad: p.dificultad, origen: p.origen, explicacion: p.explicacion, tags: ['Repaso_de_fallos'],
+    frente: [ORIGEN_ETIQUETA[p.origen], p.contexto, p.figura && 'Figura: ' + p.figura, p.enunciado,
+      Object.keys(p.opciones).sort().map((l) => l + ') ' + p.opciones[l]).join('\n')].filter(Boolean).join('\n\n'),
+    reverso: p.clave + ') ' + p.opciones[p.clave],
+  }));
+}
+// Tras fallar: el video del tema y el mazo para repasarlo.
+function repasoDeFallo(q) {
+  const u = ubicarLeccion(q), nombre = q.tema.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_');
+  return h('div', {}, cajaVideos(videosDe(q.area, u ? u.tema : q.tema, { titulo: u && u.titulo }), true),
+    h('button', { class: 'btn alt', onclick: () => descargaAnki(toAnkiTxt(mazoDeFallo(q), { incluirExplicacion: true }), 'repaso_' + nombre + '.txt') }, 'Mazo para Anki de este tema (hasta 5)'));
+}
+
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 // Texto con fracciones y exponentes dibujados como notación (solo en matemáticas).
 const mate = (texto, area) => area !== 'matematico' ? texto : partesMate(texto).map((p) => typeof p === 'string' ? p
@@ -131,12 +151,12 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
     })),
     revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
       /^Sin explicación/.test(q.explicacion || '') ? 'Esta pregunta no trae explicación en su fuente.' : q.explicacion,
-      enlaceLeccion(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
+      enlaceLeccion(q), seleccion === q.clave ? null : repasoDeFallo(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
 }
 
 // Videos de apoyo: enlaces externos (sin reproductor incrustado). Verlos no cambia el dominio.
-function cajaVideos(videos) {
-  return videos.length ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Te cuesta? Video de apoyo'),
+function cajaVideos(videos, abierto) {
+  return videos.length ? h('details', { class: 'fuentes', open: abierto ? true : null }, h('summary', {}, '¿Te cuesta? Video de apoyo'),
     videos.map((v) => h('p', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, v.titulo), h('small', { class: 'muted' }, ` · ${v.canal} (YouTube)`))),
     h('p', { class: 'muted' }, 'Video externo · no oficial. Necesita internet.')) : null;
 }

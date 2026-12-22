@@ -602,3 +602,19 @@ test('the_result_screen_compares_with_the_previous_attempt', async () => {
   await presenta();
   assert.ok(textOf(app).includes('Comparado con tu intento del'));
 });
+
+test('a_wrong_answer_offers_the_topic_video_and_a_five_card_anki_deck', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const q = A.bank.find((x) => x.area === 'matematico' && x.tema === 'Álgebra');
+    const mal = Object.keys(q.opciones).find((l) => l !== q.clave);
+    const texto = (n) => n.nodeType === 3 ? n.text : [...(n.children || [])].map(texto).join(' ');
+    const m = mazoDeFallo(q);
+    return [texto(questionView(q, { seleccion: mal, revelar: true })), texto(questionView(q, { seleccion: q.clave, revelar: true })),
+      m.length, new Set(m.map((c) => c.frente)).size, m.every((c) => c.tema === q.tema),
+      toAnkiTxt(m, { incluirExplicacion: true }).split(String.fromCharCode(10)).filter((l) => l && !l.startsWith('#')).length];
+  })()`);
+  assert.ok(r[0].includes('Mazo para Anki') && r[0].includes('Video de apoyo'));
+  assert.ok(!r[1].includes('Mazo para Anki'), 'solo cuando se falla');
+  assert.deepEqual([...r.slice(2)], [5, 5, true, 5]);
+});
