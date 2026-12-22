@@ -521,3 +521,12 @@ test('a_saved_exam_keeps_its_questions_when_the_bank_changes', async () => {
   })()`);
   assert.equal(r.igual, 30); assert.ok(r.fijo); assert.ok(r.viejo); assert.ok(r.parcial);
 });
+
+test('each_topic_offers_one_main_action', async () => {
+  const { app, render } = await boot();
+  await render('#/aula/practicar/metodologia');
+  const filas = findAll(app, (n) => n.className === 'prow');
+  assert.ok(filas.length > 0);
+  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-principal']).length, 1);
+  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-principal'])[0]), /Aprender tema/);
+});
