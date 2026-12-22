@@ -28,14 +28,14 @@ const findAll = (n, pred, out = []) => { if (n.nodeType === 1 && pred(n)) out.pu
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 let built = false;
-async function boot() {
+async function boot({ navigator, body } = {}) {
   if (!built) { execFileSync(process.execPath, ['build.js'], { cwd: fileURLToPath(root) }); built = true; }
   const html = fs.readFileSync(new URL('index.html', root), 'utf8');
   const code = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const app = new Node_('div');
   const win = { addEventListener() {} };
   const location = { hash: '' };
-  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app },
+  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
     location, setInterval: () => 1, clearInterval() {}, setTimeout, Blob: class { constructor(p) { this.p = p; } },
     URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise });
   win.window = win;
@@ -725,4 +725,29 @@ test('my_notes_lists_notes_highlights_and_doubts', async () => {
   await render('#/notas');
   const txt = textOf(app);
   for (const s of ['Lección X', 'mi nota', 'Subrayados', 'texto subrayado', 'Dudas', 'no entiendo', 'Ir a esa pantalla']) assert.ok(txt.includes(s), s);
+});
+
+// Candado con la regla de Web Locks «steal»: el nuevo lo toma y la promesa del anterior se rechaza.
+function candados() {
+  let echa = null;
+  return { request: (nombre, opciones, cb) => new Promise((res, rej) => {
+    if (opciones.steal && echa) echa(new Error('AbortError'));
+    echa = rej;
+    Promise.resolve().then(cb).then(res, rej);
+  }) };
+}
+
+test('a_second_tab_pauses_the_first_one_so_it_cannot_overwrite_progress', async () => {
+  const locks = candados(), body = new Node_('body');
+  const vieja = await boot({ navigator: { locks }, body });
+  const nueva = await boot({ navigator: { locks }, body: new Node_('body') });
+  await tick();
+  await vieja.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
+  assert.equal(await vieja.A("A.store.get('intentos', 'state')"), undefined, 'la pestaña vieja no debe guardar');
+  assert.match(textOf(body), /otra pestaña/);
+  await vieja.render('#/progreso');
+  await nueva.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
+  assert.ok(await nueva.A("A.store.get('intentos', 'state')"), 'la pestaña nueva sí guarda');
+  await nueva.render('#/progreso');
+  assert.match(textOf(nueva.app), /Estadísticas y respaldo/);
 });

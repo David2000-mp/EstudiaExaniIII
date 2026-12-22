@@ -563,6 +563,16 @@ function shuffle(arr, rand) {
   };
 }
 
+// Una sola pestaña guarda a la vez: la más nueva toma el candado y avisa a la anterior, que deja de escribir.
+// shortcut: sin Web Locks (navegadores anteriores a 2022) no hay protección.function unaSolaPestana(locks, alPerder) {
+  return new Promise((listo) => {
+    if (!locks) return listo();
+    let mio = false;
+    locks.request('exani-pestana', { steal: true }, () => { mio = true; listo(); return new Promise(() => {}); })
+      .catch(() => (mio ? alPerder() : listo()));
+  });
+}
+
 // IndexedDB real (solo navegador). Rechaza con IDB_UNAVAILABLE si el navegador no lo permite.function createIdbStore(dbName = 'ceneval-lab') {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') return reject(new Error('IDB_UNAVAILABLE'));
@@ -606,7 +616,20 @@ function shuffle(arr, rand) {
 }
 
 ;
-const BACKUP_VERSION = 1;async function exportBackup(store) {
+
+const BACKUP_VERSION = 1;
+const esObjeto = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+// Se revisa lo que la app lee sin preguntar: si viene mal, borraría el avance o dejaría la pantalla en blanco.
+function revisaRespaldo(d) {
+  if (!esObjeto(d)) return 'El respaldo no trae datos.';
+  if (!esObjeto(d.intentos) || Object.entries(d).some(([k, v]) => !STORES.includes(k) || !esObjeto(v))) return 'Estructura de datos inválida.';
+  const s = d.intentos.state;
+  if (s !== undefined && !(esObjeto(s) && esObjeto(s.intentos) && Object.values(s.intentos).every(esObjeto)
+    && Array.isArray(s.log) && s.log.every((e) => esObjeto(e) && typeof e.id === 'string'))) return 'El historial de respuestas está dañado.';
+  if (Object.entries(d.sesiones || {}).some(([k, v]) => k.startsWith('hist-') && !(esObjeto(v?.resultado?.global) && esObjeto(v.resultado.porArea)))) return 'El historial de exámenes está dañado.';
+  return null;
+}async function exportBackup(store) {
   const data = {};
   for (const name of await store.names()) data[name] = await store.all(name);
   return JSON.stringify({ version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data });
@@ -617,10 +640,8 @@ const BACKUP_VERSION = 1;async function exportBackup(store) {
   try { obj = JSON.parse(json); } catch (e) { return { ok: false, error: 'El archivo no es un JSON válido.' }; }
   if (!obj || obj.version !== BACKUP_VERSION) return { ok: false, error: 'Versión de respaldo no compatible.' };
   const d = obj.data;
-  if (!d || typeof d !== 'object' || Array.isArray(d)) return { ok: false, error: 'El respaldo no trae datos.' };
-  for (const v of Object.values(d)) {
-    if (!v || typeof v !== 'object' || Array.isArray(v)) return { ok: false, error: 'Estructura de datos inválida.' };
-  }
+  const error = revisaRespaldo(d);
+  if (error) return { ok: false, error };
   if (!Object.values(d).some((v) => Object.keys(v).length)) return { ok: false, error: 'El respaldo está vacío; no se importó para no borrar tu progreso.' };
   await store.replaceAll(d);
   return { ok: true };
@@ -936,8 +957,7 @@ const CALC_FUNCIONES = {
 function factorial(n) {
   if (!Number.isInteger(n) || n < 0 || n > 170) throw new Error('factorial');
   return n < 2 ? 1 : n * factorial(n - 1);
-}
-function calcula(texto) {
+}function calcula(texto) {
   const limpio = String(texto).replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/\s+/g, '');
   const partes = limpio.match(/\d*\.?\d+|asin|acos|atan|sin|cos|tan|ln|log|abs|pi|π|e|√|[-+*/^()!%]/g) || [];
   if (!partes.length || partes.join('') !== limpio) throw new Error('expresión');
@@ -1117,8 +1137,7 @@ const FIGURAS = {
     [['23', '49.5'], ['6', '24.0'], ['31', '61.5'], ['11', '31.5'], ['28', '57.0']].forEach(([m, p], i) => { s += letra(85, 66 + i * 30, m) + letra(215, 66 + i * 30, p); });
     return lienzoSvg(300, 200, s);
   },
-};
-const figuraSvg = (id) => (FIGURAS[id] ? FIGURAS[id]() : '');
+};const figuraSvg = (id) => (FIGURAS[id] ? FIGURAS[id]() : '');
 
 ;
 const ORDEN_DIF = { basica: 0, intermedia: 1, avanzada: 2 };
@@ -1188,6 +1207,7 @@ function h(tag, attrs, ...kids) {
 // El DOM convierte null/undefined en el texto "null": se filtran antes de montar.
 // Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
 function mount(...nodes) {
+  if (A.pausada) return;   // una pantalla que terminó de cargar tarde no debe reaparecer
   const app = document.getElementById('app');
   const ruta = location.hash || '#/';
   const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
@@ -2779,7 +2799,7 @@ async function guardaLocal(m) {
 // Trae lo de la nube, lo une con lo local, guarda el resultado en ambos lados. Reintenta si otro dispositivo escribió mientras tanto.
 async function sincronizar() {
   let cfg = syncCfg();
-  if (!cfg || A.sync.enCurso) return false;
+  if (!cfg || A.sync.enCurso || A.pausada) return false;
   if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {
@@ -3374,10 +3394,11 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'b4e60c538d';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '26edd5f558';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
+  if (A.pausada) return;
   const hash = location.hash || '#/';
   if (requiereLogin()) return viewEntrar();   // sin sesión: pantalla de inicio de sesión, sea cual sea el enlace
   if (document.querySelectorAll) document.querySelectorAll('.popup-ruta').forEach((e) => e.remove());   // las ventanas de ruta no sobreviven al cambio de pantalla
@@ -3400,10 +3421,20 @@ function avisoActualizacion() {
     h('button', { class: 'btn', onclick: () => location.reload() }, 'Actualizar'), h('button', { class: 'btn alt', onclick: (e) => e.target.parentNode.remove() }, 'Luego')));
 }
 
+// Otra pestaña tomó el turno: aquí se quita todo y recargar vuelve a leer lo último del disco.
+function pausaPestana() {
+  A.pausada = true;
+  if (EX && EX.timer) clearInterval(EX.timer);
+  document.body.replaceChildren(h('main', { role: 'alert' }, h('h1', {}, 'La app está abierta en otra pestaña'),
+    h('p', {}, 'Solo una puede guardar a la vez, para no borrar respuestas ni notas. Lo que ya respondiste está guardado.'),
+    h('button', { class: 'btn', onclick: () => location.reload() }, 'Usar aquí')));
+}
+
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
   A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
+  await unaSolaPestana(typeof navigator !== 'undefined' && navigator.locks, pausaPestana);   // antes de leer nada
   try { A.store = await createIdbStore(); }
   catch (e) {
     A.store = createMemoryStore();
@@ -3430,13 +3461,13 @@ async function boot() {
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   // Cualquier cambio de progreso programa una sincronización; al abrir o volver a la app también se sincroniza.
   const put0 = A.store.put.bind(A.store);
-  A.store.put = (...a) => { const r = put0(...a); programaSync(); return r; };
+  A.store.put = (...a) => { if (A.pausada) return Promise.resolve(); const r = put0(...a); programaSync(); return r; };
   if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', render);
   registrarSw();
   render();
-  popupCuenta();
+  if (!A.pausada) popupCuenta();
 }
 boot();
 </script></body></html>
