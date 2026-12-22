@@ -103,10 +103,11 @@ test('aula_lists_math_by_subject_and_lessons_show_their_sources', async () => {
   await render('#/aula/aprender/matematico');
   const txt = textOf(app);
   assert.ok(txt.includes('Etapa 1') && txt.includes('Aritmética') && txt.includes('Probabilidad y estadística'));
-  assert.ok(txt.includes('Divisibilidad, MCD y mcm'));
+  assert.ok(txt.includes('Jerarquía de operaciones y números enteros'));
+  assert.ok(!txt.includes('Resumen del tema'), 'ya no hay resúmenes, solo las lecciones');
   assert.ok(txt.includes('Fuente:'), 'la lección debe citar su fuente');
   await render('#/aula/aprender/redaccion/' + encodeURIComponent('Gramatical y semántica'));
-  assert.ok(textOf(app).includes('Uso del gerundio'));
+  assert.ok(textOf(app).includes('Gerundio y gerundio de posterioridad'));
   await render('#/aula/practicar/matematico');
   const cal = findAll(app, (n) => n.className.includes('prow') && /Cálculo/.test(textOf(n)))[0];
   findAll(cal, (n) => n.tag === 'button' && /^Mini examen/.test(textOf(n)))[0].click(); await tick();
@@ -638,4 +639,80 @@ test('every_question_offers_video_and_deck_when_failed', async () => {
   })()`);
   const o = JSON.parse(r);
   assert.deepEqual([o.sin, o.cortos, o.errores], [{}, {}, []], r);
+});
+
+test('free_practice_builds_one_deck_from_the_most_failed_topics', async () => {
+  const { app, render, A } = await boot();
+  await render('#/practica');
+  assert.ok(textOf(app).includes('Aún no tienes fallos'));
+  A(`(() => {
+    const de = (tema) => A.bank.filter((q) => q.tema === tema);
+    const [a, b, c] = [de('Álgebra'), de('Vocabulario'), de('Aritmética')];
+    const contesta = (q, correcta) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta, ms: 0, now: Date.now() }); };
+    b.slice(0, 3).forEach((q) => contesta(q, false));
+    a.slice(0, 1).forEach((q) => contesta(q, false));
+    c.slice(0, 1).forEach((q) => { contesta(q, false); contesta(q, true); });
+  })()`);
+  assert.equal(A('temasMasFallados().map((t) => t.tema + ":" + t.falladas.length).join()'), 'Vocabulario:3,Álgebra:1', 'lo ya corregido sale');
+  assert.equal(A('mazoConjunto(temasMasFallados()).length'), 8);
+  assert.equal(A('new Set(mazoConjunto(temasMasFallados()).map((q) => q.id)).size'), 8);
+  await render('#/practica');
+  assert.ok(textOf(app).includes('Practicar el mazo (8 preguntas)') && textOf(app).includes('Descargar para Anki'));
+});
+
+test('videos_section_lists_every_video_by_area_and_topic', async () => {
+  const { app, render, A } = await boot();
+  await render('#/videos');
+  const enlaces = findAll(app, (n) => n.tag === 'a' && String(n.attrs.href).includes('youtube.com/watch'));
+  assert.equal(enlaces.length, A('A.videos.length'));
+  assert.ok(textOf(app).includes('Videos de apoyo') && textOf(app).includes('Trigonometría') && textOf(app).includes('Vocabulario'));
+});
+
+test('moving_to_the_next_topic_requires_passing_a_short_exam', async () => {
+  const { app, render, A } = await boot();
+  const t = 'Identificación de información';
+  const ultima = A("filasDeTema('lectora', 'Identificación de información').at(-1).titulo");
+  const ruta = '#/aula/aprender/lectora/' + encodeURIComponent(t) + '/' + encodeURIComponent(ultima);
+  const boton = () => findAll(app, (n) => n.tag === 'button' && /^Examen corto para pasar/.test(textOf(n)))[0];
+  const presenta = async (bien) => {
+    await render(ruta);
+    boton().click(); await tick();
+    for (let i = 0; i < 10; i++) {
+      const enunciado = textOf(app);
+      const q = A('A.bank').find((x) => x.area === 'lectora' && x.tema === t && findAll(app, (n) => n.attrs['data-marca'] === 'preg|' + x.id).length);
+      const letras = Object.keys(q.opciones).sort();
+      const letra = bien ? q.clave : letras.find((l) => l !== q.clave);
+      findAll(app, (n) => n.className === 'op' || n.className === 'op sel')[letras.indexOf(letra)].click(); await tick();
+      findAll(app, (n) => n.tag === 'button' && /^(Siguiente|Ver resultado)$/.test(textOf(n)))[0].click(); await tick();
+    }
+  };
+  await presenta(false);
+  assert.ok(textOf(app).includes('No pasaste'));
+  await render(ruta);
+  assert.ok(boton(), 'sigue bloqueado');
+  await presenta(true);
+  assert.ok(textOf(app).includes('Aprobado'));
+  await render(ruta);
+  assert.ok(!boton() && textOf(app).includes('Siguiente lección'), 'ya puede pasar');
+});
+
+test('a_route_card_opens_the_area_where_you_are', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const enlace = findAll(app, (n) => n.className === 'ir-area' && textOf(n).includes('Comprensión lectora'))[0];
+  assert.ok(enlace.attrs.href.startsWith('#/aula/aprender/lectora/') && enlace.attrs.href.split('/').length === 6);
+  await render(enlace.attrs.href);
+  assert.ok(findAll(app, (n) => n.className === 'leccion-actual').length, 'abre una lección, no una portada');
+});
+
+test('by_topic_lists_every_subtopic_and_marks_where_you_are', async () => {
+  const { app, render, A } = await boot();
+  const marcado = () => findAll(app, (n) => n.className === 'lec-link actual').map(textOf).join('|');
+  await render('#/aula/practicar/redaccion');
+  assert.equal(findAll(app, (n) => n.className.includes('subtemas')).length, A("rutaPlana('redaccion').length"));
+  assert.ok(marcado().includes('Vas aquí'));
+  const segunda = A("filasDeTema('redaccion', 'Ortográfica')[1].titulo");
+  await render('#/aula/aprender/redaccion/' + encodeURIComponent('Ortográfica') + '/' + encodeURIComponent(segunda));
+  await render('#/aula/practicar/redaccion');
+  assert.ok(marcado().includes(segunda), 'recuerda el último subtema abierto');
 });

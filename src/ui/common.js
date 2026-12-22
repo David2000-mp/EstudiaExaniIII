@@ -72,7 +72,7 @@ async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Dat
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -108,12 +108,15 @@ function mazoDeFallo(q) {
   // Temas con menos de 5: se completa con la misma área (primero su subárea).
   const relleno = sample(A.bank.filter((p) => p.area === q.area && p.tema !== q.tema && sirve(p)), Infinity)
     .sort((a, b) => (b.subarea === q.subarea) - (a.subarea === q.subarea));
-  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map((p) => ({
+  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map(tarjetaDePregunta);
+}
+function tarjetaDePregunta(p) {
+  return {
     area: p.area, tema: p.tema, dificultad: p.dificultad, origen: p.origen, explicacion: p.explicacion, tags: ['Repaso_de_fallos'],
     frente: [ORIGEN_ETIQUETA[p.origen], p.contexto, p.figura && 'Figura: ' + p.figura, p.enunciado,
       Object.keys(p.opciones).sort().map((l) => l + ') ' + p.opciones[l]).join('\n')].filter(Boolean).join('\n\n'),
     reverso: p.clave + ') ' + p.opciones[p.clave],
-  }));
+  };
 }
 // Tras fallar: el video del tema y el mazo para repasarlo.
 function videosDeFallo(q) {
