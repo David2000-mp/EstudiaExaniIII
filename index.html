@@ -114,7 +114,7 @@ details>summary{cursor:pointer;font-weight:650;color:var(--primary-d)}
 
 /* ---- simulacro ---- */
 .examhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0;background:var(--card);padding:12px 18px;border-radius:var(--r);box-shadow:var(--shadow)}
-.clock{font:800 1.6rem ui-monospace,Consolas,monospace;color:var(--primary-d)}.clock.warn{color:var(--bad)}
+.clock{font:800 1.6rem ui-monospace,Consolas,monospace;color:var(--primary-d)}.clock.warn{color:var(--bad)}.clock.over{color:#d00;background:#fde8e8;border-radius:8px;padding:0 .4rem}
 .bar{margin:6px 0}
 .grid-q{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .qn{width:38px;height:38px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:650}
@@ -882,9 +882,10 @@ function mount(...nodes) {
 }
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
+// ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
 function fmtTime(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const s = Math.ceil(Math.abs(ms) / 1000);
+  return (ms < 0 ? '+' : '') + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
@@ -1203,7 +1204,7 @@ async function viewSimulacro() {
   };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
-    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija. '
+    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.'),
     h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
@@ -1234,10 +1235,10 @@ function paintExam() {
   const sec = exam.secciones[sess.secIdx];
   if (!sec) return finishExam();
   const dur = sec.minutos * 60000;
-  const left = () => remainingMs(sess.secStart, dur, Date.now());
-  if (left() <= 0 || !sec.preguntas.length) return nextSection();
+  const left = () => dur - (Date.now() - sess.secStart);  // negativo = pasado de tiempo; no corta, solo se marca en rojo
+  if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
-  const clock = h('span', { class: 'clock' }, fmtTime(left()));
+  const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
@@ -1253,8 +1254,7 @@ function paintExam() {
   EX.timer = setInterval(() => {
     const l = left();
     clock.textContent = fmtTime(l);
-    clock.className = 'clock' + (l < 60000 ? ' warn' : '');
-    if (l <= 0) nextSection();
+    clock.className = 'clock' + (l < 0 ? ' over' : l < 60000 ? ' warn' : '');
   }, 1000);
 }
 
@@ -2343,7 +2343,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'fc4ed4a29a';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'da557b0e87';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

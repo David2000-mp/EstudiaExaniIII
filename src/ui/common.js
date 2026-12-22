@@ -28,9 +28,10 @@ function mount(...nodes) {
 }
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
+// ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
 function fmtTime(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const s = Math.ceil(Math.abs(ms) / 1000);
+  return (ms < 0 ? '+' : '') + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };

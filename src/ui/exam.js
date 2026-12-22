@@ -77,7 +77,7 @@ async function viewSimulacro() {
   };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
-    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija. '
+    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.'),
     h('table', {}, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
@@ -108,10 +108,10 @@ function paintExam() {
   const sec = exam.secciones[sess.secIdx];
   if (!sec) return finishExam();
   const dur = sec.minutos * 60000;
-  const left = () => remainingMs(sess.secStart, dur, Date.now());
-  if (left() <= 0 || !sec.preguntas.length) return nextSection();
+  const left = () => dur - (Date.now() - sess.secStart);  // negativo = pasado de tiempo; no corta, solo se marca en rojo
+  if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
-  const clock = h('span', { class: 'clock' }, fmtTime(left()));
+  const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.tema ? `Examen del tema: ${sess.tema.tema}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
@@ -127,8 +127,7 @@ function paintExam() {
   EX.timer = setInterval(() => {
     const l = left();
     clock.textContent = fmtTime(l);
-    clock.className = 'clock' + (l < 60000 ? ' warn' : '');
-    if (l <= 0) nextSection();
+    clock.className = 'clock' + (l < 0 ? ' over' : l < 60000 ? ' warn' : '');
   }, 1000);
 }
 
