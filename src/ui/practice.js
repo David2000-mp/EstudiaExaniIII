@@ -68,9 +68,9 @@ function viewPractica() {
 }
 
 function viewErrores() {
-  const ids = dueQuestions(A.state, Date.now());
+  const ids = dueQuestions(A.state, Date.now(), A.bank);
   const byId = new Map(A.bank.map((q) => [q.id, q]));
-  const pend = Object.entries(A.state.intentos).filter(([, v]) => v.proximoRepaso !== null);
+  const pend = Object.entries(A.state.intentos).filter(([id, v]) => v.proximoRepaso !== null && byId.has(id));
   page('#/errores', h('h1', {}, 'Laboratorio de errores'),
     h('p', { class: 'muted' }, 'Aquí corriges las preguntas que fallaste. Las tarjetas (Estudiar › Repasar) son otra cosa: sirven para recordar contenido.'),
     h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
@@ -79,6 +79,6 @@ function viewErrores() {
     h('h2', {}, 'En seguimiento'),
     h('table', {}, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
       pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
-        return h('tr', {}, h('td', {}, q ? q.enunciado.slice(0, 70) : id), h('td', {}, q ? q.tema : ''), h('td', {}, v.errores),
+        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', {}, v.errores),
           h('td', {}, new Date(v.proximoRepaso).toLocaleDateString())); })));
 }

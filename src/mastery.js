@@ -49,7 +49,7 @@ export function areaStats(state, bank) {
 }
 
 export function studyRecommendation(state, bank, now) {
-  const vencidas = dueQuestions(state, now);
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length, motivo: `Tienes ${vencidas.length} ${vencidas.length === 1 ? 'pregunta' : 'preguntas'} por repasar en el laboratorio de errores.` };
   const stats = areaStats(state, bank);
   const conDatos = Object.entries(stats).filter(([a, s]) => a !== 'extra' && s.respondidas >= MIN_PARA_RECOMENDAR);
@@ -86,7 +86,7 @@ export function ordenEstudio(state, bank, temas, enCurso) {
 // Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema por prioridad, tema más flojo.
 // temas: [[area, tema]] en el orden de la ruta.
 export function queHacerHoy(state, bank, temas, now, enCurso, diagnosticado) {
-  const vencidas = dueQuestions(state, now);
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length };
   if (!diagnosticado && state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
   const [pendiente] = ordenEstudio(state, bank, temas, enCurso);

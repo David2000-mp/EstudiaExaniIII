@@ -199,7 +199,7 @@ function viewAprender(areaPedida, tema, leccion) {
 function viewPracticarTemas(areaPedida) {
   const rec = studyRecommendation(A.state, A.bank, Date.now());
   const area = areaValida(areaPedida, rec.area || (siguientePaso() || [])[0]);
-  const due = dueQuestions(A.state, Date.now());
+  const due = dueQuestions(A.state, Date.now(), A.bank);
   const volver = `#/aula/practicar/${area}`;
   const filas = rutaPlana(area).map((t) => {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t);

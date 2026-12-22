@@ -616,9 +616,12 @@ const DAY_MS = 86400000;const INTERVALOS_DIAS = [1, 3, 7, 14];function emptySt
     intentos: { ...state.intentos, [preguntaId]: cur },
     log: [...state.log, { id: preguntaId, correcta, ms: ms || 0, now }],
   };
-}function dueQuestions(state, now) {
+}
+
+// bank: los ids que ya no están en el banco no se ofrecen (su progreso se conserva).function dueQuestions(state, now, bank) {
+  const hay = bank && new Set(bank.map((q) => q.id));
   return Object.entries(state.intentos)
-    .filter(([, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now)
+    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!hay || hay.has(id)))
     .sort(([, a], [, b]) => (b.errores - a.errores) || (a.proximoRepaso - b.proximoRepaso))
     .map(([id]) => id);
 }
@@ -750,7 +753,7 @@ function ultimasDistintas(log) {
   for (const a of Object.keys(out)) out[a].precision = out[a].respondidas ? aciertos[a] / out[a].respondidas : 0;
   return out;
 }function studyRecommendation(state, bank, now) {
-  const vencidas = dueQuestions(state, now);
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length, motivo: `Tienes ${vencidas.length} ${vencidas.length === 1 ? 'pregunta' : 'preguntas'} por repasar en el laboratorio de errores.` };
   const stats = areaStats(state, bank);
   const conDatos = Object.entries(stats).filter(([a, s]) => a !== 'extra' && s.respondidas >= MIN_PARA_RECOMENDAR);
@@ -784,7 +787,7 @@ const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conoc
 
 // Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema por prioridad, tema más flojo.
 // temas: [[area, tema]] en el orden de la ruta.function queHacerHoy(state, bank, temas, now, enCurso, diagnosticado) {
-  const vencidas = dueQuestions(state, now);
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length };
   if (!diagnosticado && state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
   const [pendiente] = ordenEstudio(state, bank, temas, enCurso);
@@ -1155,9 +1158,9 @@ function viewPractica() {
 }
 
 function viewErrores() {
-  const ids = dueQuestions(A.state, Date.now());
+  const ids = dueQuestions(A.state, Date.now(), A.bank);
   const byId = new Map(A.bank.map((q) => [q.id, q]));
-  const pend = Object.entries(A.state.intentos).filter(([, v]) => v.proximoRepaso !== null);
+  const pend = Object.entries(A.state.intentos).filter(([id, v]) => v.proximoRepaso !== null && byId.has(id));
   page('#/errores', h('h1', {}, 'Laboratorio de errores'),
     h('p', { class: 'muted' }, 'Aquí corriges las preguntas que fallaste. Las tarjetas (Estudiar › Repasar) son otra cosa: sirven para recordar contenido.'),
     h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
@@ -1166,7 +1169,7 @@ function viewErrores() {
     h('h2', {}, 'En seguimiento'),
     h('table', {}, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
       pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
-        return h('tr', {}, h('td', {}, q ? q.enunciado.slice(0, 70) : id), h('td', {}, q ? q.tema : ''), h('td', {}, v.errores),
+        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', {}, v.errores),
           h('td', {}, new Date(v.proximoRepaso).toLocaleDateString())); })));
 }
 
@@ -1780,7 +1783,7 @@ function viewAprender(areaPedida, tema, leccion) {
 function viewPracticarTemas(areaPedida) {
   const rec = studyRecommendation(A.state, A.bank, Date.now());
   const area = areaValida(areaPedida, rec.area || (siguientePaso() || [])[0]);
-  const due = dueQuestions(A.state, Date.now());
+  const due = dueQuestions(A.state, Date.now(), A.bank);
   const volver = `#/aula/practicar/${area}`;
   const filas = rutaPlana(area).map((t) => {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t);
@@ -2456,7 +2459,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '5b43f901dc';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'ea5fff044c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
