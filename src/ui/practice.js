@@ -64,7 +64,7 @@ function viewPractica() {
         runPractice(sample(pool, Number(nSel.value)), { titulo: 'Práctica' });
       } }, 'Empezar')),
     info,
-    h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada o generada).`));
+    h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada, de tus materiales o generada).`));
 }
 
 function viewErrores() {

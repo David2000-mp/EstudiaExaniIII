@@ -61,7 +61,7 @@ async function viewCuenta() {
       tile(rachaDias(A.state.log, now), 'días seguidos estudiando'), tile(diasEstudiados(A.state.log), 'días de estudio'), tile(horas.toFixed(1) + ' h', 'tiempo respondiendo'),
       tile(Object.values(A.leidos).filter(Boolean).length, 'lecciones leídas'), tile(Object.keys(A.tarjetaSrs).length, 'tarjetas en repaso'), tile(simulacros, 'simulacros presentados')),
     h('h2', {}, 'Ajustes'), ...ajustes, msg,
-    h('p', { class: 'muted' }, 'Las puntuaciones son estimaciones de práctica con tus propias respuestas; no son una calificación oficial de Ceneval.'));
+    h('p', { class: 'muted' }, 'Estas cifras salen de tus propias respuestas; no son una calificación oficial de Ceneval.'));
 
   if (cuenta) verificaSesion().then((u) => {
     const m = (u.app_metadata || {}), metodos = (m.providers && m.providers.length ? m.providers : [m.provider]).filter(Boolean).map((x) => PROVEEDOR[x] || x).join(' y ');
