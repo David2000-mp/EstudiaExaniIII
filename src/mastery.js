@@ -1,4 +1,4 @@
-import { dueQuestions } from './srs.js';
+import { dueQuestions, DAY_MS } from './srs.js';
 export const DOMINIO_MIN_RESPUESTAS = 5;
 export const DOMINIO_UMBRAL = 0.8;
 const MIN_PARA_RECOMENDAR = 5;
@@ -8,20 +8,37 @@ function logOf(state, bank, filtro) {
   return state.log.filter((e) => byId.has(e.id) && filtro(byId.get(e.id)));
 }
 
+// Las respuestas más recientes a preguntas distintas (las que cuentan para el dominio y la prioridad).
+function ultimasDistintas(log) {
+  const vistos = new Set(), out = [];
+  for (let i = log.length - 1; i >= 0 && out.length < DOMINIO_MIN_RESPUESTAS; i--) {
+    if (vistos.has(log[i].id)) continue;
+    vistos.add(log[i].id);
+    out.push(log[i]);
+  }
+  return out;
+}
+
 // Dominado = las 5 respuestas más recientes a preguntas DISTINTAS del tema, con >= 80 % de aciertos.
-export const topicMastery = (state, bank, area, tema) => poolMastery(state, bank, (q) => q.area === area && q.tema === tema);
+// Con exámenes registrados (la app), un tema con examen posible solo queda dominado si además se aprobó su examen.
+// Lo que ya estaba dominado antes de la regla se conserva. aprobados: Set de «área|tema».
+export const REGLA_EXAMEN_DESDE = Date.UTC(2026, 11, 23, 6);   // 23-dic-2026 00:00 en México
+let aprobados = null, reprobados = null;
+export function fijaAprobados(set, no = null) { aprobados = set; reprobados = no; }
+export function topicMastery(state, bank, area, tema) {
+  const del = (q) => q.area === area && q.tema === tema;
+  const m = poolMastery(state, bank, del);
+  if (reprobados && reprobados.has(area + '|' + tema)) return { ...m, estado: 'en-progreso' };
+  if (m.estado !== 'dominado' || !aprobados || aprobados.has(area + '|' + tema) || bank.filter(del).length < DOMINIO_MIN_RESPUESTAS) return m;
+  const antes = { ...state, log: state.log.filter((e) => e.now < REGLA_EXAMEN_DESDE) };
+  return poolMastery(antes, bank, del).estado === 'dominado' ? m : { ...m, estado: 'en-progreso' };
+}
 
 // Mismo criterio sobre cualquier subconjunto de preguntas (p. ej. las de una lección: q.leccion === título).
 export function poolMastery(state, bank, filtro) {
   const log = logOf(state, bank, filtro);
   if (!log.length) return { estado: 'sin-iniciar', respondidas: 0, precision: 0 };
-  const vistos = new Set();
-  const recientes = [];
-  for (let i = log.length - 1; i >= 0 && recientes.length < DOMINIO_MIN_RESPUESTAS; i--) {
-    if (vistos.has(log[i].id)) continue;
-    vistos.add(log[i].id);
-    recientes.push(log[i]);
-  }
+  const recientes = ultimasDistintas(log);
   const precision = log.filter((e) => e.correcta).length / log.length;
   const okRecientes = recientes.filter((e) => e.correcta).length / DOMINIO_MIN_RESPUESTAS;
   const dominado = recientes.length === DOMINIO_MIN_RESPUESTAS && okRecientes >= DOMINIO_UMBRAL;
@@ -44,7 +61,7 @@ export function areaStats(state, bank) {
 }
 
 export function studyRecommendation(state, bank, now) {
-  const vencidas = dueQuestions(state, now);
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length, motivo: `Tienes ${vencidas.length} ${vencidas.length === 1 ? 'pregunta' : 'preguntas'} por repasar en el laboratorio de errores.` };
   const stats = areaStats(state, bank);
   const conDatos = Object.entries(stats).filter(([a, s]) => a !== 'extra' && s.respondidas >= MIN_PARA_RECOMENDAR);
@@ -53,20 +70,62 @@ export function studyRecommendation(state, bank, now) {
   return { tipo: 'practica', area, motivo: `Tu precisión más baja es en ${area} (${Math.round(s.precision * 100)} %).` };
 }
 
-// Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema sin dominar, tema más flojo.
+// Reactivos del examen que le tocan a un tema (aproximado). Inglés no entra al global.
+// shortcut: dentro de cada área se reparte por igual (salvo los dos bloques de Metodología); ajustar si hay un reparto oficial por tema.
+const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conocimiento científico'];
+export const pesoTema = (area, tema, temasDelArea) => area === 'ingles' ? 0
+  : area === 'metodologia' ? (FUNDAMENTOS.includes(tema) ? 10 / 2 : 20 / 3) : 30 / temasDelArea;
+
+// Orden de estudio de lo que falta dominar: peso × (lo que falta). Sin respuestas, falta = 0.5.
+// Las áreas se turnan según esos puntos; dentro de un área se respeta la ruta (primero lo flojo o sin medir, para no saltarse requisitos).
+// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no se mueve del primer lugar hasta dominarlo.
+export function ordenEstudio(state, bank, temas, enCurso) {
+  const cuantos = {};
+  temas.forEach(([a]) => { cuantos[a] = (cuantos[a] || 0) + 1; });
+  const filas = temas.map(([area, tema], i) => {
+    const log = logOf(state, bank, (q) => q.area === area && q.tema === tema), ult = ultimasDistintas(log);
+    const aciertos = ult.filter((e) => e.correcta).length, falta = 1 - (aciertos + 1) / (ult.length + 2);
+    return { area, tema, i, aciertos, n: ult.length, falta, puntos: pesoTema(area, tema, cuantos[area]) * falta, ...topicMastery(state, bank, area, tema) };
+  }).filter((f) => f.estado !== 'dominado');
+  const porRuta = {};
+  [...filas].sort((x, y) => (x.falta < 0.5) - (y.falta < 0.5) || x.i - y.i).forEach((f) => (porRuta[f.area] ||= []).push(f));
+  const orden = [...filas].sort((x, y) => y.puntos - x.puntos || x.i - y.i).map((f) => porRuta[f.area].shift());
+  const k = orden.findIndex((f) => f.area + '|' + f.tema === enCurso);
+  if (k > 0) orden.unshift(...orden.splice(k, 1));
+  return orden;
+}
+
+// Una sola regla para «qué toca hoy» (Inicio y Plan la comparten): errores vencidos, línea base, primer tema por prioridad, tema más flojo.
 // temas: [[area, tema]] en el orden de la ruta.
-export function queHacerHoy(state, bank, temas, now) {
-  const vencidas = dueQuestions(state, now);
+export function queHacerHoy(state, bank, temas, now, enCurso, diagnosticado) {
+  const vencidas = dueQuestions(state, now, bank);
   if (vencidas.length) return { tipo: 'repaso', n: vencidas.length };
-  if (state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
-  const filas = temas.map(([area, tema]) => ({ area, tema, ...topicMastery(state, bank, area, tema) }));
-  const pendiente = filas.find((f) => f.estado !== 'dominado');
+  if (!diagnosticado && state.log.length < MIN_PARA_RECOMENDAR) return { tipo: 'diagnostico' };
+  const [pendiente] = ordenEstudio(state, bank, temas, enCurso);
   if (pendiente) return { tipo: 'tema', area: pendiente.area, tema: pendiente.tema };
+  const filas = temas.map(([area, tema]) => ({ area, tema, ...topicMastery(state, bank, area, tema) }));
   const debil = filas.filter((f) => f.respondidas >= MIN_PARA_RECOMENDAR).sort((a, b) => a.precision - b.precision)[0];
   return debil && debil.precision < 1 ? { tipo: 'debil', area: debil.area, tema: debil.tema, precision: debil.precision } : { tipo: 'simulacro' };
 }
 
 // Días de estudio: cuántos días distintos (hora local) tienen al menos una respuesta, y cuántos seguidos llevas hasta hoy.
+// Aciertos por área: últimos 7 días contra los 7 anteriores. Cada pregunta cuenta una vez por semana (su última respuesta).
+export const AVANCE_MIN = 10;
+export function avanceSemanal(state, bank, now) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area]));
+  const semanas = [new Map(), new Map()];   // [esta, anterior]: id -> correcta
+  for (const e of state.log) {
+    const s = Math.floor((now - e.now) / (7 * DAY_MS));
+    if ((s === 0 || s === 1) && areaDe.has(e.id)) semanas[s].set(e.id, e.correcta);
+  }
+  const out = [];
+  for (const area of new Set(areaDe.values())) {
+    const [a, b] = semanas.map((m) => { const r = [...m].filter(([id]) => areaDe.get(id) === area); return { n: r.length, p: r.filter(([, ok]) => ok).length / r.length }; });
+    if (a.n >= AVANCE_MIN && b.n >= AVANCE_MIN) out.push({ area, antes: b.p, ahora: a.p, nAntes: b.n, nAhora: a.n });
+  }
+  return out;
+}
+
 const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
 export const diasEstudiados = (log) => new Set(log.map((e) => claveDia(e.now))).size;
 export function rachaDias(log, now) {

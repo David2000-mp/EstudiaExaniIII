@@ -1,5 +1,5 @@
 // Ruta de estudio (orden temático) y exportación a Anki. Las pantallas de Estudiar están en estudio.js.
-const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ' };
+const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ', 'por-reforzar': 'Por reforzar', 'no-aprobado': 'No aprobado' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
 const ORDEN_AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
@@ -70,11 +70,15 @@ function siguienteTema(area, tema) {
   const i = r.indexOf(tema);
   return i >= 0 && i + 1 < r.length ? r[i + 1] : null;
 }
+// La ruta personal: la misma regla para Inicio, Plan, Aprender, Mi ruta y el resultado del diagnóstico.
+const temasDeRuta = () => ORDEN_AREAS.filter((a) => a !== 'extra').flatMap((a) => rutaPlana(a).map((t) => [a, t]));
+const miOrden = () => ordenEstudio(A.state, A.bank, temasDeRuta(), temaActual());
+// Con hora, para que la sincronización sepa cuál es el más reciente.
+const temaActual = () => (A.temaEnCurso || {}).k;
+async function fijaTema(k) { A.temaEnCurso = { k, t: Date.now() }; await A.store.put('config', 'temaEnCurso', A.temaEnCurso); }
 function siguientePaso() {
-  for (const a of ORDEN_AREAS) for (const t of rutaPlana(a)) {
-    if (topicMastery(A.state, A.bank, a, t).estado !== 'dominado') return [a, t];
-  }
-  return null;
+  const [f] = miOrden();
+  return f ? [f.area, f.tema] : null;
 }
 
 // Exportar a Anki
@@ -102,11 +106,11 @@ function viewAnki() {
   const conTarjetas = new Set(A.tarjetas.map((c) => c.area + '||' + c.tema));   // en el orden de estudio; los que no estén en la ruta, al final
   const orden = temasConPreguntas(true).map(([a, t]) => a + '||' + t).filter((k) => conTarjetas.has(k));
   const temas = [...orden, ...[...conTarjetas].sort().filter((k) => !orden.includes(k))];
-  const sel = h('select', {}, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
-  const contenido = h('select', {}, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
-  const cant = h('select', {}, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
-  const tipo = h('select', {}, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
-  const dif = h('select', {}, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
+  const sel = h('select', { 'aria-label': 'Mazo del tema' }, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
+  const contenido = h('select', { 'aria-label': 'Contenido' }, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
+  const cant = h('select', { 'aria-label': 'Cantidad de tarjetas' }, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
+  const tipo = h('select', { 'aria-label': 'Tipo de tarjeta' }, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
+  const dif = h('select', { 'aria-label': 'Dificultad' }, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
   const expl = h('input', { type: 'checkbox', checked: true });
   const lista = h('div', {});
   const aviso = h('p', { class: 'muted' }, '');

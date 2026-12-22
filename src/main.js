@@ -51,7 +51,7 @@ function avisoActualizacion() {
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
-  A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || [];
+  A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
   try { A.store = await createIdbStore(); }
   catch (e) {
     A.store = createMemoryStore();
@@ -66,6 +66,10 @@ async function boot() {
   let migrado = false;
   for (const [viejo, nuevo] of Object.entries(FUSION)) { const kv = 'metodologia|Método|' + viejo; if (A.leidos[kv]) { A.leidos['metodologia|Método|' + nuevo] = A.leidos[kv]; delete A.leidos[kv]; migrado = true; } }
   if (migrado) await A.store.put('config', 'leidos', A.leidos);
+  A.temaEnCurso = (await A.store.get('config', 'temaEnCurso')) || null;
+  A.diagPartes = (await A.store.get('config', 'diagPartes')) || {};
+  A.sesion = (await A.store.get('sesiones', 'actual')) || null;
+  await cargaAprobados();
   A.leidosTs = (await A.store.get('config', 'leidosTs')) || {};   // cuándo se marcó o desmarcó cada lección (para sincronizar)
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas

@@ -22,10 +22,40 @@ function h(tag, attrs, ...kids) {
 // Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
 function mount(...nodes) {
   const app = document.getElementById('app');
-  app.replaceChildren(...nodes.filter(Boolean));
   const ruta = location.hash || '#/';
+  const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
+  app.replaceChildren(...nodes.filter(Boolean));
+  if (antes) devuelveFoco(app, antes);
   if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
 }
+// Redibujar borra el control enfocado: el teclado sigue en su gemelo; si quedó desactivado (ya respondiste), en el paso siguiente.
+function devuelveFoco(app, antes) {
+  const f = [...app.querySelectorAll('button:not([disabled]),a[href],input,select,summary')];
+  const destino = f.find((e) => e.tagName === antes.tagName && e.textContent === antes.textContent)
+    || f.find((e) => e.classList.contains('op') || /^(Siguiente|Ver resultado|Mostrar respuesta)$/.test(e.textContent) || e.closest('.califica'));
+  if (destino) destino.focus({ preventScroll: true });
+}
+// Ventana emergente: recibe el foco, se cierra con Escape y devuelve el foco a donde estaba.
+function modal(capa, cierra) {
+  const antes = document.activeElement;
+  const fin = () => { cierra(); if (antes && antes.isConnected && antes.focus) antes.focus(); };
+  if (capa.addEventListener) capa.addEventListener('keydown', (e) => { if (e.key === 'Escape') fin(); });
+  const b = capa.querySelector && capa.querySelector('button');
+  if (b) b.focus();
+}
+// Temas aprobados (80 % o más) y no aprobados en el examen final, según el historial guardado: manda lo más reciente.
+async function cargaAprobados() {
+  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v);
+  A.aprobados = new Set(); A.reprobados = new Set();
+  const marca = (k, ok) => { (ok ? A.aprobados : A.reprobados).add(k); (ok ? A.reprobados : A.aprobados).delete(k); };
+  for (const v of hist.sort((a, b) => a.fecha - b.fecha)) {
+    if (v.temas) Object.entries(v.temas).forEach(([k, r]) => marca(k, r.aprobado));
+    else if (v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
+  }
+  fijaAprobados(A.aprobados, A.reprobados);
+}
+// Sin preguntas suficientes para un examen, la lectura se marca libremente.
+const puedeMarcar = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 // ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
@@ -35,6 +65,8 @@ function fmtTime(ms) {
 }
 async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
+// Con hora, para que la sincronización sepa cuál fecha es la más reciente.
+async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
@@ -92,6 +124,18 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
     revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
       /^Sin explicación/.test(q.explicacion || '') ? 'Esta pregunta no trae explicación en su fuente.' : q.explicacion,
       enlaceLeccion(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
+}
+
+// Videos de apoyo: enlaces externos (sin reproductor incrustado). Verlos no cambia el dominio.
+function cajaVideos(videos) {
+  return videos.length ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Te cuesta? Video de apoyo'),
+    videos.map((v) => h('p', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v.id + (v.t ? `&t=${v.t}s` : ''), target: '_blank', rel: 'noopener noreferrer' }, v.titulo), h('small', { class: 'muted' }, ` · ${v.canal} (YouTube)`))),
+    h('p', { class: 'muted' }, 'Video externo · no oficial. Necesita internet.')) : null;
+}
+// El de la lección; si no tiene, el general del tema (en el resumen del tema, hasta 2 de cualquiera).
+function videosDe(area, tema, leccion) {
+  const delTema = (A.videos || []).filter((v) => v.area === area && v.tema === tema), propios = delTema.filter((v) => v.leccion === leccion.titulo);
+  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, 2);
 }
 
 function barra(valor, etiqueta) {

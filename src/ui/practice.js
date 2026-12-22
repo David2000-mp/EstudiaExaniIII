@@ -44,15 +44,15 @@ function sample(arr, n) {
 }
 
 function viewPractica() {
-  const areaSel = h('select', {}, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
+  const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
     Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
-  const temaSel = h('select', {}, h('option', { value: '' }, 'Todos los temas'));
-  const difSel = h('select', {}, h('option', { value: '' }, 'Cualquier dificultad'),
+  const temaSel = h('select', { 'aria-label': 'Tema' }, h('option', { value: '' }, 'Todos los temas'));
+  const difSel = h('select', { 'aria-label': 'Dificultad' }, h('option', { value: '' }, 'Cualquier dificultad'),
     ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));
-  const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
+  const nSel = h('select', { 'aria-label': 'Número de preguntas' }, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
   areaSel.onchange = () => {
     const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
-    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), temas.map((t) => h('option', { value: t }, t)));
+    temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), ...temas.map((t) => h('option', { value: t }, t)));
   };
   const info = h('p', { class: 'muted' }, '');
   page('#/practica', h('h1', {}, 'Práctica libre'),
@@ -64,21 +64,21 @@ function viewPractica() {
         runPractice(sample(pool, Number(nSel.value)), { titulo: 'Práctica' });
       } }, 'Empezar')),
     info,
-    h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada o generada).`));
+    h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada, de tus materiales o generada).`));
 }
 
 function viewErrores() {
-  const ids = dueQuestions(A.state, Date.now());
+  const ids = dueQuestions(A.state, Date.now(), A.bank);
   const byId = new Map(A.bank.map((q) => [q.id, q]));
-  const pend = Object.entries(A.state.intentos).filter(([, v]) => v.proximoRepaso !== null);
+  const pend = Object.entries(A.state.intentos).filter(([id, v]) => v.proximoRepaso !== null && byId.has(id));
   page('#/errores', h('h1', {}, 'Laboratorio de errores'),
     h('p', { class: 'muted' }, 'Aquí corriges las preguntas que fallaste. Las tarjetas (Estudiar › Repasar) son otra cosa: sirven para recordar contenido.'),
     h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
     ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
       { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),
     h('h2', {}, 'En seguimiento'),
-    h('table', {}, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
+    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
       pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
-        return h('tr', {}, h('td', {}, q ? q.enunciado.slice(0, 70) : id), h('td', {}, q ? q.tema : ''), h('td', {}, v.errores),
-          h('td', {}, new Date(v.proximoRepaso).toLocaleDateString())); })));
+        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', { 'data-l': 'Errores' }, v.errores),
+          h('td', { 'data-l': 'Repaso' }, new Date(v.proximoRepaso).toLocaleDateString())); })));
 }
