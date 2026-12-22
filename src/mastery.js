@@ -1,4 +1,4 @@
-import { dueQuestions } from './srs.js';
+import { dueQuestions, DAY_MS } from './srs.js';
 export const DOMINIO_MIN_RESPUESTAS = 5;
 export const DOMINIO_UMBRAL = 0.8;
 const MIN_PARA_RECOMENDAR = 5;
@@ -97,6 +97,23 @@ export function queHacerHoy(state, bank, temas, now, enCurso, diagnosticado) {
 }
 
 // Días de estudio: cuántos días distintos (hora local) tienen al menos una respuesta, y cuántos seguidos llevas hasta hoy.
+// Aciertos por área: últimos 7 días contra los 7 anteriores. Cada pregunta cuenta una vez por semana (su última respuesta).
+export const AVANCE_MIN = 10;
+export function avanceSemanal(state, bank, now) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area]));
+  const semanas = [new Map(), new Map()];   // [esta, anterior]: id -> correcta
+  for (const e of state.log) {
+    const s = Math.floor((now - e.now) / (7 * DAY_MS));
+    if ((s === 0 || s === 1) && areaDe.has(e.id)) semanas[s].set(e.id, e.correcta);
+  }
+  const out = [];
+  for (const area of new Set(areaDe.values())) {
+    const [a, b] = semanas.map((m) => { const r = [...m].filter(([id]) => areaDe.get(id) === area); return { n: r.length, p: r.filter(([, ok]) => ok).length / r.length }; });
+    if (a.n >= AVANCE_MIN && b.n >= AVANCE_MIN) out.push({ area, antes: b.p, ahora: a.p, nAntes: b.n, nAhora: a.n });
+  }
+  return out;
+}
+
 const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
 export const diasEstudiados = (log) => new Set(log.map((e) => claveDia(e.now))).size;
 export function rachaDias(log, now) {
