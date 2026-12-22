@@ -103,7 +103,19 @@ const enlaceLecc = (area, tema, titulo) => enlaceTema(area, tema) + '/' + encode
 // Se guarda junto a las lecciones leídas (así se sincroniza igual); temas sin preguntas suficientes pasan libres.
 const PASO_MAX = 10;
 const clavePaso = (area, t) => claveLeido(area, t, '@paso');
-const puedePasar = (area, t) => puedeMarcar(area, t) || !!(A.leidos || {})[clavePaso(area, t)];
+const puedePasar = (area, t) => temaListo(area, t) || !!(A.leidos || {})[clavePaso(area, t)];
+// Examen de un subtema: 5 preguntas sin ayuda; con 4 bien queda visto.
+function examenSubtema(area, t, f, volver) {
+  runPractice(sample(poolLeccion(area, t, f), SUBTEMA_MIN), { titulo: 'Examen del subtema: ' + f.titulo, volver, sinAyuda: true, seccion: '#/aula', alTerminar: (ok) =>
+    h('p', { class: 'aviso' }, ok >= SUBTEMA_BIEN ? 'Aprobado: el subtema queda como visto.' : `Aún no: necesitas ${SUBTEMA_BIEN} de ${SUBTEMA_MIN}. Repasa y vuelve a intentarlo.`) });
+}
+function cajaPendientes(area, t) {
+  const faltan = filasDeTema(area, t).filter((f) => !visto(area, f.titulo));
+  if (!faltan.length) return '';
+  return h('details', { class: 'mas pendientes' }, h('summary', {}, `Para aprobar «${t}» te ${faltan.length === 1 ? 'falta 1 subtema' : `faltan ${faltan.length} subtemas`}`),
+    h('p', { class: 'muted' }, `Un subtema cuenta cuando aciertas ${SUBTEMA_BIEN} de ${SUBTEMA_MIN} preguntas suyas en exámenes. Tus exámenes anteriores ya están contados.`),
+    h('div', {}, faltan.map((f) => h('button', { class: 'btn alt chico', 'data-pendiente': f.titulo, onclick: () => examenSubtema(area, t, f, enlaceLecc(area, t, f.titulo)) }, f.titulo))));
+}
 function examenCorto(area, t, siguiente) {
   const pool = A.bank.filter((q) => q.area === area && q.tema === t), n = Math.min(PASO_MAX, pool.length), minimo = Math.ceil(n * DOMINIO_UMBRAL);
   const regreso = enlaceTema(area, t);
@@ -112,7 +124,7 @@ function examenCorto(area, t, siguiente) {
     const k = clavePaso(area, t);
     A.leidos[k] = true;
     (A.leidosTs = A.leidosTs || {})[k] = Date.now();
-    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos)).then(marcaAprobadosLeidos);
+    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos));
     return h('div', {}, h('p', { class: 'aviso' }, 'Aprobado. Ya puedes pasar a «' + siguiente[0] + '».'), h('a', { class: 'btn', href: enlaceLecc(area, siguiente[0], siguiente[1].titulo) }, 'Ir a ' + siguiente[0] + ' →'));
   } });
 }
@@ -127,13 +139,13 @@ function filasDeTema(area, t) {
 // En qué subtema vas: el último que abriste; si no has abierto ninguno, el primero sin leer.
 function leccionActual(area, t) {
   const filas = filasDeTema(area, t), ultima = (A.ultima || {})[area + '|' + t];
-  return filas.find((f) => f.titulo === ultima) || filas.find((f) => !(A.leidos || {})[claveLeido(area, t, f.titulo)]) || filas[0];
+  return filas.find((f) => f.titulo === ultima) || filas.find((f) => !visto(area, f.titulo)) || filas[0];
 }
 function subtemas(area, t) {
   const filas = filasDeTema(area, t), aqui = leccionActual(area, t);
   return filas.length ? h('details', { class: 'mas subtemas' }, h('summary', {}, `Subtemas (${filas.length}) · vas en: ${aqui.titulo}`),
     h('div', {}, filas.map((f) => h('a', { class: 'lec-link' + (f === aqui || f.titulo === aqui.titulo ? ' actual' : ''), href: enlaceLecc(area, t, f.titulo) },
-      h('span', { class: 'ok' }, (A.leidos || {})[claveLeido(area, t, f.titulo)] ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+      h('span', { class: 'ok' }, visto(area, f.titulo) ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
       f.titulo === aqui.titulo ? h('span', { class: 'chip en-progreso' }, 'Vas aquí') : null)))) : null;
 }
 
@@ -152,20 +164,11 @@ function viewAprender(areaPedida, tema, leccion) {
   const t = ruta.includes(tema) ? tema : primerPendiente(area);
   A.leidos = A.leidos || {};
   const filas = filasDeTema(area, t);
-  const leida = (tm, f) => !!A.leidos[claveLeido(area, tm, f.titulo)];
+  const leida = (tm, f) => visto(area, f.titulo);
   const f = filas.find((x) => x.titulo === leccion) || filas.find((x) => !leida(t, x)) || filas[0];
   const volver = f ? enlaceLecc(area, t, f.titulo) : enlaceTema(area, t);
   if (f && (A.ultima || (A.ultima = {}))[area + '|' + t] !== f.titulo) { A.ultima[area + '|' + t] = f.titulo; A.store.put('config', 'ultima', A.ultima); }
   const m = estadoTema(area, t);
-  const marca = async (valor) => {
-    if (valor && !puedeMarcar(area, t)) return;
-    const k = claveLeido(area, t, f.titulo);
-    A.leidos[k] = valor;
-    (A.leidosTs = A.leidosTs || {})[k] = Date.now();
-    await A.store.put('config', 'leidosTs', A.leidosTs);
-    await A.store.put('config', 'leidos', A.leidos);
-  };
-
   const temario = h('details', { class: 'temario' }, h('summary', {}, 'Ver temario'),
     rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),
       temas.map((tm) => {
@@ -207,8 +210,6 @@ function viewAprender(areaPedida, tema, leccion) {
         : h('div', { class: cls }, h('h3', {}, s.titulo), cuerpo);
     });
     const fuentes = [...new Map(f.secciones.map((s) => [s.fuente || f.fuente, s])).keys()].filter(Boolean);
-    const bloqueada = !leida(t, f) && !puedeMarcar(area, t);
-    const toggle = h('button', { class: 'btn alt', disabled: bloqueada, onclick: async () => { await marca(!leida(t, f)); viewAprender(area, t, f.titulo); } }, leida(t, f) ? 'Marcar como no leída' : 'Marcar como leída');
     articulo = h('article', { class: 'leccion-actual', 'data-fino': f.titulo, 'data-marca': 'lec|' + claveLeido(area, t, f.titulo), 'data-titulo': f.titulo },
       h('span', { class: 'chip etiqueta' }, etiquetaLeccion(f)),
       h('h3', { class: 'tit' }, f.titulo),
@@ -219,7 +220,9 @@ function viewAprender(areaPedida, tema, leccion) {
       h('details', { class: 'fuentes' }, h('summary', {}, 'Fuentes y origen'),
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
-      h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, bloqueada ? 'Para marcarla, aprueba el examen del tema con 80 % o más. Marcarla no cambia tu dominio.' : 'Organiza tu lectura; no cambia tu dominio.')),
+      h('div', { class: 'row' }, leida(t, f) ? h('span', { class: 'chip dominado' }, '✓ Subtema visto')
+        : pool.length >= SUBTEMA_MIN ? h('button', { class: 'btn', 'data-subtema': f.titulo, onclick: () => examenSubtema(area, t, f, volver) }, `Examen del subtema · ${SUBTEMA_MIN}`) : null,
+        h('small', { class: 'muted' }, leida(t, f) ? 'Lo demostraste en exámenes.' : `Se marca como visto al acertar ${SUBTEMA_BIEN} de ${SUBTEMA_MIN} en exámenes.`)),
       h('h3', {}, '¿Y ahora?'),
       examen,
       h('div', { class: 'row acciones' },
@@ -228,19 +231,18 @@ function viewAprender(areaPedida, tema, leccion) {
         tarj.length ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [...new Set(tarj.map(lecDe))], nuevas: 5 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, tarj.length > 5 ? `Ver 5 tarjetas (hay ${tarj.length})` : `Ver ${plural(tarj.length, 'tarjeta', 'tarjetas')}`) : null,
         !sig ? null : sig[0] !== t && !puedePasar(area, t)
           ? h('button', { class: 'btn', onclick: () => examenCorto(area, t, sig) }, `Examen corto para pasar a «${sig[0]}»`)
-          : h('a', { class: 'btn alt mini-sig', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →')),
-      pool.length >= 5 ? h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
-        h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5'))) : null);
+          : h('a', { class: 'btn alt mini-sig', href: enlaceLecc(area, sig[0], sig[1].titulo) }, 'Siguiente lección →')),
+      null);
   }
 
   const restantes = ruta.flatMap((tm) => filasDeTema(area, tm).filter((x) => !leida(tm, x))).length;
   paginaEstudio('aprender', chipsArea('aprender', area),
     h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
       h('div', { class: 'grow' }, h('small', { class: 'miga' }, AREA_NOMBRE[area] + ' ›'), h('h2', {}, t),
-        h('div', { class: 'indicadores' }, h('span', {}, `Lectura: ${vistas}/${filas.length} lecciones vistas`), h('span', {}, `Práctica: ${practica}`)),
+        h('div', { class: 'indicadores' }, h('span', {}, `Subtemas vistos: ${vistas}/${filas.length}`), h('span', {}, `Práctica: ${practica}`)),
         f ? h('p', { class: 'muted' }, `Hoy: 1 lección · ${minutosDe(f.secciones)} min · ${plural(Math.min(5, tarjetasLeccion(area, t, f).length), 'tarjeta', 'tarjetas')}`, h('small', {}, ` · quedan ${plural(restantes, 'lección', 'lecciones')} en el área`)) : null,
         h('button', { class: 'btn alt chico', onclick: () => popupRutaTema(area, t, true) }, 'Ver ruta del tema'))),
-    temario, articulo, h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), cajaPorQue(area, t)));
+    cajaPendientes(area, t), temario, articulo, h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), cajaPorQue(area, t)));
   popupDiagnostico(area).then(() => popupRutaTema(area, t));
 }
 
@@ -254,8 +256,8 @@ function viewPracticarTemas(areaPedida) {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t);
     const dueT = due.filter((id) => pool.some((q) => q.id === id));
     // Una sola acción principal según el estado del tema; las demás quedan en «Más opciones».
-    const lecs = filasDeTema(area, t), porLeer = m.estado !== 'dominado' && lecs.some((x) => !(A.leidos || {})[claveLeido(area, t, x.titulo)]);
-    const tipo = dueT.length ? 'corregir' : m.estado === 'en-progreso' && !puedeMarcar(area, t) ? 'examen' : lecs.length && (porLeer || !pool.length) ? 'aprender' : 'practicar';
+    const lecs = filasDeTema(area, t), porLeer = m.estado !== 'dominado' && lecs.some((x) => !visto(area, x.titulo));
+    const tipo = dueT.length ? 'corregir' : m.estado === 'en-progreso' && !temaListo(area, t) ? 'examen' : lecs.length && (porLeer || !pool.length) ? 'aprender' : 'practicar';
     const examen = (cls) => h('button', { class: cls, 'data-examen': t, 'data-principal': cls === 'btn' ? t : null, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`);
     const practicar = (cls, txt) => h('button', { class: cls, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
     const principal = tipo === 'corregir' ? h('button', { class: 'btn', 'data-principal': t, onclick: () => runPractice(dueT.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + t, volver }) }, `Corregir ${plural(dueT.length, 'error', 'errores')}`)
@@ -273,7 +275,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el mini examen no te ayuda hasta el final. Para dominar un tema aprueba su examen (80 %) y acierta 4 de las últimas 5 preguntas distintas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el mini examen no te ayuda hasta el final. Para dominar un tema demuestra todos sus subtemas en exámenes (4 de 5) y acierta 4 de las últimas 5 preguntas distintas.'), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, REGLA_EXAMEN_DESDE } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -34,15 +34,33 @@ test('weekly_progress_needs_enough_distinct_questions_and_ignores_repeats', () =
   assert.deepEqual(avanceSemanal({ log: [...log.filter((e) => e.now < now - 7 * DIA), ...repetida] }, bank, now), []);
 });
 
-test('a_topic_needs_its_exam_passed_to_be_mastered_but_old_mastery_stays', () => {
+test('a_topic_is_mastered_only_when_approved_even_with_old_answers', () => {
   const bank = Array.from({ length: 5 }, (_, i) => ({ id: 'q' + i, area: 'a', tema: 't' }));
-  const log = (now) => ({ log: bank.map((q) => ({ id: q.id, correcta: true, now })) });
+  const log = { log: bank.map((q) => ({ id: q.id, correcta: true, now: 1 })) };
   fijaAprobados(new Set());
-  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE + 1), bank, 'a', 't').estado, 'en-progreso');
-  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE - 1), bank, 'a', 't').estado, 'dominado');
+  assert.equal(topicMastery(log, bank, 'a', 't').estado, 'en-progreso');
   fijaAprobados(new Set(['a|t']));
-  assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE + 1), bank, 'a', 't').estado, 'dominado');
+  assert.equal(topicMastery(log, bank, 'a', 't').estado, 'dominado');
   fijaAprobados(null);
+});
+
+test('a_subtopic_is_seen_only_with_4_of_5_answers_from_exams_and_is_not_lost_later', () => {
+  const bank = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + i, area: 'a', tema: 't', leccion: i < 6 ? 'uno' : 'dos', clave: 'A' }));
+  const examen = (fecha, resp) => ({ fecha, resp });
+  const resp = (ids, l) => Object.fromEntries(ids.map((i) => ['q' + i, l]));
+  // 4 preguntas de «uno» no bastan; «dos» no salió en el examen.
+  assert.deepEqual([...subtemasVistos([examen(1, resp([0, 1, 2, 3], 'A'))], [], bank)], []);
+  // Otro examen completa la quinta: 4 bien de 5.
+  const hist = [examen(1, resp([0, 1, 2, 3], 'A')), examen(2, resp([4], 'B'))];
+  assert.deepEqual([...subtemasVistos(hist, [], bank)], ['a|uno']);
+  // Práctica con ayuda no cuenta; un examen sin ayuda («ex») sí.
+  const practica = [6, 7, 8, 9, 10].map((i) => ({ id: 'q' + i, correcta: true, now: 3 }));
+  assert.equal(subtemasVistos(hist, practica, bank).has('a|dos'), false);
+  assert.equal(subtemasVistos(hist, practica.map((e) => ({ ...e, ex: true })), bank).has('a|dos'), true);
+  // Fallarlo después no lo quita.
+  assert.equal(subtemasVistos([...hist, examen(4, resp([0, 1, 2, 3, 5], 'B'))], [], bank).has('a|uno'), true);
+  // La misma pregunta repetida cuenta una vez.
+  assert.equal(subtemasVistos([1, 2, 3, 4, 5].map((f) => examen(f, resp([0], 'A'))), [], bank).size, 0);
 });
 
 test('an_exam_is_compared_only_with_the_previous_one_of_the_same_kind', () => {

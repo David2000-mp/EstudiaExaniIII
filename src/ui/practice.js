@@ -6,9 +6,10 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let t0 = Date.now();
   const aciertos = [], elegidas = [];
   const registra = async (q) => {
-    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now() });
+    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda });
     aciertos.push(sel === q.clave); elegidas.push(sel);
     await persist();
+    if (sinAyuda) await cargaAprobados();
   };
   const conTexto = (...cuerpo) => texto ? [h('div', { class: 'con-texto' }, texto, h('div', {}, ...cuerpo))] : cuerpo;
   // Si «Volver» apunta a la pantalla donde ya estás no hay cambio de dirección: se vuelve a dibujar.

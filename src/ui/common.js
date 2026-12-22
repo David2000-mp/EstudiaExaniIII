@@ -45,38 +45,27 @@ function modal(capa, cierra) {
   const b = capa.querySelector && capa.querySelector('button');
   if (b) b.focus();
 }
-// Temas aprobados (80 % o más) y no aprobados en el examen final, según el historial guardado: manda lo más reciente.
+// Qué está aprobado, calculado siempre del historial (no se reescribe nada guardado).
+// Subtema visto: lo demuestran los exámenes. Tema aprobado: todos sus subtemas vistos y no reprobado en el examen final.
+// Un tema sin lecciones se aprueba con su examen (80 %).
 async function cargaAprobados() {
-  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v);
+  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v).sort((a, b) => a.fecha - b.fecha);
   A.aprobados = new Set(); A.reprobados = new Set();
   const marca = (k, ok) => { (ok ? A.aprobados : A.reprobados).add(k); (ok ? A.reprobados : A.aprobados).delete(k); };
-  for (const v of hist.sort((a, b) => a.fecha - b.fecha)) {
+  for (const v of hist) {
     if (v.temas) Object.entries(v.temas).forEach(([k, r]) => marca(k, r.aprobado));
     else if (v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
   }
-  fijaAprobados(A.aprobados, A.reprobados);
-  await marcaAprobadosLeidos();
-}
-// Tema aprobado (examen del tema o examen corto): sus lecciones quedan leídas. Lo que desmarcaste a mano se respeta.
-async function marcaAprobadosLeidos() {
-  const pasos = Object.keys(A.leidos || {}).filter((k) => k.endsWith('|@paso') && A.leidos[k]).map((k) => k.slice(0, -'|@paso'.length));
-  let cambio = false;
-  for (const k of new Set([...(A.aprobados || []), ...pasos])) {
-    const [area, t] = k.split('|');
-    for (const f of filasDeTema(area, t)) {
-      const c = claveLeido(area, t, f.titulo);
-      if (A.leidos[c] !== undefined) continue;
-      A.leidos[c] = true;
-      (A.leidosTs = A.leidosTs || {})[c] = 1;   // fecha mínima: cualquier cambio a mano, aquí o en otro equipo, gana
-      cambio = true;
-    }
+  A.vistos = subtemasVistos(hist, A.state.log, A.bank);
+  for (const k of Object.keys(A.lecciones)) {
+    const [area, t] = k.split('|'), filas = filasDeTema(area, t);
+    if (!filas.length) continue;
+    if (!A.reprobados.has(k) && filas.every((f) => visto(area, f.titulo))) A.aprobados.add(k); else A.aprobados.delete(k);
   }
-  if (!cambio) return;
-  await A.store.put('config', 'leidosTs', A.leidosTs);
-  await A.store.put('config', 'leidos', A.leidos);
+  fijaAprobados(A.aprobados, A.reprobados);
 }
-// Sin preguntas suficientes para un examen, la lectura se marca libremente.
-const puedeMarcar = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));
+const visto = (area, titulo) => !!(A.vistos && A.vistos.has(area + '|' + titulo));
+const temaListo = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));
 const imgSrc = (p) => (window.__IMAGES__ || {})[p] || p;
 const pct = (x) => Math.round(x * 100) + ' %';
 // ms negativo = te pasaste del tiempo de la sección: se muestra como «+mm:ss».
