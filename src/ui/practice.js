@@ -37,10 +37,12 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   paint();
 }
 
+// Primero lo que menos veces has contestado; entre iguales, al azar. Así nada se repite hasta agotar el grupo.
 function sample(arr, n) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a.slice(0, n);
+  const veces = (q) => { const r = A.state.intentos[q.id]; return r ? r.aciertos + r.errores : 0; };
+  return a.sort((x, y) => veces(x) - veces(y)).slice(0, n);
 }
 
 // Temas con más preguntas falladas (cuenta la última respuesta de cada una, venga de simulacros, lecciones o práctica):

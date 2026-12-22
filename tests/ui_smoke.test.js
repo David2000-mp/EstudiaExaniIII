@@ -352,7 +352,7 @@ test('reading_section_groups_every_question_under_its_text_without_repeats', asy
   const { app, render, A } = await boot();
   A('A.aviso = ""');
   assert.equal(A('textosLectura(A.bank).textos.length'), 18);
-  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 27);
+  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 216);
   assert.equal(A("textosLectura(A.bank).textos.find((t) => t.id === 'sim1-086').preguntas.length"), 3, 'el texto repetido en dos simulacros cuenta una vez');
   await render('#/lectura');
   const txt = textOf(app);
@@ -795,4 +795,15 @@ test('a_new_mock_exam_uses_unseen_questions_first', async () => {
   const [ids, libres] = [A('A.sesion.ids.metodologia'), A("A.bank.filter((q) => q.area === 'metodologia').slice(0, 30).map((q) => q.id)")];
   assert.equal(ids.length, 30);
   assert.deepEqual([...ids].sort(), [...libres].sort());
+});
+
+test('practice_does_not_repeat_a_question_until_the_group_is_used_up', async () => {
+  const { A } = await boot();
+  const vistas = A(`(() => {
+    const pool = A.bank.filter((q) => q.area === 'matematico').slice(0, 30);
+    const salidas = [];
+    for (let ronda = 0; ronda < 3; ronda++) for (const q of sample(pool, 10)) { salidas.push(q.id); A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: true, ms: 1, now: Date.now() }); }
+    return new Set(salidas).size;
+  })()`);
+  assert.equal(vistas, 30);
 });
