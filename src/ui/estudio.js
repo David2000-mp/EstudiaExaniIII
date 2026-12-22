@@ -185,8 +185,8 @@ function viewAprender(areaPedida, tema, leccion) {
   const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${m.estado === 'dominado' ? 'dominado' : 'aún sin dominio'}`;
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
-  const examenBoton = () => nTema >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
-  const examen = examenBoton();
+  const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
+  const examen = examenBoton('btn grande');
 
   let articulo;
   if (!f) {
@@ -219,18 +219,18 @@ function viewAprender(areaPedida, tema, leccion) {
       h('details', { class: 'fuentes' }, h('summary', {}, 'Fuentes y origen'),
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
-      h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, bloqueada ? 'Para marcarla, aprueba el examen del tema con 80 % o más. Marcarla no cambia tu dominio.' : 'Organiza tu lectura; no cambia tu dominio.'), bloqueada ? examenBoton() : null),
+      h('div', { class: 'row' }, toggle, h('small', { class: 'muted' }, bloqueada ? 'Para marcarla, aprueba el examen del tema con 80 % o más. Marcarla no cambia tu dominio.' : 'Organiza tu lectura; no cambia tu dominio.')),
       h('h3', {}, '¿Y ahora?'),
+      examen,
       h('div', { class: 'row acciones' },
         pool.length ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + (f.prof ? f.titulo : t), volver }) }, `Practicar ${Math.min(10, pool.length)} de lo que acabas de ver`)
           : h('p', { class: 'muted' }, `Sin reactivos propios: se evalúa dentro del examen de ${t}.`),
         tarj.length ? h('button', { class: 'btn alt', onclick: () => runRepaso(colaTarjetas({ area, titulos: [...new Set(tarj.map(lecDe))], nuevas: 5 }), { titulo: 'Tarjetas: ' + f.titulo, volver }) }, tarj.length > 5 ? `Ver 5 tarjetas (hay ${tarj.length})` : `Ver ${plural(tarj.length, 'tarjeta', 'tarjetas')}`) : null,
         !sig ? null : sig[0] !== t && !puedePasar(area, t)
           ? h('button', { class: 'btn', onclick: () => examenCorto(area, t, sig) }, `Examen corto para pasar a «${sig[0]}»`)
-          : h('a', { class: 'btn alt', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →')),
-      h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
-        pool.length >= 5 ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5') : null,
-        examen)));
+          : h('a', { class: 'btn alt mini-sig', href: enlaceLecc(area, sig[0], sig[1].titulo), onclick: () => { marca(true); } }, 'Siguiente lección →')),
+      pool.length >= 5 ? h('details', { class: 'mas secundarias' }, h('summary', {}, 'Evaluar este tema'), h('div', { class: 'row' },
+        h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + (f.prof ? f.titulo : t), volver, sinAyuda: true }) }, 'Mini examen sin ayuda · 5'))) : null);
   }
 
   const restantes = ruta.flatMap((tm) => filasDeTema(area, tm).filter((x) => !leida(tm, x))).length;
