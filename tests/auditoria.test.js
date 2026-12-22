@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal, topicMastery, fijaAprobados, REGLA_EXAMEN_DESDE } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, REGLA_EXAMEN_DESDE } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -43,4 +43,15 @@ test('a_topic_needs_its_exam_passed_to_be_mastered_but_old_mastery_stays', () =>
   fijaAprobados(new Set(['a|t']));
   assert.equal(topicMastery(log(REGLA_EXAMEN_DESDE + 1), bank, 'a', 't').estado, 'dominado');
   fijaAprobados(null);
+});
+
+test('an_exam_is_compared_only_with_the_previous_one_of_the_same_kind', () => {
+  const tema = (fecha, t, aciertos) => ({ fecha, tema: { area: 'a', tema: t }, resultado: { porArea: { a: { aciertos, total: 20 } }, global: { aciertos, total: 20 } } });
+  const c = comparaExamen([tema(1, 't', 10), tema(2, 't', 14), tema(3, 'otro', 20)], tema(4, 't', 17), () => null);
+  assert.deepEqual(c.antes, { fecha: 2, aciertos: 14, total: 20 });
+  assert.deepEqual(c.ahora, { aciertos: 17, total: 20 });
+  const final = (fecha, ronda, temas) => ({ fecha, ronda, final: {}, temas });
+  const dos = comparaExamen([final(1, 1, { 'a|x': { aciertos: 1, total: 4 } })], final(2, 2, { 'a|x': { aciertos: 4, total: 4 } }), () => null);
+  assert.equal(dos.antes, null);
+  assert.equal(dos.temas[0].tema, 'x');
 });

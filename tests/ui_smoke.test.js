@@ -586,3 +586,17 @@ test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_o
   await render('#/ruta');
   assert.ok(textOf(app).includes('No aprobado'), 'Mi ruta los marca');
 });
+
+test('the_result_screen_compares_with_the_previous_attempt', async () => {
+  const { app, render, A } = await boot();
+  const presenta = async () => {
+    await A("examenTema('metodologia', 'Método')"); await tick();
+    await render('#/simulacro');
+    A("EX.sess.secIdx = EX.exam.secciones.length; finishExam()"); await tick(); await tick();
+  };
+  await presenta();
+  assert.ok(textOf(app).includes('primer examen de este tipo'));
+  await new Promise((ok) => setTimeout(ok, 5));
+  await presenta();
+  assert.ok(textOf(app).includes('Comparado con tu intento del'));
+});
