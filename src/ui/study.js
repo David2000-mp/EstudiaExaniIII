@@ -1,5 +1,5 @@
 // Ruta de estudio (orden temático) y exportación a Anki. Las pantallas de Estudiar están en estudio.js.
-const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ' };
+const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ', 'por-reforzar': 'Por reforzar', 'no-aprobado': 'No aprobado' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
 const ORDEN_AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
@@ -106,11 +106,11 @@ function viewAnki() {
   const conTarjetas = new Set(A.tarjetas.map((c) => c.area + '||' + c.tema));   // en el orden de estudio; los que no estén en la ruta, al final
   const orden = temasConPreguntas(true).map(([a, t]) => a + '||' + t).filter((k) => conTarjetas.has(k));
   const temas = [...orden, ...[...conTarjetas].sort().filter((k) => !orden.includes(k))];
-  const sel = h('select', {}, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
-  const contenido = h('select', {}, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
-  const cant = h('select', {}, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
-  const tipo = h('select', {}, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
-  const dif = h('select', {}, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
+  const sel = h('select', { 'aria-label': 'Mazo del tema' }, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
+  const contenido = h('select', { 'aria-label': 'Contenido' }, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
+  const cant = h('select', { 'aria-label': 'Cantidad de tarjetas' }, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
+  const tipo = h('select', { 'aria-label': 'Tipo de tarjeta' }, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
+  const dif = h('select', { 'aria-label': 'Dificultad' }, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
   const expl = h('input', { type: 'checkbox', checked: true });
   const lista = h('div', {});
   const aviso = h('p', { class: 'muted' }, '');
