@@ -1048,7 +1048,7 @@ async function viewDashboard() {
   const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
-  const inp = h('input', { type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
+  const inp = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
 
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
@@ -1160,12 +1160,12 @@ function sample(arr, n) {
 }
 
 function viewPractica() {
-  const areaSel = h('select', {}, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
+  const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
     Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
-  const temaSel = h('select', {}, h('option', { value: '' }, 'Todos los temas'));
-  const difSel = h('select', {}, h('option', { value: '' }, 'Cualquier dificultad'),
+  const temaSel = h('select', { 'aria-label': 'Tema' }, h('option', { value: '' }, 'Todos los temas'));
+  const difSel = h('select', { 'aria-label': 'Dificultad' }, h('option', { value: '' }, 'Cualquier dificultad'),
     ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));
-  const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
+  const nSel = h('select', { 'aria-label': 'Número de preguntas' }, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
   areaSel.onchange = () => {
     const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
     temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), ...temas.map((t) => h('option', { value: t }, t)));
@@ -1297,8 +1297,8 @@ async function diagnosticoTemas(area = null) {
 function selectorExamenTema() {
   const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t) && nPreguntas(a, t) >= TEMA_MIN);
   const areas = ORDEN_AREAS.filter((a) => temas.some(([x]) => x === a));
-  const areaSel = h('select', {}, areas.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
-  const temaSel = h('select', {});
+  const areaSel = h('select', { 'aria-label': 'Área del examen por tema' }, areas.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
+  const temaSel = h('select', { 'aria-label': 'Tema del examen' });
   const info = h('small', { class: 'muted' });
   const pinta = () => {
     temaSel.replaceChildren(...temas.filter(([a]) => a === areaSel.value).map(([a, t]) => h('option', { value: t }, `${t} (${nPreguntas(a, t)})`)));
@@ -1328,7 +1328,7 @@ async function viewSimulacro() {
     h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.'),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
-      probe.secciones.map((s) => { inputs[s.area] = h('input', { type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
+      probe.secciones.map((s) => { inputs[s.area] = h('input', { 'aria-label': 'Minutos de ' + AREA_NOMBRE[s.area], type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
         return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', { 'data-l': 'Preguntas' }, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', { 'data-l': 'Minutos' }, inputs[s.area]),
           h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); })),
     Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
@@ -1584,11 +1584,11 @@ function viewAnki() {
   const conTarjetas = new Set(A.tarjetas.map((c) => c.area + '||' + c.tema));   // en el orden de estudio; los que no estén en la ruta, al final
   const orden = temasConPreguntas(true).map(([a, t]) => a + '||' + t).filter((k) => conTarjetas.has(k));
   const temas = [...orden, ...[...conTarjetas].sort().filter((k) => !orden.includes(k))];
-  const sel = h('select', {}, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
-  const contenido = h('select', {}, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
-  const cant = h('select', {}, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
-  const tipo = h('select', {}, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
-  const dif = h('select', {}, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
+  const sel = h('select', { 'aria-label': 'Mazo del tema' }, temas.map((k) => { const [a, t] = k.split('||'); return h('option', { value: k }, `${AREA_NOMBRE[a]} — ${t}`); }));
+  const contenido = h('select', { 'aria-label': 'Contenido' }, CONTENIDOS.map(([v, t]) => h('option', { value: v }, t)));
+  const cant = h('select', { 'aria-label': 'Cantidad de tarjetas' }, [[0, 'Todas las del mazo'], [10, '10 tarjetas'], [20, '20 tarjetas'], [30, '30 tarjetas']].map(([n, t]) => h('option', { value: n }, t)));
+  const tipo = h('select', { 'aria-label': 'Tipo de tarjeta' }, [['qa', 'Pregunta y respuesta'], ['cloze', 'Completar espacios (Cloze)'], ['mixto', 'Combinadas']].map(([v, t]) => h('option', { value: v }, t)));
+  const dif = h('select', { 'aria-label': 'Dificultad' }, [['', 'Todas'], ['basica', 'Básica'], ['avanzada', 'Avanzada'], ['progresiva', 'Progresiva']].map(([v, t]) => h('option', { value: v }, t)));
   const expl = h('input', { type: 'checkbox', checked: true });
   const lista = h('div', {});
   const aviso = h('p', { class: 'muted' }, '');
@@ -2517,7 +2517,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '2ea73437cf';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'e62da0a4e2';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

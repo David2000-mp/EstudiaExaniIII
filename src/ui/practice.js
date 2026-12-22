@@ -44,12 +44,12 @@ function sample(arr, n) {
 }
 
 function viewPractica() {
-  const areaSel = h('select', {}, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
+  const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
     Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
-  const temaSel = h('select', {}, h('option', { value: '' }, 'Todos los temas'));
-  const difSel = h('select', {}, h('option', { value: '' }, 'Cualquier dificultad'),
+  const temaSel = h('select', { 'aria-label': 'Tema' }, h('option', { value: '' }, 'Todos los temas'));
+  const difSel = h('select', { 'aria-label': 'Dificultad' }, h('option', { value: '' }, 'Cualquier dificultad'),
     ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));
-  const nSel = h('select', {}, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
+  const nSel = h('select', { 'aria-label': 'Número de preguntas' }, [10, 20, 30].map((n) => h('option', { value: n }, n + ' preguntas')));
   areaSel.onchange = () => {
     const temas = [...new Set(A.bank.filter((q) => !areaSel.value || q.area === areaSel.value).map((q) => q.tema))].sort();
     temaSel.replaceChildren(h('option', { value: '' }, 'Todos los temas'), ...temas.map((t) => h('option', { value: t }, t)));
