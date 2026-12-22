@@ -488,3 +488,13 @@ test('every_support_video_points_to_an_existing_topic_and_lesson', async () => {
   const malos = A("A.videos.filter((v) => v.tema && (!rutaPlana(v.area).includes(v.tema) || (v.leccion && !filasDeTema(v.area, v.tema).some((f) => f.titulo === v.leccion)))).map((v) => v.id).join()");
   assert.equal(malos, '');
 });
+
+test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', async () => {
+  const { A } = await boot();
+  const ids = (area, tema) => A(`filasDeTema('${area}', '${tema}').map((f) => f.titulo + '=' + videosDe('${area}', '${tema}', f).map((v) => v.id).join('+'))`);
+  const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
+  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA');
+  assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
+  assert.ok([...ids('redaccion', 'Ortográfica')].every((x) => x.endsWith('=kOvp9hW3SYE')));
+  assert.equal(A('new Set(A.videos.map((v) => v.id)).size === A.videos.length'), true);
+});
