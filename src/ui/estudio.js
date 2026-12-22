@@ -5,6 +5,12 @@ const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
 const estadoTema = (a, t) => topicMastery(A.state, A.bank, a, t);
+// Lo que se muestra: con errores vencidos, o menos de 60 % en lo reciente, el tema está «Por reforzar». No cambia la regla de dominio.
+function estadoVisible(a, t) {
+  const pool = new Set(A.bank.filter((q) => q.area === a && q.tema === t).map((q) => q.id));
+  const flojo = dueQuestions(A.state, Date.now(), A.bank).some((id) => pool.has(id)) || temasDebiles(A.state, A.bank).some((x) => x.area === a && x.tema === t);
+  return flojo ? 'por-reforzar' : estadoTema(a, t).estado;
+}
 const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
@@ -223,7 +229,7 @@ function viewPracticarTemas(areaPedida) {
       pool.length >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen (${Math.min(TEMA_MAX, pool.length)})`) : null];
     return h('div', { class: 'prow' },
       h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta', 'preguntas')} · ${plural(m.respondidas, 'respuesta', 'respuestas')}`)),
-      h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]),
+      h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
       h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),

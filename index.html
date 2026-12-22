@@ -79,7 +79,7 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .temarow .ct{color:var(--muted);font-size:.85rem}
 .sub{margin:8px 0;color:var(--muted);font-size:.92rem}
 .chip{padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:650;background:#ececf4;color:#555a78;white-space:nowrap}
-.chip.dominado{background:var(--ok-soft);color:#166534}.chip.en-progreso{background:var(--warn-soft);color:#92580a}
+.chip.dominado{background:var(--ok-soft);color:#166534}.chip.en-progreso{background:var(--warn-soft);color:#92580a}.chip.por-reforzar{background:#fde8e8;color:#9b1c1c}
 
 /* ---- lección ---- */
 .leccionhead{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:14px}
@@ -359,7 +359,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .temas-ruta a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
 .temas-ruta .nm{flex:1;text-align:left}.temas-ruta small{color:var(--muted);white-space:nowrap}
 .punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
-.punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}
+.punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}.punto.por-reforzar{background:#dc2626}
 @media(max-width:640px){
   .ruta::before{left:22px}
   .nodo{left:22px}
@@ -1127,7 +1127,7 @@ async function viewProgreso() {
     h('h2', {}, 'Temas'),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Respondidas'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado] || m.estado)), h('td', { 'data-l': 'Respondidas' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
+        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + estadoVisible(a, t) }, ESTADO_TXT[estadoVisible(a, t)])), h('td', { 'data-l': 'Respondidas' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
@@ -1510,7 +1510,7 @@ async function viewRevision(id, filtro = 'todas') {
 
 ;
 // Ruta de estudio (orden temático) y exportación a Anki. Las pantallas de Estudiar están en estudio.js.
-const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ' };
+const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ', 'por-reforzar': 'Por reforzar' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
 const ORDEN_AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
@@ -1671,6 +1671,12 @@ const areasConRuta = () => ORDEN_AREAS.filter((a) => rutaPlana(a).length);
 const nPreguntas = (a, t) => A.bank.filter((q) => q.area === a && q.tema === t).length;
 const enlaceTema = (a, t) => `#/aula/aprender/${a}/${encodeURIComponent(t)}`;
 const estadoTema = (a, t) => topicMastery(A.state, A.bank, a, t);
+// Lo que se muestra: con errores vencidos, o menos de 60 % en lo reciente, el tema está «Por reforzar». No cambia la regla de dominio.
+function estadoVisible(a, t) {
+  const pool = new Set(A.bank.filter((q) => q.area === a && q.tema === t).map((q) => q.id));
+  const flojo = dueQuestions(A.state, Date.now(), A.bank).some((id) => pool.has(id)) || temasDebiles(A.state, A.bank).some((x) => x.area === a && x.tema === t);
+  return flojo ? 'por-reforzar' : estadoTema(a, t).estado;
+}
 const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
@@ -1889,7 +1895,7 @@ function viewPracticarTemas(areaPedida) {
       pool.length >= TEMA_MIN ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen (${Math.min(TEMA_MAX, pool.length)})`) : null];
     return h('div', { class: 'prow' },
       h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta', 'preguntas')} · ${plural(m.respondidas, 'respuesta', 'respuestas')}`)),
-      h('span', { class: 'chip ' + m.estado }, ESTADO_TXT[m.estado]),
+      h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
       h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
@@ -2172,7 +2178,7 @@ async function viewRuta() {
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
         cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
-        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
+        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoVisible(a.area, t); return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
@@ -2557,7 +2563,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'fe70dd0f72';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'de3712481d';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

@@ -530,3 +530,13 @@ test('each_topic_offers_one_main_action', async () => {
   for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-principal']).length, 1);
   assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-principal'])[0]), /Aprender tema/);
 });
+
+test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const q = A.bank.find((x) => x.area === 'metodologia'), antes = estadoVisible(q.area, q.tema);
+    A.state = { ...A.state, intentos: { [q.id]: { errores: 1, proximoRepaso: 1, nivel: 0 } } };
+    return [antes, estadoVisible(q.area, q.tema), estadoTema(q.area, q.tema).estado];
+  })()`);
+  assert.equal(r.join(), 'sin-iniciar,por-reforzar,sin-iniciar');
+});

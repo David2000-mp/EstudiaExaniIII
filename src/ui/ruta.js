@@ -70,7 +70,7 @@ async function viewRuta() {
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
         cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
-        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoTema(a.area, t).estado; return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
+        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => { const e = estadoVisible(a.area, t); return h('li', {}, h('a', { href: enlaceTema(a.area, t) }, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, ESTADO_TXT[e].trim()))); }))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, h('p', {}, ritmo), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
