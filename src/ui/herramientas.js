@@ -223,6 +223,26 @@ function pestanaNotas() {
       v.nota ? h('p', {}, v.nota) : null, (v.trazos || []).length ? miniatura(v.trazos) : null, (v.marcas || []).filter((m) => m.tipo !== 'duda').map((m) => h('blockquote', {}, m.t, m.c ? h('p', {}, m.c) : null))))) : null);
 }
 
+// Sección «Mis notas» (en «Más»): todo lo que has anotado, subrayado, dudado o dibujado, lo más reciente primero.
+function viewNotas() {
+  const hay = Object.entries(A.apuntes || {}).filter(([, v]) => v.nota || (v.marcas || []).length || (v.trazos || []).length)
+    .sort((a, b) => b[1].ts - a[1].ts);
+  const tarjeta = ([clave, v]) => {
+    const q = clave.startsWith('preg|') && A.bank.find((x) => x.id === clave.slice(5));
+    const marcas = v.marcas || [], subrayados = marcas.filter((m) => !m.tipo), conTipo = (t) => marcas.filter((m) => m.tipo === t);
+    const bloque = (titulo, lista) => lista.length ? [h('h3', {}, titulo), lista.map((m) => h('blockquote', {}, m.t || 'Sobre esta pantalla', m.c ? h('p', {}, m.c) : null))] : null;
+    return h('section', { class: 'apunte' }, h('h2', {}, v.titulo || 'Notas generales'),
+      q ? h('p', { class: 'muted' }, q.enunciado.slice(0, 160)) : null,
+      v.nota ? [h('h3', {}, 'Nota'), h('p', { class: 'leccion' }, v.nota)] : null,
+      bloque('Subrayados', subrayados), bloque('Anotaciones', conTipo('nota')), bloque('Dudas', conTipo('duda')),
+      (v.trazos || []).length ? [h('h3', {}, 'Dibujo'), miniatura(v.trazos)] : null,
+      v.ruta ? h('a', { class: 'btn alt chico', href: v.ruta }, 'Ir a esa pantalla') : null);
+  };
+  page('#/notas', h('h1', {}, 'Mis notas'),
+    h('p', { class: 'muted' }, 'Tus notas, subrayados, anotaciones, dudas y dibujos. Se crean con «Herramientas» o seleccionando texto.'),
+    hay.length ? hay.map(tarjeta) : h('p', {}, 'Todavía no tienes apuntes. Selecciona un texto de una lección o pregunta para subrayarlo.'));
+}
+
 const reloj = { fin: 0, resto: 25 * 60000, id: null };
 function pestanaReloj() {
   const cara = h('div', { class: 'reloj', role: 'timer' });
