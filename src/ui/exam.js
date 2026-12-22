@@ -223,7 +223,7 @@ function despuesDeParte() {
 
 // Revisión de un simulacro ya presentado: todas las preguntas con tu respuesta, la correcta, la explicación y la lección para repasar.
 // Una fila por tema (en el orden de la ruta) con su nivel y el botón para estudiarlo. Los temas con pocas preguntas dan una señal, no un veredicto.
-const NIVEL_TXT = { estudiar: 'Estudiar', reforzar: 'Reforzar', bien: 'Bien' };
+const NIVEL_TXT = { estudiar: 'Flojo', reforzar: 'Reforzar', bien: 'Bien' };
 function tablaDiagnostico(qs, resp) {
   const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
   const filas = resumenDiagnostico(qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
