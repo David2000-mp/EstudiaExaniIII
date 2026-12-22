@@ -28,6 +28,7 @@ const BUILD_ID = '__BUILD__';   // build.js lo reemplaza por el hash de esta ver
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
+  if (A.pausada) return;
   const hash = location.hash || '#/';
   if (requiereLogin()) return viewEntrar();   // sin sesión: pantalla de inicio de sesión, sea cual sea el enlace
   if (document.querySelectorAll) document.querySelectorAll('.popup-ruta').forEach((e) => e.remove());   // las ventanas de ruta no sobreviven al cambio de pantalla
@@ -50,10 +51,20 @@ function avisoActualizacion() {
     h('button', { class: 'btn', onclick: () => location.reload() }, 'Actualizar'), h('button', { class: 'btn alt', onclick: (e) => e.target.parentNode.remove() }, 'Luego')));
 }
 
+// Otra pestaña tomó el turno: aquí se quita todo y recargar vuelve a leer lo último del disco.
+function pausaPestana() {
+  A.pausada = true;
+  if (EX && EX.timer) clearInterval(EX.timer);
+  document.body.replaceChildren(h('main', { role: 'alert' }, h('h1', {}, 'La app está abierta en otra pestaña'),
+    h('p', {}, 'Solo una puede guardar a la vez, para no borrar respuestas ni notas. Lo que ya respondiste está guardado.'),
+    h('button', { class: 'btn', onclick: () => location.reload() }, 'Usar aquí')));
+}
+
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
   A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
+  await unaSolaPestana(typeof navigator !== 'undefined' && navigator.locks, pausaPestana);   // antes de leer nada
   try { A.store = await createIdbStore(); }
   catch (e) {
     A.store = createMemoryStore();
@@ -80,12 +91,12 @@ async function boot() {
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   // Cualquier cambio de progreso programa una sincronización; al abrir o volver a la app también se sincroniza.
   const put0 = A.store.put.bind(A.store);
-  A.store.put = (...a) => { const r = put0(...a); programaSync(); return r; };
+  A.store.put = (...a) => { if (A.pausada) return Promise.resolve(); const r = put0(...a); programaSync(); return r; };
   if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', render);
   registrarSw();
   render();
-  popupCuenta();
+  if (!A.pausada) popupCuenta();
 }
 boot();

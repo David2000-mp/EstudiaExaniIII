@@ -21,6 +21,7 @@ function h(tag, attrs, ...kids) {
 // El DOM convierte null/undefined en el texto "null": se filtran antes de montar.
 // Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
 function mount(...nodes) {
+  if (A.pausada) return;   // una pantalla que terminó de cargar tarde no debe reaparecer
   const app = document.getElementById('app');
   const ruta = location.hash || '#/';
   const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;

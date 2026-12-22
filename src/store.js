@@ -14,6 +14,17 @@ export function createMemoryStore() {
   };
 }
 
+// Una sola pestaña guarda a la vez: la más nueva toma el candado y avisa a la anterior, que deja de escribir.
+// shortcut: sin Web Locks (navegadores anteriores a 2022) no hay protección.
+export function unaSolaPestana(locks, alPerder) {
+  return new Promise((listo) => {
+    if (!locks) return listo();
+    let mio = false;
+    locks.request('exani-pestana', { steal: true }, () => { mio = true; listo(); return new Promise(() => {}); })
+      .catch(() => (mio ? alPerder() : listo()));
+  });
+}
+
 // IndexedDB real (solo navegador). Rechaza con IDB_UNAVAILABLE si el navegador no lo permite.
 export function createIdbStore(dbName = 'ceneval-lab') {
   return new Promise((resolve, reject) => {
