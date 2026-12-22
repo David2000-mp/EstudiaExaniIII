@@ -23,11 +23,12 @@ function viewBiblioteca() {
         h('span', { class: 'em' }, AREA_ICON[doc.area] || ''),
         h('span', { class: 'tt' }, doc.titulo, h('small', {}, `${secs.length} ${secs.length === 1 ? 'sección' : 'secciones'} · ${doc.fuente}`))),
         h('div', { class: 'secs' }, secs.map((s) => h('details', { class: 'secrow' }, h('summary', {}, s.titulo),
-          h('div', { class: 'reader' }, s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null, reflow(s.texto))))));
+          h('div', { class: 'reader', 'data-marca': 'bib|' + doc.titulo + '|' + s.titulo, 'data-titulo': s.titulo }, s.fuente ? h('div', { class: 'fuente' }, 'Fuente: ' + s.fuente) : null, reflow(s.texto))))));
       if (t) d.setAttribute('open', '');
       return d;
     }).filter(Boolean);
     lista.replaceChildren(...(tarjetas.length ? tarjetas : [h('p', { class: 'vacio' }, ' No encontré nada con esa búsqueda. Prueba con otra palabra.')]));
+    aplicaMarcas();
   };
   page('#/biblioteca', h('h1', {}, 'Biblioteca'),
     h('p', { class: 'muted' }, 'Tu teoría, apuntes y formularios, ya en texto. Abre un documento y elige una sección.'),

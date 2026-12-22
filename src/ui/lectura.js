@@ -74,7 +74,7 @@ function viewTexto(id) {
   const contestar = (sinAyuda) => runPractice(t.preguntas, { titulo: t.titulo, volver: '#/lectura/' + id, seccion: '#/lectura', sinAyuda, texto: pasajeFijo(t.contexto) });
   page('#/lectura', h('a', { href: '#/lectura' }, '← Todos los textos'), h('h1', {}, t.titulo),
     h('p', { class: 'muted' }, insignia(t.origen), ` ${plural(n, 'pregunta', 'preguntas')} · ${t.minutos} min de lectura`),
-    h('div', { class: 'lectura-texto' }, pasajeFijo(t.contexto)),
+    h('div', { class: 'lectura-texto', 'data-marca': 'txt|' + id, 'data-titulo': t.titulo }, pasajeFijo(t.contexto)),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => contestar(false) }, `Contestar las ${plural(n, 'pregunta', 'preguntas')}`),
       h('button', { class: 'btn alt', onclick: () => contestar(true) }, 'Sin ayuda, como en el examen')));
 }

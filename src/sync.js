@@ -61,7 +61,10 @@ export function unirSnapshots(a, b) {
   // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
   const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
   const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
-  return { ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  // Apuntes (notas y subrayados): por pantalla gana el cambio más reciente, así borrar también se propaga.
+  const apuntes = { ...(b.apuntes || {}) };
+  for (const [k, v] of Object.entries(a.apuntes || {})) if (!apuntes[k] || v.ts >= apuntes[k].ts) apuntes[k] = v;
+  return { ...(Object.keys(apuntes).length ? { apuntes } : {}), ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen, hist: { ...(b.hist || {}), ...(a.hist || {}) } };
 }
 

@@ -178,7 +178,7 @@ function viewAprender(areaPedida, tema, leccion) {
     const fuentes = [...new Map(f.secciones.map((s) => [s.fuente || f.fuente, s])).keys()].filter(Boolean);
     const bloqueada = !leida(t, f) && !puedeMarcar(area, t);
     const toggle = h('button', { class: 'btn alt', disabled: bloqueada, onclick: async () => { await marca(!leida(t, f)); viewAprender(area, t, f.titulo); } }, leida(t, f) ? 'Marcar como no leída' : 'Marcar como leída');
-    articulo = h('article', { class: 'leccion-actual', 'data-fino': f.titulo },
+    articulo = h('article', { class: 'leccion-actual', 'data-fino': f.titulo, 'data-marca': 'lec|' + claveLeido(area, t, f.titulo), 'data-titulo': f.titulo },
       h('span', { class: 'chip etiqueta' }, etiquetaLeccion(f)),
       h('h3', { class: 'tit' }, f.titulo),
       h('p', { class: 'muted' }, `Lección ${i + 1} de ${filas.length} · ${minutosDe(f.secciones)} min`),

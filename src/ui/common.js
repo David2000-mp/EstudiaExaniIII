@@ -26,6 +26,7 @@ function mount(...nodes) {
   const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
   app.replaceChildren(...nodes.filter(Boolean));
   if (antes) devuelveFoco(app, antes);
+  refrescaHerramientas();
   if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
 }
 // Redibujar borra el control enfocado: el teclado sigue en su gemelo; si quedó desactivado (ya respondiste), en el paso siguiente.
