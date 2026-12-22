@@ -278,17 +278,19 @@ async function finishExam() {
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
-    sess.parte ? despuesDeParte() : null,
+    sess.parte ? despuesDeParte(Object.keys(sess.resp).length > 0) : null,
     h('a', { class: 'btn', href: `#/simulacro/revision/${sess.id}` }, 'Revisar mis respuestas'), ' ',
     h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio'), ' ',
     h('button', { class: 'btn alt', onclick: () => { EX = null; viewSimulacro(); } }, 'Nuevo examen'));
 }
 
 // Los dos caminos tras una parte: estudiar lo primero de la ruta o medir la siguiente.
-function despuesDeParte() {
+function despuesDeParte(contesto) {
   const paso = siguientePaso(), parte = siguienteParte();
-  return h('div', { class: 'row' }, paso ? h('a', { class: 'btn', href: enlaceTema(...paso) }, 'Estudiar ' + paso[1]) : null,
-    parte ? h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Seguir: ${parte.nombre} (${preguntasDeParte(parte)} preguntas)`) : null);
+  const aviso = !contesto ? 'Dejaste todo en blanco, así que tu ruta no cambió.' : 'Tu ruta se actualizó con estas respuestas.' + (paso ? ` Lo siguiente es: ${paso[1]}.` : '');
+  return h('div', {}, h('p', { class: 'aviso', role: 'status' }, aviso), h('div', { class: 'row' }, paso ? h('a', { class: 'btn', href: enlaceTema(...paso) }, 'Estudiar ' + paso[1]) : null,
+    parte ? h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Seguir: ${parte.nombre} (${preguntasDeParte(parte)} preguntas)`) : null,
+    h('a', { class: 'btn alt', href: '#/ruta' }, 'Ver mi ruta')));
 }
 
 // Revisión de un simulacro ya presentado: todas las preguntas con tu respuesta, la correcta, la explicación y la lección para repasar.
