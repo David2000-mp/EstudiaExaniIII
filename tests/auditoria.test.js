@@ -10,3 +10,9 @@ test('questions_removed_from_the_bank_never_block_today', () => {
   assert.deepEqual(dueQuestions(state, 2, [{ id: 'otra' }]), []);
   assert.notEqual(queHacerHoy(state, [], [], 2).tipo, 'repaso');
 });
+
+import fs from 'node:fs';
+test('no_two_lessons_of_a_topic_share_a_title', () => {
+  const L = JSON.parse(fs.readFileSync(new URL('../data/lecciones.json', import.meta.url)));
+  for (const [k, v] of Object.entries(L)) { const t = (v.profundizacion || []).map((p) => p.titulo); assert.equal(new Set(t).size, t.length, k); }
+});
