@@ -126,6 +126,22 @@ export function avanceSemanal(state, bank, now) {
   return out;
 }
 
+// Compara un examen guardado con el anterior del mismo tipo (mismo tema, sección, parte del diagnóstico, simulacro completo o final).
+// En el examen final, además, cada tema contra su último resultado en cualquier vuelta. temaDe: id de pregunta -> tema.
+export function comparaExamen(previos, actual, temaDe) {
+  const tipo = (v) => v.final ? (v.ronda === 1 ? 'final' : null) : v.tema ? 't:' + v.tema.area + '|' + v.tema.tema
+    : v.diag ? 'd:' + [...new Set(Object.values(v.diag).flat().map(temaDe))].sort().join() : v.solo ? 's:' + v.solo : 'global';
+  const suma = (rs) => rs.reduce((s, r) => ({ aciertos: s.aciertos + r.aciertos, total: s.total + r.total }), { aciertos: 0, total: 0 });
+  const marcador = (v) => {
+    const area = v.solo || (v.tema && v.tema.area);
+    return v.temas ? suma(Object.values(v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
+  };
+  const viejos = previos.filter((v) => v.fecha < actual.fecha).sort((a, b) => b.fecha - a.fecha);
+  const k = tipo(actual), antes = k && viejos.find((v) => tipo(v) === k);
+  const temas = Object.entries(actual.temas || {}).map(([t, ahora]) => { const v = viejos.find((x) => x.temas && x.temas[t]); return v ? { tema: t.split('|')[1], antes: v.temas[t], ahora } : null; }).filter(Boolean);
+  return { comparable: !!k, antes: antes ? { fecha: antes.fecha, ...marcador(antes) } : null, ahora: marcador(actual), temas };
+}
+
 const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); };
 export const diasEstudiados = (log) => new Set(log.map((e) => claveDia(e.now))).size;
 export function rachaDias(log, now) {

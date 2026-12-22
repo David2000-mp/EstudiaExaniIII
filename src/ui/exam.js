@@ -132,6 +132,25 @@ function tablaFinal(temas) {
     h('ul', { class: 'temas-ruta' }, filas.map(([k, r]) => h('li', {}, h('span', { class: 'chip ' + (r.aprobado ? 'dominado' : 'no-aprobado') }, r.aprobado ? 'Aprobado' : 'No aprobado'), ` ${k.split('|')[1]} · ${r.aciertos} de ${r.total}`))));
 }
 
+const cambioPuntos = (antes, ahora) => {
+  const d = Math.round(ahora.aciertos / ahora.total * 100) - Math.round(antes.aciertos / antes.total * 100);
+  return d > 0 ? `subiste ${plural(d, 'punto porcentual', 'puntos porcentuales')}` : d < 0 ? `bajaste ${plural(-d, 'punto porcentual', 'puntos porcentuales')}` : 'igual que antes';
+};
+const marcadorTexto = (m) => `${m.aciertos} de ${m.total} (${pct(m.aciertos / m.total)})`;
+
+function cajaComparacion(c) {
+  if (!c.ahora || !c.ahora.total) return null;
+  const general = c.antes && c.antes.total
+    ? [h('h3', {}, 'Comparado con tu intento del ' + new Date(c.antes.fecha).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })),
+      h('p', {}, `Antes ${marcadorTexto(c.antes)} → ahora ${marcadorTexto(c.ahora)}: `, h('b', {}, cambioPuntos(c.antes, c.ahora)))]
+    : c.comparable ? [h('p', { class: 'muted' }, 'Es tu primer examen de este tipo: el próximo se comparará con este.')] : [];
+  const movidos = c.temas.filter((t) => t.antes.total && t.ahora.total && t.antes.aciertos / t.antes.total !== t.ahora.aciertos / t.ahora.total);
+  if (!general.length && !movidos.length) return null;
+  return h('section', {}, general,
+    movidos.length ? [h('h3', {}, 'Temas que cambiaron'), h('ul', {}, movidos.map((t) => h('li', {}, `${t.tema}: ${marcadorTexto(t.antes)} → ${marcadorTexto(t.ahora)}, ${cambioPuntos(t.antes, t.ahora)}`)))] : null,
+    general.length || movidos.length ? h('p', { class: 'muted' }, 'Las preguntas cambian entre intentos: tómalo como orientación, no como calificación de Ceneval.') : null);
+}
+
 // Selector «Examen por tema» del Simulacro.
 function selectorExamenTema() {
   const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t) && nPreguntas(a, t) >= TEMA_MIN);
@@ -242,8 +261,10 @@ async function finishExam() {
   if (sess.parte) { A.diagPartes = { ...A.diagPartes, [sess.parte]: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes); }
   const temas = sess.final ? Object.fromEntries(resumenDiagnostico(exam.secciones.flatMap((s) => s.preguntas), sess.resp)
     .map((f) => [f.area + '|' + f.tema, { aciertos: f.aciertos, total: f.total, aprobado: f.aciertos / f.total >= DOMINIO_UMBRAL }])) : null;
-  await A.store.put('sesiones', 'hist-' + sess.id, { final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
-    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc });  // lo necesario para revisarlo después
+  const previos = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-') && k !== 'hist-' + sess.id).map(([, v]) => v);
+  const registro = { final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
+    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc };  // lo necesario para revisarlo después
+  await A.store.put('sesiones', 'hist-' + sess.id, registro);
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
@@ -251,6 +272,7 @@ async function finishExam() {
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
+    cajaComparacion(comparaExamen(previos, registro, (id) => (A.bank.find((q) => q.id === id) || {}).tema)),
     temas ? tablaFinal(temas) : null, temas ? botonSegundaVuelta() : null,
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
     h('p', { class: 'aviso' }, NO_OFICIAL),
