@@ -78,24 +78,34 @@ function temaDeRuta(a, t) {
     videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }
 
-// Cuánto toca por día y por semana, y si el ritmo de los últimos 7 días alcanza. Se ve en Mi ruta y en Progreso.
-function cajaMeta(fecha) {
-  const temas = temasDeRuta(), filas = temas.flatMap(([a, t]) => filasDeTema(a, t).map((f) => a + '|' + f.titulo));
-  const m = metaEstudio({ temas: temas.filter(([a, t]) => estadoTema(a, t).estado !== 'dominado').length, subtemas: filas.filter((k) => !(A.vistos && A.vistos.has(k))).length,
-    logrados: filas.map((k) => A.vistos && A.vistos.get(k)).filter(Boolean), fecha, now: Date.now() });
-  const uno = (x) => x.toLocaleString('es-MX', { maximumFractionDigits: 1 });
-  const veredicto = { listo: '¡Dominaste todos los temas! Mantén el repaso hasta el examen.', 'sin-fecha': 'Pon la fecha de tu examen para calcular tu meta diaria y semanal.',
-    pasada: 'La fecha de tu examen ya llegó: elige la siguiente.', 'a-tiempo': 'Vas a tiempo para llegar listo.',
-    atrasado: `Vas atrasado: esta semana necesitas ${plural(m.subSemana - m.ritmo, 'subtema más', 'subtemas más')}.` }[m.estado];
-  return h('div', { class: 'meta-estudio' }, h('p', {}, h('b', {}, veredicto)),
-    m.subDia === undefined ? null : h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Meta'), h('th', {}, 'Por día'), h('th', {}, 'Por semana'), h('th', {}, 'Te faltan')),
-      h('tr', {}, h('td', {}, 'Temas'), h('td', {}, uno(m.temasDia)), h('td', {}, String(m.temasSemana)), h('td', {}, String(m.temas))),
-      h('tr', {}, h('td', {}, 'Subtemas'), h('td', {}, String(m.subDia)), h('td', {}, String(m.subSemana)), h('td', {}, String(m.subtemas)))),
-    h('p', { class: 'muted' }, `En los últimos 7 días demostraste ${plural(m.ritmo, 'subtema', 'subtemas')}.` + (m.terminas && m.estado !== 'listo' ? ` A ese ritmo terminas el ${new Date(m.terminas).toLocaleDateString('es-MX')}.` : '')));
+// El ritmo de estudio, calculado al momento con lo guardado. Se ve en Inicio, Mi ruta y Progreso.
+async function miRitmo(fecha) {
+  const temas = temasDeRuta().map(([a, t]) => ({ id: a + '|' + t, subtemas: filasDeTema(a, t).map((f) => a + '|' + f.titulo) })).filter((t) => t.subtemas.length);
+  const abiertas = {};
+  for (const [k, ts] of Object.entries(A.leidosTs || {})) { const [a, , titulo] = k.split('|'); if (ts > 1 && titulo !== '@paso' && A.leidos[k]) abiertas[a + '|' + titulo] = ts; }
+  const examenes = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([k, v]) => ({ ...v, id: Number(k.slice(5)) }));
+  return analizaRitmo({ temas, vistos: A.vistos || new Map(), abiertas, log: A.state.log, examenes, bank: A.bank, fecha, now: Date.now() });
+}
+const RITMO_TXT = { completado: ['Temario completado', 'dominado', 'Concéntrate en repasar y hacer simulacros.'],
+  'en-camino': ['En camino', 'dominado', 'Mantienes el ritmo necesario.'], 'en-riesgo': ['En riesgo', 'en-progreso', 'Necesitas subir tu ritmo.'],
+  rezagado: ['Rezagado', 'por-reforzar', 'Con tu ritmo actual difícilmente terminarás a tiempo.'],
+  'sin-datos': ['Aún sin datos', 'sin-iniciar', `Estudia al menos ${DATOS_MIN} días distintos para saber si vas a tiempo.`],
+  'sin-fecha': ['Sin fecha', 'sin-iniciar', 'Pon la fecha de tu examen para calcular tu meta.'], pasada: ['Fecha vencida', 'sin-iniciar', 'La fecha de tu examen ya llegó: elige la siguiente.'] };
+const uno = (x) => x.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+function indicadorRitmo(r) {
+  const [nombre, color, texto] = RITMO_TXT[r.estado];
+  return h('p', { class: 'indicador-ritmo' }, h('span', { class: 'chip ' + color }, nombre), ' ', texto);
+}
+function cajaMeta(r) {
+  return h('div', { class: 'meta-estudio' }, indicadorRitmo(r),
+    !r.meta || r.estado === 'completado' ? null : h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Meta'), h('th', {}, 'Por día'), h('th', {}, 'Por semana'), h('th', {}, 'Te faltan')),
+      h('tr', {}, h('td', {}, 'Subtemas'), h('td', {}, uno(r.meta.subDia)), h('td', {}, String(r.meta.subSemana)), h('td', {}, String(r.avance.pendientes))),
+      h('tr', {}, h('td', {}, 'Temas'), h('td', {}, uno(r.meta.temasDia)), h('td', {}, String(r.meta.temasSemana)), h('td', {}, String(r.avance.temasPendientes)))));
 }
 
 async function viewRuta() {
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
+  const ritmo = await miRitmo(fecha);
   // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
   const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
   const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
@@ -119,7 +129,7 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t)))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
-    h('section', { class: 'hero' }, cajaMeta(fecha), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
+    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },

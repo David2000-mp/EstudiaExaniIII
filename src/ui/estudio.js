@@ -168,6 +168,12 @@ function viewAprender(areaPedida, tema, leccion) {
   const f = filas.find((x) => x.titulo === leccion) || filas.find((x) => !leida(t, x)) || filas[0];
   const volver = f ? enlaceLecc(area, t, f.titulo) : enlaceTema(area, t);
   if (f && (A.ultima || (A.ultima = {}))[area + '|' + t] !== f.titulo) { A.ultima[area + '|' + t] = f.titulo; A.store.put('config', 'ultima', A.ultima); }
+  // Abrir la lección cuenta como «leída» (no como dominada); sirve para el ritmo de estudio.
+  const leidaK = f && claveLeido(area, t, f.titulo);
+  if (f && A.leidos[leidaK] !== false && !((A.leidosTs || (A.leidosTs = {}))[leidaK] > 1)) {
+    A.leidos[leidaK] = true; A.leidosTs[leidaK] = Date.now();
+    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos));
+  }
   const m = estadoTema(area, t);
   const temario = h('details', { class: 'temario' }, h('summary', {}, 'Ver temario'),
     rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),

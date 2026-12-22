@@ -4,9 +4,9 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let i = 0;
   let sel = null;
   let t0 = Date.now();
-  const aciertos = [], elegidas = [];
+  const aciertos = [], elegidas = [], intento = t0;
   const registra = async (q) => {
-    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda });
+    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda && intento });
     aciertos.push(sel === q.clave); elegidas.push(sel);
     await persist();
     if (sinAyuda) await cargaAprobados();

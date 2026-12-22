@@ -195,20 +195,6 @@ export function temasDebiles(state, bank) {
   return out.sort((a, b) => a.precision - b.precision || b.respondidas - a.respondidas);
 }
 
-// Meta para llegar listo: lo que falta repartido hasta el examen, contra los subtemas logrados en los últimos 7 días.
-// temas/subtemas: cuántos faltan. logrados: cuándo se logró cada subtema visto. fecha: 'AAAA-MM-DD' o ''.
-export function metaEstudio({ temas, subtemas, logrados, fecha, now }) {
-  const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / DAY_MS) : null;
-  const ritmo = logrados.filter((t) => now - t < 7 * DAY_MS).length;
-  const base = { dias, ritmo, temas, subtemas, terminas: subtemas && ritmo ? now + Math.ceil(subtemas / ritmo * 7) * DAY_MS : null };
-  if (!temas && !subtemas) return { ...base, estado: 'listo' };
-  if (dias === null) return { ...base, estado: 'sin-fecha' };
-  if (dias <= 0) return { ...base, estado: 'pasada' };
-  const semanas = Math.max(1, dias / 7), subSemana = Math.ceil(subtemas / semanas);
-  return { ...base, temasDia: temas / dias, temasSemana: Math.ceil(temas / semanas), subDia: Math.ceil(subtemas / dias), subSemana,
-    estado: ritmo >= subSemana ? 'a-tiempo' : 'atrasado' };
-}
-
 // Mi ruta de estudio: áreas en orden (la primera sin terminar es «actual»), temas que faltan y, con fecha de examen, cuántos por semana.
 // areas: [{ area, temas: [{ tema, estado }] }] con estado 'dominado' | 'en-progreso' | 'sin-iniciar'.
 export function planRuta(areas, fechaExamen, now) {
