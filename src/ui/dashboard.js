@@ -25,7 +25,7 @@ async function viewDashboard() {
       h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'respuesta', 'respuestas')}.` : 'Empecemos por saber dónde estás.'}`),
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
-      hoy.boton(), completarDiagnostico()),
+      hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
       h('div', { class: 'tile' }, h('big', {}, total), 'respuestas (incluye repeticiones)'),

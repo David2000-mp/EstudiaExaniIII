@@ -42,6 +42,12 @@ function completarDiagnostico() {
   return n && n < total && !diagPendiente() ? h('p', {}, h('button', { class: 'btn alt', onclick: () => diagnosticoTemas() }, `Completar diagnóstico (${n} de ${total})`)) : null;
 }
 
+// Aunque toque repasar o diagnosticar, se puede entrar a estudiar el primer tema de la ruta.
+function estudiarIgual(hoy) {
+  const p = (hoy.tipo === 'repaso' || hoy.tipo === 'diagnostico') && siguientePaso();
+  return p ? h('p', {}, h('a', { href: enlaceTema(...p) }, 'Estudiar ' + p[1])) : null;
+}
+
 // «Qué toca hoy»: una sola regla (queHacerHoy) para Inicio y Plan.
 function accionHoy(now) {
   const r = queHacerHoy(A.state, A.bank, temasDeRuta(), now, temaActual(), partesHechas() > 0);
@@ -68,7 +74,7 @@ function viewPlan() {
       h('li', {}, h('b', {}, 'Mini examen: '), pool.length >= 5 ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 5), { titulo: 'Mini examen sin ayuda: ' + t, volver, sinAyuda: true }) }, '5 preguntas sin ayuda') : `se necesitan 5 preguntas y hay ${pool.length}`))];
   }
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
-    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico()));
+    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), dom = ts.filter((t) => estadoTema(a, t).estado === 'dominado').length;
     const of = A.temario.find((x) => x.area === a);
