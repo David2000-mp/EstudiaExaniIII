@@ -161,7 +161,7 @@ test('aula_plan_shows_the_single_action_of_today_and_aprender_is_one_lesson_at_a
   const temario = () => findAll(app, (n) => n.tag === 'details' && n.className.includes('temario'))[0];
   const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(temario(), (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
   const filas = () => findAll(temario(), (n) => n.tag === 'a' && n.attrs['data-fino']).length;
-  assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
+  assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Cálculo']);
   assert.ok(filas() >= 45, 'el temario lista las lecciones: ' + filas());
   assert.equal(temario().attrs.open, undefined, 'el temario llega cerrado');
   assert.equal(findAll(app, (n) => n.className.includes('leccion-actual')).length, 1);
@@ -195,7 +195,7 @@ test('progress_table_lists_every_topic_including_practica_extra_in_study_order',
   const filas = findAll(app, (n) => n.tag === 'tr').map(textOf);
   const idx = (t) => filas.findIndex((f) => f.includes(t));
   assert.ok(idx('Vocabulario') > 0 && idx('Pensamiento analítico') > 0, 'Práctica extra debe aparecer en Progreso');
-  assert.ok(idx('Paradigmas de la investigación') < idx('Aritmética') && idx('Aritmética') < idx('Vocabulario'));
+  assert.ok(idx('Aritmética') < idx('Paradigmas de la investigación') && idx('Paradigmas de la investigación') < idx('Vocabulario'));
 });
 
 test('simulacro_can_be_taken_per_section_or_as_a_global_exam', async () => {
@@ -496,7 +496,7 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const { A } = await boot();
   const ids = (area, tema) => A(`filasDeTema('${area}', '${tema}').map((f) => f.titulo + '=' + videosDe('${area}', '${tema}', f).map((v) => v.id).join('+'))`);
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
-  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA,Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
+  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Información explícita, inferencias y conclusiones=7Oe2gfWBODA,Inferencia y conclusión=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
   assert.deepEqual([...ids('redaccion', 'Ortográfica')], [
     'Ortografía: b/v, g/j, c/s/z y h=r86WYlxbQqQ+hpWbnzxENHQ+C24GoR-H7CM+EDIvi3qJeJs',   // un video por cada grupo de letras
@@ -825,4 +825,11 @@ test('an_old_topic_exam_approves_the_topic_only_when_every_subtopic_had_enough_q
     return { ...antes, despues: A.aprobados.has('metodologia|Método') };
   })()`);
   assert.deepEqual({ ...r }, { uno: true, dos: false, tema: false, guardado: true, despues: true });
+});
+
+test('the_study_order_does_not_change_what_each_math_diagnostic_part_covers', async () => {
+  const { A } = await boot();
+  const partes = A("JSON.stringify(PARTES.filter((p) => p.area === 'matematico').map((p) => temasDeParte(p).sort()))");
+  assert.deepEqual(JSON.parse(partes), [['Aritmética', 'Geometría', 'Trigonometría', 'Álgebra'],
+    ['Conjuntos y conteo', 'Cálculo', 'Geometría analítica y funciones', 'Probabilidad y estadística']]);
 });

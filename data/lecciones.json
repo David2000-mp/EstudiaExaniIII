@@ -211,50 +211,6 @@
   ],
   "profundizacion": [
    {
-    "n": 15,
-    "titulo": "Diseños de investigación: experimental, cuasiexperimental y no experimental",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 15: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 40 (nivel Intermedio); material didáctico no oficial",
-    "secciones": [
-     {
-      "titulo": "Diseño experimental",
-      "texto": "El investigador introduce o manipula una intervención o variable independiente y observa su efecto sobre una variable resultado. En un experimento verdadero, la asignación aleatoria a condiciones fortalece la comparabilidad inicial de los grupos.\n\nEjemplo: se asigna aleatoriamente a estudiantes elegibles a un grupo que recibe una tutoría nueva y a otro que continúa con el método habitual. Después se comparan los resultados.\n\nFortaleza: permite una inferencia causal más defendible cuando la aleatorización, la implementación, la medición y el seguimiento son adecuados.\n\nLimitaciones: puede ser costoso, inviable o poco ético; la situación experimental también puede diferir de la vida cotidiana."
-     },
-     {
-      "titulo": "Diseño cuasiexperimental",
-      "texto": "Existe una intervención, pero no hay asignación aleatoria de los participantes a los grupos. Pueden utilizarse grupos ya formados, como dos salones o dos escuelas.\n\nEjemplo: una escuela aplica un nuevo programa de lectura a un grupo existente y otra escuela mantiene el programa anterior. Se comparan resultados antes y después.\n\nRiesgo principal: los grupos pueden diferir desde antes. La diferencia final podría deberse al programa, pero también a composición, docentes, recursos u otros factores. Se necesita medir condiciones iniciales y justificar la estrategia de comparación."
-     },
-     {
-      "titulo": "Diseño no experimental u observacional",
-      "texto": "El investigador no asigna una intervención ni manipula deliberadamente la variable explicativa; observa los fenómenos tal como ocurren.\n\nEjemplo transversal: aplicar una encuesta una sola vez para estudiar la relación entre horas de estudio y promedio.\nEjemplo longitudinal: observar a los mismos estudiantes durante cuatro años.\n\nFortaleza: permite estudiar fenómenos reales y variables que no pueden manipularse. Limitación: suele ser más difícil identificar causas porque pueden existir confusores y problemas de temporalidad."
-     },
-     {
-      "titulo": "Cómo distinguirlos en un reactivo",
-      "texto": "Pregunta 1: ¿El investigador introduce una intervención?\n- Sí: experimental o cuasiexperimental.\n- No: no experimental.\n\nPregunta 2: si hay intervención, ¿asigna al azar a las personas o unidades?\n- Sí: diseño experimental verdadero, si además existe control y comparación adecuados.\n- No: diseño cuasiexperimental.\n\nPregunta 3: ¿se mide una vez o en varios momentos?\n- Una vez: transversal.\n- Varios momentos: longitudinal.\n\nNo confundas “transversal” con “no experimental” como si fueran sinónimos universales: transversal describe el momento de observación; no experimental describe ausencia de manipulación."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Explicación",
-      "texto": "En un experimento se manipula una variable independiente y se observa su efecto, procurando asignación aleatoria y control de factores alternativos. En un cuasiexperimento existe intervención, pero falta aleatorización completa. En un diseño no experimental el investigador observa variables sin asignar tratamientos ni manipularlas."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Paso a paso",
-      "texto": "1. Pregunta si el investigador manipula una exposición o intervención.\n2. Revisa si hay grupo de comparación.\n3. Comprueba si la asignación a condiciones es aleatoria.\n4. Distingue la observación natural de una intervención.\n5. Considera amenazas a la validez interna, como selección, historia y maduración."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Errores frecuentes",
-      "texto": "• Llamar experimental a cualquier estudio que compara dos grupos.\n• Ignorar el problema de selección en un cuasiexperimento.\n• Suponer que la aleatorización elimina todos los sesgos."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
-      "texto": "Ejemplo 1. Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.\nSolución: Cuasiexperimental.\nPor qué: Hay intervención, pero la asignación no es aleatoria.\n\nEjemplo 2. Una encuesta mide uso de redes y sueño sin intervención.\nSolución: No experimental, probablemente transversal.\nPor qué: Solo observa variables tal como ocurren."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
-     }
-    ],
-    "grupo": "Diseño y ética"
-   },
-   {
     "n": 8,
     "titulo": "Enfoques cuantitativo, cualitativo y mixto",
     "secciones": [
@@ -308,6 +264,50 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 39 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Diseño y ética"
+   },
+   {
+    "n": 15,
+    "titulo": "Diseños de investigación: experimental, cuasiexperimental y no experimental",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 15: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 40 (nivel Intermedio); material didáctico no oficial",
+    "secciones": [
+     {
+      "titulo": "Diseño experimental",
+      "texto": "El investigador introduce o manipula una intervención o variable independiente y observa su efecto sobre una variable resultado. En un experimento verdadero, la asignación aleatoria a condiciones fortalece la comparabilidad inicial de los grupos.\n\nEjemplo: se asigna aleatoriamente a estudiantes elegibles a un grupo que recibe una tutoría nueva y a otro que continúa con el método habitual. Después se comparan los resultados.\n\nFortaleza: permite una inferencia causal más defendible cuando la aleatorización, la implementación, la medición y el seguimiento son adecuados.\n\nLimitaciones: puede ser costoso, inviable o poco ético; la situación experimental también puede diferir de la vida cotidiana."
+     },
+     {
+      "titulo": "Diseño cuasiexperimental",
+      "texto": "Existe una intervención, pero no hay asignación aleatoria de los participantes a los grupos. Pueden utilizarse grupos ya formados, como dos salones o dos escuelas.\n\nEjemplo: una escuela aplica un nuevo programa de lectura a un grupo existente y otra escuela mantiene el programa anterior. Se comparan resultados antes y después.\n\nRiesgo principal: los grupos pueden diferir desde antes. La diferencia final podría deberse al programa, pero también a composición, docentes, recursos u otros factores. Se necesita medir condiciones iniciales y justificar la estrategia de comparación."
+     },
+     {
+      "titulo": "Diseño no experimental u observacional",
+      "texto": "El investigador no asigna una intervención ni manipula deliberadamente la variable explicativa; observa los fenómenos tal como ocurren.\n\nEjemplo transversal: aplicar una encuesta una sola vez para estudiar la relación entre horas de estudio y promedio.\nEjemplo longitudinal: observar a los mismos estudiantes durante cuatro años.\n\nFortaleza: permite estudiar fenómenos reales y variables que no pueden manipularse. Limitación: suele ser más difícil identificar causas porque pueden existir confusores y problemas de temporalidad."
+     },
+     {
+      "titulo": "Cómo distinguirlos en un reactivo",
+      "texto": "Pregunta 1: ¿El investigador introduce una intervención?\n- Sí: experimental o cuasiexperimental.\n- No: no experimental.\n\nPregunta 2: si hay intervención, ¿asigna al azar a las personas o unidades?\n- Sí: diseño experimental verdadero, si además existe control y comparación adecuados.\n- No: diseño cuasiexperimental.\n\nPregunta 3: ¿se mide una vez o en varios momentos?\n- Una vez: transversal.\n- Varios momentos: longitudinal.\n\nNo confundas “transversal” con “no experimental” como si fueran sinónimos universales: transversal describe el momento de observación; no experimental describe ausencia de manipulación."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Explicación",
+      "texto": "En un experimento se manipula una variable independiente y se observa su efecto, procurando asignación aleatoria y control de factores alternativos. En un cuasiexperimento existe intervención, pero falta aleatorización completa. En un diseño no experimental el investigador observa variables sin asignar tratamientos ni manipularlas."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Paso a paso",
+      "texto": "1. Pregunta si el investigador manipula una exposición o intervención.\n2. Revisa si hay grupo de comparación.\n3. Comprueba si la asignación a condiciones es aleatoria.\n4. Distingue la observación natural de una intervención.\n5. Considera amenazas a la validez interna, como selección, historia y maduración."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Errores frecuentes",
+      "texto": "• Llamar experimental a cualquier estudio que compara dos grupos.\n• Ignorar el problema de selección en un cuasiexperimento.\n• Suponer que la aleatorización elimina todos los sesgos."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
+      "texto": "Ejemplo 1. Dos escuelas reciben una capacitación por decisión de sus directivos y se comparan con otras escuelas sin capacitación.\nSolución: Cuasiexperimental.\nPor qué: Hay intervención, pero la asignación no es aleatoria.\n\nEjemplo 2. Una encuesta mide uso de redes y sueño sin intervención.\nSolución: No experimental, probablemente transversal.\nPor qué: Solo observa variables tal como ocurren."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
+     }
+    ],
     "grupo": "Diseño y ética"
    },
    {
@@ -443,50 +443,6 @@
     "grupo": "Muestra"
    },
    {
-    "n": 17,
-    "titulo": "Validez y confiabilidad: tipos, consistencia interna y triangulación",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 17: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 45 (nivel Intermedio); material didáctico no oficial",
-    "secciones": [
-     {
-      "titulo": "Validez: ¿el instrumento mide lo que pretende medir?",
-      "texto": "La validez se refiere a la calidad de la interpretación de las puntuaciones para un propósito y población concretos. Tres evidencias comunes son:\n\nA) Validez de contenido: los ítems cubren adecuadamente el dominio del concepto. Se puede revisar con especialistas y una tabla que vincule contenidos con reactivos.\nEjemplo: un examen que pretende medir comprensión lectora debe incluir distintas habilidades de lectura y no solo vocabulario.\n\nB) Validez de constructo: la evidencia respalda que el instrumento representa el concepto teórico que se desea medir.\nEjemplo: una escala de ansiedad debería relacionarse con variables con las que teóricamente debe relacionarse y distinguirse de conceptos distintos.\n\nC) Validez de criterio: las puntuaciones se comparan con un criterio externo pertinente.\n- Concurrente: criterio medido aproximadamente al mismo tiempo.\n- Predictiva: el instrumento anticipa un resultado posterior.\n\nLa validez aparente o de cara es que el instrumento parezca medir lo que dice medir; puede ayudar a la aceptación, pero por sí sola no constituye evidencia suficiente."
-     },
-     {
-      "titulo": "Validez interna y externa de un diseño",
-      "texto": "Validez interna: confianza en que el efecto observado se debe a la intervención y no a explicaciones alternativas. Puede amenazarse por diferencias iniciales, acontecimientos externos, maduración, abandono diferencial o cambios en los instrumentos.\n\nValidez externa: posibilidad de extender los resultados a otras personas, contextos, tiempos o condiciones. No se garantiza por tener un experimento aleatorio; depende de a quiénes se estudió, dónde y cómo."
-     },
-     {
-      "titulo": "Confiabilidad: ¿la medición es consistente?",
-      "texto": "Confiabilidad significa estabilidad o consistencia de las mediciones.\n\nMétodos frecuentes:\n- Test-retest: aplicar el instrumento dos veces y observar estabilidad cuando el constructo debería permanecer.\n- Formas paralelas: comparar dos versiones equivalentes.\n- Mitades partidas: comparar partes del instrumento.\n- Alfa de Cronbach: estima consistencia interna de ítems bajo determinados supuestos.\n- Acuerdo entre evaluadores: examina si distintos codificadores o jueces llegan a resultados consistentes; puede usarse, según el tipo de dato, un índice como kappa."
-     },
-     {
-      "titulo": "Relación entre validez y confiabilidad",
-      "texto": "Un instrumento puede ser confiable pero medir lo equivocado. Por ejemplo, una báscula que siempre marca 3 kg de más podría ser consistente, pero no exacta para medir el peso real.\n\nLa consistencia es necesaria para una medición sólida, pero no basta para demostrar validez.\n\nNo interpretes alfa de Cronbach como prueba automática de validez, ni como garantía de que la escala sea unidimensional. Su evaluación depende del tipo de ítems y del modelo de medición."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Explicación",
-      "texto": "La validez pregunta si la evidencia y el instrumento permiten interpretar lo que se pretende medir. La confiabilidad se refiere a consistencia de mediciones bajo condiciones comparables. El alfa de Cronbach estima consistencia interna de conjuntos de ítems, pero no demuestra por sí solo validez ni unidimensionalidad. La triangulación contrasta métodos, fuentes, investigadores o perspectivas."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Paso a paso",
-      "texto": "1. Define el constructo y la interpretación de los puntajes.\n2. Revisa cobertura del contenido y claridad con especialistas.\n3. Realiza piloto y estudia consistencia y estabilidad.\n4. Obtén evidencia de validez adecuada al uso.\n5. Si triangulas, especifica qué fuentes o métodos se contrastan y para qué."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Errores frecuentes",
-      "texto": "• Interpretar alfa alto como prueba completa de validez.\n• Tratar validez como una propiedad permanente del cuestionario, sin considerar población y uso.\n• Confundir triangulación con repetir la misma encuesta tres veces."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
-      "texto": "Ejemplo 1. Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.\nSolución: Puede ser confiable y aun así carecer de validez suficiente.\nPor qué: Consistencia no garantiza que se mida el constructo correcto.\n\nEjemplo 2. Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.\nSolución: Triangulación metodológica y de fuentes.\nPor qué: Las evidencias se contrastan para construir una interpretación más robusta."
-     },
-     {
-      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
-      "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
-     }
-    ],
-    "grupo": "Instrumentos"
-   },
-   {
     "n": 18,
     "titulo": "Niveles de medición",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 18: material didáctico complementario, no oficial",
@@ -540,6 +496,50 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 44 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Instrumentos"
+   },
+   {
+    "n": 17,
+    "titulo": "Validez y confiabilidad: tipos, consistencia interna y triangulación",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 17: material didáctico complementario, no oficial + MAESTRO_EXANI_III.sqlite v2.3.0, tema 45 (nivel Intermedio); material didáctico no oficial",
+    "secciones": [
+     {
+      "titulo": "Validez: ¿el instrumento mide lo que pretende medir?",
+      "texto": "La validez se refiere a la calidad de la interpretación de las puntuaciones para un propósito y población concretos. Tres evidencias comunes son:\n\nA) Validez de contenido: los ítems cubren adecuadamente el dominio del concepto. Se puede revisar con especialistas y una tabla que vincule contenidos con reactivos.\nEjemplo: un examen que pretende medir comprensión lectora debe incluir distintas habilidades de lectura y no solo vocabulario.\n\nB) Validez de constructo: la evidencia respalda que el instrumento representa el concepto teórico que se desea medir.\nEjemplo: una escala de ansiedad debería relacionarse con variables con las que teóricamente debe relacionarse y distinguirse de conceptos distintos.\n\nC) Validez de criterio: las puntuaciones se comparan con un criterio externo pertinente.\n- Concurrente: criterio medido aproximadamente al mismo tiempo.\n- Predictiva: el instrumento anticipa un resultado posterior.\n\nLa validez aparente o de cara es que el instrumento parezca medir lo que dice medir; puede ayudar a la aceptación, pero por sí sola no constituye evidencia suficiente."
+     },
+     {
+      "titulo": "Validez interna y externa de un diseño",
+      "texto": "Validez interna: confianza en que el efecto observado se debe a la intervención y no a explicaciones alternativas. Puede amenazarse por diferencias iniciales, acontecimientos externos, maduración, abandono diferencial o cambios en los instrumentos.\n\nValidez externa: posibilidad de extender los resultados a otras personas, contextos, tiempos o condiciones. No se garantiza por tener un experimento aleatorio; depende de a quiénes se estudió, dónde y cómo."
+     },
+     {
+      "titulo": "Confiabilidad: ¿la medición es consistente?",
+      "texto": "Confiabilidad significa estabilidad o consistencia de las mediciones.\n\nMétodos frecuentes:\n- Test-retest: aplicar el instrumento dos veces y observar estabilidad cuando el constructo debería permanecer.\n- Formas paralelas: comparar dos versiones equivalentes.\n- Mitades partidas: comparar partes del instrumento.\n- Alfa de Cronbach: estima consistencia interna de ítems bajo determinados supuestos.\n- Acuerdo entre evaluadores: examina si distintos codificadores o jueces llegan a resultados consistentes; puede usarse, según el tipo de dato, un índice como kappa."
+     },
+     {
+      "titulo": "Relación entre validez y confiabilidad",
+      "texto": "Un instrumento puede ser confiable pero medir lo equivocado. Por ejemplo, una báscula que siempre marca 3 kg de más podría ser consistente, pero no exacta para medir el peso real.\n\nLa consistencia es necesaria para una medición sólida, pero no basta para demostrar validez.\n\nNo interpretes alfa de Cronbach como prueba automática de validez, ni como garantía de que la escala sea unidimensional. Su evaluación depende del tipo de ítems y del modelo de medición."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Explicación",
+      "texto": "La validez pregunta si la evidencia y el instrumento permiten interpretar lo que se pretende medir. La confiabilidad se refiere a consistencia de mediciones bajo condiciones comparables. El alfa de Cronbach estima consistencia interna de conjuntos de ítems, pero no demuestra por sí solo validez ni unidimensionalidad. La triangulación contrasta métodos, fuentes, investigadores o perspectivas."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Paso a paso",
+      "texto": "1. Define el constructo y la interpretación de los puntajes.\n2. Revisa cobertura del contenido y claridad con especialistas.\n3. Realiza piloto y estudia consistencia y estabilidad.\n4. Obtén evidencia de validez adecuada al uso.\n5. Si triangulas, especifica qué fuentes o métodos se contrastan y para qué."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Errores frecuentes",
+      "texto": "• Interpretar alfa alto como prueba completa de validez.\n• Tratar validez como una propiedad permanente del cuestionario, sin considerar población y uso.\n• Confundir triangulación con repetir la misma encuesta tres veces."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejemplos resueltos",
+      "texto": "Ejemplo 1. Un cuestionario da resultados parecidos al repetirse, pero sus preguntas no representan el concepto de interés.\nSolución: Puede ser confiable y aun así carecer de validez suficiente.\nPor qué: Consistencia no garantiza que se mida el constructo correcto.\n\nEjemplo 2. Se combinan entrevistas, observaciones y documentos para estudiar una práctica escolar.\nSolución: Triangulación metodológica y de fuentes.\nPor qué: Las evidencias se contrastan para construir una interpretación más robusta."
+     },
+     {
+      "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
+      "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
+     }
+    ],
     "grupo": "Instrumentos"
    },
    {
@@ -879,34 +879,6 @@
     "grupo": "Verbos y tiempos"
    },
    {
-    "n": 34,
-    "titulo": "Cláusulas adverbiales",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 34: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué son",
-      "texto": "Una cláusula adverbial es una subordinada que aporta información de tiempo, causa, condición, contraste, propósito o resultado. Tiene sujeto y verbo.\n\nEjemplo: “Because it was raining, we stayed home”.\nLa cláusula “Because it was raining” explica la causa."
-     },
-     {
-      "titulo": "Tipos y marcadores frecuentes",
-      "texto": "Tiempo:\n- when: cuando.\n- while: mientras.\n- before: antes de que.\n- after: después de que.\n- as soon as: tan pronto como.\nEjemplo: “Call me when you arrive”.\n\nCausa:\n- because: porque.\n- since/as: puesto que/como, según contexto.\nEjemplo: “Because she was ill, she stayed home”.\n\nCondición:\n- if: si.\n- unless: a menos que.\nEjemplo: “If you need help, call me”.\n\nContraste o concesión:\n- although/even though: aunque.\n- whereas/while: mientras que, en contraste.\nEjemplo: “Although the test was difficult, she passed”.\n\nPropósito:\n- so that: para que.\nEjemplo: “He spoke slowly so that everyone could understand”.\n\nResultado:\n- so...that: tan...que.\nEjemplo: “The text was so complex that I read it twice”."
-     },
-     {
-      "titulo": "Puntuación",
-      "texto": "Si la cláusula adverbial aparece primero, normalmente se separa con coma:\n“Because it was late, we went home”.\n\nSi aparece después de la cláusula principal, normalmente no se necesita coma:\n“We went home because it was late”."
-     },
-     {
-      "titulo": "Cláusula frente a frase preposicional",
-      "texto": "Because + cláusula con sujeto y verbo:\n“because it was raining”.\n\nBecause of + sustantivo o frase nominal:\n“because of the rain”.\n\nAlthough + cláusula:\n“although he was tired”.\n\nDespite / in spite of + sustantivo o gerundio:\n“despite the rain”; “in spite of being tired”."
-     },
-     {
-      "titulo": "Orden de palabras en cláusulas subordinadas",
-      "texto": "En una cláusula adverbial se usa el orden normal sujeto + verbo. No inviertas el orden como si fuera pregunta directa.\n\nCorrecto: “I don't know when she arrives”.\nIncorrecto: “I don't know when does she arrive”."
-     }
-    ],
-    "grupo": "Oraciones y conectores"
-   },
-   {
     "n": 35,
     "titulo": "Voz pasiva y raíces de palabras",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 35: material didáctico complementario, no oficial",
@@ -934,6 +906,34 @@
      {
       "titulo": "Cómo deducir una palabra desconocida",
       "texto": "1. Busca prefijo, raíz y sufijo.\n2. Identifica si la palabra funciona como sustantivo, verbo, adjetivo o adverbio.\n3. Lee la oración completa y las frases cercanas.\n4. Sustituye mentalmente por una definición posible.\n5. Comprueba que la opción funcione gramatical y semánticamente.\n\nNo atribuyas una definición exacta solo por la raíz: el contexto y la historia de la palabra pueden modificar el significado."
+     }
+    ],
+    "grupo": "Oraciones y conectores"
+   },
+   {
+    "n": 34,
+    "titulo": "Cláusulas adverbiales",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 34: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué son",
+      "texto": "Una cláusula adverbial es una subordinada que aporta información de tiempo, causa, condición, contraste, propósito o resultado. Tiene sujeto y verbo.\n\nEjemplo: “Because it was raining, we stayed home”.\nLa cláusula “Because it was raining” explica la causa."
+     },
+     {
+      "titulo": "Tipos y marcadores frecuentes",
+      "texto": "Tiempo:\n- when: cuando.\n- while: mientras.\n- before: antes de que.\n- after: después de que.\n- as soon as: tan pronto como.\nEjemplo: “Call me when you arrive”.\n\nCausa:\n- because: porque.\n- since/as: puesto que/como, según contexto.\nEjemplo: “Because she was ill, she stayed home”.\n\nCondición:\n- if: si.\n- unless: a menos que.\nEjemplo: “If you need help, call me”.\n\nContraste o concesión:\n- although/even though: aunque.\n- whereas/while: mientras que, en contraste.\nEjemplo: “Although the test was difficult, she passed”.\n\nPropósito:\n- so that: para que.\nEjemplo: “He spoke slowly so that everyone could understand”.\n\nResultado:\n- so...that: tan...que.\nEjemplo: “The text was so complex that I read it twice”."
+     },
+     {
+      "titulo": "Puntuación",
+      "texto": "Si la cláusula adverbial aparece primero, normalmente se separa con coma:\n“Because it was late, we went home”.\n\nSi aparece después de la cláusula principal, normalmente no se necesita coma:\n“We went home because it was late”."
+     },
+     {
+      "titulo": "Cláusula frente a frase preposicional",
+      "texto": "Because + cláusula con sujeto y verbo:\n“because it was raining”.\n\nBecause of + sustantivo o frase nominal:\n“because of the rain”.\n\nAlthough + cláusula:\n“although he was tired”.\n\nDespite / in spite of + sustantivo o gerundio:\n“despite the rain”; “in spite of being tired”."
+     },
+     {
+      "titulo": "Orden de palabras en cláusulas subordinadas",
+      "texto": "En una cláusula adverbial se usa el orden normal sujeto + verbo. No inviertas el orden como si fuera pregunta directa.\n\nCorrecto: “I don't know when she arrives”.\nIncorrecto: “I don't know when does she arrive”."
      }
     ],
     "grupo": "Oraciones y conectores"
@@ -971,6 +971,33 @@
  "ingles|Leer en busca de información y argumento": {
   "secciones": [],
   "profundizacion": [
+   {
+    "n": 3,
+    "titulo": "Academic vocabulary and contextual meaning",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Academic vocabulary is often polysemous: the same word can change meaning by discipline and context. Guessing from cognates is useful but dangerous because false friends exist. Look at grammatical role, collocations, examples and contrast markers."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determine whether the unknown item is a noun, verb, adjective or adverb.\n2. Read the full sentence and adjacent sentences.\n3. Use examples, definitions and contrast to infer meaning.\n4. Check whether a similar Spanish word is a false cognate."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Translating word-for-word.\n• Assuming every cognate has the same meaning.\n• Ignoring the word’s grammatical function."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “The intervention was feasible given the available resources.”\nSolución: Feasible means possible or practicable under the circumstances.\nPor qué: The resource condition provides the clue."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. In “The findings are consistent with prior research”, consistent means…\nRespuesta: In agreement with\nProcedimiento: The phrase indicates compatibility with earlier findings.\n\nEjercicio 2. In “The authors address a limitation”, address most likely means…\nRespuesta: Deal with or discuss\nProcedimiento: In academic context, address means tratar o abordar."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 52 (nivel Intermediate B1-B2); material didáctico no oficial"
+   },
    {
     "n": 36,
     "titulo": "Comprensión lectora de nivel B2",
@@ -1040,33 +1067,6 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 50 (nivel Intermediate B1-B2); material didáctico no oficial"
-   },
-   {
-    "n": 3,
-    "titulo": "Academic vocabulary and contextual meaning",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Academic vocabulary is often polysemous: the same word can change meaning by discipline and context. Guessing from cognates is useful but dangerous because false friends exist. Look at grammatical role, collocations, examples and contrast markers."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Determine whether the unknown item is a noun, verb, adjective or adverb.\n2. Read the full sentence and adjacent sentences.\n3. Use examples, definitions and contrast to infer meaning.\n4. Check whether a similar Spanish word is a false cognate."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Translating word-for-word.\n• Assuming every cognate has the same meaning.\n• Ignoring the word’s grammatical function."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. “The intervention was feasible given the available resources.”\nSolución: Feasible means possible or practicable under the circumstances.\nPor qué: The resource condition provides the clue."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. In “The findings are consistent with prior research”, consistent means…\nRespuesta: In agreement with\nProcedimiento: The phrase indicates compatibility with earlier findings.\n\nEjercicio 2. In “The authors address a limitation”, address most likely means…\nRespuesta: Deal with or discuss\nProcedimiento: In academic context, address means tratar o abordar."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 52 (nivel Intermediate B1-B2); material didáctico no oficial"
    }
   ]
  },
@@ -1118,33 +1118,6 @@
   ],
   "profundizacion": [
    {
-    "n": 1,
-    "titulo": "Conectores, cohesión y coherencia",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La cohesión conecta partes de un texto mediante pronombres, repeticiones controladas, referencias y conectores. La coherencia organiza las ideas para que tengan sentido global. El conector debe expresar la relación lógica correcta: causa, consecuencia, contraste, adición, condición o secuencia."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Determina qué relación existe entre las dos ideas.\n2. Elige un conector que exprese esa relación.\n3. Revisa que los pronombres tengan un referente claro.\n4. Comprueba que el orden de las ideas forme un argumento coherente."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Elegir conectores por estilo y no por sentido.\n• Usar “por lo tanto” para introducir una causa.\n• Referencias ambiguas con “esto”, “aquello” o “ellos”."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. “El estudio tuvo una muestra pequeña; ___, sus resultados deben interpretarse con cautela”.\nSolución: por tanto / en consecuencia.\nPor qué: La segunda idea es consecuencia de la primera.\n\nEjemplo 2. “La estrategia parece costosa; ___, puede reducir gastos a largo plazo”.\nSolución: sin embargo.\nPor qué: Se establece contraste."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.\nRespuesta: por ello\nProcedimiento: La conclusión se presenta como consecuencia del resultado.\n\nEjercicio 2. Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.\nRespuesta: sin embargo\nProcedimiento: La segunda idea contrasta con la primera."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 32 (nivel Intermedio); material didáctico no oficial"
-   },
-   {
     "n": 2,
     "titulo": "Orden lógico, precisión y economía expresiva",
     "secciones": [
@@ -1170,6 +1143,33 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 60 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 1,
+    "titulo": "Conectores, cohesión y coherencia",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La cohesión conecta partes de un texto mediante pronombres, repeticiones controladas, referencias y conectores. La coherencia organiza las ideas para que tengan sentido global. El conector debe expresar la relación lógica correcta: causa, consecuencia, contraste, adición, condición o secuencia."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Determina qué relación existe entre las dos ideas.\n2. Elige un conector que exprese esa relación.\n3. Revisa que los pronombres tengan un referente claro.\n4. Comprueba que el orden de las ideas forme un argumento coherente."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Elegir conectores por estilo y no por sentido.\n• Usar “por lo tanto” para introducir una causa.\n• Referencias ambiguas con “esto”, “aquello” o “ellos”."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “El estudio tuvo una muestra pequeña; ___, sus resultados deben interpretarse con cautela”.\nSolución: por tanto / en consecuencia.\nPor qué: La segunda idea es consecuencia de la primera.\n\nEjemplo 2. “La estrategia parece costosa; ___, puede reducir gastos a largo plazo”.\nSolución: sin embargo.\nPor qué: Se establece contraste."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.\nRespuesta: por ello\nProcedimiento: La conclusión se presenta como consecuencia del resultado.\n\nEjercicio 2. Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.\nRespuesta: sin embargo\nProcedimiento: La segunda idea contrasta con la primera."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 32 (nivel Intermedio); material didáctico no oficial"
    }
   ]
  },
@@ -1235,6 +1235,58 @@
   ],
   "profundizacion": [
    {
+    "n": 5,
+    "titulo": "Concordancia, categorías gramaticales y estructura oracional",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La concordancia exige correspondencia entre sujeto y verbo, y entre sustantivo y adjetivo. Para resolver reactivos de corrección, localiza el núcleo del sujeto, no te dejes engañar por complementos intermedios y revisa número, persona y género."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Localiza el verbo conjugado.\n2. Pregunta quién realiza o experimenta la acción para hallar el sujeto.\n3. Identifica el núcleo del sujeto; un complemento largo no cambia su número.\n4. Verifica concordancia de verbo, determinantes y adjetivos.\n5. Comprueba que la oración sea completa y lógica."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Hacer concordar el verbo con el sustantivo más cercano aunque no sea el núcleo.\n• Confundir sujeto tácito con ausencia de sujeto.\n• Aceptar oraciones con fragmentos sin verbo principal."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. “La lista de propuestas fueron aprobadas”.\nSolución: “La lista de propuestas fue aprobada”.\nPor qué: El núcleo del sujeto es “lista”, singular."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Corrige: “El grupo de investigadoras presentaron el informe”.\nRespuesta: El grupo de investigadoras presentó el informe.\nProcedimiento: El núcleo “grupo” es singular.\n\nEjercicio 2. ¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?\nRespuesta: fueron publicados\nProcedimiento: Es la forma verbal compuesta en voz pasiva."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Estructura y cohesión"
+   },
+   {
+    "n": 25,
+    "titulo": "Marcadores textuales y cohesión",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 25: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué son los marcadores textuales",
+      "texto": "Son expresiones que hacen explícita la relación lógica entre partes del texto. Orientan al lector sobre cómo debe conectar las ideas.\n\nAdición: además, asimismo, también, de igual manera.\nContraste: sin embargo, no obstante, en cambio, por el contrario.\nCausa: porque, puesto que, debido a que.\nConsecuencia: por ello, por tanto, en consecuencia, de ahí que.\nEjemplificación: por ejemplo, en particular, como muestra.\nOrden: primero, después, por último, finalmente.\nReformulación: es decir, en otras palabras, dicho de otro modo.\nConclusión: en suma, en conclusión, en síntesis."
+     },
+     {
+      "titulo": "Cómo elegir el marcador",
+      "texto": "Primero identifica la relación entre las ideas; después elige el conector.\n\nEjemplo:\n“El instrumento tenía buena consistencia interna. ______, no cubría todos los contenidos del constructo”.\nLa relación es de contraste. Conector adecuado: “Sin embargo”.\n\nNo elijas “por tanto”, porque la segunda oración no es una consecuencia de la primera; más bien introduce una limitación que contrasta con la fortaleza anterior."
+     },
+     {
+      "titulo": "Cohesión",
+      "texto": "La cohesión es la conexión lingüística entre las partes de un texto. Puede lograrse mediante:\n- Referencia: pronombres que remiten a un elemento anterior. “El estudio fue longitudinal. Este siguió a los mismos participantes”.\n- Sustitución: reemplazar un término por otro equivalente para evitar repetición.\n- Elipsis: omitir un elemento que se entiende por el contexto.\n- Conectores: hacer visible la relación lógica.\n- Repetición controlada de palabras clave: a veces repetir el término exacto es más claro que forzar un sinónimo."
+     },
+     {
+      "titulo": "Cohesión no es lo mismo que coherencia",
+      "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
+     }
+    ],
+    "grupo": "Estructura y cohesión"
+   },
+   {
     "n": 20,
     "titulo": "Gerundio y gerundio de posterioridad",
     "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 20: material didáctico complementario, no oficial",
@@ -1297,58 +1349,6 @@
      }
     ],
     "grupo": "Errores frecuentes"
-   },
-   {
-    "n": 5,
-    "titulo": "Concordancia, categorías gramaticales y estructura oracional",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La concordancia exige correspondencia entre sujeto y verbo, y entre sustantivo y adjetivo. Para resolver reactivos de corrección, localiza el núcleo del sujeto, no te dejes engañar por complementos intermedios y revisa número, persona y género."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Localiza el verbo conjugado.\n2. Pregunta quién realiza o experimenta la acción para hallar el sujeto.\n3. Identifica el núcleo del sujeto; un complemento largo no cambia su número.\n4. Verifica concordancia de verbo, determinantes y adjetivos.\n5. Comprueba que la oración sea completa y lógica."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Hacer concordar el verbo con el sustantivo más cercano aunque no sea el núcleo.\n• Confundir sujeto tácito con ausencia de sujeto.\n• Aceptar oraciones con fragmentos sin verbo principal."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. “La lista de propuestas fueron aprobadas”.\nSolución: “La lista de propuestas fue aprobada”.\nPor qué: El núcleo del sujeto es “lista”, singular."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Corrige: “El grupo de investigadoras presentaron el informe”.\nRespuesta: El grupo de investigadoras presentó el informe.\nProcedimiento: El núcleo “grupo” es singular.\n\nEjercicio 2. ¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?\nRespuesta: fueron publicados\nProcedimiento: Es la forma verbal compuesta en voz pasiva."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Estructura y cohesión"
-   },
-   {
-    "n": 25,
-    "titulo": "Marcadores textuales y cohesión",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 25: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué son los marcadores textuales",
-      "texto": "Son expresiones que hacen explícita la relación lógica entre partes del texto. Orientan al lector sobre cómo debe conectar las ideas.\n\nAdición: además, asimismo, también, de igual manera.\nContraste: sin embargo, no obstante, en cambio, por el contrario.\nCausa: porque, puesto que, debido a que.\nConsecuencia: por ello, por tanto, en consecuencia, de ahí que.\nEjemplificación: por ejemplo, en particular, como muestra.\nOrden: primero, después, por último, finalmente.\nReformulación: es decir, en otras palabras, dicho de otro modo.\nConclusión: en suma, en conclusión, en síntesis."
-     },
-     {
-      "titulo": "Cómo elegir el marcador",
-      "texto": "Primero identifica la relación entre las ideas; después elige el conector.\n\nEjemplo:\n“El instrumento tenía buena consistencia interna. ______, no cubría todos los contenidos del constructo”.\nLa relación es de contraste. Conector adecuado: “Sin embargo”.\n\nNo elijas “por tanto”, porque la segunda oración no es una consecuencia de la primera; más bien introduce una limitación que contrasta con la fortaleza anterior."
-     },
-     {
-      "titulo": "Cohesión",
-      "texto": "La cohesión es la conexión lingüística entre las partes de un texto. Puede lograrse mediante:\n- Referencia: pronombres que remiten a un elemento anterior. “El estudio fue longitudinal. Este siguió a los mismos participantes”.\n- Sustitución: reemplazar un término por otro equivalente para evitar repetición.\n- Elipsis: omitir un elemento que se entiende por el contexto.\n- Conectores: hacer visible la relación lógica.\n- Repetición controlada de palabras clave: a veces repetir el término exacto es más claro que forzar un sinónimo."
-     },
-     {
-      "titulo": "Cohesión no es lo mismo que coherencia",
-      "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
-     }
-    ],
-    "grupo": "Estructura y cohesión"
    }
   ]
  },
@@ -1829,6 +1829,70 @@
   ],
   "profundizacion": [
    {
+    "n": 3,
+    "titulo": "Potencias y leyes de exponentes",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "Una potencia expresa una multiplicación repetida: aⁿ es a multiplicado por sí mismo n veces. Cuando se multiplican potencias de la misma base, se suman exponentes; al dividirlas, se restan; una potencia elevada a otra potencia multiplica exponentes. Estas reglas dependen de que la base y denominadores cumplan las condiciones indicadas."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Identifica la base y el exponente.\n2. Verifica si las bases son iguales.\n3. Aplica la regla adecuada sin cambiar la base.\n4. Simplifica exponentes negativos o cero cuando corresponda.\n5. No combines términos con bases diferentes como si fueran iguales."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Producto de potencias de igual base: aᵐ·aⁿ=aᵐ⁺ⁿ  (Misma base.)\nCociente de potencias de igual base: aᵐ/aⁿ=aᵐ⁻ⁿ  (a≠0.)\nPotencia de una potencia: (aᵐ)ⁿ=aᵐⁿ  (Bases reales dentro del dominio indicado.)\nExponente cero: a⁰=1  (a≠0.)\nExponente negativo: a⁻ⁿ=1/aⁿ  (a≠0.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Sumar exponentes cuando las bases son diferentes.\n• Confundir (a+b)² con a²+b².\n• Usar a⁰=0; en realidad a⁰=1 si a≠0."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. (x³)(x⁵)/x²\nSolución: x^(3+5-2)=x⁶, para x≠0.\nPor qué: Producto suma exponentes y cociente resta exponentes.\n\nEjemplo 2. (2a³)²\nSolución: 2²·(a³)²=4a⁶.\nPor qué: La potencia se distribuye a cada factor y se multiplican exponentes."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Potencias y radicales"
+   },
+   {
+    "n": 4,
+    "titulo": "Radicales y exponentes fraccionarios",
+    "secciones": [
+     {
+      "titulo": "Explicación",
+      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
+     },
+     {
+      "titulo": "Paso a paso",
+      "texto": "1. Busca dentro del radical factores que sean potencias perfectas.\n2. Saca del radical la raíz de esos factores.\n3. Mantén dentro los factores que no sean potencias perfectas.\n4. Revisa el dominio: una raíz de índice par en números reales requiere radicando no negativo."
+     },
+     {
+      "titulo": "Fórmulas",
+      "texto": "Exponente fraccionario: a^(m/n)=ⁿ√(aᵐ)  (En reales, el radicando debe respetar el dominio de raíces pares.)\nProducto de radicales (mismo índice): ⁿ√a · ⁿ√b = ⁿ√(ab)  (En reales, respeta los dominios de los radicandos.)"
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "• Separar una suma dentro de la raíz.\n• Olvidar que √(x²)=|x| en los reales.\n• Perder el signo o el índice del radical."
+     },
+     {
+      "titulo": "Ejemplos resueltos",
+      "texto": "Ejemplo 1. Simplifica √72.\nSolución: √(36·2)=6√2.\nPor qué: 36 es el mayor cuadrado perfecto que divide a 72.\n\nEjemplo 2. Expresa 16^(3/4).\nSolución: (⁴√16)³=2³=8.\nPor qué: El denominador del exponente indica la raíz y el numerador la potencia."
+     },
+     {
+      "titulo": "Ejercicios con respuesta",
+      "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
+     }
+    ],
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Potencias y radicales"
+   },
+   {
     "n": 5,
     "titulo": "Expresiones algebraicas y propiedad distributiva",
     "secciones": [
@@ -1923,70 +1987,6 @@
      }
     ],
     "grupo": "Expresiones y factorización"
-   },
-   {
-    "n": 3,
-    "titulo": "Potencias y leyes de exponentes",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "Una potencia expresa una multiplicación repetida: aⁿ es a multiplicado por sí mismo n veces. Cuando se multiplican potencias de la misma base, se suman exponentes; al dividirlas, se restan; una potencia elevada a otra potencia multiplica exponentes. Estas reglas dependen de que la base y denominadores cumplan las condiciones indicadas."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Identifica la base y el exponente.\n2. Verifica si las bases son iguales.\n3. Aplica la regla adecuada sin cambiar la base.\n4. Simplifica exponentes negativos o cero cuando corresponda.\n5. No combines términos con bases diferentes como si fueran iguales."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Producto de potencias de igual base: aᵐ·aⁿ=aᵐ⁺ⁿ  (Misma base.)\nCociente de potencias de igual base: aᵐ/aⁿ=aᵐ⁻ⁿ  (a≠0.)\nPotencia de una potencia: (aᵐ)ⁿ=aᵐⁿ  (Bases reales dentro del dominio indicado.)\nExponente cero: a⁰=1  (a≠0.)\nExponente negativo: a⁻ⁿ=1/aⁿ  (a≠0.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Sumar exponentes cuando las bases son diferentes.\n• Confundir (a+b)² con a²+b².\n• Usar a⁰=0; en realidad a⁰=1 si a≠0."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. (x³)(x⁵)/x²\nSolución: x^(3+5-2)=x⁶, para x≠0.\nPor qué: Producto suma exponentes y cociente resta exponentes.\n\nEjemplo 2. (2a³)²\nSolución: 2²·(a³)²=4a⁶.\nPor qué: La potencia se distribuye a cada factor y se multiplican exponentes."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Potencias y radicales"
-   },
-   {
-    "n": 4,
-    "titulo": "Radicales y exponentes fraccionarios",
-    "secciones": [
-     {
-      "titulo": "Explicación",
-      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
-     },
-     {
-      "titulo": "Paso a paso",
-      "texto": "1. Busca dentro del radical factores que sean potencias perfectas.\n2. Saca del radical la raíz de esos factores.\n3. Mantén dentro los factores que no sean potencias perfectas.\n4. Revisa el dominio: una raíz de índice par en números reales requiere radicando no negativo."
-     },
-     {
-      "titulo": "Fórmulas",
-      "texto": "Exponente fraccionario: a^(m/n)=ⁿ√(aᵐ)  (En reales, el radicando debe respetar el dominio de raíces pares.)\nProducto de radicales (mismo índice): ⁿ√a · ⁿ√b = ⁿ√(ab)  (En reales, respeta los dominios de los radicandos.)"
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "• Separar una suma dentro de la raíz.\n• Olvidar que √(x²)=|x| en los reales.\n• Perder el signo o el índice del radical."
-     },
-     {
-      "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Simplifica √72.\nSolución: √(36·2)=6√2.\nPor qué: 36 es el mayor cuadrado perfecto que divide a 72.\n\nEjemplo 2. Expresa 16^(3/4).\nSolución: (⁴√16)³=2³=8.\nPor qué: El denominador del exponente indica la raíz y el numerador la potencia."
-     },
-     {
-      "titulo": "Ejercicios con respuesta",
-      "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
-     }
-    ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Potencias y radicales"
    },
    {
     "n": 7,
@@ -2311,34 +2311,6 @@
     "grupo": "Triángulos y semejanza"
    },
    {
-    "n": 6,
-    "titulo": "Geometría: semejanza, áreas compuestas y sectores",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 6: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Semejanza de figuras",
-      "texto": "Dos figuras son semejantes cuando tienen la misma forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una proporción constante. Pueden tener tamaños diferentes.\n\nLa razón de semejanza k compara las longitudes correspondientes.\n- Longitudes: se multiplican por k.\n- Perímetros: se multiplican por k.\n- Áreas: se multiplican por k².\n- Volúmenes: se multiplican por k³.\n\nEjemplo: un triángulo tiene lados 3, 4 y 5. Otro triángulo semejante tiene razón k=2.\nSus lados son 6, 8 y 10. Su perímetro se duplica, pero su área se multiplica por 4.\n\n¿Por qué el área por cuatro? Porque el área depende de dos dimensiones: 2×2=4."
-     },
-     {
-      "titulo": "Áreas básicas",
-      "texto": "- Rectángulo: A = base × altura.\n- Triángulo: A = (base × altura)/2.\n- Paralelogramo: A = base × altura.\n- Círculo: A = πr².\n- Trapecio: A = [(base mayor + base menor) × altura]/2.\n\nNo confundas perímetro con área. El perímetro mide longitud del contorno; el área mide superficie."
-     },
-     {
-      "titulo": "Áreas compuestas",
-      "texto": "Una figura compuesta puede dividirse en figuras conocidas o calcularse como una figura grande menos las partes que sobran.\n\nEjemplo: un rectángulo de 10 cm por 6 cm tiene recortado un rectángulo pequeño de 2 cm por 3 cm.\nPaso 1. Área grande: 10×6 = 60 cm².\nPaso 2. Área recortada: 2×3 = 6 cm².\nPaso 3. Resta: 60−6 = 54 cm².\n\nOtra estrategia es dividir una figura irregular en dos rectángulos y sumar sus áreas. Dibuja líneas auxiliares y etiqueta las medidas; no intentes calcular todo de memoria."
-     },
-     {
-      "titulo": "Sectores circulares",
-      "texto": "Un sector es una “rebanada” del círculo delimitada por dos radios y un arco.\n\nSi el ángulo central θ está medido en grados:\n\nÁrea del sector = (θ/360°) × πr²\nLongitud del arco = (θ/360°) × 2πr\n\nEjemplo: sector de 90° en un círculo de radio 4 cm.\nPaso 1. 90°/360° = 1/4.\nPaso 2. Área del círculo completo: π×4² = 16π.\nPaso 3. Área del sector: (1/4)×16π = 4π cm².\nPaso 4. Longitud del arco: (1/4)×2π×4 = 2π cm."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
-     }
-    ],
-    "grupo": "Triángulos y semejanza"
-   },
-   {
     "n": 4,
     "titulo": "Perímetros y áreas de figuras planas",
     "secciones": [
@@ -2404,6 +2376,34 @@
    },
    {
     "n": 6,
+    "titulo": "Geometría: semejanza, áreas compuestas y sectores",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 6: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Semejanza de figuras",
+      "texto": "Dos figuras son semejantes cuando tienen la misma forma: sus ángulos correspondientes son iguales y sus lados correspondientes guardan una proporción constante. Pueden tener tamaños diferentes.\n\nLa razón de semejanza k compara las longitudes correspondientes.\n- Longitudes: se multiplican por k.\n- Perímetros: se multiplican por k.\n- Áreas: se multiplican por k².\n- Volúmenes: se multiplican por k³.\n\nEjemplo: un triángulo tiene lados 3, 4 y 5. Otro triángulo semejante tiene razón k=2.\nSus lados son 6, 8 y 10. Su perímetro se duplica, pero su área se multiplica por 4.\n\n¿Por qué el área por cuatro? Porque el área depende de dos dimensiones: 2×2=4."
+     },
+     {
+      "titulo": "Áreas básicas",
+      "texto": "- Rectángulo: A = base × altura.\n- Triángulo: A = (base × altura)/2.\n- Paralelogramo: A = base × altura.\n- Círculo: A = πr².\n- Trapecio: A = [(base mayor + base menor) × altura]/2.\n\nNo confundas perímetro con área. El perímetro mide longitud del contorno; el área mide superficie."
+     },
+     {
+      "titulo": "Áreas compuestas",
+      "texto": "Una figura compuesta puede dividirse en figuras conocidas o calcularse como una figura grande menos las partes que sobran.\n\nEjemplo: un rectángulo de 10 cm por 6 cm tiene recortado un rectángulo pequeño de 2 cm por 3 cm.\nPaso 1. Área grande: 10×6 = 60 cm².\nPaso 2. Área recortada: 2×3 = 6 cm².\nPaso 3. Resta: 60−6 = 54 cm².\n\nOtra estrategia es dividir una figura irregular en dos rectángulos y sumar sus áreas. Dibuja líneas auxiliares y etiqueta las medidas; no intentes calcular todo de memoria."
+     },
+     {
+      "titulo": "Sectores circulares",
+      "texto": "Un sector es una “rebanada” del círculo delimitada por dos radios y un arco.\n\nSi el ángulo central θ está medido en grados:\n\nÁrea del sector = (θ/360°) × πr²\nLongitud del arco = (θ/360°) × 2πr\n\nEjemplo: sector de 90° en un círculo de radio 4 cm.\nPaso 1. 90°/360° = 1/4.\nPaso 2. Área del círculo completo: π×4² = 16π.\nPaso 3. Área del sector: (1/4)×16π = 4π cm².\nPaso 4. Longitud del arco: (1/4)×2π×4 = 2π cm."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
+     }
+    ],
+    "grupo": "Áreas, círculo y volumen"
+   },
+   {
+    "n": 6,
     "titulo": "Volumen y área superficial de sólidos",
     "secciones": [
      {
@@ -2457,33 +2457,6 @@
   ],
   "profundizacion": [
    {
-    "n": 7,
-    "titulo": "Trigonometría: ángulo de referencia e identidades",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 7: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Razones trigonométricas en un triángulo rectángulo",
-      "texto": "Respecto de un ángulo agudo θ:\n- seno = cateto opuesto / hipotenusa.\n- coseno = cateto adyacente / hipotenusa.\n- tangente = cateto opuesto / cateto adyacente.\n\nUna forma de recordarlo es SOH-CAH-TOA."
-     },
-     {
-      "titulo": "Ángulo de referencia",
-      "texto": "El ángulo de referencia es el ángulo agudo entre el lado terminal del ángulo y el eje x. Sirve para encontrar el valor absoluto de seno, coseno y tangente. Después se asigna el signo según el cuadrante.\n\nReglas por cuadrante:\n- I: seno, coseno y tangente positivos.\n- II: solo seno positivo; coseno y tangente negativos.\n- III: solo tangente positiva; seno y coseno negativos.\n- IV: solo coseno positivo; seno y tangente negativos.\n\nEjemplo: θ = 150°.\nPaso 1. Está en el cuadrante II.\nPaso 2. Ángulo de referencia: 180° − 150° = 30°.\nPaso 3. Valores de 30°: sin 30°=1/2; cos 30°=√3/2; tan 30°=1/√3.\nPaso 4. Aplica signos del cuadrante II:\n sin 150° = 1/2.\n cos 150° = −√3/2.\n tan 150° = −1/√3."
-     },
-     {
-      "titulo": "Ángulos de referencia en otros cuadrantes",
-      "texto": "- Cuadrante I: α = θ.\n- Cuadrante II: α = 180° − θ.\n- Cuadrante III: α = θ − 180°.\n- Cuadrante IV: α = 360° − θ."
-     },
-     {
-      "titulo": "Identidades básicas",
-      "texto": "Identidad pitagórica:\n\nsin²θ + cos²θ = 1\n\nRelación de tangente:\n\ntan θ = sin θ / cos θ, cuando cos θ no es cero.\n\nTambién pueden utilizarse:\n1 + tan²θ = sec²θ.\n1 + cot²θ = csc²θ.\n\nEjemplo: si sin θ = 3/5 y θ está en el primer cuadrante, calcula cos θ.\nPaso 1. Sustituye en sin²θ + cos²θ = 1.\nPaso 2. (3/5)² + cos²θ = 1.\nPaso 3. 9/25 + cos²θ = 25/25.\nPaso 4. cos²θ = 16/25.\nPaso 5. cos θ = 4/5 porque en el primer cuadrante el coseno es positivo.\n\nSi el cuadrante fuera otro, el signo podría ser negativo. La identidad entrega el cuadrado; el cuadrante decide el signo."
-     },
-     {
-      "titulo": "Errores frecuentes",
-      "texto": "- Usar el ángulo original como si siempre fuera agudo.\n- Olvidar el signo del cuadrante.\n- Confundir cateto opuesto y adyacente: dependen del ángulo elegido.\n- Elevar solo una parte de la expresión al cuadrado; sin²θ significa (sin θ)²."
-     }
-    ]
-   },
-   {
     "n": 2,
     "titulo": "Seno, coseno, tangente y ángulos notables",
     "secciones": [
@@ -2513,6 +2486,33 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 19 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 7,
+    "titulo": "Trigonometría: ángulo de referencia e identidades",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 7: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Razones trigonométricas en un triángulo rectángulo",
+      "texto": "Respecto de un ángulo agudo θ:\n- seno = cateto opuesto / hipotenusa.\n- coseno = cateto adyacente / hipotenusa.\n- tangente = cateto opuesto / cateto adyacente.\n\nUna forma de recordarlo es SOH-CAH-TOA."
+     },
+     {
+      "titulo": "Ángulo de referencia",
+      "texto": "El ángulo de referencia es el ángulo agudo entre el lado terminal del ángulo y el eje x. Sirve para encontrar el valor absoluto de seno, coseno y tangente. Después se asigna el signo según el cuadrante.\n\nReglas por cuadrante:\n- I: seno, coseno y tangente positivos.\n- II: solo seno positivo; coseno y tangente negativos.\n- III: solo tangente positiva; seno y coseno negativos.\n- IV: solo coseno positivo; seno y tangente negativos.\n\nEjemplo: θ = 150°.\nPaso 1. Está en el cuadrante II.\nPaso 2. Ángulo de referencia: 180° − 150° = 30°.\nPaso 3. Valores de 30°: sin 30°=1/2; cos 30°=√3/2; tan 30°=1/√3.\nPaso 4. Aplica signos del cuadrante II:\n sin 150° = 1/2.\n cos 150° = −√3/2.\n tan 150° = −1/√3."
+     },
+     {
+      "titulo": "Ángulos de referencia en otros cuadrantes",
+      "texto": "- Cuadrante I: α = θ.\n- Cuadrante II: α = 180° − θ.\n- Cuadrante III: α = θ − 180°.\n- Cuadrante IV: α = 360° − θ."
+     },
+     {
+      "titulo": "Identidades básicas",
+      "texto": "Identidad pitagórica:\n\nsin²θ + cos²θ = 1\n\nRelación de tangente:\n\ntan θ = sin θ / cos θ, cuando cos θ no es cero.\n\nTambién pueden utilizarse:\n1 + tan²θ = sec²θ.\n1 + cot²θ = csc²θ.\n\nEjemplo: si sin θ = 3/5 y θ está en el primer cuadrante, calcula cos θ.\nPaso 1. Sustituye en sin²θ + cos²θ = 1.\nPaso 2. (3/5)² + cos²θ = 1.\nPaso 3. 9/25 + cos²θ = 25/25.\nPaso 4. cos²θ = 16/25.\nPaso 5. cos θ = 4/5 porque en el primer cuadrante el coseno es positivo.\n\nSi el cuadrante fuera otro, el signo podría ser negativo. La identidad entrega el cuadrado; el cuadrante decide el signo."
+     },
+     {
+      "titulo": "Errores frecuentes",
+      "texto": "- Usar el ángulo original como si siempre fuera agudo.\n- Olvidar el signo del cuadrante.\n- Confundir cateto opuesto y adyacente: dependen del ángulo elegido.\n- Elevar solo una parte de la expresión al cuadrado; sin²θ significa (sin θ)²."
+     }
+    ]
    }
   ]
  },
@@ -3194,29 +3194,6 @@
     ]
    },
    {
-    "n": 30,
-    "titulo": "Lectura de tablas",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 30: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Antes de calcular",
-      "texto": "1. Lee el título: indica qué se mide.\n2. Revisa la fuente y la fecha.\n3. Identifica unidades: personas, porcentajes, miles, pesos, años.\n4. Lee encabezados de filas y columnas.\n5. Comprueba si los datos son totales, porcentajes, tasas o promedios."
-     },
-     {
-      "titulo": "Diferencia entre cantidad y porcentaje",
-      "texto": "Ejemplo:\nGrupo A: 40 de 100 estudiantes aprobaron.\nGrupo B: 60 de 200 estudiantes aprobaron.\n\nEn cantidad absoluta, B tuvo más aprobados (60 frente a 40).\nEn porcentaje, A tuvo mayor tasa de aprobación (40 % frente a 30 %).\n\nLa pregunta determina qué medida debe compararse."
-     },
-     {
-      "titulo": "Comparaciones",
-      "texto": "Para calcular una proporción:\nporcentaje = parte / total × 100.\n\nPara comparar cambios en el tiempo, distingue:\n- Diferencia absoluta: nuevo − anterior.\n- Variación relativa: (nuevo − anterior)/anterior × 100.\n\nEjemplo: los casos pasan de 50 a 65.\nDiferencia: 15 casos.\nVariación: 15/50×100 = 30 %."
-     },
-     {
-      "titulo": "Cuidado con las inferencias",
-      "texto": "Una tabla puede mostrar asociación o diferencia, pero no necesariamente causalidad. Si una categoría tiene un valor mayor, no inventes la razón si la tabla no la proporciona.\n\nTambién revisa si el total cambia entre columnas. Comparar porcentajes con denominadores distintos puede ser engañoso si no se identifica la base."
-     }
-    ]
-   },
-   {
     "n": 3,
     "titulo": "Idea principal, tema y estructura del texto",
     "secciones": [
@@ -3242,6 +3219,29 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 27 (nivel Fundamental); material didáctico no oficial"
+   },
+   {
+    "n": 30,
+    "titulo": "Lectura de tablas",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 30: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Antes de calcular",
+      "texto": "1. Lee el título: indica qué se mide.\n2. Revisa la fuente y la fecha.\n3. Identifica unidades: personas, porcentajes, miles, pesos, años.\n4. Lee encabezados de filas y columnas.\n5. Comprueba si los datos son totales, porcentajes, tasas o promedios."
+     },
+     {
+      "titulo": "Diferencia entre cantidad y porcentaje",
+      "texto": "Ejemplo:\nGrupo A: 40 de 100 estudiantes aprobaron.\nGrupo B: 60 de 200 estudiantes aprobaron.\n\nEn cantidad absoluta, B tuvo más aprobados (60 frente a 40).\nEn porcentaje, A tuvo mayor tasa de aprobación (40 % frente a 30 %).\n\nLa pregunta determina qué medida debe compararse."
+     },
+     {
+      "titulo": "Comparaciones",
+      "texto": "Para calcular una proporción:\nporcentaje = parte / total × 100.\n\nPara comparar cambios en el tiempo, distingue:\n- Diferencia absoluta: nuevo − anterior.\n- Variación relativa: (nuevo − anterior)/anterior × 100.\n\nEjemplo: los casos pasan de 50 a 65.\nDiferencia: 15 casos.\nVariación: 15/50×100 = 30 %."
+     },
+     {
+      "titulo": "Cuidado con las inferencias",
+      "texto": "Una tabla puede mostrar asociación o diferencia, pero no necesariamente causalidad. Si una categoría tiene un valor mayor, no inventes la razón si la tabla no la proporciona.\n\nTambién revisa si el total cambia entre columnas. Comparar porcentajes con denominadores distintos puede ser engañoso si no se identifica la base."
+     }
+    ]
    }
   ]
  },
@@ -3281,30 +3281,6 @@
   ],
   "profundizacion": [
    {
-    "n": 26,
-    "titulo": "Inferencia y conclusión",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 26: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Inferencia",
-      "texto": "Inferir es obtener una información que no está expresada literalmente, pero que puede deducirse a partir de pistas del texto.\n\nEjemplo:\nTexto: “Al salir de casa, Elena tomó un paraguas, miró las nubes oscuras y guardó el teléfono en una bolsa”.\nInferencia razonable: Elena espera lluvia o considera probable que llueva.\nEl texto no afirma literalmente “va a llover”; la inferencia se apoya en las pistas.\n\nUna inferencia válida no es cualquier idea posible. Debe estar apoyada por el texto y no agregar supuestos innecesarios."
-     },
-     {
-      "titulo": "Conclusión",
-      "texto": "Una conclusión es una afirmación de cierre que integra los datos o argumentos relevantes y responde a la pregunta que se está analizando. Puede ser explícita al final del texto o construirse al terminar la lectura.\n\nEjemplo:\nPremisas del texto: el programa redujo los tiempos de espera en tres clínicas, pero no modificó el número de consultas disponibles.\nConclusión prudente: “El programa mejoró la organización de la atención, pero no aumentó la capacidad total de consulta”."
-     },
-     {
-      "titulo": "Diferencia práctica",
-      "texto": "- Inferencia: paso interpretativo local o global a partir de indicios no literales.\n- Conclusión: síntesis o juicio que se desprende del conjunto de datos y argumentos.\n\nAmbas pueden estar implícitas. La inferencia suele responder “¿qué se puede deducir?”; la conclusión, “¿qué resultado general se sostiene después de considerar la evidencia?”."
-     },
-     {
-      "titulo": "Cómo resolver",
-      "texto": "1. Subraya la información explícita.\n2. Identifica la relación lógica entre las pistas.\n3. Formula una deducción que no vaya más allá del texto.\n4. Descarta opciones que introduzcan causas, intenciones o datos no mencionados.\n5. Si piden conclusión, revisa el conjunto del texto, no una frase aislada."
-     }
-    ],
-    "grupo": "Inferir y concluir"
-   },
-   {
     "n": 3,
     "titulo": "Información explícita, inferencias y conclusiones",
     "secciones": [
@@ -3330,6 +3306,30 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 28 (nivel Fundamental); material didáctico no oficial",
+    "grupo": "Inferir y concluir"
+   },
+   {
+    "n": 26,
+    "titulo": "Inferencia y conclusión",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 26: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Inferencia",
+      "texto": "Inferir es obtener una información que no está expresada literalmente, pero que puede deducirse a partir de pistas del texto.\n\nEjemplo:\nTexto: “Al salir de casa, Elena tomó un paraguas, miró las nubes oscuras y guardó el teléfono en una bolsa”.\nInferencia razonable: Elena espera lluvia o considera probable que llueva.\nEl texto no afirma literalmente “va a llover”; la inferencia se apoya en las pistas.\n\nUna inferencia válida no es cualquier idea posible. Debe estar apoyada por el texto y no agregar supuestos innecesarios."
+     },
+     {
+      "titulo": "Conclusión",
+      "texto": "Una conclusión es una afirmación de cierre que integra los datos o argumentos relevantes y responde a la pregunta que se está analizando. Puede ser explícita al final del texto o construirse al terminar la lectura.\n\nEjemplo:\nPremisas del texto: el programa redujo los tiempos de espera en tres clínicas, pero no modificó el número de consultas disponibles.\nConclusión prudente: “El programa mejoró la organización de la atención, pero no aumentó la capacidad total de consulta”."
+     },
+     {
+      "titulo": "Diferencia práctica",
+      "texto": "- Inferencia: paso interpretativo local o global a partir de indicios no literales.\n- Conclusión: síntesis o juicio que se desprende del conjunto de datos y argumentos.\n\nAmbas pueden estar implícitas. La inferencia suele responder “¿qué se puede deducir?”; la conclusión, “¿qué resultado general se sostiene después de considerar la evidencia?”."
+     },
+     {
+      "titulo": "Cómo resolver",
+      "texto": "1. Subraya la información explícita.\n2. Identifica la relación lógica entre las pistas.\n3. Formula una deducción que no vaya más allá del texto.\n4. Descarta opciones que introduzcan causas, intenciones o datos no mencionados.\n5. Si piden conclusión, revisa el conjunto del texto, no una frase aislada."
+     }
+    ],
     "grupo": "Inferir y concluir"
    },
    {
@@ -3410,29 +3410,6 @@
   ],
   "profundizacion": [
    {
-    "n": 28,
-    "titulo": "Lectura de textos comparados",
-    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 28: material didáctico complementario, no oficial",
-    "secciones": [
-     {
-      "titulo": "Qué se compara",
-      "texto": "Dos pasajes pueden hablar del mismo asunto desde enfoques diferentes. La tarea consiste en identificar coincidencias, diferencias, argumentos, propósitos y relaciones entre las posturas.\n\nNo basta con resumir cada texto por separado; hay que establecer la relación entre ambos."
-     },
-     {
-      "titulo": "Matriz de comparación",
-      "texto": "Para cada texto anota:\n- Tema común.\n- Tesis o idea central.\n- Postura del autor.\n- Argumentos o evidencias principales.\n- Conceptos que ambos comparten.\n- Aspectos en que discrepan.\n- Propósito comunicativo."
-     },
-     {
-      "titulo": "Ejemplo",
-      "texto": "Texto A: sostiene que la educación a distancia amplía el acceso porque reduce las barreras geográficas.\nTexto B: reconoce esa ventaja, pero señala que las desigualdades de conectividad limitan sus beneficios.\n\nCoincidencia: ambos analizan la relación entre educación a distancia y acceso.\nDiferencia: A enfatiza la ampliación de oportunidades; B subraya las condiciones materiales que pueden reproducir desigualdades.\nRelación: B matiza la postura de A, no necesariamente la contradice por completo."
-     },
-     {
-      "titulo": "Cómo resolver una pregunta comparativa",
-      "texto": "1. Lee cada texto por separado y resume su postura en una oración.\n2. Identifica si el segundo texto confirma, amplía, matiza, ejemplifica o contradice al primero.\n3. Verifica que la opción elegida se apoye en los dos pasajes.\n4. Evita atribuir a un autor afirmaciones del otro."
-     }
-    ]
-   },
-   {
     "n": 2,
     "titulo": "Argumentación, evidencia y falacias básicas",
     "secciones": [
@@ -3458,6 +3435,29 @@
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 30 (nivel Intermedio); material didáctico no oficial"
+   },
+   {
+    "n": 28,
+    "titulo": "Lectura de textos comparados",
+    "fuente": "CENEVAL_LAB_explicaciones_didacticas.txt (v1.0), tema 28: material didáctico complementario, no oficial",
+    "secciones": [
+     {
+      "titulo": "Qué se compara",
+      "texto": "Dos pasajes pueden hablar del mismo asunto desde enfoques diferentes. La tarea consiste en identificar coincidencias, diferencias, argumentos, propósitos y relaciones entre las posturas.\n\nNo basta con resumir cada texto por separado; hay que establecer la relación entre ambos."
+     },
+     {
+      "titulo": "Matriz de comparación",
+      "texto": "Para cada texto anota:\n- Tema común.\n- Tesis o idea central.\n- Postura del autor.\n- Argumentos o evidencias principales.\n- Conceptos que ambos comparten.\n- Aspectos en que discrepan.\n- Propósito comunicativo."
+     },
+     {
+      "titulo": "Ejemplo",
+      "texto": "Texto A: sostiene que la educación a distancia amplía el acceso porque reduce las barreras geográficas.\nTexto B: reconoce esa ventaja, pero señala que las desigualdades de conectividad limitan sus beneficios.\n\nCoincidencia: ambos analizan la relación entre educación a distancia y acceso.\nDiferencia: A enfatiza la ampliación de oportunidades; B subraya las condiciones materiales que pueden reproducir desigualdades.\nRelación: B matiza la postura de A, no necesariamente la contradice por completo."
+     },
+     {
+      "titulo": "Cómo resolver una pregunta comparativa",
+      "texto": "1. Lee cada texto por separado y resume su postura en una oración.\n2. Identifica si el segundo texto confirma, amplía, matiza, ejemplifica o contradice al primero.\n3. Verifica que la opción elegida se apoye en los dos pasajes.\n4. Evita atribuir a un autor afirmaciones del otro."
+     }
+    ]
    }
   ]
  },

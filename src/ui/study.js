@@ -2,40 +2,41 @@
 const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ', 'por-reforzar': 'Por reforzar', 'no-aprobado': 'No aprobado' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
-const ORDEN_AREAS = ['metodologia', 'lectora', 'redaccion', 'matematico', 'ingles', 'extra'];
+const ORDEN_AREAS = ['lectora', 'redaccion', 'matematico', 'metodologia', 'ingles', 'extra'];
+// Orden pedagógico de estudio. No es el orden de presentación del EXANI-III (los simulacros usan OFFICIAL_BLUEPRINT).
 const ORDEN_ESTUDIO = {
-  metodologia: [['Fundamentos de la investigación', ['Paradigmas de la investigación', 'Construcción del conocimiento científico']],
-    ['El proceso de investigación', ['Planteamiento del problema', 'Método', 'Resultados']]],
   lectora: [['Localizar', ['Identificación de información']], ['Comprender', ['Interpretación']], ['Valorar', ['Evaluación de la forma y el contenido']]],
-  redaccion: [['Escribir con sentido', ['Comunicativa']], ['Escribir correctamente', ['Gramatical y semántica', 'Ortográfica']]],
-  matematico: [['Números', ['Aritmética']], ['Álgebra', ['Álgebra']], ['Geometría y trigonometría', ['Geometría', 'Trigonometría', 'Geometría analítica y funciones']],
-    ['Datos y probabilidad', ['Conjuntos y conteo', 'Probabilidad y estadística']], ['Ampliación', ['Cálculo']]],
-  ingles: [['Gramática en contexto', ['Redacción de reportes y ensayos']], ['Lectura', ['Leer en busca de información y argumento', 'Leer para orientarse']],
+  redaccion: [['Escribir correctamente', ['Ortográfica', 'Gramatical y semántica']], ['Escribir con sentido', ['Comunicativa']]],
+  matematico: [['Números', ['Aritmética']], ['Álgebra', ['Álgebra']], ['Datos y probabilidad', ['Conjuntos y conteo', 'Probabilidad y estadística']],
+    ['Geometría y trigonometría', ['Geometría', 'Trigonometría']], ['Funciones y cálculo', ['Geometría analítica y funciones', 'Cálculo']]],
+  metodologia: [['Fundamentos de la investigación', ['Construcción del conocimiento científico', 'Paradigmas de la investigación']],
+    ['El proceso de investigación', ['Planteamiento del problema', 'Método', 'Resultados']]],
+  ingles: [['Gramática en contexto', ['Redacción de reportes y ensayos']], ['Lectura', ['Leer para orientarse', 'Leer en busca de información y argumento']],
     ['Escritura', ['Escritura creativa']]],
   extra: [['Vocabulario', ['Vocabulario']], ['Razonamiento', ['Pensamiento analítico']]],
 };
 
 // Por qué el orden de la ruta: qué aporta cada tema y por qué va después del anterior.
 const PORQUE = {
-  'metodologia|Paradigmas de la investigación': 'Es el punto de partida: los paradigmas (positivista, interpretativo, sociocrítico) deciden cómo se entiende la realidad y, con eso, qué métodos tienen sentido. Sin esto, los demás temas parecen listas sueltas.',
-  'metodologia|Construcción del conocimiento científico': 'Con el marco ya claro, toca ver cómo se construye el conocimiento: tipos de conocimiento, ciencia, método y fuentes. Es la base para formular un problema bien planteado.',
+  'metodologia|Paradigmas de la investigación': 'Ya sabes qué es el conocimiento científico; ahora, las distintas maneras de entender la realidad (positivista, interpretativa, sociocrítica) que deciden qué métodos tienen sentido.',
+  'metodologia|Construcción del conocimiento científico': 'Es el punto de partida: tipos de conocimiento, ciencia, método y fuentes. Son ideas concretas sobre las que se apoya todo lo demás.',
   'metodologia|Planteamiento del problema': 'Toda investigación empieza por un problema: pregunta, objetivos, justificación, marco teórico e hipótesis. Va aquí porque ya sabes qué es conocimiento científico y puedes decidir qué vale la pena preguntar.',
   'metodologia|Método': 'Con el problema definido, el método dice cómo responderlo: enfoque, diseño, muestra, instrumentos y análisis. Es el tema más largo y el que más pesa, por eso va tras fijar problema e hipótesis.',
   'metodologia|Resultados': 'Cierra el ciclo: interpretar datos, tablas y conclusiones. Solo se entiende bien si recuerdas el diseño, la muestra y los instrumentos que produjeron esos datos.',
   'lectora|Identificación de información': 'Primero se localiza lo que el texto dice explícitamente. Es la habilidad más simple y sostiene a las otras dos: no se puede interpretar ni valorar lo que no se encontró.',
   'lectora|Interpretación': 'Después de localizar datos, se infiere: idea principal, propósito, relaciones entre ideas. Es el tema con más reactivos, y se apoya en lo que aprendiste a identificar.',
   'lectora|Evaluación de la forma y el contenido': 'Al final se valora: calidad del argumento, tipo de texto y recursos. Exige haber comprendido bien el texto, por eso va al cierre.',
-  'redaccion|Comunicativa': 'Se empieza por el sentido: claridad, coherencia y orden de las ideas. Una frase correcta pero confusa no comunica, así que esto va antes que las reglas.',
-  'redaccion|Gramatical y semántica': 'Con la idea clara, se cuida cómo se dice: concordancia, uso de verbos, cohesión y significado de las palabras. Es el tema con más reactivos de la sección.',
-  'redaccion|Ortográfica': 'Va al final porque son reglas puntuales (grafías, acentos, puntuación) que se memorizan mejor con repaso espaciado cuando ya dominas lo anterior.',
+  'redaccion|Comunicativa': 'Va al final porque trabaja el texto completo (orden, coherencia, conectores) y para eso conviene dominar antes la palabra y la oración.',
+  'redaccion|Gramatical y semántica': 'Sobre la palabra bien escrita, la oración bien armada: concordancia, verbos, preposiciones y significado. Es el tema con más reactivos de la sección.',
+  'redaccion|Ortográfica': 'Se empieza por las reglas concretas (grafías, acentos, puntuación): se aplican palabra por palabra y las usarás en todo lo demás.',
   'matematico|Aritmética': 'Es la base de todo el bloque: fracciones, porcentajes, razones y potencias aparecen en álgebra, geometría y probabilidad. Un error aquí se arrastra a todo lo demás.',
   'matematico|Álgebra': 'Generaliza la aritmética con letras. Va tras la aritmética porque usa sus operaciones, y antes de geometría y funciones porque ahí hay que despejar y factorizar.',
-  'matematico|Geometría': 'Aplica la aritmética y el álgebra a figuras (áreas, ángulos, Pitágoras). Necesitas despejar y operar con fracciones para resolver casi cualquier problema geométrico.',
+  'matematico|Geometría': 'Abre el bloque de formas: áreas, ángulos y Pitágoras. Necesitas despejar y operar con fracciones para resolver casi cualquier problema.',
   'matematico|Trigonometría': 'Se apoya en los triángulos rectángulos y en Pitágoras, que acabas de ver. Aquí aparecen las razones seno, coseno y tangente.',
-  'matematico|Geometría analítica y funciones': 'Une álgebra y geometría en el plano cartesiano (pendiente, distancia, rectas). Va después de ambas porque usa las dos a la vez.',
-  'matematico|Conjuntos y conteo': 'Cambia de bloque: de formas y ecuaciones a datos. Conjuntos y conteo (permutaciones, combinaciones) preparan el terreno para calcular probabilidades.',
-  'matematico|Probabilidad y estadística': 'Usa el conteo para calcular probabilidades y la aritmética para medias, medianas y porcentajes. Por eso va después de conjuntos y conteo.',
-  'matematico|Cálculo': 'Es contenido complementario y el más avanzado: derivadas e integrales requieren álgebra, funciones y límites. Va al final y solo si te sobra tiempo.',
+  'matematico|Geometría analítica y funciones': 'Lleva el álgebra y la geometría al plano (pendiente, distancia, rectas). Queda justo antes de cálculo, que trabaja sobre funciones.',
+  'matematico|Conjuntos y conteo': 'Solo pide aritmética y álgebra, y se ve con objetos concretos. Prepara el terreno para calcular probabilidades.',
+  'matematico|Probabilidad y estadística': 'Usa el conteo que acabas de ver para calcular probabilidades. Además, la estadística te servirá después en Metodología.',
+  'matematico|Cálculo': 'Es contenido complementario y el más avanzado: derivadas e integrales parten de las funciones que acabas de ver. Va al final y solo si te sobra tiempo.',
   'ingles|Redacción de reportes y ensayos': 'En el diagnóstico de inglés, la gramática en contexto es la base para entender tanto lo que lees como lo que escribes.',
   'ingles|Leer en busca de información y argumento': 'Con la gramática en contexto ya puedes leer textos en inglés para localizar información y seguir argumentos.',
   'extra|Vocabulario': 'Práctica extra (no puntúa en el examen): el vocabulario mejora tu lectura y redacción, y se estudia bien en sesiones cortas espaciadas.',
