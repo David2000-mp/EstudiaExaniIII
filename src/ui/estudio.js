@@ -112,7 +112,7 @@ function examenCorto(area, t, siguiente) {
     const k = clavePaso(area, t);
     A.leidos[k] = true;
     (A.leidosTs = A.leidosTs || {})[k] = Date.now();
-    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos));
+    A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos)).then(marcaAprobadosLeidos);
     return h('div', {}, h('p', { class: 'aviso' }, 'Aprobado. Ya puedes pasar a «' + siguiente[0] + '».'), h('a', { class: 'btn', href: enlaceLecc(area, siguiente[0], siguiente[1].titulo) }, 'Ir a ' + siguiente[0] + ' →'));
   } });
 }

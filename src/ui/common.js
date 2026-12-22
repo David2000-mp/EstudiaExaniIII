@@ -55,6 +55,25 @@ async function cargaAprobados() {
     else if (v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
   }
   fijaAprobados(A.aprobados, A.reprobados);
+  await marcaAprobadosLeidos();
+}
+// Tema aprobado (examen del tema o examen corto): sus lecciones quedan leídas. Lo que desmarcaste a mano se respeta.
+async function marcaAprobadosLeidos() {
+  const pasos = Object.keys(A.leidos || {}).filter((k) => k.endsWith('|@paso') && A.leidos[k]).map((k) => k.slice(0, -'|@paso'.length));
+  let cambio = false;
+  for (const k of new Set([...(A.aprobados || []), ...pasos])) {
+    const [area, t] = k.split('|');
+    for (const f of filasDeTema(area, t)) {
+      const c = claveLeido(area, t, f.titulo);
+      if (A.leidos[c] !== undefined) continue;
+      A.leidos[c] = true;
+      (A.leidosTs = A.leidosTs || {})[c] = 1;   // fecha mínima: cualquier cambio a mano, aquí o en otro equipo, gana
+      cambio = true;
+    }
+  }
+  if (!cambio) return;
+  await A.store.put('config', 'leidosTs', A.leidosTs);
+  await A.store.put('config', 'leidos', A.leidos);
 }
 // Sin preguntas suficientes para un examen, la lectura se marca libremente.
 const puedeMarcar = (a, t) => nPreguntas(a, t) < TEMA_MIN || !!(A.aprobados && A.aprobados.has(a + '|' + t));
