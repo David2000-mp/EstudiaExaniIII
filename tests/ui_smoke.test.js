@@ -352,7 +352,7 @@ test('reading_section_groups_every_question_under_its_text_without_repeats', asy
   const { app, render, A } = await boot();
   A('A.aviso = ""');
   assert.equal(A('textosLectura(A.bank).textos.length'), 18);
-  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 27);
+  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 252);
   assert.equal(A("textosLectura(A.bank).textos.find((t) => t.id === 'sim1-086').preguntas.length"), 3, 'el texto repetido en dos simulacros cuenta una vez');
   await render('#/lectura');
   const txt = textOf(app);
@@ -784,4 +784,38 @@ test('a_button_dragged_off_a_smaller_screen_comes_back_when_the_panel_closes', a
     const boton = { style: { left: '397px' }, offsetWidth: 44, offsetHeight: 44, offsetLeft: 397, offsetTop: 504 };
     HERR.caja = { children: [null, boton, { style: {}, offsetHeight: 0 }] }; HERR.abierto = false; acomoda(); return boton.style.left; })()`);
   assert.equal(left, '327px');
+});
+
+test('a_new_mock_exam_uses_unseen_questions_first', async () => {
+  const { app, render, A } = await boot();
+  A("A.state.intentos = Object.fromEntries(A.bank.filter((q) => q.area === 'metodologia').slice(30).map((q) => [q.id, {}]))");
+  await render('#/simulacro');
+  findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Iniciar simulacro')[0].click();
+  await tick();
+  const [ids, libres] = [A('A.sesion.ids.metodologia'), A("A.bank.filter((q) => q.area === 'metodologia').slice(0, 30).map((q) => q.id)")];
+  assert.equal(ids.length, 30);
+  assert.deepEqual([...ids].sort(), [...libres].sort());
+});
+
+test('practice_does_not_repeat_a_question_until_the_group_is_used_up', async () => {
+  const { A } = await boot();
+  const vistas = A(`(() => {
+    const pool = A.bank.filter((q) => q.area === 'matematico').slice(0, 30);
+    const salidas = [];
+    for (let ronda = 0; ronda < 3; ronda++) for (const q of sample(pool, 10)) { salidas.push(q.id); A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: true, ms: 1, now: Date.now() }); }
+    return new Set(salidas).size;
+  })()`);
+  assert.equal(vistas, 30);
+});
+
+test('passing_a_topic_exam_marks_its_lessons_as_read_but_keeps_manual_unmarks', async () => {
+  const { A } = await boot();
+  const r = await A(`(async () => {
+    const titulos = filasDeTema('metodologia', 'Método').map((f) => claveLeido('metodologia', 'Método', f.titulo));
+    A.leidos[titulos[0]] = false;
+    await A.store.put('sesiones', 'hist-1', { fecha: 1, tema: { area: 'metodologia', tema: 'Método' }, resultado: { global: { aciertos: 9, total: 10 } } });
+    await cargaAprobados();
+    return { primera: A.leidos[titulos[0]], resto: titulos.slice(1).every((k) => A.leidos[k] === true), otro: Object.keys(A.leidos).some((k) => !k.startsWith('metodologia|Método|')) };
+  })()`);
+  assert.equal(r.primera, false); assert.equal(r.resto, true); assert.equal(r.otro, false);
 });

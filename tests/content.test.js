@@ -57,3 +57,11 @@ test('no_option_swallowed_a_passage_or_a_table', () => {
   const sinPasaje = bank.filter((q) => !q.contexto && /(del|el) (fragmento|pasaje) *[?,]|pasaje anterior/i.test(q.enunciado) && q.enunciado.length < 140);
   assert.deepEqual(sinPasaje.map((q) => q.id), []);
 });
+
+// Cada tema de estudio se practica con preguntas propias, no solo dentro del examen de otro.
+test('every_study_lesson_has_at_least_15_questions_of_its_own', () => {
+  const lecciones = JSON.parse(fs.readFileSync(new URL('../data/lecciones.json', import.meta.url)));
+  const vacias = Object.entries(lecciones).flatMap(([k, l]) => (l.profundizacion || [])
+    .filter((p) => bank.filter((q) => q.area === k.split('|')[0] && q.leccion === p.titulo).length < 15).map((p) => p.titulo));
+  assert.deepEqual(vacias, []);
+});

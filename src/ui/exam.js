@@ -177,6 +177,11 @@ async function viewSimulacro() {
     const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
     await A.store.put('config', 'minutos', m);
     const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+    // Primero las preguntas que no has contestado ni te han salido en un examen anterior; los ids quedan fijos en la sesión.
+    const vistas = new Set(Object.keys(A.state.intentos));
+    for (const [k, v] of Object.entries(await A.store.all('sesiones'))) if (k.startsWith('hist-')) Object.values(v.ids || v.final || v.diag || {}).forEach((ids) => ids.forEach((id) => vistas.add(id)));
+    const nuevo = buildExam(A.bank, OFFICIAL_BLUEPRINT.filter((b) => !solo || b.area === solo), sess.seed, vistas);
+    sess.ids = Object.fromEntries(nuevo.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)]));
     A.sesion = sess;
     await A.store.put('sesiones', 'actual', sess);
     resumeExam(sess);
