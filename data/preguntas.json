@@ -9551,12 +9551,13 @@
   "area": "lectora",
   "subarea": "Ámbito de estudio",
   "tema": "Interpretación",
+  "contexto": "Compañía    2001     2002\n1          103.3    103.9\n2            4.8      5.1\n3            5.9      6.0\n4          1.081      1.9",
   "enunciado": "Se reporta el capital que han aumentado algunas compañías de un grupo corporativo, de 2001 a 2002. ¿Cuál de ellas tuvo el mayor crecimiento porcentual?",
   "opciones": {
    "A": "1",
    "B": "2",
    "C": "3",
-   "D": "4 Compañía 2001 2002 1 103.3 103.9 2 4.8 5.1 3 5.9 6.0 4 1.081 1.9"
+   "D": "4"
   },
   "clave": "D",
   "explicacion": "Crecimiento porcentual = (2002 − 2001) ÷ 2001. Compañía 1: 0.58 %; 2: 6.25 %; 3: 1.69 %; 4: (1.9 − 1.081) ÷ 1.081 ≈ 75.8 %. El mayor es la compañía 4.",

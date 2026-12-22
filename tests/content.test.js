@@ -46,3 +46,14 @@ test('official_guide_examples_are_labeled_oficial_with_page_source', () => {
 test('reference_guide_pdf_is_in_documents', () => {
   assert.ok(fs.existsSync(new URL('documents/referencias/Guia_EXANI-III_2025.pdf', root)));
 });
+
+// Al extraer de PDF, el pasaje o la tabla puede quedar pegado a una opción (pasó en sim1-077 y sim1-109).
+test('no_option_swallowed_a_passage_or_a_table', () => {
+  const revisadas = ['met-026', 'met-029', 'met-030', 'met-033', 'met-076'];   // opción larga a propósito
+  const palabras = (s) => String(s).trim().split(/\s+/).length;
+  const pegadas = bank.filter((q) => !revisadas.includes(q.id) && Object.entries(q.opciones).some(([l, v]) =>
+    palabras(v) >= 8 && palabras(v) >= 3 * Math.max(...Object.entries(q.opciones).filter(([k]) => k !== l).map(([, o]) => palabras(o)))));
+  assert.deepEqual(pegadas.map((q) => q.id), []);
+  const sinPasaje = bank.filter((q) => !q.contexto && /(del|el) (fragmento|pasaje) *[?,]|pasaje anterior/i.test(q.enunciado) && q.enunciado.length < 140);
+  assert.deepEqual(sinPasaje.map((q) => q.id), []);
+});
