@@ -6861,7 +6861,7 @@
   "opciones": {
    "A": "Integrar ambos tipos de datos en la discusión, usando los hallazgos cualitativos para explicar, contextualizar o profundizar los resultados cuantitativos (o viceversa)",
    "B": "Presentar los resultados cualitativos primero y los cuantitativos al final, sin integrarlos en la discusión",
-   "C": "Elegir solo los resultados de una de las dos fases y descartar la otra para no generar contradicciones CLAVE DE RESPUESTAS # R # R # R # R # R 1 B 13 B 25 B 37 B 49 B 2 B 14 B 26 B 38 B 50 B 3 B 15 B 27 B 39 B 51 B 4 B 16 B 28 B 40 B 52 B 5 B 17 B 29 B 41 B 53 B 6 B 18 B 30 B 42 B 54 B 7 B 19 B 31 B 43 B 55 B 8 B 20 B 32 B 44 B 56 B 9 B 21 A 33 B 45 B 57 B 10 B 22 B 34 B 46 B 58 B 11 B 23 A 35 B 47 B 59 B 12 B 24 B 36 B 48 B 60 B"
+   "C": "Elegir solo los resultados de una de las dos fases y descartar la otra para no generar contradicciones"
   },
   "clave": "A",
   "explicacion": "Correcta A: en el diseño mixto lo adecuado es integrar ambos tipos de datos en la discusión. B: presentarlos sin integrarlos desperdicia el diseño mixto. C: elegir solo uno anula el enfoque mixto.",
@@ -7930,7 +7930,7 @@
   "id": "sim1-001",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si 6 es 24% de un número, ¿cuánto es 40% de ese número?",
   "opciones": {
    "A": "10",
@@ -7950,7 +7950,7 @@
   "id": "sim1-002",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Un editor, al revisar 2 libros de 600 y 300 páginas, respectivamente, encontró 150 errores en ellos. Suponiendo que los errores están uniformemente distribuidos entre las páginas de ambos libros, ¿cuántas páginas en promedio, se tienen que revisar para encontrar un error?",
   "opciones": {
    "A": "4",
@@ -7970,7 +7970,7 @@
   "id": "sim1-003",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Si el promedio de 2 números es 48, y uno de ellos es 30, ¿cuál es el otro número?",
   "opciones": {
    "A": "18",
@@ -7990,7 +7990,7 @@
   "id": "sim1-004",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Conjuntos y conteo",
   "enunciado": "Desde el pueblo A al B existen 3 carreteras diferentes. Desde el B al C hay 5 rutas. ¿Cuántos caminos diferentes hay para ir desde A hasta C pasando por B?",
   "opciones": {
    "A": "8",
@@ -8010,7 +8010,7 @@
   "id": "sim1-005",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "En una escuela, 67% de la población aprobó todas sus materias. De los que reprobaron, 50% fue en Matemáticas. Si la matrícula de alumnos es de 13,400 estudiantes, ¿cuántos reprobaron Matemáticas?",
   "opciones": {
    "A": "4,422",
@@ -8030,7 +8030,7 @@
   "id": "sim1-006",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Francisco vende una estatua en $1,340, que corresponde a una ganancia de 35% sobre el precio que él pagó. ¿Cuánto le costó a Francisco la estatua?",
   "opciones": {
    "A": "$992.59",
@@ -8050,7 +8050,7 @@
   "id": "sim1-007",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría analítica y funciones",
   "enunciado": "En una prueba, 20 estudiantes respondieron correctamente a la primera pregunta, 23, a la segunda; 9 respondieron correctamente ambas preguntas y 12 respondieron incorrectamente a las 2. El número total de estudiantes que participó en la prueba es...",
   "opciones": {
    "A": "46",
@@ -8070,7 +8070,7 @@
   "id": "sim1-008",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de 2 números positivos es A. Si un número es la mitad del otro, el número más pequeño es:",
   "opciones": {
    "A": "(2/3)A",
@@ -8090,7 +8090,7 @@
   "id": "sim1-009",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Una alcancía contiene un número de monedas de $5, que es 2 veces el número de monedas de $10. Si se añaden 4 monedas de cada denominación, entonces la proporción de monedas de $10 a monedas de $5 es de 4 : 7. ¿Cuántas monedas de $5 contiene la alcancía?",
   "opciones": {
    "A": "6",
@@ -8110,7 +8110,7 @@
   "id": "sim1-010",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de 3 números es 10, y la suma de 2 de ellos es igual a 8. ¿Cuánto vale el tercer número?",
   "opciones": {
    "A": "10",
@@ -8130,7 +8130,7 @@
   "id": "sim1-011",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "La suma de 3 números consecutivos es igual a 60. ¿Cuál es el entero mayor?",
   "opciones": {
    "A": "19",
@@ -8150,7 +8150,7 @@
   "id": "sim1-012",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Luis tiene 6 años más que Simón y Juan tiene 5 años más que Luis. Si la suma de las edades de los 3 muchachos es 41, ¿cuántos años tiene Simón?",
   "opciones": {
    "A": "8",
@@ -8209,7 +8209,7 @@
   "id": "sim1-015",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Conjuntos y conteo",
   "enunciado": "Con $4,100 se cubrió la factura de una compra de 2 tipos de piezas. El tipo S costó $46 y el P $44. ¿Cuál de los conjuntos es imposible haber comprado?",
   "opciones": {
    "A": "4S y 89P",
@@ -8248,7 +8248,7 @@
   "id": "sim1-017",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "¿Cuál expresión es la menor, si a es un número positivo y b es un número negativo?",
   "opciones": {
    "A": "a - b",
@@ -8268,13 +8268,13 @@
   "id": "sim1-018",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si n es un número entero, ¿cuál expresión es un número entero impar?",
   "opciones": {
    "A": "5n",
-   "B": "n2 + 5",
-   "C": "n3",
-   "D": "2n2 + 5"
+   "B": "n² + 5",
+   "C": "n³",
+   "D": "2n² + 5"
   },
   "clave": "D",
   "explicacion": "n² puede ser par o impar, pero 2n² siempre es par; al sumar 5 (impar), 2n² + 5 es siempre impar. Las demás opciones dependen de si n es par o impar.",
@@ -8288,7 +8288,7 @@
   "id": "sim1-019",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Un avión recorre 600 km en la primera hora de vuelo, 560 en la segunda, 640 en la tercera, 680 en la cuarta y 520 en la quinta. Su velocidad media, en kilómetros por hora, es:",
   "opciones": {
    "A": "580",
@@ -8308,7 +8308,7 @@
   "id": "sim1-020",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de Enrique en 2 exámenes de Matemáticas es de 65. ¿Qué calificación deberá obtener en el tercer examen para incrementar su promedio en 4 puntos?",
   "opciones": {
    "A": "4",
@@ -8328,7 +8328,7 @@
   "id": "sim1-021",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "¿Cuál es la probabilidad de que un sustentante obtenga una beca para estudiar en el extranjero si se sortean 2 becas entre 10 candidatos?",
   "opciones": {
    "A": "(2/100) * 100 = 2%",
@@ -8345,46 +8345,10 @@
   "leccion": "Probabilidad clásica, complemento y unión"
  },
  {
-  "id": "sim1-022",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "Si se parte del punto A y se camina sobre las flechas hasta llegar de nuevo a dicho punto, ¿qué distancia se recorre en total?",
-  "opciones": {
-   "A": "0",
-   "B": "18",
-   "C": "21",
-   "D": "36"
-  },
-  "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 22, pág. 21 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia"
- },
- {
-  "id": "sim1-024",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "2 6 es a 5 9 como -1 0 es a 7 5 6 4 2 3",
-  "opciones": {
-   "A": "2 3 1 2",
-   "B": "-3 0 4 6",
-   "C": "-2 -1 5 6",
-   "D": "3 2 4 5"
-  },
-  "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 1.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 24, pág. 22 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia"
- },
- {
   "id": "sim1-025",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Dentro de un grupo de números del 1 al 60, ¿cuáles son simultáneamente múltiplos de 2, 3 y 4?",
   "opciones": {
    "A": "20 y 40",
@@ -8423,7 +8387,7 @@
   "id": "sim1-027",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Todo triángulo equilátero es equiángulo; todo triángulo equiángulo es equilátero; luego,...",
   "opciones": {
    "A": "un equiángulo es triángulo solo si es equilátero",
@@ -10593,7 +10557,7 @@
   "id": "sim2-001",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Trigonometría",
   "enunciado": "Una señora tiene 5 hijas. Las hijas tienen 4 hijas y, a su vez, cada una tiene 3 hijos. ¿Cuántos son en la familia?",
   "opciones": {
    "A": "60",
@@ -10632,7 +10596,7 @@
   "id": "sim2-003",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de Juan en 4 exámenes de Matemáticas, en una escala de 10 a 100, es 80. ¿Qué calificación deberá obtener en su siguiente examen para incrementar su promedio en 3 puntos?",
   "opciones": {
    "A": "83",
@@ -10652,7 +10616,7 @@
   "id": "sim2-004",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "¿Cuál es el descuento total que obtiene una consumidora con un cupón de descuento de 20% en la compra de un artículo que, además, está rebajado 30%?",
   "opciones": {
    "A": "55%",
@@ -10672,7 +10636,7 @@
   "id": "sim2-005",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Si el puente que aparece en el centro de esta fotografía aérea mide 0.4 cm en la fotografía y 22 m en la realidad, ¿cuál es la escala de la fotografía?",
   "opciones": {
    "A": "1:880",
@@ -10692,13 +10656,13 @@
   "id": "sim2-006",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Si Juan tiene el doble de edad que Pedro y entre ambos acumulan 54 años, ¿cómo se determina la edad de ambos?",
   "opciones": {
    "A": "2x = 54",
    "B": "2x + x = 54",
    "C": "x + ½ x = 54",
-   "D": "x2 = 54"
+   "D": "x² = 54"
   },
   "clave": "B",
   "explicacion": "Correcta B: Pedro x, Juan 2x, x + 2x = 54. A: 2x = 54 ignora a Pedro. C: x + ½x supone que Juan tiene la mitad, no el doble. D: x² = 54 no es una suma.",
@@ -10712,12 +10676,12 @@
   "id": "sim2-007",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "El área de un círculo de radio r es igual al área de un rectángulo de altura a. La base del rectángulo es...",
   "opciones": {
-   "A": "πr2a",
+   "A": "πr²a",
    "B": "2πr/a",
-   "C": "πr2/a",
+   "C": "πr²/a",
    "D": "2πra"
   },
   "clave": "C",
@@ -10732,7 +10696,7 @@
   "id": "sim2-008",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Raúl necesita M minutos para podar el césped en su jardín. Si lo poda a una tasa constante, después de K minutos, ¿qué proporción del césped queda sin podar?",
   "opciones": {
    "A": "(M - K)/M",
@@ -10752,7 +10716,7 @@
   "id": "sim2-009",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Don Omar y 2 ayudantes tardan 72 horas en construir 10 escaleras. ¿Cuántas horas le tomará construir la misma cantidad de escaleras con un solo ayudante?",
   "opciones": {
    "A": "86",
@@ -10772,7 +10736,7 @@
   "id": "sim2-010",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "¿Cuál es el valor del percentil 80 de los datos? 2, 5, 5, 7, 10, 13, 32, 34, 20, 8, 3, 0",
   "opciones": {
    "A": "8",
@@ -10792,7 +10756,7 @@
   "id": "sim2-011",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "¿Cuál es el valor del primer cuartil de los datos? 35, 65, 80, 120, 140, 12, 10, 30, 28, 180",
   "opciones": {
    "A": "12",
@@ -10850,7 +10814,7 @@
   "id": "sim2-014",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "El precio de un pantalón es de $660 una vez que se le ha descontado 20%. ¿Cuál es el precio original?",
   "opciones": {
    "A": "$800",
@@ -10889,7 +10853,7 @@
   "id": "sim2-016",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Una llave vierte agua en un contenedor a razón de 4 L/min, mientras que un orificio en el contenedor lo vacía a razón de 1/2 L/min. Si la capacidad del contenedor es de 700 L y se empieza a verter agua cuando el contenedor está vacío, ¿en cuántos minutos el contenedor estará lleno?",
   "opciones": {
    "A": "175",
@@ -10909,7 +10873,7 @@
   "id": "sim2-017",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "¿Cuál es el valor del tercer cuartil de los datos? 95, 80, 120, 110, 115, 130, 100, 110, 95, 100, 120, 110",
   "opciones": {
    "A": "95",
@@ -10929,7 +10893,7 @@
   "id": "sim2-018",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "De acuerdo con la ecuación, ¿cuál afirmación es verdadera? 1/3 x + 1/4 y = 7 Considere que las literales son números enteros positivos diferentes entre sí.",
   "opciones": {
    "A": "Si x es igual a 9, entonces y es igual a 16",
@@ -10949,7 +10913,7 @@
   "id": "sim2-019",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "¿Cuál es la media aritmética de los números? 11, 14, 10, 16, 19",
   "opciones": {
    "A": "14",
@@ -10969,7 +10933,7 @@
   "id": "sim2-020",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Laura viajó durante 2 horas a 70 km/h, y durante 5 horas a 60 km/h. ¿Cuál fue su velocidad promedio durante el periodo de 7 horas?",
   "opciones": {
    "A": "65 km/h",
@@ -10989,7 +10953,7 @@
   "id": "sim2-021",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Los empleados de la tienda Ruby´s reciben un descuento adicional de 20% a partir del precio más bajo de un artículo a la venta. En la actualidad, Ruby´s está aplicando un descuento del 15% a todos sus artículos a la venta. ¿Cuánto le costará a un empleado de Ruby´s una lavadora cuyo precio sin descuentos es de $15,000?",
   "opciones": {
    "A": "$9,750",
@@ -11009,7 +10973,7 @@
   "id": "sim2-022",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si 3 personas terminan un trabajo en 6 horas, ¿cuántas horas les tomará a 4 personas terminar el mismo trabajo?",
   "opciones": {
    "A": "3.5",
@@ -11029,7 +10993,7 @@
   "id": "sim2-023",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Un hombre que tiene 9 monedas se ha enterado que 1 de ellas es falsa y pesa menos. ¿Cómo puede saber qué moneda es falsa, si cuenta para ello con una balanza de brazos iguales y solo puede utilizarla 2 veces?",
   "opciones": {
    "A": "Primero pesa 4 monedas en un platillo y 4 en el otro; en la segunda operación escoge el conjunto de monedas que pesó menos y pesa 2 monedas en cada platillo",
@@ -11049,7 +11013,7 @@
   "id": "sim2-024",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "En un mapa a escala 1:5000, una línea mide 3.2 cm. En un mapa a escala de 1:2000, ¿cuántos centímetros mide la línea?",
   "opciones": {
    "A": "2.51",
@@ -11069,7 +11033,7 @@
   "id": "sim2-025",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Un equipo deportivo está formado por 11 niños de 5 y 6 años de edad. Si la suma de sus edades es igual a 62, ¿cuántos tienen 5 años y cuántos 6, respectivamente?",
   "opciones": {
    "A": "7 y 4",
@@ -11127,7 +11091,7 @@
   "id": "sim2-028",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "¿Cuál es la opción que tiene un significado semejante? Al pan, pan y al vino, vino.",
   "opciones": {
    "A": "Cada cosa a su tiempo",
@@ -11142,43 +11106,6 @@
   "dificultad": "intermedia",
   "explicacion_manual": true,
   "leccion": "Semejanza de triángulos, escalas y proporciones"
- },
- {
-  "id": "sim2-031",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "¿A qué conclusión se llega al contrastar la información del texto con el siguiente párrafo? Uno de los retos actuales de la humanidad es adaptarse adecuadamente a las condiciones climáticas cambiantes y en transición, debido al incremento sustancial en los niveles de gases invernadero inyectados a la atmósfera desde mediados del siglo XIX. Www.cclimaticopuebla.gob.mx/escenario_climático",
-  "opciones": {
-   "A": "Los problemas generados por el cambio climático han encendido alarmas sobre los riesgos que corre la humanidad",
-   "B": "La adaptación es una necesidad perentoria para los seres humanos en épocas de riesgo, como la actual",
-   "C": "El cambio climático y sus efectos requieren tanto de medidas correctivas como de la adaptación del ser humano",
-   "D": "Los científicos realizan estudios para atender los riesgos del cambio climático, aunque es necesaria la adaptación"
-  },
-  "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 31, pág. 72 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "leccion": "Media, mediana, moda y rango"
- },
- {
-  "id": "sim2-032",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "Del contenido del texto se puede deducir que si el cambio climático afecta a todos los países del mundo...",
-  "opciones": {
-   "A": "es posible que existan gases de efecto invernadero en la atmósfera",
-   "B": "es indispensable reducir la vulnerabilidad de la Tierra ante los fenómenos climatológicos",
-   "C": "la humanidad debe adaptarse para sobrevivir a los cambios del medio ambiente",
-   "D": "los países deben unirse para lograr mejores condiciones en la vida de los pueblos"
-  },
-  "clave": "B",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 32, pág. 72 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia"
  },
  {
   "id": "sim2-033",
@@ -11203,7 +11130,7 @@
   "id": "sim2-034",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Dos números enteros son consecutivos si la diferencia entre ellos es uno. ¿Cómo clasifica usted la relación entre los números 8 y 10?",
   "opciones": {
    "A": "Consecutivos",
@@ -11223,7 +11150,7 @@
   "id": "sim2-035",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "La Asociación Internacional de Evaluación Bibliotecaria tiene como objetivo certificar la calidad de los acervos bibliográficos de las bibliotecas más grandes del mundo. La Biblioteca de Ciencias Naturales del Museo de Historia Natural, de Viena, es una de las más grandes en su área, por lo tanto...",
   "opciones": {
    "A": "debe obtener la certificación",
@@ -11259,28 +11186,10 @@
   "explicacion_manual": true
  },
  {
-  "id": "sim2-037",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "A una estación ha llegado un mensaje escrito en clave. Para descifrarlo se presume que consta de 5 palabras y que cada signo representa solo 1 letra. ¿Cuál es la segunda palabra del mensaje?",
-  "opciones": {
-   "A": "en",
-   "B": "de",
-   "C": "la",
-   "D": "es"
-  },
-  "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 2.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 37, pág. 73 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia"
- },
- {
   "id": "sim2-038",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "¿Cuál es el número que sigue en la sucesión? 1, 3, 4, 7, 11,...",
   "opciones": {
    "A": "13",
@@ -11300,7 +11209,7 @@
   "id": "sim2-039",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "¿Cuál es el número que completa la serie? 1/8, 1/12, 1/18, ___, 2/81, 4/243",
   "opciones": {
    "A": "1/9",
@@ -11320,7 +11229,7 @@
   "id": "sim2-040",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "¿Cuál de las secuencias está conformada por un mismo patrón repetido 2 veces?",
   "opciones": {
    "A": "a, b, c, d d, c, b, a",
@@ -13164,7 +13073,7 @@
   "id": "paa-012",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Álgebra",
   "enunciado": "La suma de dos números enteros impares consecutivos es 104, determina el impar mayor.",
   "opciones": {
    "A": "41",
@@ -13185,7 +13094,7 @@
   "id": "paa-017",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Geometría analítica y funciones",
   "enunciado": "El largo de un rectángulo se incrementa 15% y el ancho del rectángulo se incrementa por 20%. Determina el porcentaje en que el área se incrementa.",
   "opciones": {
    "A": "10%",
@@ -13206,7 +13115,7 @@
   "id": "paa-019",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Aritmética",
   "enunciado": "Una secretaria puede hacer 3 escritos del mismo tamaño en 4 horas. ¿Qué tiempo le llevará a la misma secretaria realizar 5 trabajos de la misma longitud?",
   "opciones": {
    "A": "7h. 15 min.",
@@ -13227,7 +13136,7 @@
   "id": "paa-020",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Aritmética",
   "enunciado": "El precio de un traje de caballero es de 3060 pesos una vez que se ha efectuado un descuento del 15 %. ¿Cuál es el precio original del traje?",
   "opciones": {
    "A": "2601",
@@ -13268,7 +13177,7 @@
   "id": "paa-031",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Conjuntos y conteo",
   "enunciado": "En una clase de 40 estudiantes, 14 tienen ipod y 30 tienen celular. ¿Cuántos estudiantes tienen ambos aparatos, si se sabe que todos tienen al menos uno de los dos?",
   "opciones": {
    "A": "0",
@@ -13329,7 +13238,7 @@
   "id": "paa-036",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Álgebra",
   "enunciado": "Si a la raíz cuadrada de la diferencia de x y 3 se le añade 5 y da como resultado 9. Determina el valor de x.",
   "opciones": {
    "A": "3",
@@ -13350,7 +13259,7 @@
   "id": "paa-038",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Álgebra",
   "enunciado": "En un número de tres dígitos, el dígito de las centenas es el triple de las decenas y el dígito de las decenas es la mitad del dígito de las unidades. Determina cual es el dígito de las unidades si la suma de los tres dígitos es 12.",
   "opciones": {
    "A": "2",
@@ -13371,7 +13280,7 @@
   "id": "paa-054",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Geometría",
   "enunciado": "El perímetro de cuadrado es 5 veces el perímetro de otro, ¿cuántas veces el área del cuadrado mayor es el área del cuadrado menor?",
   "opciones": {
    "A": "25 veces.",
@@ -13392,7 +13301,7 @@
   "id": "paa-066",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "En una clase de 10 alumnos las calificaciones en la materia de Arte finales fueron: 7,7,7,7,7,8,8,8,8,10 ¿Cuál es la mediana?",
   "opciones": {
    "A": "7",
@@ -13413,7 +13322,7 @@
   "id": "paa-069",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Si el día primero de un mes es lunes y el mes tiene 31 días, ¿Cuáles son los días de la semana de moda en dicho mes?",
   "opciones": {
    "A": "Lunes, martes y miércoles",
@@ -13434,7 +13343,7 @@
   "id": "paa-076",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de cuatro números es 30, tres de ellos son 45, 30, y 25. ¿Cuál es el número que falta?",
   "opciones": {
    "A": "100",
@@ -13455,7 +13364,7 @@
   "id": "paa-077",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Si el promedio de dos números es 47 y uno de ellos es 24, ¿Cuál es el otro número?",
   "opciones": {
    "A": "94",
@@ -13476,7 +13385,7 @@
   "id": "paa-078",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Las temperaturas durante una semana en determinada ciudad fueron de 32,28,25,20,25,25,27, ¿Cuál fue la media aritmética (promedio) de dichas temperaturas?",
   "opciones": {
    "A": "182",
@@ -13497,7 +13406,7 @@
   "id": "paa-079",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "El promedio de 4 números es 9; el promedio de otros 5 números es 8. ¿Cuál es el promedio de los 9 números?",
   "opciones": {
    "A": "8.4",
@@ -13518,14 +13427,14 @@
   "id": "paa-088",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Geometría",
   "enunciado": "¿Cuál de las siguientes opciones representa en forma algebraica la siguiente expresión verbal? El doble de un número menos el cuadrado de otro.",
   "opciones": {
-   "A": "2x - y2",
-   "B": "2x - 3 -y2",
-   "C": "2(x-3)-y2",
-   "D": "2x-(3-y)2",
-   "E": "2x-3(x-y)2"
+   "A": "2x - y²",
+   "B": "2x - 3 -y²",
+   "C": "2(x-3)-y²",
+   "D": "2x-(3-y)²",
+   "E": "2x-3(x-y)²"
   },
   "clave": "A",
   "explicacion": "Correcta A: el doble de un número es 2x y el cuadrado de otro es y², así que 2x − y². B, C, D y E agregan un 3 o elevan al cuadrado una expresión que no corresponde.",
@@ -13539,7 +13448,7 @@
   "id": "paa-094",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Conjuntos y conteo",
   "enunciado": "¿De cuantas maneras diferentes se pueden preparar pizzas si se tienen 8 ingredientes diferentes y cada pizza lleva 2 ingredientes?",
   "opciones": {
    "A": "28",
@@ -13580,7 +13489,7 @@
   "id": "paa-097",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (PAA)",
+  "tema": "Geometría",
   "enunciado": "Los radios de los círculos A y B están en la razón 1:2 ¿Cuál de las siguientes afirmaciones es cierta con respecto al área de los círculos?",
   "opciones": {
    "A": "El área del círculo A es la mitad del área del círculo B",
@@ -13621,7 +13530,7 @@
   "id": "sim3-003",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "La suma de los CD´s de Ana y Silvia es de 28, si la diferencia de CD´s entre ellas es de 8. ¿Cuáles son los números que corresponden a la cantidad de CD´s que cada una tiene?",
   "opciones": {
    "A": "11,17",
@@ -13662,8 +13571,8 @@
   "id": "sim3-007",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "Un piso de 16 m2 será cubierto con losetas de 20 cm de lado ¿Cuántas losetas se necesitan?",
+  "tema": "Geometría",
+  "enunciado": "Un piso de 16 m² será cubierto con losetas de 20 cm de lado ¿Cuántas losetas se necesitan?",
   "opciones": {
    "A": "50",
    "B": "60",
@@ -13683,7 +13592,7 @@
   "id": "sim3-008",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Un juego de mesa da por cada círculo que avance 5 veces más los puntos anteriores, si el primer círculo me da 5 puntos y llegue a 125 puntos. ¿Cuántos círculos avancé?",
   "opciones": {
    "A": "1",
@@ -13744,7 +13653,7 @@
   "id": "sim3-012",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encuentre los números que faltan en la secuencia: 1, 4, 2, 5, 3, 6, ____, ____, 5, 8",
   "opciones": {
    "A": "4,7",
@@ -13765,7 +13674,7 @@
   "id": "sim3-013",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encuentre los números que faltan en la secuencia: 0.2, 0.4, 0.8, 1.6, ___, ____",
   "opciones": {
    "A": "1.8, 3.6",
@@ -13786,7 +13695,7 @@
   "id": "sim3-020",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encuentre los números que faltan en la siguiente secuencia: 30, 24, 19, 15, 12, ___ , ___",
   "opciones": {
    "A": "10,9",
@@ -13807,7 +13716,7 @@
   "id": "sim3-021",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encuentre el número que falta en la siguiente secuencia: 7, 6, 9, 8, 11, 10, 13, ___,",
   "opciones": {
    "A": "11",
@@ -13828,7 +13737,7 @@
   "id": "sim3-023",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encuentre los números que faltan en la secuencia: 80, 40, 75, 35, ___, ___, 65,25",
   "opciones": {
    "A": "45,20",
@@ -13849,7 +13758,7 @@
   "id": "sim3-024",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si un auto recorre 180 Km. en 3 horas. ¿Cuánto recorrerá en 5 horas a la misma velocidad?",
   "opciones": {
    "A": "60 Km",
@@ -13870,7 +13779,7 @@
   "id": "sim3-025",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Un grupo de 5 carpinteros terminan un mueble en 4 días, 10 carpinteros lo terminarán en:",
   "opciones": {
    "A": "2 días",
@@ -13911,7 +13820,7 @@
   "id": "sim3-029",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "¿Cuánto cuesta cercar un terreno de 25 m X 40 m. Si el m lineal de cerca cuesta $ 115.00?",
   "opciones": {
    "A": "$14.500.00",
@@ -13932,7 +13841,7 @@
   "id": "sim3-030",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "Encontrar 3 números consecutivos tales que al sumar el primero, más el doble del segundo más el triple del tercero se obtengan 86.",
   "opciones": {
    "A": "7, 8, 9",
@@ -13953,7 +13862,7 @@
   "id": "sim3-034",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "¿Cuál es el número que falta 2, 7, 12, ___, 22?",
   "opciones": {
    "A": "6",
@@ -13974,7 +13883,7 @@
   "id": "sim3-035",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Lulú pagó una playera de $110 más el 15% de IVA con tres billetes de $50 ¿Cuánto le dieron de cambio?",
   "opciones": {
    "A": "$14.50",
@@ -14116,7 +14025,7 @@
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
   "tema": "Práctica mixta (simulacro)",
-  "enunciado": "¿Cuántas veces es más 5 x 8 x 2, que 23 ?",
+  "enunciado": "¿Cuántas veces es más 5 x 8 x 2, que 2³ ?",
   "opciones": {
    "A": "4",
    "B": "6",
@@ -14135,7 +14044,7 @@
   "id": "sim3-044",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si el mayor número impar menor que 70 es divisible entre 4 marca A, si es divisible entre 3 marca la B, si es divisible entre 6 marca la C, si es divisible entre 7 marca la D y si no es divisible entre ninguno marca la E.",
   "opciones": {
    "A": "D",
@@ -14156,7 +14065,7 @@
   "id": "sim3-045",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "La suma de los primeros 100 números enteros positivos, consecutivos es:",
   "opciones": {
    "A": "1000",
@@ -14177,7 +14086,7 @@
   "id": "sim3-046",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "La suma de los primeros cincuenta números enteros, consecutivos es:",
   "opciones": {
    "A": "1275",
@@ -14198,7 +14107,7 @@
   "id": "sim3-047",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "¿Cuántos números primos hay entre 10 y 20?",
   "opciones": {
    "A": "1",
@@ -14259,7 +14168,7 @@
   "id": "sim3-050",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Miguel hizo un examen de física de 80 preguntas, de las cuales contestó 60, por lo que dejó de contestar el:",
   "opciones": {
    "A": "15%",
@@ -14280,7 +14189,7 @@
   "id": "sim3-051",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si 20 es el 50% de x el 25% de x es:",
   "opciones": {
    "A": "5",
@@ -14301,7 +14210,7 @@
   "id": "sim3-054",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Álgebra",
   "enunciado": "La suma de 2 números es 11 y su producto 24, dichos números son:",
   "opciones": {
    "A": "1, 10",
@@ -14322,8 +14231,8 @@
   "id": "sim3-055",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "- Si el área de un cuadrado es 121 m2, ¿Cuál es su perímetro?",
+  "tema": "Geometría",
+  "enunciado": "- Si el área de un cuadrado es 121 m², ¿Cuál es su perímetro?",
   "opciones": {
    "A": "11 m",
    "B": "22 m",
@@ -14343,7 +14252,7 @@
   "id": "sim3-057",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Probabilidad y estadística",
   "enunciado": "Un billete de $ 500 es equivalente a 100 monedas de:",
   "opciones": {
    "A": "$ 10",
@@ -14364,7 +14273,7 @@
   "id": "sim3-060",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "A una persona le pagan $40 por cada día que trabaja tiempo completo y $25 por cada día que trabaja medio tiempo. Después de 30 días esta persona recibe $1020. ¿Cuántos de estos 30 días trabajo tiempo completo?",
   "opciones": {
    "A": "12",
@@ -14385,8 +14294,8 @@
   "id": "sim3-063",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
-  "enunciado": "Un triángulo que mide 3 m de base y 10.5 m2 de área, entonces su altura es:",
+  "tema": "Geometría",
+  "enunciado": "Un triángulo que mide 3 m de base y 10.5 m² de área, entonces su altura es:",
   "opciones": {
    "A": "63 m",
    "B": "7 m",
@@ -14406,7 +14315,7 @@
   "id": "sim3-064",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "En un triángulo rectángulo, uno de sus ángulos agudos mide 25º, por lo tanto el otro ángulo agudo tendrá:",
   "opciones": {
    "A": "35º",
@@ -14427,7 +14336,7 @@
   "id": "sim3-065",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Un pentágono regular que mide 2.5 m de lado tiene un perímetro de:",
   "opciones": {
    "A": "12.5 m",
@@ -14468,7 +14377,7 @@
   "id": "sim3-068",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Geometría",
   "enunciado": "Si los catetos de un triángulo rectángulo miden 1 cm. cada uno, entonces los ángulos agudos de este triángulo miden:",
   "opciones": {
    "A": "30°",
@@ -14498,8 +14407,8 @@
    "D": "11:05",
    "E": "5:05"
   },
-  "clave": "D",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "clave": "C",
+  "explicacion": "Correcta C: a las 13:55 la manecilla de las horas está casi sobre el 2 (a 57.5° del 12, equivale a unos 10 minutos) y la de los minutos sobre el 11. Al intercambiarlas, la de las horas queda en el 11 y la de los minutos en la marca de 10 minutos: 11:10. A y B: dejarían la hora en 13, pero la manecilla de las horas pasa al 11. D: 11:05 pondría la de los minutos en el 1, y no en la marca de 10. E: 5:05 pone la hora en el 5. Corrección: la tabla del PDF marcaba D.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 69, pág. 127 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia"
@@ -14508,7 +14417,7 @@
   "id": "sim3-070",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Unos microbios al reproducirse duplican su número cada minuto, y hay un vaso con microbios hasta la cuarta parte a los 10 minutos, por lo tanto el vaso se llenará al minuto:",
   "opciones": {
    "A": "12",
@@ -14549,7 +14458,7 @@
   "id": "sim3-073",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Aritmética",
   "enunciado": "Si a una fiesta asisten dos maestros con sus esposas, seis abogados con sus esposas y tres niños por cada familia de abogado, el número de personas asistentes a la fiesta es de:",
   "opciones": {
    "A": "11",
@@ -14570,7 +14479,7 @@
   "id": "sim3-074",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Práctica mixta (simulacro)",
+  "tema": "Cálculo",
   "enunciado": "Si Darío mete la mano en un cajón donde hay igual cantidad de calcetines grises y cafés, el mínimo que debe sacar para completar con seguridad un par del mismo color es de:",
   "opciones": {
    "A": "2",
@@ -14626,25 +14535,6 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true
- },
- {
-  "id": "sim3-108",
-  "area": "extra",
-  "subarea": "Pensamiento analítico (simulacro 2026)",
-  "tema": "Pensamiento analítico",
-  "enunciado": "Realizó una búsqueda exitosa de trabajo y ahora tiene tres ofertas para elegir. ¿Qué puedes hacer para investigar más exhaustivamente a tus posibles empleadores? (Elija todos los que apliquen)",
-  "opciones": {
-   "A": "echa un vistazo a sus sitios web",
-   "B": "mira las noticias para ver si se mencionan las compañías",
-   "C": "investigar sus situaciones financieras",
-   "D": "hablar con personas que ya trabajan para ellos"
-  },
-  "clave": "A",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
-  "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 108, pág. 137 (estructura anterior del EXANI-III; no oficial vigente)",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "leccion": "Series numéricas, alfanuméricas y de figuras"
  },
  {
   "id": "sim3-109",
@@ -14858,8 +14748,8 @@
    "C": "Mi presentación fue excelente. Ganó un premio de la gerencia.",
    "D": "Mi presentación fue excelente. Fue citado como tal en mi evaluación de pares."
   },
-  "clave": "C",
-  "explicacion": "Sin explicación en el PDF; clave tomada de la tabla de respuestas de la práctica 3.",
+  "clave": "A",
+  "explicacion": "Correcta A: «estoy seguro de que mi jefe me promocionará» es una predicción sin comprobar, es decir, un juicio. B, C y D se pueden verificar (lo que dijeron los clientes, un premio, una evaluación). Corrección: la tabla del PDF marcaba C.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 120, pág. 140 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
@@ -20313,25 +20203,6 @@
   "leccion": "Puntuación, acentuación y ortografía"
  },
  {
-  "id": "bco-red-10",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Ortográfica",
-  "enunciado": "Identifique la oración en la que se utilizan correctamente las grafías.",
-  "opciones": {
-   "A": "Para los investigadores, la devastación del templo no tendrá recompensa.",
-   "B": "La expresión de los caracteres es compleja, por lo que debe ser estudiada.",
-   "C": "Para las festividades, las comunidades ofrecen nueses molidas y flores rojas."
-  },
-  "clave": "B",
-  "explicacion": "Correcta B: «expresión», «caracteres», «compleja» y «estudiada» están bien escritas. A es incorrecta: en las pruebas de este tipo se marca como distractor, aunque sus grafías también son correctas tal como aparecen. C es incorrecta: «nueces» se escribe con c. Nota: reactivo defectuoso: la opción A tampoco tiene faltas como está impresa.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 10. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Puntuación, acentuación y ortografía"
- },
- {
   "id": "bco-red-11",
   "area": "redaccion",
   "subarea": "Estudio",
@@ -20349,25 +20220,6 @@
   "dificultad": "intermedia",
   "explicacion_manual": true,
   "leccion": "Conectores, cohesión y coherencia"
- },
- {
-  "id": "bco-red-12",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Ortográfica",
-  "enunciado": "Identifique la oración en la que se emplean correctamente las grafías.",
-  "opciones": {
-   "A": "La investigación que llevé a cabo fue exhaustiva, por eso la presenté con gusto.",
-   "B": "A pesar de la propuesta de varios estudiantes, Juan se reusó a hacer fraude en el examen.",
-   "C": "En mi carrera no es posible rehuir la realización de la tesis para titularse y poder ejercer."
-  },
-  "clave": "A",
-  "explicacion": "Correcta A: «llevé», «exhaustiva», «presenté» y «gusto» están bien escritas. B es incorrecta: se escribe «rehusó», con h. C es incorrecta: «rehuir» está bien escrito, así que no sirve para descartarla por grafías. Nota: reactivo defectuoso: la opción C también está bien escrita.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 12. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Puntuación, acentuación y ortografía"
  },
  {
   "id": "bco-red-13",
@@ -20421,25 +20273,6 @@
   "clave": "B",
   "explicacion": "Correcta B: «eólicos», «petróleo», «energía» y «sustituir» llevan los acentos correctos. A es incorrecta: «oboe» no lleva tilde. C es incorrecta: «legítimos» está mal escrita.",
   "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 15. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Puntuación, acentuación y ortografía"
- },
- {
-  "id": "bco-red-16",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Ortográfica",
-  "enunciado": "Elija la oración que está acentuada correctamente:",
-  "opciones": {
-   "A": "Es increíble pensar que tenían que abolir las leyes.",
-   "B": "Es una travesía porque muy pronto estudiará fuera de casa.",
-   "C": "La revuelta en las tierras andinas comenzó en el estió."
-  },
-  "clave": "B",
-  "explicacion": "Correcta B: «travesía» y «estudiará» llevan tilde correcta. A es incorrecta: en este reactivo se toma como distractor, aunque sus acentos también son correctos. C es incorrecta: «estío» lleva la tilde en la i. Nota: reactivo defectuoso: la opción A también está bien acentuada.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 16. Clave sin verificación oficial.",
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
@@ -20560,25 +20393,6 @@
   "leccion": "Concordancia, categorías gramaticales y estructura oracional"
  },
  {
-  "id": "bco-red-23",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Ortográfica",
-  "enunciado": "Identifique la oración en la que se utilizan correctamente las grafías.",
-  "opciones": {
-   "A": "Los chitas y sunitas provienen de dos ramas del islam; ¿en qué consisten sus diferencias?",
-   "B": "El estudio científico de los animales se conoce como zoología, una subdivisión de la biología.",
-   "C": "El dueño de la cooperativa mencionó que no tiene ánimo de continuar con los acuerdos."
-  },
-  "clave": "B",
-  "explicacion": "Correcta B: «científico», «zoología», «subdivisión» y «biología» están bien escritas. A es incorrecta: se escribe «chiitas». C es incorrecta: no tiene faltas evidentes, pero no es la opción que marca el reactivo. Nota: reactivo defectuoso: la opción C también está bien escrita.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 23. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Puntuación, acentuación y ortografía"
- },
- {
   "id": "bco-red-24",
   "area": "redaccion",
   "subarea": "Estudio",
@@ -20649,25 +20463,6 @@
   "clave": "B",
   "explicacion": "Ojo: tu documento marca C; aquí se califica B. Correcta B: «aquellos» no lleva tilde y «cómo» interrogativo indirecto sí. A es incorrecta: falta la tilde en «Cuánto». C es incorrecta: sobra la tilde en «quien», que ahí es relativo.",
   "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 27. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Puntuación, acentuación y ortografía"
- },
- {
-  "id": "bco-red-28",
-  "area": "redaccion",
-  "subarea": "Estudio",
-  "tema": "Ortográfica",
-  "enunciado": "Elija la oración que está acentuada correctamente.",
-  "opciones": {
-   "A": "El desfile en el que participó la universidad tuvo una excelente organización, al final todo fue loable.",
-   "B": "Antes de la presentación, dieron un preámbulo, en el cual explicaron el origen de las piezas griegas de la exposición.",
-   "C": "Le conté mis planes al vecino (un señor que vive arriba de mi apartamento.) Al parecer, ahora todo el edificio sabe que me mudo."
-  },
-  "clave": "B",
-  "explicacion": "Correcta B: «presentación», «preámbulo», «explicaron» y «exposición» están bien acentuadas. A es incorrecta: sus acentos también son correctos; su falla posible es de puntuación, no de acentos. C es incorrecta: sus acentos también son correctos; falla la puntuación del paréntesis. Nota: reactivo defectuoso: las tres opciones están bien acentuadas.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Redacción indirecta, reactivo 28. Clave sin verificación oficial.",
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
@@ -20787,25 +20582,6 @@
   "explicacion_manual": true,
   "figura": "Gráfica distancia–hora. El taxi 1 sale a las 10 y llega a C a las 11. El taxi 2 sale a las 11 y llega a C a las 12. El taxi 3 sale a las 12 y llega a C un poco antes de las 13 (cerca de las 12:54).",
   "leccion": "Plano cartesiano, pendiente y distancia"
- },
- {
-  "id": "bco-mat-05",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría analítica y funciones",
-  "enunciado": "La trayectoria de una flecha sigue la parábola y = −(x − 2)² + 6. Si una joven impacta con una bola de esponja a la flecha cuando va descendiendo, lanzada con la trayectoria recta 2x − y − 1 = 0, identifique el punto en el que colisionan.",
-  "opciones": {
-   "A": "(3, −7)",
-   "B": "(−3, 5)",
-   "C": "(−1, −3)"
-  },
-  "clave": "C",
-  "explicacion": "Correcta C: al igualar −(x−2)²+6 = 2x−1 resulta x = 3 o x = −1; (−1, −3) es la única opción que está en la recta y en la parábola. A es incorrecta: (3, −7) no está en la recta: con x = 3, y = 5. B es incorrecta: (−3, 5) no está en la recta ni en la parábola. Nota: el enunciado está mal planteado: el punto del tramo descendente es (3, 5), que no aparece entre las opciones.",
-  "fuente": "BANCO PREGUNTAS EXANI (tu material), Pensamiento matemático, reactivo 5. Clave sin verificación oficial.",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Ecuaciones cuadráticas y discriminante"
  },
  {
   "id": "bco-mat-06",

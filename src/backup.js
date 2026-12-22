@@ -16,6 +16,7 @@ export async function importBackup(store, json) {
   for (const v of Object.values(d)) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return { ok: false, error: 'Estructura de datos inválida.' };
   }
+  if (!Object.values(d).some((v) => Object.keys(v).length)) return { ok: false, error: 'El respaldo está vacío; no se importó para no borrar tu progreso.' };
   await store.replaceAll(d);
   return { ok: true };
 }

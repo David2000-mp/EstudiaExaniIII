@@ -49,10 +49,11 @@ async function viewProgreso() {
   const stats = areaStats(A.state, A.bank);
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
+    if (!confirm('Importar reemplaza TODO el progreso de este dispositivo por el del archivo. ¿Continuar?')) { e.target.value = ''; return; }
     const r = await importBackup(A.store, await f.text());
     if (!r.ok) { msg.textContent = 'No se importó: ' + r.error; return; }
-    A.state = (await A.store.get('intentos', 'state')) || emptyState();
-    msg.textContent = 'Respaldo restaurado.';
+    msg.textContent = 'Respaldo restaurado. Recargando…';
+    location.reload();   // la memoria (lecciones leídas, tarjetas, ediciones) debe volver a leerse del disco
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();

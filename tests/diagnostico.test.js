@@ -44,3 +44,19 @@ test('weak_topics_use_the_latest_answers_so_improving_removes_a_topic_and_skip_e
   assert.deepEqual(temasDebiles(mejora, bank), []);
   assert.deepEqual(temasDebiles({ intentos: {}, log: [] }, bank), []);
 });
+
+test('el_diagnostico_no_trata_las_practicas_mixtas_como_un_tema', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { armaDiagnostico } = await import('../src/engine.js');
+  const bank = JSON.parse(readFileSync(new URL('../data/preguntas.json', import.meta.url), 'utf8'));
+  const { ids } = armaDiagnostico(bank, {}, 3, 1);
+  const mixtas = new Set(bank.filter((q) => /^Práctica mixta/.test(q.tema)).map((q) => q.id));
+  assert.ok(Object.values(ids).flat().every((id) => !mixtas.has(id)));
+});
+test('el_banco_no_trae_la_clave_pegada_ni_reactivos_sin_figura_retirados', async () => {
+  const { readFileSync } = await import('node:fs');
+  const bank = JSON.parse(readFileSync(new URL('../data/preguntas.json', import.meta.url), 'utf8'));
+  assert.ok(!bank.some((q) => Object.values(q.opciones).some((o) => /CLAVE DE RESPUESTAS/.test(o))));
+  const retiradas = ['sim1-022', 'sim1-024', 'sim2-031', 'sim2-032', 'sim2-037', 'sim3-108', 'bco-red-10', 'bco-red-12', 'bco-red-16', 'bco-red-23', 'bco-red-28', 'bco-mat-05'];
+  assert.ok(!bank.some((q) => retiradas.includes(q.id)));
+});
