@@ -416,12 +416,26 @@ mark.nota{background:#bae6fd}mark.duda{background:#fecaca}
 .herramientas .pestanas{touch-action:none;cursor:move;gap:4px;align-items:center;flex-wrap:nowrap}.herramientas .pestanas .btn{margin:0;padding:6px 8px;font-size:.8rem}.herramientas .asa{padding:4px 6px;font-size:1.2rem;color:var(--muted)}.herramientas .cerrar{margin-left:auto;border:0;background:none;font-size:1.6rem;cursor:pointer;min-width:40px}
 .herramientas textarea,.calc input{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:8px 0;border:1px solid var(--line);border-radius:10px}
 .calc output{display:block;min-height:1.6em;font-weight:700;font-size:1.2rem;text-align:right;overflow-wrap:anywhere}
-.teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.teclas button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:inherit;font:inherit;cursor:pointer}
+.calc output.previa{font-weight:400;color:var(--muted)}
+.teclas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.teclas button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:inherit;font:inherit;cursor:pointer}
+.teclas .igual{grid-column:span 3;background:var(--primary);color:#fff;font-weight:700}.teclas.funciones{grid-template-columns:repeat(4,1fr)}
+.calc summary{cursor:pointer;min-height:24px}.calc .muted{font-size:.85rem;margin:6px 0 0}
+.fase{text-align:center;margin:0 0 8px;font-weight:700}.fase:empty{display:none}.pomodoro{display:block;margin:0 0 8px;font-size:.9rem}
 .reloj{font-size:2.6rem;font-weight:700;text-align:center;margin:12px 0}
 .apunte{border-top:1px solid var(--line);padding:8px 0}.apunte blockquote{margin:4px 0;padding-left:8px;border-left:3px solid #f59e0b}
-@media(max-width:720px){.herramientas .abrir{bottom:70px}.herramientas .subrayar{bottom:122px}.herramientas .panel{bottom:122px;max-height:calc(100vh - 140px)}}
-@media print{.herramientas{display:none}}
 .herramientas .panel.grande{width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px)}
+@media(max-width:720px){
+  .herramientas .abrir{bottom:70px;right:10px;min-width:44px;min-height:44px;padding:8px 12px;justify-content:center}
+  .herramientas .abrir .texto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .herramientas.abierta .abrir{display:none}
+  .herramientas .subrayar{bottom:122px;z-index:32}
+  .herramientas .panel{left:6px;right:6px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom));max-height:65vh;padding:8px 10px}
+  .herramientas .panel.grande{width:auto;max-height:calc(100vh - 140px);max-height:calc(100dvh - 76px - env(safe-area-inset-bottom))}
+  .herramientas .asa{display:none}.herramientas .pestanas .btn{min-height:36px;padding:6px 8px}
+  .herramientas .calc input{margin:4px 0;padding:6px 8px}.calc output{font-size:1.05rem;min-height:1.4em}
+  .teclas{gap:4px;margin:4px 0}.teclas button{min-height:38px}
+}
+@media print{.herramientas{display:none}}
 .dibujo canvas{display:block;width:min(100%,calc((100vh - 340px) * .75));min-width:240px;aspect-ratio:3/4;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair}
 .dibujo .row,.dibujo .colores{gap:6px}.apunte canvas.mini{width:120px;background:#fff;border:1px solid var(--line);border-radius:8px}
 .dibujada svg{display:block;width:100%;height:auto;margin:0 auto 8px;background:#fff;border-radius:8px}.figura p{margin:0}

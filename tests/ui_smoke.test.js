@@ -28,14 +28,14 @@ const findAll = (n, pred, out = []) => { if (n.nodeType === 1 && pred(n)) out.pu
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 let built = false;
-async function boot() {
+async function boot({ navigator, body } = {}) {
   if (!built) { execFileSync(process.execPath, ['build.js'], { cwd: fileURLToPath(root) }); built = true; }
   const html = fs.readFileSync(new URL('index.html', root), 'utf8');
   const code = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const app = new Node_('div');
   const win = { addEventListener() {} };
   const location = { hash: '' };
-  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app },
+  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
     location, setInterval: () => 1, clearInterval() {}, setTimeout, Blob: class { constructor(p) { this.p = p; } },
     URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise });
   win.window = win;
@@ -498,7 +498,10 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
   assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA,Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
-  assert.ok([...ids('redaccion', 'Ortográfica')].every((x) => x.endsWith('=kOvp9hW3SYE')));
+  assert.deepEqual([...ids('redaccion', 'Ortográfica')], [
+    'Ortografía: b/v, g/j, c/s/z y h=r86WYlxbQqQ+hpWbnzxENHQ+C24GoR-H7CM+EDIvi3qJeJs',   // un video por cada grupo de letras
+    'Acentuación y puntuación=kOvp9hW3SYE',
+    'Puntuación, acentuación y ortografía=kOvp9hW3SYE']);
   assert.equal(A('new Set(A.videos.map((v) => v.id + v.tema + v.leccion)).size === A.videos.length'), true);
 });
 
@@ -725,4 +728,60 @@ test('my_notes_lists_notes_highlights_and_doubts', async () => {
   await render('#/notas');
   const txt = textOf(app);
   for (const s of ['Lección X', 'mi nota', 'Subrayados', 'texto subrayado', 'Dudas', 'no entiendo', 'Ir a esa pantalla']) assert.ok(txt.includes(s), s);
+});
+
+// Candado con la regla de Web Locks «steal»: el nuevo lo toma y la promesa del anterior se rechaza.
+function candados() {
+  let echa = null;
+  return { request: (nombre, opciones, cb) => new Promise((res, rej) => {
+    if (opciones.steal && echa) echa(new Error('AbortError'));
+    echa = rej;
+    Promise.resolve().then(cb).then(res, rej);
+  }) };
+}
+
+test('a_second_tab_pauses_the_first_one_so_it_cannot_overwrite_progress', async () => {
+  const locks = candados(), body = new Node_('body');
+  const vieja = await boot({ navigator: { locks }, body });
+  const nueva = await boot({ navigator: { locks }, body: new Node_('body') });
+  await tick();
+  await vieja.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
+  assert.equal(await vieja.A("A.store.get('intentos', 'state')"), undefined, 'la pestaña vieja no debe guardar');
+  assert.match(textOf(body), /otra pestaña/);
+  await vieja.render('#/progreso');
+  await nueva.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
+  assert.ok(await nueva.A("A.store.get('intentos', 'state')"), 'la pestaña nueva sí guarda');
+  await nueva.render('#/progreso');
+  assert.match(textOf(nueva.app), /Estadísticas y respaldo/);
+});
+
+test('saved_note_links_only_lead_to_screens_of_the_app', async () => {
+  const { app, render, A } = await boot();
+  A(`A.apuntes = { general: { titulo: 'x', nota: 'n', ruta: 'javascript:alert(1)', ts: 1, marcas: [{ t: '', n: 0, tipo: 'duda', c: '?' }] }, otra: { titulo: 'y', nota: 'n', ruta: '#/aula', ts: 2, marcas: [] } }`);
+  await render('#/notas');
+  const enlaces = [...findAll(app, (n) => n.tag === 'a'), ...findAll(A('pestanaDudas()'), (n) => n.tag === 'a')].map((a) => a.attrs.href);
+  assert.ok(enlaces.includes('#/aula'));
+  assert.ok(!enlaces.some((e) => String(e).startsWith('javascript:')), enlaces.join(' '));
+});
+
+test('pomodoro_alternates_study_and_breaks_with_a_long_one_every_fourth', async () => {
+  const { A } = await boot();
+  const fases = A(`(() => { pomodoro(true); const out = []; for (let i = 0; i < 8; i++) { reloj.fin = 1; tic(); out.push(reloj.fase + ':' + reloj.resto / 60000); } return out.join(' '); })()`);
+  assert.equal(fases, 'corto:5 estudio:25 corto:5 estudio:25 corto:5 estudio:25 largo:15 estudio:25');
+  assert.equal(A('reloj.hechos'), 4);
+  assert.ok(A('reloj.fin > Date.now()'), 'la siguiente fase arranca sola');
+});
+
+test('a_plain_timer_stops_when_it_ends', async () => {
+  const { A } = await boot();
+  A('reloj.fin = 1; tic()');
+  assert.deepEqual([A('reloj.fin'), A('reloj.resto')], [0, 0]);
+});
+
+test('a_button_dragged_off_a_smaller_screen_comes_back_when_the_panel_closes', async () => {
+  const { A } = await boot();
+  const left = A(`(() => { window.innerWidth = 375; window.innerHeight = 812; document.body = document.body || { style: {} }; document.body.style = document.body.style || {};
+    const boton = { style: { left: '397px' }, offsetWidth: 44, offsetHeight: 44, offsetLeft: 397, offsetTop: 504 };
+    HERR.caja = { children: [null, boton, { style: {}, offsetHeight: 0 }] }; HERR.abierto = false; acomoda(); return boton.style.left; })()`);
+  assert.equal(left, '327px');
 });

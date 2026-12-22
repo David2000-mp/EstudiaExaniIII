@@ -60,7 +60,7 @@ async function guardaLocal(m) {
 // Trae lo de la nube, lo une con lo local, guarda el resultado en ambos lados. Reintenta si otro dispositivo escribió mientras tanto.
 async function sincronizar() {
   let cfg = syncCfg();
-  if (!cfg || A.sync.enCurso) return false;
+  if (!cfg || A.sync.enCurso || A.pausada) return false;
   if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {

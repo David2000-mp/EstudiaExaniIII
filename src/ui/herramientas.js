@@ -5,6 +5,10 @@ const zonaNotas = () => {
   return z ? { clave: z.getAttribute('data-marca'), titulo: z.getAttribute('data-titulo') } : { clave: 'general', titulo: 'Notas generales' };
 };
 
+// Solo se enlaza a pantallas de la app: un respaldo o la nube podrían traer «javascript:…».
+const enPantalla = (v) => String(v.ruta || '').startsWith('#/');
+const tituloApunte = (v) => (enPantalla(v) ? h('a', { href: v.ruta }, v.titulo) : h('b', {}, v.titulo));
+
 async function guardaApunte(clave, titulo, cambio) {
   const previo = (A.apuntes || {})[clave] || { nota: '', marcas: [] };
   A.apuntes = { ...A.apuntes, [clave]: { ...previo, ...cambio, titulo, ruta: clave === 'general' ? '' : (location.hash || '#/'), ts: Date.now() } };
@@ -115,7 +119,8 @@ function arrastrable(asa, el, llave, solo) {
   const guarda = () => { try { localStorage.setItem(llave, JSON.stringify([el.offsetLeft, el.offsetTop])); } catch (err) { /* sin almacenamiento: no se recuerda */ } };
   asa.addEventListener('pointerdown', (ev) => {
     movido = false;
-    if (ev.button || (ev.target !== asa && ev.target.closest('button')) || (solo && !ev.target.closest(solo))) return;
+    const boton = ev.target.closest('button');
+    if (ev.button || (boton && boton !== asa) || (solo && (esChico() || !ev.target.closest(solo)))) return;
     origen = [ev.clientX, ev.clientY, el.offsetLeft, el.offsetTop];
     asa.setPointerCapture(ev.pointerId);
   });
@@ -135,21 +140,46 @@ function arrastrable(asa, el, llave, solo) {
     if (d && ev.target === asa) { ev.preventDefault(); mueve(el.offsetLeft + d[0], el.offsetTop + d[1]); guarda(); }
   });
 }
+const esChico = () => window.innerWidth <= 720;
 const posicion = (llave) => { try { return JSON.parse(localStorage.getItem(llave)); } catch (err) { return null; } };
 
-const TECLAS = ['(', ')', '^', '√(', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '%', '+', 'sin(', 'cos(', 'tan(', 'π', 'ln(', 'log(', 'e', '!'];
+const TECLAS = ['7', '8', '9', '÷', '⌫', '4', '5', '6', '×', 'C', '1', '2', '3', '−', '(', '0', '.', '%', '+', ')', '^', '√(', '='];
+const TECLAS_FUNCION = ['sin(', 'cos(', 'tan(', 'π', 'ln(', 'log(', 'e', '!'];
+const NOMBRE_TECLA = { '⌫': 'Borrar un carácter', C: 'Borrar todo', '=': 'Calcular' };
 function pestanaCalculadora() {
-  const pantalla = h('input', { type: 'text', 'aria-label': 'Operación', autocomplete: 'off', value: A.calc || '', oninput: (e) => { A.calc = e.target.value; },
-    onkeydown: (e) => { if (e.key === 'Enter') igual(); } });
+  // inputmode none: en el celular se escribe con estas teclas, sin que el teclado del sistema tape la pantalla.
+  const pantalla = h('input', { type: 'text', 'aria-label': 'Operación', autocomplete: 'off', inputmode: 'none' });
+  pantalla.value = A.calc || '';   // como propiedad deja el cursor al final
   const salida = h('output', { 'aria-live': 'polite' });
-  const igual = () => { try { const r = calcula(pantalla.value); salida.textContent = '= ' + r; } catch (e) { salida.textContent = 'Revisa la operación'; } };
-  const pon = (x) => { pantalla.value += x; A.calc = pantalla.value; };
+  const vista = () => {   // resultado mientras escribes; con la cuenta a medias no se muestra nada
+    A.calc = pantalla.value; HERR.resultado = null; salida.className = 'previa';
+    try { const r = calcula(pantalla.value); salida.textContent = String(r) === pantalla.value ? '' : '= ' + r; } catch (e) { salida.textContent = ''; }
+  };
+  const igual = () => {
+    salida.className = '';
+    try { HERR.resultado = calcula(pantalla.value); salida.textContent = '= ' + HERR.resultado; } catch (e) { HERR.resultado = null; salida.textContent = 'Revisa la operación'; }
+  };
+  const pon = (texto, cursor) => { pantalla.value = texto; pantalla.setSelectionRange(cursor, cursor); vista(); };
+  const escribe = (t) => { const r = teclea(pantalla.value, pantalla.selectionStart, pantalla.selectionEnd, t, HERR.resultado); pon(r.texto, r.cursor); };
+  const atras = () => {
+    const a = pantalla.selectionStart, b = pantalla.selectionEnd, ini = a === b ? Math.max(0, a - 1) : a;
+    pon(pantalla.value.slice(0, ini) + pantalla.value.slice(b), ini);
+  };
+  pantalla.addEventListener('input', vista);
+  pantalla.addEventListener('pointerdown', () => { HERR.resultado = null; });   // si tocas la cuenta es para corregirla
+  pantalla.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); igual(); }
+    else if (HERR.resultado != null && e.key.length === 1 && !e.ctrlKey && !e.metaKey) { e.preventDefault(); escribe(e.key); }
+    else if (/^(Arrow|Home|End|Backspace|Delete)/.test(e.key)) HERR.resultado = null;
+  });
+  if (HERR.resultado != null) igual(); else vista();
+  const tecla = (t) => h('button', { class: t === '=' ? 'igual' : '', 'aria-label': NOMBRE_TECLA[t],
+    onclick: () => (t === '=' ? igual() : t === '⌫' ? atras() : t === 'C' ? pon('', 0) : escribe(t)) }, t.length > 1 ? t.replace('(', '') : t);
   return h('div', { class: 'calc' }, pantalla, salida,
-    h('div', { class: 'teclas' }, TECLAS.map((t) => h('button', { onclick: () => pon(t) }, t.replace('(', t.length > 1 ? '' : '(')))),
-    h('div', { class: 'row' }, h('button', { class: 'btn alt chico', onclick: () => { pantalla.value = A.calc = ''; salida.textContent = ''; } }, 'Borrar todo'),
-      h('button', { class: 'btn alt chico', onclick: () => { pantalla.value = A.calc = pantalla.value.slice(0, -1); } }, '⌫'),
-      h('button', { class: 'btn chico', onclick: igual }, '=')),
-    h('p', { class: 'muted' }, 'Ángulos en grados. En el examen real podrías no tener calculadora.'));
+    h('div', { class: 'teclas' }, TECLAS.map(tecla)),
+    h('details', { open: HERR.funciones ?? !esChico(), ontoggle: (e) => { HERR.funciones = e.target.open; acomoda(); } }, h('summary', {}, 'Funciones'),
+      h('div', { class: 'teclas funciones' }, TECLAS_FUNCION.map(tecla)), h('p', { class: 'muted' }, 'Ángulos en grados.')),
+    h('p', { class: 'muted' }, 'En el examen real podrías no tener calculadora.'));
 }
 
 // Lienzo de 600×800 puntos. Cada trazo es [color, x, y, x, y…]; el color 'b' borra.
@@ -219,7 +249,7 @@ function pestanaNotas() {
     HERR.dibujar ? lienzo(z) : area,
     h('p', { class: 'muted' }, 'Se guarda solo. Para subrayar o anotar, selecciona texto y usa el clic derecho (en el celular, el botón «Opciones»).'),
     otras.length ? h('details', {}, h('summary', {}, `Mis otros apuntes (${otras.length})`), otras.map(([, v]) => h('div', { class: 'apunte' },
-      v.ruta ? h('a', { href: v.ruta }, v.titulo) : h('b', {}, v.titulo),
+      tituloApunte(v),
       v.nota ? h('p', {}, v.nota) : null, (v.trazos || []).length ? miniatura(v.trazos) : null, (v.marcas || []).filter((m) => m.tipo !== 'duda').map((m) => h('blockquote', {}, m.t, m.c ? h('p', {}, m.c) : null))))) : null);
 }
 
@@ -236,55 +266,97 @@ function viewNotas() {
       v.nota ? [h('h3', {}, 'Nota'), h('p', { class: 'leccion' }, v.nota)] : null,
       bloque('Subrayados', subrayados), bloque('Anotaciones', conTipo('nota')), bloque('Dudas', conTipo('duda')),
       (v.trazos || []).length ? [h('h3', {}, 'Dibujo'), miniatura(v.trazos)] : null,
-      v.ruta ? h('a', { class: 'btn alt chico', href: v.ruta }, 'Ir a esa pantalla') : null);
+      enPantalla(v) ? h('a', { class: 'btn alt chico', href: v.ruta }, 'Ir a esa pantalla') : null);
   };
   page('#/notas', h('h1', {}, 'Mis notas'),
     h('p', { class: 'muted' }, 'Tus notas, subrayados, anotaciones, dudas y dibujos. Se crean con «Herramientas» o seleccionando texto.'),
     hay.length ? hay.map(tarjeta) : h('p', {}, 'Todavía no tienes apuntes. Selecciona un texto de una lección o pregunta para subrayarlo.'));
 }
 
-const reloj = { fin: 0, resto: 25 * 60000, id: null };
+// Reloj: cuenta regresiva, o ciclo Pomodoro (25 de estudio y 5 de descanso; cada 4 pomodoros, uno de 15).
+const FASES_RELOJ = { estudio: [25, 'Estudio'], corto: [5, 'Descanso corto'], largo: [15, 'Descanso largo'] };
+// shortcut: el reloj vive en memoria y al recargar la página vuelve a cero; guardarlo si se pide.
+const reloj = { fin: 0, resto: 25 * 60000, id: null, pomodoro: false, fase: 'estudio', hechos: 0 };
+const queda = () => (reloj.fin ? Math.max(0, reloj.fin - Date.now()) : reloj.resto);
+const textoReloj = () => (queda() ? fmtTime(queda()) : '¡Tiempo!');
+const textoFase = () => (reloj.pomodoro ? `${FASES_RELOJ[reloj.fase][1]} · pomodoros terminados: ${reloj.hechos}` : '');
+function pintaReloj() {
+  if (!HERR.caja) return;
+  const abrir = HERR.caja.children[1], panel = HERR.caja.children[2];
+  abrir.querySelector('.icono').textContent = reloj.fin ? '⏱ ' + textoReloj() : '✎';
+  const pon = (sel, texto) => { const el = panel.querySelector(sel); if (el) el.textContent = texto; };
+  pon('.reloj', textoReloj()); pon('.fase', textoFase()); pon('.pest-reloj', reloj.fin ? textoReloj() : 'Reloj');
+}
+function ponReloj(min) { reloj.fin = 0; reloj.resto = min * 60000; clearInterval(reloj.id); pintaReloj(); }
+function pomodoro(si) { reloj.pomodoro = si; reloj.fase = 'estudio'; reloj.hechos = 0; ponReloj(25); }
+function arrancaOPausa() {
+  if (reloj.fin) { reloj.resto = queda(); reloj.fin = 0; } else reloj.fin = Date.now() + (reloj.resto || 25 * 60000);
+  clearInterval(reloj.id); if (reloj.fin) reloj.id = setInterval(tic, 500);
+  pintaReloj();
+}
+function tic() {
+  if (reloj.fin && !queda()) {
+    if (reloj.pomodoro) {   // la siguiente fase arranca sola
+      if (reloj.fase === 'estudio') { reloj.hechos += 1; reloj.fase = reloj.hechos % 4 ? 'corto' : 'largo'; } else reloj.fase = 'estudio';
+      reloj.resto = FASES_RELOJ[reloj.fase][0] * 60000; reloj.fin = Date.now() + reloj.resto;
+    } else { reloj.fin = 0; reloj.resto = 0; clearInterval(reloj.id); }
+    if (HERR.caja) abrePestana(3);   // avisa sin sonido: abre el panel en el reloj
+  }
+  pintaReloj();
+}
 function pestanaReloj() {
-  const cara = h('div', { class: 'reloj', role: 'timer' });
-  const queda = () => (reloj.fin ? Math.max(0, reloj.fin - Date.now()) : reloj.resto);
-  const pinta = () => { cara.textContent = queda() ? fmtTime(queda()) : '¡Tiempo!'; if (reloj.fin && !queda()) { reloj.fin = 0; reloj.resto = 0; clearInterval(reloj.id); } };
-  const corre = () => { clearInterval(reloj.id); if (reloj.fin) reloj.id = setInterval(pinta, 500); };
-  const pon = (min) => { reloj.fin = 0; reloj.resto = min * 60000; clearInterval(reloj.id); pinta(); };
-  pinta(); corre();
-  return h('div', {}, cara,
-    h('div', { class: 'row' }, h('button', { class: 'btn chico', onclick: () => { if (reloj.fin) { reloj.resto = queda(); reloj.fin = 0; } else { reloj.fin = Date.now() + (reloj.resto || 25 * 60000); } corre(); pinta(); } }, 'Iniciar o pausar'),
-      h('button', { class: 'btn alt chico', onclick: () => pon(25) }, 'Estudio 25 min'), h('button', { class: 'btn alt chico', onclick: () => pon(5) }, 'Descanso 5 min')),
-    h('p', { class: 'muted' }, 'Sigue contando aunque cierres este panel.'));
+  const boton = (texto, accion, clase = 'btn alt chico') => h('button', { class: clase, onclick: accion }, texto);
+  return h('div', {}, h('div', { class: 'reloj', role: 'timer' }, textoReloj()),
+    h('p', { class: 'fase', role: 'status' }, textoFase()),
+    h('label', { class: 'pomodoro' }, h('input', { type: 'checkbox', checked: reloj.pomodoro, onchange: (e) => { pomodoro(e.target.checked); pintaPanel(); } }),
+      ' Pomodoro: 25 de estudio y 5 de descanso; cada 4, uno de 15'),
+    h('div', { class: 'row' }, boton('Iniciar o pausar', arrancaOPausa, 'btn chico'),
+      reloj.pomodoro ? boton('Reiniciar', () => { pomodoro(true); pintaPanel(); }) : [boton('Estudio 25 min', () => ponReloj(25)), boton('Descanso 5 min', () => ponReloj(5))]),
+    h('p', { class: 'muted' }, 'Sigue contando aunque cierres este panel. Al terminar se abre solo, sin sonido.'));
 }
 
 function pestanaDudas() {
   const dudas = Object.entries(A.apuntes || {}).flatMap(([clave, v]) => (v.marcas || []).map((m, i) => ({ clave, v, m, i })).filter((d) => d.m.tipo === 'duda'));
   return h('div', {}, h('button', { class: 'btn chico', onclick: () => marca(null, 'duda') }, 'Anotar una duda'),
     dudas.length ? dudas.map(({ clave, v, m, i }) => h('div', { class: 'apunte' },
-      v.ruta ? h('a', { href: v.ruta }, v.titulo) : h('b', {}, v.titulo), m.t ? h('blockquote', {}, m.t) : null, h('p', {}, m.c),
+      tituloApunte(v), m.t ? h('blockquote', {}, m.t) : null, h('p', {}, m.c),
       h('button', { class: 'btn alt chico', onclick: async () => { await quitaMarca(clave, i); pintaPanel(); } }, 'Resuelta')))
       : h('p', { class: 'muted' }, 'No tienes dudas pendientes.'));
 }
 
 const PESTANAS = [['Calculadora', pestanaCalculadora], ['Notas', pestanaNotas], ['Dudas', pestanaDudas], ['Reloj', pestanaReloj]];
-const HERR = { abierto: false, pestana: 0, caja: null, menu: null, color: 'n', dibujar: false, grande: false };
+const HERR = { abierto: false, pestana: 0, caja: null, menu: null, color: 'n', dibujar: false, grande: false, resultado: null, funciones: null };
 function abrePestana(i) { HERR.abierto = true; HERR.pestana = i; pintaPanel(); }
+function acomoda() {
+  const abrir = HERR.caja.children[1], panel = HERR.caja.children[2];
+  // Un botón arrastrado en una pantalla grande no debe quedar fuera al achicarse (oculto no se puede medir).
+  if (abrir.style.left && abrir.offsetWidth) coloca(abrir, abrir.offsetLeft, abrir.offsetTop);
+  if (esChico()) {   // la posición la da el CSS
+    panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = '';
+    document.body.style.paddingBottom = HERR.abierto ? panel.offsetHeight + 'px' : '';
+    return;
+  }
+  document.body.style.paddingBottom = '';
+  if (!HERR.abierto) return;
+  const p = posicion('herr-panel') || [abrir.offsetLeft + abrir.offsetWidth - panel.offsetWidth, abrir.offsetTop - panel.offsetHeight - 8];
+  coloca(panel, p[0], p[1]);
+}
 function pintaPanel() {
   const panel = HERR.caja.children[2], abrir = HERR.caja.children[1];
   panel.hidden = !HERR.abierto;
-  if (!HERR.abierto) return panel.replaceChildren();
+  HERR.caja.classList.toggle('abierta', HERR.abierto);
+  if (!HERR.abierto) { panel.replaceChildren(); return acomoda(); }
   panel.classList.toggle('grande', HERR.grande && HERR.pestana === 1);
   panel.replaceChildren(
-    h('div', { class: 'row pestanas', title: 'Arrastra para mover' }, h('span', { class: 'asa', 'aria-hidden': 'true' }, '⠿'), PESTANAS.map(([n], k) => h('button', { class: 'btn chico' + (k === HERR.pestana ? '' : ' alt'), 'aria-pressed': String(k === HERR.pestana), onclick: () => { HERR.pestana = k; pintaPanel(); } }, n)),
+    h('div', { class: 'row pestanas', title: 'Arrastra para mover' }, h('span', { class: 'asa', 'aria-hidden': 'true' }, '⠿'), PESTANAS.map(([n], k) => h('button', { class: 'btn chico' + (k === HERR.pestana ? '' : ' alt') + (k === 3 ? ' pest-reloj' : ''), 'aria-pressed': String(k === HERR.pestana), onclick: () => { HERR.pestana = k; pintaPanel(); } }, k === 3 && reloj.fin ? textoReloj() : n)),
       h('button', { class: 'cerrar', 'aria-label': 'Cerrar herramientas', onclick: () => { HERR.abierto = false; pintaPanel(); abrir.focus(); } }, '×')),
     PESTANAS[HERR.pestana][1]());
-  const p = posicion('herr-panel') || [abrir.offsetLeft + abrir.offsetWidth - panel.offsetWidth, abrir.offsetTop - panel.offsetHeight - 8];
-  coloca(panel, p[0], p[1]);
+  acomoda();
 }
 
 function creaHerramientas() {
   const opciones = h('button', { class: 'btn subrayar', onpointerdown: (ev) => ev.preventDefault(), onclick: () => { const r = opciones.getBoundingClientRect(); menuSeleccion(r.left, r.top - 200); opciones.hidden = true; } }, 'Opciones');
-  const abrir = h('button', { class: 'btn abrir', title: 'Arrastra para mover', onclick: () => { HERR.abierto = !HERR.abierto; pintaPanel(); } }, '✎ Herramientas');
+  const abrir = h('button', { class: 'btn abrir', title: 'Arrastra para mover', onclick: () => { HERR.abierto = !HERR.abierto; pintaPanel(); } }, h('span', { class: 'icono' }, '✎'), h('span', { class: 'texto' }, ' Herramientas'));
   const panel = h('div', { class: 'panel', role: 'region', 'aria-label': 'Herramientas de estudio', onkeydown: (ev) => { if (ev.key === 'Escape') { HERR.abierto = false; pintaPanel(); abrir.focus(); } } });
   HERR.menu = h('div', { class: 'menu', role: 'menu', onkeydown: (ev) => { if (ev.key === 'Escape') cierraMenu(); } });
   HERR.caja = h('div', { class: 'herramientas' }, opciones, abrir, panel, HERR.menu);
@@ -295,7 +367,7 @@ function creaHerramientas() {
   arrastrable(panel, panel, 'herr-panel', '.pestanas');
   const p = posicion('herr-boton');
   if (p) coloca(abrir, p[0], p[1]);
-  window.addEventListener('resize', () => { if (abrir.style.left) coloca(abrir, abrir.offsetLeft, abrir.offsetTop); if (HERR.abierto) coloca(panel, panel.offsetLeft, panel.offsetTop); cierraMenu(); });
+  window.addEventListener('resize', () => { acomoda(); cierraMenu(); });
   window.addEventListener('hashchange', cierraMenu);
   document.addEventListener('pointerdown', (ev) => { if (!HERR.menu.contains(ev.target)) cierraMenu(); });
   document.addEventListener('selectionchange', () => { opciones.hidden = !seleccionado(); });

@@ -21,6 +21,7 @@ function h(tag, attrs, ...kids) {
 // El DOM convierte null/undefined en el texto "null": se filtran antes de montar.
 // Al cambiar de pantalla (no al responder una pregunta) la vista entra con una animación suave.
 function mount(...nodes) {
+  if (A.pausada) return;   // una pantalla que terminó de cargar tarde no debe reaparecer
   const app = document.getElementById('app');
   const ruta = location.hash || '#/';
   const antes = A.ruta === ruta && app.contains && app.contains(document.activeElement) ? document.activeElement : null;
@@ -175,7 +176,7 @@ function cajaVideos(videos, abierto) {
 // El de la lección; si no tiene, el general del tema (en el resumen del tema, hasta 2 de cualquiera).
 function videosDe(area, tema, leccion) {
   const delTema = (A.videos || []).filter((v) => v.area === area && v.tema === tema), propios = delTema.filter((v) => v.leccion === leccion.titulo);
-  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, 2);
+  return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, propios.length ? 4 : 2);
 }
 
 function barra(valor, etiqueta) {
