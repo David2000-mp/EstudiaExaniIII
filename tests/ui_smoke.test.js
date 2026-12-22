@@ -540,3 +540,15 @@ test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
   })()`);
   assert.equal(r.join(), 'sin-iniciar,por-reforzar,sin-iniciar');
 });
+
+test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const saltos = () => findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Ir a la lección que falta').map((n) => n.attrs.href);
+  const antes = saltos();
+  assert.ok(antes.length > 0);
+  const [, , , area, tema, leccion] = antes[0].split('/').map(decodeURIComponent);
+  A(`A.leidos = { [claveLeido(${JSON.stringify(area)}, ${JSON.stringify(tema)}, ${JSON.stringify(leccion)})]: true }`);
+  await render('#/ruta');
+  assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
+});
