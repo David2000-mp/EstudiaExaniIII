@@ -105,7 +105,10 @@ function mazoDeFallo(q) {
   const sirve = (p) => p.figura || !figuraSvg(p.id);
   const otras = sample(A.bank.filter((p) => p.id !== q.id && p.area === q.area && p.tema === q.tema && sirve(p)), Infinity)
     .sort((a, b) => (b.leccion === q.leccion) - (a.leccion === q.leccion));
-  return [q, ...otras].filter(sirve).slice(0, 5).map((p) => ({
+  // Temas con menos de 5: se completa con la misma área (primero su subárea).
+  const relleno = sample(A.bank.filter((p) => p.area === q.area && p.tema !== q.tema && sirve(p)), Infinity)
+    .sort((a, b) => (b.subarea === q.subarea) - (a.subarea === q.subarea));
+  return [q, ...otras, ...relleno].filter(sirve).slice(0, 5).map((p) => ({
     area: p.area, tema: p.tema, dificultad: p.dificultad, origen: p.origen, explicacion: p.explicacion, tags: ['Repaso_de_fallos'],
     frente: [ORIGEN_ETIQUETA[p.origen], p.contexto, p.figura && 'Figura: ' + p.figura, p.enunciado,
       Object.keys(p.opciones).sort().map((l) => l + ') ' + p.opciones[l]).join('\n')].filter(Boolean).join('\n\n'),
@@ -113,9 +116,15 @@ function mazoDeFallo(q) {
   }));
 }
 // Tras fallar: el video del tema y el mazo para repasarlo.
+function videosDeFallo(q) {
+  const u = ubicarLeccion(q);
+  const delTema = videosDe(q.area, u ? u.tema : q.tema, { titulo: u && u.titulo });
+  // Preguntas de práctica mixta: no tienen un tema propio, se ofrece el video general del área.
+  return delTema.length ? delTema : (A.videos || []).filter((v) => v.area === q.area && !v.tema);
+}
 function repasoDeFallo(q) {
-  const u = ubicarLeccion(q), nombre = q.tema.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_');
-  return h('div', {}, cajaVideos(videosDe(q.area, u ? u.tema : q.tema, { titulo: u && u.titulo }), true),
+  const nombre = q.tema.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_');
+  return h('div', {}, cajaVideos(videosDeFallo(q), true),
     h('button', { class: 'btn alt', onclick: () => descargaAnki(toAnkiTxt(mazoDeFallo(q), { incluirExplicacion: true }), 'repaso_' + nombre + '.txt') }, 'Mazo para Anki de este tema (hasta 5)'));
 }
 

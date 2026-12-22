@@ -480,14 +480,14 @@ test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', asyn
   await render('#/aula/aprender/lectora');
   assert.deepEqual(enlaces().map((a) => a.attrs.href.slice(-11)), ['iR0-03DZJGI'], 'al entrar al área: el video del primer tema');
   await render('#/ruta');
-  assert.equal(enlaces().length, A('A.videos.length'), 'Mi ruta enlaza todos los videos');
+  assert.equal(enlaces().length, A("A.videos.filter((v) => v.area !== 'extra').length"), 'Mi ruta enlaza todos los videos de sus áreas');
   assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 1, 'el curso completo, una sola vez');
   assert.equal(A('A.state.log.length'), 0);
 });
 
 test('every_support_video_points_to_an_existing_topic_and_lesson', async () => {
   const { A } = await boot();
-  const malos = A("A.videos.filter((v) => v.tema && (!rutaPlana(v.area).includes(v.tema) || (v.leccion && !filasDeTema(v.area, v.tema).some((f) => f.titulo === v.leccion)))).map((v) => v.id).join()");
+  const malos = A("A.videos.filter((v) => v.tema && (!(rutaPlana(v.area).includes(v.tema) || (v.area === 'extra' && A.bank.some((q) => q.area === 'extra' && q.tema === v.tema))) || (v.leccion && !filasDeTema(v.area, v.tema).some((f) => f.titulo === v.leccion)))).map((v) => v.id).join()");
   assert.equal(malos, '');
 });
 
@@ -617,4 +617,25 @@ test('a_wrong_answer_offers_the_topic_video_and_a_five_card_anki_deck', async ()
   assert.ok(r[0].includes('Mazo para Anki') && r[0].includes('Video de apoyo'));
   assert.ok(!r[1].includes('Mazo para Anki'), 'solo cuando se falla');
   assert.deepEqual([...r.slice(2)], [5, 5, true, 5]);
+});
+
+test('every_question_offers_video_and_deck_when_failed', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const sin = {}, cortos = {}, errores = [];
+    for (const q of A.bank) {
+      const k = q.area + '|' + q.tema;
+      try {
+        const u = ubicarLeccion(q);
+        if (!videosDeFallo(q).length) sin[k] = (sin[k] || 0) + 1;
+        const m = mazoDeFallo(q);
+        toAnkiTxt(m, { incluirExplicacion: true });
+        questionView(q, { seleccion: '?', revelar: true });
+        if (m.length < 5) cortos[k] = m.length;
+      } catch (e) { errores.push(q.id + ' ' + e.message); }
+    }
+    return JSON.stringify({ total: A.bank.length, sin, cortos, errores: errores.slice(0, 5) });
+  })()`);
+  const o = JSON.parse(r);
+  assert.deepEqual([o.sin, o.cortos, o.errores], [{}, {}, []], r);
 });
