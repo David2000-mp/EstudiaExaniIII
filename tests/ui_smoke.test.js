@@ -431,6 +431,7 @@ test('the_diagnostic_comes_in_short_parts_that_can_be_continued_from_home', asyn
   boton(app, 'Terminar sección').click(); await pausa();
   assert.ok(textOf(app).includes('Resultado: diagnóstico de Lectura'));
   assert.ok(boton(app, 'Seguir: Redacción'));
+  assert.ok(textOf(app).includes('Tu ruta se actualizó') && textOf(app).includes('Ver mi ruta'), 'avisa que el diagnóstico cambió la ruta');
   await render('#/');
   assert.ok(textOf(app).includes('Completar diagnóstico (1 de 5)'));
   assert.ok(textOf(app).includes('Estudiar este tema'), 'una parte terminada ya da un tema, aunque queden preguntas en blanco');
