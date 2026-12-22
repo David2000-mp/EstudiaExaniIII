@@ -7490,7 +7490,7 @@
   "area": "redaccion",
   "tema": "Comunicativa",
   "subtema": "Orden lógico, precisión y economía expresiva",
-  "frente": "Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.",
+  "frente": "Las cuatro oraciones dicen lo mismo. ¿Cuál lo expresa de forma más directa y concisa, sin rodeos?",
   "reverso": "Como llovía, se canceló el evento.. En contexto neutro expresa la causa con menos rodeos, sin perder el sentido.",
   "dificultad": "intermedia",
   "tags": [
@@ -9284,7 +9284,7 @@
   "tipo": "problema",
   "curada": true,
   "contexto": "Redacción indirecta › Comunicativa · Problema",
-  "frente": "Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.\n\nA) En virtud de que llovía, se canceló el evento.\nB) Como llovía, se canceló el evento.\nC) Debido a la circunstancia de que llovía, se canceló el evento.\nD) Dado el hecho de que llovía, se canceló el evento.",
+  "frente": "Las cuatro oraciones dicen lo mismo. ¿Cuál lo expresa de forma más directa y concisa, sin rodeos?\n\nA) En virtud de que llovía, se canceló el evento.\nB) Como llovía, se canceló el evento.\nC) Debido a la circunstancia de que llovía, se canceló el evento.\nD) Dado el hecho de que llovía, se canceló el evento.",
   "reverso": "Respuesta: B) Como llovía, se canceló el evento.",
   "explicacion": "«Como llovía, se canceló el evento» expresa la misma causa con menos palabras. «En virtud de que», «debido a la circunstancia de que» y «dado el hecho de que» son rodeos innecesarios: la precisión y la economía expresiva piden la forma más directa. Lección para repasar: Orden lógico, precisión y economía expresiva.",
   "dificultad": "intermedia",

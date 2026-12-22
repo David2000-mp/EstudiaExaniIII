@@ -57,6 +57,13 @@ test('el_banco_no_trae_la_clave_pegada_ni_reactivos_sin_figura_retirados', async
   const { readFileSync } = await import('node:fs');
   const bank = JSON.parse(readFileSync(new URL('../data/preguntas.json', import.meta.url), 'utf8'));
   assert.ok(!bank.some((q) => Object.values(q.opciones).some((o) => /CLAVE DE RESPUESTAS/.test(o))));
-  const retiradas = ['sim1-022', 'sim1-024', 'sim2-031', 'sim2-032', 'sim2-037', 'sim3-108', 'bco-red-10', 'bco-red-12', 'bco-red-16', 'bco-red-23', 'bco-red-28', 'bco-mat-05'];
+  const retiradas = ['sim1-022', 'sim1-024', 'sim2-031', 'sim2-032', 'sim2-037', 'sim3-108', 'bco-red-10', 'bco-red-12', 'bco-red-16', 'bco-red-23', 'bco-red-28', 'bco-mat-05', 'paep-VI-08', 'paep-VI-10', 'paep-VI-19', 'paep-VI-21',
+    'sim2-059', 'sim2-085', 'sim2-086', 'bco-mat-10', 'bco-mat-13', 'bco-mat-25', 'bco-mat-28'];
   assert.ok(!bank.some((q) => retiradas.includes(q.id)));
+  // restos de otra columna del PDF pegados tras una opción numérica ("5, 2, 6 familia comunal.")
+  const pegado = bank.filter((q) => /^paep-VI-/.test(q.id) && Object.values(q.opciones).some((o) => /^\d(, \d)*\s+\S/.test(o)));
+  assert.deepEqual(pegado.map((q) => q.id), []);
+  // las listas de oraciones numeradas empiezan en 1
+  const sin1 = bank.filter((q) => /^(Ordene|Lea) estas /.test(q.enunciado) && /^2\. /m.test(q.enunciado) && !/^1\. /m.test(q.enunciado));
+  assert.deepEqual(sin1.map((q) => q.id), []);
 });

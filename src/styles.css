@@ -108,7 +108,7 @@ details>summary{cursor:pointer;font-weight:650;color:var(--primary-d)}
 
 /* ---- simulacro ---- */
 .examhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0;background:var(--card);padding:12px 18px;border-radius:var(--r);box-shadow:var(--shadow)}
-.clock{font:800 1.6rem ui-monospace,Consolas,monospace;color:var(--primary-d)}.clock.warn{color:var(--bad)}
+.clock{font:800 1.6rem ui-monospace,Consolas,monospace;color:var(--primary-d)}.clock.warn{color:var(--bad)}.clock.over{color:#d00;background:#fde8e8;border-radius:8px;padding:0 .4rem}
 .bar{margin:6px 0}
 .grid-q{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .qn{width:38px;height:38px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:650}
