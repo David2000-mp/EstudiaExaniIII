@@ -28,7 +28,7 @@ const findAll = (n, pred, out = []) => { if (n.nodeType === 1 && pred(n)) out.pu
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 let built = false;
-async function boot({ navigator, body } = {}) {
+async function boot({ navigator, body, globals } = {}) {
   if (!built) { execFileSync(process.execPath, ['build.js'], { cwd: fileURLToPath(root) }); built = true; }
   const html = fs.readFileSync(new URL('index.html', root), 'utf8');
   const code = html.match(/<script>([\s\S]*)<\/script>/)[1];
@@ -37,7 +37,7 @@ async function boot({ navigator, body } = {}) {
   const location = { hash: '' };
   const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
     location, setInterval: () => 1, clearInterval() {}, setTimeout, Blob: class { constructor(p) { this.p = p; } },
-    URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise });
+    URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise, ...globals });
   win.window = win;
   ctx.window = win;
   vm.runInContext(code, ctx);
@@ -832,4 +832,27 @@ test('the_study_order_does_not_change_what_each_math_diagnostic_part_covers', as
   const partes = A("JSON.stringify(PARTES.filter((p) => p.area === 'matematico').map((p) => temasDeParte(p).sort()))");
   assert.deepEqual(JSON.parse(partes), [['Aritmética', 'Geometría', 'Trigonometría', 'Álgebra'],
     ['Conjuntos y conteo', 'Cálculo', 'Geometría analítica y funciones', 'Probabilidad y estadística']]);
+});
+
+test('otra_cuenta_no_recibe_el_progreso_de_la_anterior', async () => {
+  const ls = new Map(), subidas = [];
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
+  const entra = (email) => ls.set('exani-sync', JSON.stringify({ modo: 'cuenta', email, id: 'd', access: 't', expira: Date.now() + 3600000 }));
+  const fetch = async (url, o) => {
+    if (url.includes('exani_cuenta_put')) subidas.push(JSON.parse(o.body).p_datos);
+    return { ok: true, status: 200, json: async () => (url.includes('exani_cuenta_put') ? { ok: true } : null) };
+  };
+  entra('ana@x.mx');
+  const { A, ctx } = await boot({ navigator: { userAgent: 'x' }, globals: { localStorage, fetch, setTimeout: (f, ms) => (ms < 1000 ? setTimeout(f, ms) : 0) } });
+  let recargas = 0;
+  ctx.location.reload = () => { recargas += 1; };
+  A("A.state.log.push({ id: 'de-ana', correcta: true, ms: 1, now: 1 })");
+  subidas.length = 0;
+  entra('beto@x.mx');
+  await A('sincronizar()');
+  assert.equal(subidas.length, 0, 'subió progreso antes de cambiar de base');
+  assert.equal(recargas, 1);
+  assert.equal(ls.get('exani-base'), 'ceneval-lab:beto@x.mx');
+  entra('ana@x.mx');
+  assert.equal(A('baseLocal()'), 'ceneval-lab', 'la primera cuenta conserva su base');
 });

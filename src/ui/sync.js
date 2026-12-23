@@ -6,6 +6,19 @@ const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) 
 // Sin sesión se muestra la pantalla de inicio de sesión. «Continuar sin cuenta» vale solo por esta visita (sessionStorage); sin sessionStorage no se exige.
 const sinCuentaEstaVisita = () => { try { return typeof sessionStorage === 'undefined' || !!sessionStorage.getItem('exani-sinCuenta'); } catch (e) { return true; } };
 const requiereLogin = () => !syncCfg() && !sinCuentaEstaVisita();
+// Cada cuenta guarda en su propia base local: al entrar con otra no se mezcla ni se le sube el progreso anterior. Ninguna base se borra.
+// La base original es de la primera cuenta que entra (lo estudiado sin cuenta pasa a ella). Sin sesión se sigue en la última usada.
+function baseLocal() {
+  try {
+    const cfg = syncCfg();
+    if (!cfg || cfg.modo !== 'cuenta') return localStorage.getItem('exani-base') || 'ceneval-lab';
+    let dueno = localStorage.getItem('exani-dueno');
+    if (!dueno) localStorage.setItem('exani-dueno', (dueno = cfg.email));
+    const base = cfg.email === dueno ? 'ceneval-lab' : 'ceneval-lab:' + cfg.email;
+    localStorage.setItem('exani-base', base);
+    return base;
+  } catch (e) { return 'ceneval-lab'; }   // sin localStorage tampoco hay sesión
+}
 A.sync = { enCurso: false, aplicando: false, error: '', info: '', timer: null, fallos: 0 };
 
 async function rpc(nombre, args, token) {
@@ -61,6 +74,7 @@ async function guardaLocal(m) {
 async function sincronizar() {
   let cfg = syncCfg();
   if (!cfg || A.sync.enCurso || A.pausada) return false;
+  if (baseLocal() !== A.base) { A.pausada = true; location.reload(); return true; }   // otra cuenta: se abre su base antes de unir nada
   if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {
@@ -76,6 +90,7 @@ async function sincronizar() {
       extras.dispositivos = { ...(cfg.dispositivos || {}), [cfg.id]: { nombre: cfg.nombre || nombreDispositivo(navigator.userAgent), ultima: Date.now() } };
       const unido = uneYAsigna(extras, viejo && viejo.datos ? unirSnapshots(remoto && remoto.datos, viejo.datos) : remoto && remoto.datos);
       await guardaLocal(unido);
+      if ((syncCfg() || {}).email !== cfg.email) return false;   // se cerró o cambió la sesión mientras tanto: no subir con la de otro
       const r = await putRemoto(unido, remoto ? remoto.actualizado : null);
       if (r.ok) {
         const act = syncCfg();
