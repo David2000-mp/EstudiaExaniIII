@@ -21,7 +21,7 @@ async function popupDiagnostico(area = null) {
   marca1(clave);
   const donde = area ? AREA_NOMBRE[area] : 'tu preparación';
   const capa = ventana('¿Empiezas con un diagnóstico?', 'Diagnóstico por temas',
-    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 3 preguntas por tema, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
+    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 2 preguntas por tema y 2 más donde falles, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
     h('div', { class: 'row' },
       h('button', { class: 'btn', 'data-diag': 'si', onclick: () => { capa.cierra(); diagnosticoTemas(area); } }, 'Hacer el diagnóstico'),
       h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'),
@@ -68,12 +68,15 @@ function viewVideos() {
 function temaDeRuta(a, t) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
   const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo));
+  const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo), flojos = filas.filter(nivel).length;
   return h('li', {}, h('details', {},
-    h('summary', {}, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, (filas.length ? `${filas.length - faltan.length}/${filas.length} vistos · ` : '') + ESTADO_TXT[e].trim())),
+    h('summary', {}, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, (flojos ? `${flojos} por repasar · ` : '') + (filas.length ? `${filas.length - faltan.length}/${filas.length} vistos · ` : '') + ESTADO_TXT[e].trim())),
     faltan.length ? h('a', { class: 'btn chico', href: enlaceLecc(a, t, faltan[0].titulo) }, 'Ir a la lección que falta') : h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'),
+    ' ', botonDiagTema(a, t),
     videos.filter((v) => !v.leccion).map(enlaceVideo),
     filas.map((f) => { const leida = !faltan.includes(f);
-      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo)),
+      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+        nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
         videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
     videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }

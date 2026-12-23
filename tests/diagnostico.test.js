@@ -67,3 +67,15 @@ test('el_banco_no_trae_la_clave_pegada_ni_reactivos_sin_figura_retirados', async
   const sin1 = bank.filter((q) => /^(Ordene|Lea) estas /.test(q.enunciado) && /^2\. /m.test(q.enunciado) && !/^1\. /m.test(q.enunciado));
   assert.deepEqual(sin1.map((q) => q.id), []);
 });
+
+test('seguimiento_pregunta_mas_solo_donde_hubo_fallos_y_el_riesgo_nunca_es_0_ni_100', async () => {
+  const { seguimiento, riesgoFallo } = await import('../src/engine.js');
+  const bank = ['a', 'b', 'c'].flatMap((t) => [1, 2, 3, 4, 5].map((n) => ({ id: t + n, area: 'x', tema: t, clave: 'A' })));
+  const hechas = bank.filter((q) => /[12]$/.test(q.id));
+  const resp = { a1: 'A', a2: 'A', b1: 'B', b2: 'A' };   // «a» perfecto, «b» con un fallo, «c» sin contestar
+  const nuevas = seguimiento(bank, hechas, resp, { b3: {} }, (q) => q.tema, 1);
+  assert.equal(nuevas.length, 2);
+  assert.ok(nuevas.every((q) => q.tema === 'b' && !['b1', 'b2', 'b3'].includes(q.id)), 'solo de «b», sin repetir y primero las no vistas');
+  assert.equal(riesgoFallo(2, 2), 0.25);
+  assert.equal(riesgoFallo(0, 4), 5 / 6);
+});

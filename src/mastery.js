@@ -145,10 +145,11 @@ export function avanceSemanal(state, bank, now) {
 // Compara un examen guardado con el anterior del mismo tipo (mismo tema, sección, parte del diagnóstico, simulacro completo o final).
 // En el examen final, además, cada tema contra su último resultado en cualquier vuelta. temaDe: id de pregunta -> tema.
 export function comparaExamen(previos, actual, temaDe) {
-  const tipo = (v) => v.final ? (v.ronda === 1 ? 'final' : null) : v.tema ? 't:' + v.tema.area + '|' + v.tema.tema
+  const tipo = (v) => v.final ? (v.ronda === 1 ? 'final' : null) : v.tema ? (v.tema.diag ? 'dt:' : 't:') + v.tema.area + '|' + v.tema.tema
     : v.diag ? 'd:' + [...new Set(Object.values(v.diag).flat().map(temaDe))].sort().join() : v.solo ? 's:' + v.solo : 'global';
   const suma = (rs) => rs.reduce((s, r) => ({ aciertos: s.aciertos + r.aciertos, total: s.total + r.total }), { aciertos: 0, total: 0 });
   const marcador = (v) => {
+    if (v.base) return v.base;   // diagnóstico adaptable: solo la primera ronda es comparable
     const area = v.solo || (v.tema && v.tema.area);
     return v.temas ? suma(Object.values(v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
   };
@@ -180,6 +181,21 @@ export function resumenDiagnostico(qs, resp) {
     f.total += 1; if (resp[q.id] === q.clave) f.aciertos += 1;
   }
   return [...t.values()].map((f) => ({ ...f, nivel: nivelDiagnostico(f.aciertos, f.total) })).sort((a, b) => a.aciertos / a.total - b.aciertos / b.total || a.tema.localeCompare(b.tema));
+}
+
+// Del último diagnóstico de cada tema: los subtemas donde fallaste y que no has demostrado después (4 de 5). -> Map «área|lección» -> nivel.
+export function porRepasar(hist, log, bank) {
+  const byId = new Map(bank.map((q) => [q.id, q])), ultimo = new Map(), out = new Map();
+  for (const v of [...hist].sort((a, b) => a.fecha - b.fecha)) if (v.tema && v.tema.diag) ultimo.set(v.tema.area + '|' + v.tema.tema, v);
+  for (const v of ultimo.values()) {
+    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: q.leccion }));
+    const despues = subtemasVistos(hist.filter((x) => x.fecha > v.fecha), log.filter((e) => e.now > v.fecha), bank);
+    for (const f of resumenDiagnostico(qs, v.resp || {})) {
+      const k = f.area + '|' + f.tema;
+      if (f.nivel !== 'bien' && !despues.has(k)) out.set(k, f.nivel);
+    }
+  }
+  return out;
 }
 
 // Temas a reforzar: con >= 3 respuestas y menos de 60 % de aciertos en las últimas 5. Se actualiza solo conforme practicas (si mejoras, el tema sale).

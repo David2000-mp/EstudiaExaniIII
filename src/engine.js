@@ -58,6 +58,19 @@ export function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null
   return { ids, total };
 }
 
+// Segunda ronda del diagnóstico: n preguntas más de cada grupo (tema o subtema) donde contestaste algo y no acertaste todo.
+export function seguimiento(bank, hechas, resp, intentos, grupo, seed = 1, n = 2) {
+  const rand = rng(seed), ya = new Set(hechas.map((q) => q.id)), clave = (q) => q.area + '\u0000' + grupo(q), grupos = new Map();
+  for (const q of hechas) (grupos.get(clave(q)) || grupos.set(clave(q), []).get(clave(q))).push(q);
+  return [...grupos].flatMap(([k, qs]) => {
+    if (!qs.some((q) => resp[q.id]) || qs.every((q) => resp[q.id] === q.clave)) return [];
+    const libres = shuffle(bank.filter((q) => !ya.has(q.id) && clave(q) === k), rand);
+    return libres.filter((q) => !(intentos || {})[q.id]).concat(libres.filter((q) => (intentos || {})[q.id])).slice(0, n);
+  });
+}
+// Riesgo estimado de fallar (regla de sucesión de Laplace): con pocas preguntas nunca da 0 % ni 100 %.
+export const riesgoFallo = (aciertos, total) => (total - aciertos + 1) / (total + 2);
+
 // Solo aciertos por área: nunca una escala "oficial" estimada.
 export function grade(exam, respuestas) {
   const porArea = {};
