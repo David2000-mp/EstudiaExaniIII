@@ -21,7 +21,7 @@ async function popupDiagnostico(area = null) {
   marca1(clave);
   const donde = area ? AREA_NOMBRE[area] : 'tu preparación';
   const capa = ventana('¿Empiezas con un diagnóstico?', 'Diagnóstico por temas',
-    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 3 preguntas por tema, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
+    h('p', {}, `Aún no tienes avance en ${donde}. El diagnóstico va en partes cortas, con 2 preguntas por tema y 2 más donde falles, y ordena tu ruta según lo que falles. Puedes pausarlo. Es opcional.`),
     h('div', { class: 'row' },
       h('button', { class: 'btn', 'data-diag': 'si', onclick: () => { capa.cierra(); diagnosticoTemas(area); } }, 'Hacer el diagnóstico'),
       h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'),

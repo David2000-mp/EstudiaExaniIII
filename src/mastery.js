@@ -149,6 +149,7 @@ export function comparaExamen(previos, actual, temaDe) {
     : v.diag ? 'd:' + [...new Set(Object.values(v.diag).flat().map(temaDe))].sort().join() : v.solo ? 's:' + v.solo : 'global';
   const suma = (rs) => rs.reduce((s, r) => ({ aciertos: s.aciertos + r.aciertos, total: s.total + r.total }), { aciertos: 0, total: 0 });
   const marcador = (v) => {
+    if (v.base) return v.base;   // diagnóstico adaptable: solo la primera ronda es comparable
     const area = v.solo || (v.tema && v.tema.area);
     return v.temas ? suma(Object.values(v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
   };

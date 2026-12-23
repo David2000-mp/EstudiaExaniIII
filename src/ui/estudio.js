@@ -153,11 +153,11 @@ function subtemas(area, t) {
 const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
 const poolLeccion = (area, t, f) => A.bank.filter((q) => q.area === area && (f.prof ? q.leccion === f.titulo : q.tema === t));
-// Diagnóstico de un tema: 3 preguntas de cada subtema, primero las que no has contestado.
-const idsDiagTema = (area, t) => armaDiagnostico(filasDeTema(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos, 3, Date.now() % 1000003, area).ids[area] || [];
+// Diagnóstico de un tema: primera ronda de 2 preguntas por subtema, primero las que no has contestado.
+const idsDiagTema = (area, t) => armaDiagnostico(filasDeTema(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos, 2, Date.now() % 1000003, area).ids[area] || [];
 function botonDiagTema(area, t) {
   const n = idsDiagTema(area, t).length;
-  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico del tema · ${n} preguntas`) : null;
+  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico del tema · desde ${n} preguntas`) : null;
 }
 const tarjetasLeccion = (area, t, f) => A.tarjetas.filter((c) => c.area === area && (f.prof ? (c.leccion || c.subtema) === f.titulo : c.tema === t));
 const etiquetaLeccion = (f) => !f.prof ? 'Esencial' : /Ceneval|Guía EXANI/i.test(f.fuente || '') ? 'Oficial Ceneval' : /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? 'Complementaria' : 'Refuerzo';

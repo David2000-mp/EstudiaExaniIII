@@ -420,7 +420,7 @@ test('the_diagnostic_comes_in_short_parts_that_can_be_continued_from_home', asyn
   boton(app, 'Empezar diagnóstico').click(); await pausa();
   await render('#/simulacro');
   assert.ok(textOf(app).includes('Diagnóstico · Lectura'));
-  assert.equal(findAll(app, (n) => n.className.split(' ')[0] === 'qn').length, 9);
+  assert.equal(findAll(app, (n) => n.className.split(' ')[0] === 'qn').length, 6, 'primera ronda: 2 por tema');
   assert.equal(findAll(app, (n) => n.className.startsWith('clock')).length, 0, 'sin reloj: se puede pausar');
   findAll(app, (n) => n.className === 'op')[0].click(); await pausa();
 
@@ -429,6 +429,10 @@ test('the_diagnostic_comes_in_short_parts_that_can_be_continued_from_home', asyn
   await render('#/simulacro');
   assert.equal(findAll(app, (n) => n.className.startsWith('qn done')).length, 1, 'conserva la respuesta');
 
+  A("EX.sess.resp[EX.exam.secciones[0].preguntas[0].id] = 'Z'");   // un fallo seguro
+  boton(app, 'Terminar sección').click(); await pausa();
+  assert.equal(findAll(app, (n) => n.className.split(' ')[0] === 'qn').length, 8, 'el tema fallado gana 2 preguntas');
+  assert.ok(textOf(app).includes('Segunda ronda: 2 preguntas'));
   boton(app, 'Terminar sección').click(); await pausa();
   assert.ok(textOf(app).includes('Resultado: diagnóstico de Lectura'));
   assert.ok(boton(app, 'Seguir: Redacción'));
@@ -865,12 +869,17 @@ test('diagnostico_del_tema_desde_mi_ruta_dice_que_subtemas_repasar', async () =>
   await A("examenTema('matematico', 'Álgebra', 0, true)");
   const subtemas = A("filasDeTema('matematico', 'Álgebra').map((f) => f.titulo)");
   const ids = A('A.sesion.tema.ids');
-  assert.equal(ids.length, subtemas.length * 3);
+  assert.equal(ids.length, subtemas.length * 2, 'primera ronda: 2 por subtema');
   // Falla solo las del primer subtema; el resto, bien.
   A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = q.leccion === ${JSON.stringify(subtemas[0])} ? Object.keys(q.opciones).find((l) => l !== q.clave) || 'Z' : q.clave;`);
   A('location.hash = "#/simulacro"; EX = { sess: A.sesion, exam: buildFromSess(A.sesion), timer: null }');
-  await A('finishExam()');
-  assert.ok(textOf(app).includes('Qué repasar'));
+  A('nextSection()'); await tick();
+  assert.equal(A('A.sesion.tema.ids.length'), subtemas.length * 2 + 2, 'solo el subtema fallado gana 2 preguntas');
+  assert.equal(A('A.sesion.fin'), false);
+  assert.ok(textOf(app).includes('Segunda ronda: 2 preguntas'));
+  A('nextSection()'); await tick(); await tick();
+  assert.equal(A('A.sesion.fin'), true, 'no hay tercera ronda');
+  assert.ok(textOf(app).includes('Qué repasar') && textOf(app).includes('Riesgo de fallo'));
   assert.deepEqual([...A('A.porRepasar.keys()')], ['matematico|' + subtemas[0]]);
   assert.ok(!A("A.aprobados.has('matematico|Álgebra')"));
   await render('#/ruta');
