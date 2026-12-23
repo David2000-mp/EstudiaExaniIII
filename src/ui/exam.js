@@ -57,10 +57,12 @@ async function examenTema(area, tema, n = TEMA_MAX) {
 
 // Diagnóstico por temas en partes cortas: 3 preguntas por tema, sin reloj (se puede pausar) y con resultado al terminar cada parte.
 // Matemáticas va en dos mitades; inglés es opcional porque no entra al global.
+// Las mitades son fijas: el orden de estudio no cambia qué temas cubre una parte ya presentada.
+const MAT1 = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría'];
 const PARTES = [{ id: 'lectora', nombre: 'Lectura', area: 'lectora' }, { id: 'redaccion', nombre: 'Redacción', area: 'redaccion' },
-  { id: 'metodologia', nombre: 'Metodología', area: 'metodologia' }, { id: 'mat1', nombre: 'Matemáticas 1', area: 'matematico', desde: 0, hasta: 4 },
-  { id: 'mat2', nombre: 'Matemáticas 2', area: 'matematico', desde: 4 }, { id: 'ingles', nombre: 'Inglés', area: 'ingles', opcional: true }];
-const temasDeParte = (p) => rutaPlana(p.area).slice(p.desde || 0, p.hasta);
+  { id: 'metodologia', nombre: 'Metodología', area: 'metodologia' }, { id: 'mat1', nombre: 'Matemáticas 1', area: 'matematico', temas: MAT1 },
+  { id: 'mat2', nombre: 'Matemáticas 2', area: 'matematico', sin: MAT1 }, { id: 'ingles', nombre: 'Inglés', area: 'ingles', opcional: true }];
+const temasDeParte = (p) => rutaPlana(p.area).filter((t) => (!p.temas || p.temas.includes(t)) && !(p.sin || []).includes(t));
 const preguntasDeParte = (p) => temasDeParte(p).length * 3;
 const parteHecha = (p) => !!(A.diagPartes || {})[p.id];
 const partesObligatorias = () => PARTES.filter((p) => !p.opcional);
@@ -93,10 +95,13 @@ async function diagnosticoTemas(area = null) {
 
 // Examen final: los 30 reactivos de cada área repartidos entre los temas de la ruta. Se aprueba tema por tema (80 %).
 // La segunda vuelta toma solo los temas no aprobados, primero con preguntas que no salieron en vueltas anteriores.
+// Orden en que se reparten los reactivos sobrantes del examen final (independiente del orden de estudio).
+const REPARTO = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo',
+  'Redacción de reportes y ensayos', 'Leer en busca de información y argumento', 'Leer para orientarse', 'Escritura creativa'];
 function armaFinal(usados = new Set(), soloTemas = null) {
   const out = {};
   for (const b of OFFICIAL_BLUEPRINT) {
-    const pools = rutaPlana(b.area).map((t) => [t, A.bank.filter((q) => q.area === b.area && q.tema === t)]).filter(([, p]) => p.length);
+    const pools = [...rutaPlana(b.area)].sort((x, y) => REPARTO.indexOf(x) - REPARTO.indexOf(y)).map((t) => [t, A.bank.filter((q) => q.area === b.area && q.tema === t)]).filter(([, p]) => p.length);
     const cuota = pools.map(() => 0);
     for (let n = 0, i = 0; n < b.n && pools.some(([, p], k) => cuota[k] < p.length); i = (i + 1) % pools.length) if (cuota[i] < pools[i][1].length) { cuota[i]++; n++; }
     const ids = pools.flatMap(([t, p], k) => {
@@ -279,6 +284,7 @@ async function finishExam() {
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     cajaComparacion(comparaExamen(previos, registro, (id) => (A.bank.find((q) => q.id === id) || {}).tema)),
     temas ? tablaFinal(temas) : null, temas ? botonSegundaVuelta() : null,
+    sess.tema ? cajaPendientes(sess.tema.area, sess.tema.tema) : null,
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,

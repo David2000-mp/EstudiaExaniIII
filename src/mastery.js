@@ -21,8 +21,7 @@ function ultimasDistintas(log) {
 
 // Dominado = las 5 respuestas más recientes a preguntas DISTINTAS del tema, con >= 80 % de aciertos.
 // Con exámenes registrados (la app), un tema con examen posible solo queda dominado si además se aprobó su examen.
-// Lo que ya estaba dominado antes de la regla se conserva. aprobados: Set de «área|tema».
-export const REGLA_EXAMEN_DESDE = Date.UTC(2026, 11, 23, 6);   // 23-dic-2026 00:00 en México
+// aprobados: Set de «área|tema».
 let aprobados = null, reprobados = null;
 export function fijaAprobados(set, no = null) { aprobados = set; reprobados = no; }
 export function topicMastery(state, bank, area, tema) {
@@ -30,8 +29,25 @@ export function topicMastery(state, bank, area, tema) {
   const m = poolMastery(state, bank, del);
   if (reprobados && reprobados.has(area + '|' + tema)) return { ...m, estado: 'en-progreso' };
   if (m.estado !== 'dominado' || !aprobados || aprobados.has(area + '|' + tema) || bank.filter(del).length < DOMINIO_MIN_RESPUESTAS) return m;
-  const antes = { ...state, log: state.log.filter((e) => e.now < REGLA_EXAMEN_DESDE) };
-  return poolMastery(antes, bank, del).estado === 'dominado' ? m : { ...m, estado: 'en-progreso' };
+  return { ...m, estado: 'en-progreso' };
+}
+
+// Subtema visto: en algún momento, 4 de sus últimas 5 preguntas distintas contestadas en exámenes estuvieron bien. Ya logrado, no se pierde.
+// Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Map «área|lección» -> cuándo se logró.
+export const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;
+export function subtemasVistos(hist, log, bank) {
+  const byId = new Map(bank.map((q) => [q.id, q]));
+  const respuestas = hist.flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
+    .concat(log.filter((e) => e.ex).map((e) => ({ id: e.id, ok: e.correcta, now: e.now })));
+  const ultimas = new Map(), vistos = new Map();
+  for (const r of respuestas.sort((a, b) => a.now - b.now)) {
+    const q = byId.get(r.id);
+    if (!q || !q.leccion) continue;
+    const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
+    m.delete(r.id); m.set(r.id, r.ok);
+    if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
+  }
+  return vistos;
 }
 
 // Mismo criterio sobre cualquier subconjunto de preguntas (p. ej. las de una lección: q.leccion === título).

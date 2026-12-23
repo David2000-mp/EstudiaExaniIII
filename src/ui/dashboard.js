@@ -17,6 +17,7 @@ async function viewDashboard() {
   const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
+  const ritmo = await miRitmo(fecha || '');
   const inp = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
 
   const hora = new Date().getHours();
@@ -25,7 +26,8 @@ async function viewDashboard() {
       h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'intento', 'intentos')}.` : 'Empecemos por saber dónde estás.'}`),
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
-      hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)),
+      hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
+      indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo de estudio'))),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
@@ -34,7 +36,7 @@ async function viewDashboard() {
       h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
       h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
     h('h2', {}, 'Tu avance por área'),
-    h('div', { class: 'areas' }, Object.keys(AREA_NOMBRE).filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
+    h('div', { class: 'areas' }, ORDEN_AREAS.filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };
       const delArea = A.bank.filter((q) => q.area === a), unicas = delArea.filter((q) => A.state.intentos[q.id]).length;
       return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, style: 'text-decoration:none;color:inherit' },
@@ -43,6 +45,41 @@ async function viewDashboard() {
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
     h('p', { class: 'muted' }, 'Un tema se domina al aprobar su examen (80 %) con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
+}
+
+const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const TENDENCIA_TXT = { sube: 'Vas subiendo', baja: 'Vas bajando', igual: 'Vas igual' };
+// Avance, hábitos y proyección de tu ritmo (no es una probabilidad de aprobar).
+function detalleRitmo(r) {
+  const a = r.avance, b = r.habitos;
+  const tile = (grande, texto) => h('div', { class: 'tile' }, h('big', {}, grande), texto);
+  const dato = (t) => h('li', {}, t);
+  const fecha = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+  const dur = (d) => d < 1 ? 'menos de un día' : `${uno(d)} días`;
+  return h('div', { class: 'ritmo' },
+    h('h3', {}, 'Avance del temario'),
+    h('div', { class: 'grid' }, tile(pct(a.pct), 'del temario dominado'), tile(`${a.dominados} / ${a.total}`, 'subtemas dominados'),
+      tile(a.estudiados, 'leídos o practicados, sin dominar'), tile(a.sinEmpezar, 'sin empezar'), tile(`${a.temasHechos} / ${a.temas}`, 'temas completos'), tile(a.pendientes, 'subtemas pendientes')),
+    h('h3', {}, 'Hoy y los últimos 7 días'),
+    h('div', { class: 'grid' }, tile(r.hoy.temasEstudiados, 'temas estudiados hoy'), tile(r.hoy.estudiados, 'subtemas estudiados hoy'), tile(r.hoy.dominados, 'dominados hoy'),
+      tile(r.semana.temasEstudiados, 'temas estudiados en 7 días'), tile(r.semana.estudiados, 'subtemas estudiados en 7 días'), tile(r.semana.dominados, 'dominados en 7 días'), tile(r.semana.temas, 'temas completados en 7 días'),
+      tile(uno(r.ritmo), `subtemas dominados por día (promedio de ${r.ventana} días)`), tile(uno(r.ritmoTemas), 'temas completados por día (mismo periodo)')),
+    h('h3', {}, 'Tus hábitos'),
+    !b.diasActivos ? h('p', { class: 'muted' }, 'Aún no hay actividad que analizar.') : h('ul', {},
+      dato(`Has estudiado ${plural(b.diasActivos, 'día', 'días')}; llevas ${plural(rachaDias(A.state.log, Date.now()), 'día seguido', 'días seguidos')} contestando.`),
+      dato(`Por día de estudio: ${uno(b.subtemasPorDia)} subtemas de ${uno(b.temasPorDia)} ${uno(b.temasPorDia) === '1' ? 'tema' : 'temas'}. Por sesión: ${uno(b.subtemasPorSesion)} subtemas estudiados y ${uno(b.temasPorSesion)} temas completados.`),
+      dato(b.diaFuerte === null ? `Tu día más fuerte: faltan datos (mínimo ${DATOS_MIN} días).` : `El día que más estudias: ${DIAS_SEMANA[b.diaFuerte]}.`),
+      dato(b.diasSubtema === null ? 'Cuánto tardas en dominar un subtema: faltan datos.' : `Dominar un subtema te toma normalmente ${dur(b.diasSubtema)} desde que lo empiezas${b.diasTema === null ? '.' : `; completar un tema, ${dur(b.diasTema)}.`}`),
+      dato(`Exámenes: ${b.examenes} en total, ${uno(b.examenesPorSemana)} por semana últimamente${b.aprobados === null ? '.' : `; apruebas (80 %) el ${pct(b.aprobados)}.`}`),
+      dato(b.minutosDia === null ? 'Tiempo de estudio: faltan datos.' : `Respondes preguntas unos ${uno(b.minutosDia)} minutos por día de estudio (no incluye lectura ni videos).`),
+      dato(`${TENDENCIA_TXT[b.tendencia]}: ${r.semana.estudiados} subtemas estudiados en los últimos 7 días y ${r.anterior.estudiados} en los 7 anteriores.`)),
+    a.pendientes ? h('div', {}, h('h3', {}, 'Proyección'),
+      r.ritmo ? h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Subtemas por semana'), h('th', {}, 'Terminas'), h('th', {}, 'Margen para repasar'), h('th', {}, 'Temario al examen')),
+        r.escenarios.map((e) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', { 'data-l': 'Por semana' }, uno(e.porSemana)), h('td', { 'data-l': 'Terminas' }, fecha(e.termina)),
+          h('td', { 'data-l': 'Margen' }, e.margen === null ? 'sin fecha' : e.margen < 0 ? `no alcanza (${-e.margen} días después)` : plural(e.margen, 'día', 'días')),
+          h('td', { 'data-l': 'Al examen' }, e.cubre === null ? 'sin fecha' : pct(e.cubre)))))
+        : h('p', { class: 'muted' }, 'Aún no puedo proyectar: en las últimas semanas no hay subtemas dominados. Se domina uno al acertar 4 de 5 en un examen.'),
+      h('p', { class: 'muted' }, 'Conservador: 30 % menos que tu ritmo reciente. Optimista: 30 % más. Son proyecciones de tu plan de estudio, no una probabilidad de aprobar el examen.')) : null);
 }
 
 // Solo aciertos propios: nada de calificaciones estimadas.
@@ -62,6 +99,7 @@ function tuAvance() {
 }
 
 async function viewProgreso() {
+  const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
   const stats = areaStats(A.state, A.bank);
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -73,9 +111,9 @@ async function viewProgreso() {
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), tuAvance(),
+  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), detalleRitmo(ritmo), tuAvance(),
     h('h2', {}, 'Precisión por área'),
-    Object.keys(AREA_NOMBRE).map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
+    ORDEN_AREAS.map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
     h('h2', {}, 'Temas'),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Intentos'), h('th', {}, 'Precisión')),
       temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);

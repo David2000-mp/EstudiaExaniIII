@@ -161,7 +161,7 @@ test('aula_plan_shows_the_single_action_of_today_and_aprender_is_one_lesson_at_a
   const temario = () => findAll(app, (n) => n.tag === 'details' && n.className.includes('temario'))[0];
   const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(temario(), (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
   const filas = () => findAll(temario(), (n) => n.tag === 'a' && n.attrs['data-fino']).length;
-  assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo']);
+  assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Cálculo']);
   assert.ok(filas() >= 45, 'el temario lista las lecciones: ' + filas());
   assert.equal(temario().attrs.open, undefined, 'el temario llega cerrado');
   assert.equal(findAll(app, (n) => n.className.includes('leccion-actual')).length, 1);
@@ -169,9 +169,9 @@ test('aula_plan_shows_the_single_action_of_today_and_aprender_is_one_lesson_at_a
   await render('#/aula/matematico/' + encodeURIComponent('Cálculo'));
   assert.ok(textOf(findAll(app, (n) => n.className.includes('leccion-actual'))[0]).includes('Derivadas'), 'un enlace antiguo abre la lección del tema');
   const botones = findAll(app, (n) => n.tag === 'button').map(textOf);
-  assert.ok(botones.some((b) => /^Practicar \d+/.test(b)) && botones.some((b) => /^Mini examen/.test(b)), 'acciones al final de la lección');
+  assert.ok(botones.some((b) => /^Practicar \d+/.test(b)) && botones.some((b) => /^Examen del subtema/.test(b)), 'acciones al final de la lección');
   assert.ok(findAll(app, (n) => n.tag === 'a' && /Siguiente lección/.test(textOf(n))).length === 1);
-  assert.ok(textOf(app).includes('no cambia tu dominio') && /Lectura: \d+\/\d+/.test(textOf(app)));
+  assert.ok(/Subtemas vistos: \d+\/\d+/.test(textOf(app)));
 });
 
 test('the_mini_exam_gives_no_feedback_until_the_end', async () => {
@@ -195,7 +195,7 @@ test('progress_table_lists_every_topic_including_practica_extra_in_study_order',
   const filas = findAll(app, (n) => n.tag === 'tr').map(textOf);
   const idx = (t) => filas.findIndex((f) => f.includes(t));
   assert.ok(idx('Vocabulario') > 0 && idx('Pensamiento analítico') > 0, 'Práctica extra debe aparecer en Progreso');
-  assert.ok(idx('Paradigmas de la investigación') < idx('Aritmética') && idx('Aritmética') < idx('Vocabulario'));
+  assert.ok(idx('Aritmética') < idx('Paradigmas de la investigación') && idx('Paradigmas de la investigación') < idx('Vocabulario'));
 });
 
 test('simulacro_can_be_taken_per_section_or_as_a_global_exam', async () => {
@@ -330,7 +330,7 @@ test('cuenta_screen_shows_session_state_stats_and_settings_and_is_reachable_from
   await render('#/mas'); assert.ok(textOf(app).includes('Mi cuenta'), 'Más enlaza a Mi cuenta');
   await render('#/cuenta');
   const t = textOf(app);
-  for (const s of ['Mi cuenta', 'Sin sesión', 'Iniciar sesión', 'Tus estadísticas', 'días seguidos estudiando', 'lecciones leídas', 'Ajustes', 'Fecha de tu examen', 'Versión de la app', 'Actualizar la app ahora']) assert.ok(t.includes(s), s);
+  for (const s of ['Mi cuenta', 'Sin sesión', 'Iniciar sesión', 'Tus estadísticas', 'días seguidos estudiando', 'subtemas vistos', 'Ajustes', 'Fecha de tu examen', 'Versión de la app', 'Actualizar la app ahora']) assert.ok(t.includes(s), s);
 });
 
 test('login_screen_offers_google_email_code_and_continuing_without_an_account', async () => {
@@ -352,7 +352,7 @@ test('reading_section_groups_every_question_under_its_text_without_repeats', asy
   const { app, render, A } = await boot();
   A('A.aviso = ""');
   assert.equal(A('textosLectura(A.bank).textos.length'), 18);
-  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 252);
+  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 255);
   assert.equal(A("textosLectura(A.bank).textos.find((t) => t.id === 'sim1-086').preguntas.length"), 3, 'el texto repetido en dos simulacros cuenta una vez');
   await render('#/lectura');
   const txt = textOf(app);
@@ -496,7 +496,7 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const { A } = await boot();
   const ids = (area, tema) => A(`filasDeTema('${area}', '${tema}').map((f) => f.titulo + '=' + videosDe('${area}', '${tema}', f).map((v) => v.id).join('+'))`);
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
-  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Inferencia y conclusión=7Oe2gfWBODA,Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
+  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Información explícita, inferencias y conclusiones=7Oe2gfWBODA,Inferencia y conclusión=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
   assert.deepEqual([...ids('redaccion', 'Ortográfica')], [
     'Ortografía: b/v, g/j, c/s/z y h=r86WYlxbQqQ+hpWbnzxENHQ+C24GoR-H7CM+EDIvi3qJeJs',   // un video por cada grupo de letras
@@ -556,20 +556,21 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   assert.ok(antes.length > 0);
   assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
   const [, , , area, tema, leccion] = antes[0].split('/').map(decodeURIComponent);
-  A(`A.leidos = { [claveLeido(${JSON.stringify(area)}, ${JSON.stringify(tema)}, ${JSON.stringify(leccion)})]: true }`);
+  A(`A.vistos = new Map([[${JSON.stringify(area)} + '|' + ${JSON.stringify(leccion)}, 1]])`);
   await render('#/ruta');
   assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
 });
 
-test('a_lesson_cannot_be_marked_read_before_passing_the_topic_exam', async () => {
+test('a_lesson_is_not_marked_by_hand_it_offers_its_subtopic_exam_until_it_is_passed', async () => {
   const { app, render, A } = await boot();
-  const marcar = () => findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Marcar como leída')[0];
   const ruta = '#/aula/aprender/metodologia/' + encodeURIComponent('Método');
+  const botones = () => findAll(app, (n) => n.tag === 'button').map(textOf);
   await render(ruta);
-  assert.ok(marcar().attrs.disabled !== undefined);
-  A("A.aprobados = new Set(['metodologia|Método'])");
+  assert.ok(!botones().includes('Marcar como leída'));
+  assert.ok(botones().includes('Examen del subtema · 5'));
+  A("A.vistos = new Map(filasDeTema('metodologia', 'Método').map((f) => ['metodologia|' + f.titulo, 1]))");
   await render(ruta);
-  assert.ok(marcar().attrs.disabled === undefined);
+  assert.ok(!botones().includes('Examen del subtema · 5'));
 });
 
 test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {
@@ -808,14 +809,27 @@ test('practice_does_not_repeat_a_question_until_the_group_is_used_up', async () 
   assert.equal(vistas, 30);
 });
 
-test('passing_a_topic_exam_marks_its_lessons_as_read_but_keeps_manual_unmarks', async () => {
+test('an_old_topic_exam_approves_the_topic_only_when_every_subtopic_had_enough_questions', async () => {
   const { A } = await boot();
   const r = await A(`(async () => {
-    const titulos = filasDeTema('metodologia', 'Método').map((f) => claveLeido('metodologia', 'Método', f.titulo));
-    A.leidos[titulos[0]] = false;
-    await A.store.put('sesiones', 'hist-1', { fecha: 1, tema: { area: 'metodologia', tema: 'Método' }, resultado: { global: { aciertos: 9, total: 10 } } });
+    const filas = filasDeTema('metodologia', 'Método');
+    const de = (f) => A.bank.filter((q) => q.area === 'metodologia' && q.leccion === f.titulo).slice(0, 5);
+    const examen = (id, qs) => A.store.put('sesiones', 'hist-' + id, { fecha: id, tema: { area: 'metodologia', tema: 'Método' },
+      resultado: { global: { aciertos: qs.length, total: qs.length } }, resp: Object.fromEntries(qs.map((q) => [q.id, q.clave])) });
+    A.leidos[claveLeido('metodologia', 'Método', filas[1].titulo)] = true;   // marca guardada de antes: ya no basta
+    await examen(1, de(filas[0]));
     await cargaAprobados();
-    return { primera: A.leidos[titulos[0]], resto: titulos.slice(1).every((k) => A.leidos[k] === true), otro: Object.keys(A.leidos).some((k) => !k.startsWith('metodologia|Método|')) };
+    const antes = { uno: visto('metodologia', filas[0].titulo), dos: visto('metodologia', filas[1].titulo), tema: A.aprobados.has('metodologia|Método'), guardado: A.leidos[claveLeido('metodologia', 'Método', filas[1].titulo)] };
+    await examen(2, filas.slice(1).flatMap(de));
+    await cargaAprobados();
+    return { ...antes, despues: A.aprobados.has('metodologia|Método') };
   })()`);
-  assert.equal(r.primera, false); assert.equal(r.resto, true); assert.equal(r.otro, false);
+  assert.deepEqual({ ...r }, { uno: true, dos: false, tema: false, guardado: true, despues: true });
+});
+
+test('the_study_order_does_not_change_what_each_math_diagnostic_part_covers', async () => {
+  const { A } = await boot();
+  const partes = A("JSON.stringify(PARTES.filter((p) => p.area === 'matematico').map((p) => temasDeParte(p).sort()))");
+  assert.deepEqual(JSON.parse(partes), [['Aritmética', 'Geometría', 'Trigonometría', 'Álgebra'],
+    ['Conjuntos y conteo', 'Cálculo', 'Geometría analítica y funciones', 'Probabilidad y estadística']]);
 });

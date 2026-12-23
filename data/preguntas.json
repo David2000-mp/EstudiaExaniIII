@@ -45264,5 +45264,4253 @@
   "origen": "generada",
   "dificultad": "avanzada",
   "leccion": "Tema e idea central"
+ },
+ {
+  "id": "anki-001",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Con qué letra se escriben normalmente las palabras terminadas en «-bilidad»?",
+  "opciones": {
+   "A": "Con b, como «amabilidad»",
+   "B": "Con b o v, según el adjetivo de origen",
+   "C": "Con v, como en los adjetivos en «-ivo»"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la terminación -bilidad lleva b; «movilidad» y «civilidad» son excepciones conocidas. Las otras opciones («Con v, como en los adjetivos en «-ivo»» y «Con b o v, según el adjetivo de origen») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-002",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Qué grupo de adjetivos está bien escrito según la regla de las terminaciones «-ave, -avo, -eve, -ivo»?",
+  "opciones": {
+   "A": "suave, octavo, breve, activo",
+   "B": "suave, octavo, brebe, actibo",
+   "C": "suabe, octavo, breve, activo"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: los adjetivos con esas terminaciones se escriben con v. Las otras opciones («suabe, octavo, breve, activo» y «suave, octavo, brebe, actibo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-003",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "En un problema de mezclas sin pérdidas ni reacciones, ¿por qué se iguala la sustancia pura inicial con la final?",
+  "opciones": {
+   "A": "Porque la cantidad de sustancia pura se conserva",
+   "B": "Porque los volúmenes iniciales son iguales entre sí",
+   "C": "Porque la concentración final es la suma de las dos"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: mezclar no crea ni destruye sustancia pura, solo la reparte en otro volumen. Las otras opciones («Porque los volúmenes iniciales son iguales entre sí» y «Porque la concentración final es la suma de las dos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-004",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "En una investigación cualitativa, ¿cuándo se alcanza la saturación teórica?",
+  "opciones": {
+   "A": "Cuando nuevos datos ya no aportan propiedades a las categorías",
+   "B": "Cuando se completa el número de entrevistas planeado al inicio",
+   "C": "Cuando todos los participantes dan exactamente la misma respuesta"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la saturación depende de que las categorías estén desarrolladas, no de un número fijo ni de unanimidad. Las otras opciones («Cuando se completa el número de entrevistas planeado al inicio» y «Cuando todos los participantes dan exactamente la misma respuesta») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-005",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿En qué tipo de triángulos se cumple la ley de senos?",
+  "opciones": {
+   "A": "En cualquier triángulo",
+   "B": "Solo en triángulos acutángulos",
+   "C": "Solo en triángulos rectángulos"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: cada lado es proporcional al seno de su ángulo opuesto en todo triángulo. Las otras opciones («Solo en triángulos rectángulos» y «Solo en triángulos acutángulos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-006",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿Qué datos bastan para empezar a aplicar la ley de senos?",
+  "opciones": {
+   "A": "Los tres lados del triángulo sin ningún ángulo",
+   "B": "Un lado con su ángulo opuesto y otro dato",
+   "C": "Dos lados y el ángulo comprendido entre ellos"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: se necesita una pareja lado-ángulo opuesto completa; con SSS o SAS se usa la ley de cosenos. Las otras opciones («Los tres lados del triángulo sin ningún ángulo» y «Dos lados y el ángulo comprendido entre ellos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-007",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿Qué calcula la expresión sen⁻¹(x)?",
+  "opciones": {
+   "A": "El seno del ángulo -x",
+   "B": "El ángulo cuyo seno es x",
+   "C": "El recíproco del seno de x"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: es la función inversa (arcoseno); el recíproco del seno es la cosecante. Las otras opciones («El recíproco del seno de x» y «El seno del ángulo -x») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-008",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "Si sen B = 0.8, ¿qué valores puede tener el ángulo B de un triángulo?",
+  "opciones": {
+   "A": "53.13° o 306.87°",
+   "B": "Únicamente 53.13°",
+   "C": "53.13° o 126.87°"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: sen θ = sen(180° − θ), por eso hay un segundo ángulo de 180° − 53.13°. Las otras opciones («53.13° o 306.87°» y «Únicamente 53.13°») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Trigonometría: ángulo de referencia e identidades"
+ },
+ {
+  "id": "anki-009",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿En qué situación conviene empezar con la ley de cosenos y no con la de senos?",
+  "opciones": {
+   "A": "Cuando se conoce un lado, su ángulo opuesto y otro ángulo",
+   "B": "Cuando se conocen los tres lados y ningún ángulo",
+   "C": "Cuando se conocen dos ángulos y un lado cualquiera"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: con SSS (o SAS) no hay ninguna pareja lado-ángulo opuesto. Las otras opciones («Cuando se conocen dos ángulos y un lado cualquiera» y «Cuando se conoce un lado, su ángulo opuesto y otro ángulo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-010",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿Cuál es la ley de cosenos para el lado a?",
+  "opciones": {
+   "A": "a² = b² + c² − 2bc·cos A",
+   "B": "a² = b² + c² − 2bc·sen A",
+   "C": "a² = b² + c² + 2bc·cos A"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el término que corrige a Pitágoras resta 2bc por el coseno del ángulo opuesto. Las otras opciones («a² = b² + c² + 2bc·cos A» y «a² = b² + c² − 2bc·sen A») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-011",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "Buscas sen 42° y la calculadora devuelve un número negativo. ¿Cuál es la causa más probable?",
+  "opciones": {
+   "A": "Se usó la tecla de seno en lugar de arcoseno",
+   "B": "Está en modo de radianes y no de grados",
+   "C": "El seno de un ángulo agudo es negativo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: sen 42° ≈ 0.669; en radianes, sen(42 rad) da otro valor, negativo. Las otras opciones («El seno de un ángulo agudo es negativo» y «Se usó la tecla de seno en lugar de arcoseno») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-012",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "Al despejar b en a/sen A = b/sen B, ¿qué expresión es correcta?",
+  "opciones": {
+   "A": "b = sen A·sen B / a",
+   "B": "b = a·sen B / sen A",
+   "C": "b = a·sen A / sen B"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: se multiplica en ambos lados por sen B. Las otras opciones («b = a·sen A / sen B» y «b = sen A·sen B / a») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-013",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos ángulos de un triángulo miden 40° y 70°. ¿Cuánto mide el tercero?",
+  "opciones": {
+   "A": "80°",
+   "B": "110°",
+   "C": "70°"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los tres suman 180°: 180 − 40 − 70 = 70. Las otras opciones («110°» y «80°») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ángulos, rectas paralelas y polígonos"
+ },
+ {
+  "id": "anki-014",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "¿Por qué el caso «dos lados y un ángulo no comprendido» (SSA) se llama ambiguo?",
+  "opciones": {
+   "A": "Porque la suma de sus ángulos puede variar",
+   "B": "Porque siempre existen dos triángulos distintos",
+   "C": "Porque puede haber cero, uno o dos triángulos"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: según las medidas, el lado opuesto puede no alcanzar, tocar en un punto o cortar en dos. Las otras opciones («Porque siempre existen dos triángulos distintos» y «Porque la suma de sus ángulos puede variar») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Trigonometría: ángulo de referencia e identidades"
+ },
+ {
+  "id": "anki-015",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En un triángulo con A = 40°, una solución de la ley de senos da B = 150°. ¿Qué se concluye?",
+  "opciones": {
+   "A": "Se descarta, porque A + B supera los 180°",
+   "B": "Se acepta, pero entonces C mide −10°",
+   "C": "Se acepta, porque B es menor que 180°"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 40° + 150° = 190°, así que no queda ángulo positivo para C. Las otras opciones («Se acepta, porque B es menor que 180°» y «Se acepta, pero entonces C mide −10°») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Trigonometría: ángulo de referencia e identidades"
+ },
+ {
+  "id": "anki-016",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En un triángulo, a = 12, A = 35° y B = 65°. ¿Cuánto mide aproximadamente b? (sen 35° ≈ 0.574, sen 65° ≈ 0.906)",
+  "opciones": {
+   "A": "22.29",
+   "B": "18.94",
+   "C": "7.60"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: b = 12·0.906/0.574 ≈ 18.96. Las otras opciones («7.60» y «22.29») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-017",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Trigonometría",
+  "enunciado": "En un triángulo, a = 8, A = 30° y B = 45°. ¿Cuánto mide b? (sen 45° ≈ 0.707)",
+  "opciones": {
+   "A": "5.66",
+   "B": "11.31",
+   "C": "9.80"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: b = 8·0.707/0.5 ≈ 11.31. Las otras opciones («5.66» y «9.80») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Seno, coseno, tangente y ángulos notables"
+ },
+ {
+  "id": "anki-018",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Se rota el punto A(4, 2) 90° en sentido antihorario alrededor del origen. ¿Cuál es A'?",
+  "opciones": {
+   "A": "(−4, −2)",
+   "B": "(−2, 4)",
+   "C": "(2, −4)"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la rotación de 90° antihorario lleva (x, y) a (−y, x). Las otras opciones («(2, −4)» y «(−4, −2)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "anki-019",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Se rota el punto C(2, −6) 180° alrededor del origen. ¿Cuál es C'?",
+  "opciones": {
+   "A": "(−6, −2)",
+   "B": "(−2, 6)",
+   "C": "(6, 2)"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: una rotación de 180° cambia el signo de las dos coordenadas. Las otras opciones («(6, 2)» y «(−6, −2)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "anki-020",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Se rota el punto D(−4, −1) 90° en sentido horario alrededor del origen. ¿Cuál es D'?",
+  "opciones": {
+   "A": "(1, −4)",
+   "B": "(−1, 4)",
+   "C": "(4, 1)"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la rotación horaria de 90° lleva (x, y) a (y, −x). Las otras opciones («(1, −4)» y «(4, 1)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "anki-021",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un triángulo rectángulo gira alrededor de uno de sus catetos. ¿Qué cuerpo se forma y cuál es su altura?",
+  "opciones": {
+   "A": "Un cono cuya altura es el cateto que sirve de eje",
+   "B": "Un cono cuya altura es la hipotenusa del triángulo",
+   "C": "Un cilindro cuya altura es el cateto que sirve de eje"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el otro cateto describe el radio de la base; la hipotenusa es la generatriz. Las otras opciones («Un cono cuya altura es la hipotenusa del triángulo» y «Un cilindro cuya altura es el cateto que sirve de eje») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "anki-022",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un triángulo rectángulo de base 5 cm y altura 8 cm gira alrededor de su base. ¿Cuál es el volumen del cono?",
+  "opciones": {
+   "A": "200π/3 cm³",
+   "B": "320π/3 cm³",
+   "C": "320π cm³"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el radio es 8 y la altura 5: V = π·8²·5/3. Las otras opciones («200π/3 cm³» y «320π cm³») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "anki-023",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "¿Qué es la generatriz de un cuerpo de revolución?",
+  "opciones": {
+   "A": "El radio de la circunferencia de la base",
+   "B": "El eje alrededor del cual gira la figura",
+   "C": "La línea que al girar genera la superficie"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: al girar alrededor del eje, la generatriz barre la superficie lateral. Las otras opciones («El eje alrededor del cual gira la figura» y «El radio de la circunferencia de la base») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "anki-024",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "¿Cuál es el punto medio del segmento con extremos A(2, 8) y B(10, 4)?",
+  "opciones": {
+   "A": "(6, 6)",
+   "B": "(12, 12)",
+   "C": "(4, −2)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se promedian las x y las y: ((2+10)/2, (8+4)/2). Las otras opciones («(4, −2)» y «(12, 12)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "anki-025",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos partículas salen del mismo punto, una al norte y otra al este. ¿Con qué se calcula la distancia entre ellas?",
+  "opciones": {
+   "A": "Con Pitágoras, usando lo recorrido por cada una como catetos",
+   "B": "Restando lo recorrido por la más lenta a la más rápida",
+   "C": "Sumando lo que ha recorrido cada una desde la salida"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: las trayectorias son perpendiculares, así que la separación es la hipotenusa. Las otras opciones («Sumando lo que ha recorrido cada una desde la salida» y «Restando lo recorrido por la más lenta a la más rápida») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-026",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos partículas salen juntas en direcciones perpendiculares a 5 cm/s y 12 cm/s. ¿Cuándo estarán separadas 130 cm?",
+  "opciones": {
+   "A": "A los 10 s",
+   "B": "A los 13 s",
+   "C": "A los 8 s"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la separación es √(5² + 12²)·t = 13t; 13t = 130. Las otras opciones («A los 8 s» y «A los 13 s») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-027",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "La hipotenusa de un triángulo rectángulo mide 25 cm y un cateto 7 cm. ¿Cuánto mide el otro?",
+  "opciones": {
+   "A": "18 cm",
+   "B": "24 cm",
+   "C": "26 cm"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: √(25² − 7²) = √576 = 24. Las otras opciones («18 cm» y «26 cm») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-028",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Una escalera de 5 m se apoya en una pared con la base a 3 m de ella. ¿A qué altura llega?",
+  "opciones": {
+   "A": "5.8 m",
+   "B": "2 m",
+   "C": "4 m"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: √(5² − 3²) = 4. Las otras opciones («2 m» y «5.8 m») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-029",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "¿Cuánto mide la diagonal de un rectángulo de 8 m por 15 m?",
+  "opciones": {
+   "A": "13 m",
+   "B": "17 m",
+   "C": "23 m"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: √(8² + 15²) = √289 = 17. Las otras opciones («23 m» y «13 m») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-030",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "¿Qué terna de longitudes forma un triángulo rectángulo?",
+  "opciones": {
+   "A": "3, 4 y 6",
+   "B": "6, 8 y 10",
+   "C": "5, 10 y 12"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: solo 6² + 8² = 10². Las otras opciones («3, 4 y 6» y «5, 10 y 12») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-031",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Hay 8 3/4 L de solución. Se usan 1 1/2 L, luego 1/2 L más que la primera vez y después el triple de la primera. ¿Cuánto queda?",
+  "opciones": {
+   "A": "1 1/4 L",
+   "B": "2 1/4 L",
+   "C": "3/4 L"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se usan 1 1/2 + 2 + 4 1/2 = 8 L. Las otras opciones («1 1/4 L» y «2 1/4 L») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-032",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Hay 12 1/2 kg de material. Un proceso usa 2 1/4 kg, el segundo 3/4 kg más que el primero y el tercero el doble que el primero. ¿Cuánto sobra?",
+  "opciones": {
+   "A": "4 1/2 kg",
+   "B": "3 1/4 kg",
+   "C": "2 3/4 kg"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se usan 2 1/4 + 3 + 4 1/2 = 9 3/4 kg. Las otras opciones («4 1/2 kg» y «3 1/4 kg») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-033",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "La altura de un dron cambia en promedio −10 m/min durante 5 minutos. ¿Qué se puede afirmar?",
+  "opciones": {
+   "A": "Que al final está a 10 m menos de altura",
+   "B": "Que descendió 10 m en cada uno de los minutos",
+   "C": "Que en total descendió 50 m"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el promedio solo fija el cambio total: −10·5; minuto a minuto pudo variar. Las otras opciones («Que descendió 10 m en cada uno de los minutos» y «Que al final está a 10 m menos de altura») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-034",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "En una mezcla, x son mililitros de solución al 20 %. ¿Qué representa 0.20x?",
+  "opciones": {
+   "A": "La concentración que tendrá la mezcla final",
+   "B": "La sustancia pura que aporta esa solución",
+   "C": "El volumen de agua que aporta esa solución"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: volumen por concentración da la cantidad de soluto. Las otras opciones («El volumen de agua que aporta esa solución» y «La concentración que tendrá la mezcla final») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-035",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuántos mililitros de solución al 20 % y al 40 % se necesitan para preparar 120 mL al 30 %?",
+  "opciones": {
+   "A": "60 mL de cada una",
+   "B": "40 mL al 20 % y 80 mL al 40 %",
+   "C": "80 mL al 20 % y 40 mL al 40 %"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 30 % está justo a la mitad entre 20 % y 40 %, así que van volúmenes iguales. Las otras opciones («40 mL al 20 % y 80 mL al 40 %» y «80 mL al 20 % y 40 mL al 40 %») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-036",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cómo se comprueba la concentración de una mezcla de dos soluciones?",
+  "opciones": {
+   "A": "Soluto total entre volumen de la primera",
+   "B": "Soluto total entre volumen total",
+   "C": "Promedio simple de las dos concentraciones"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el promedio simple solo sirve si los volúmenes son iguales. Las otras opciones («Promedio simple de las dos concentraciones» y «Soluto total entre volumen de la primera») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-037",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "2 jarabes y 1 caja cuestan 87 pesos, y 1 jarabe y 1 caja cuestan 57. Si x es la caja e y el jarabe, ¿cuánto valen?",
+  "opciones": {
+   "A": "x = 29, y = 29",
+   "B": "x = 30, y = 27",
+   "C": "x = 27, y = 30"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: al restar las ecuaciones queda y = 30, y x = 57 − 30. Las otras opciones («x = 30, y = 27» y «x = 29, y = 29») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-038",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "En un estudio sobre si el café mejora las calificaciones de un examen, ¿cuál es la variable dependiente?",
+  "opciones": {
+   "A": "El tiempo asignado para el examen",
+   "B": "El consumo de café de los estudiantes",
+   "C": "Las calificaciones del examen"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la dependiente es el efecto que se mide; el café es la independiente y el tiempo se controla. Las otras opciones («El consumo de café de los estudiantes» y «El tiempo asignado para el examen») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-039",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "Al estudiar si el café mejora las calificaciones, se da a todos el mismo tiempo de examen. ¿Qué papel tiene el tiempo?",
+  "opciones": {
+   "A": "Variable dependiente",
+   "B": "Variable independiente",
+   "C": "Variable de control"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se mantiene constante para que no explique las diferencias. Las otras opciones («Variable independiente» y «Variable dependiente») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-040",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "En teoría fundamentada, ¿qué se hace en la codificación selectiva?",
+  "opciones": {
+   "A": "Relacionar cada categoría con sus condiciones y consecuencias",
+   "B": "Fragmentar los datos y nombrar cada fragmento por primera vez",
+   "C": "Elegir una categoría central y relacionar las demás con ella"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: las otras dos tareas son la codificación abierta y la axial. Las otras opciones («Fragmentar los datos y nombrar cada fragmento por primera vez» y «Relacionar cada categoría con sus condiciones y consecuencias») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Codificación cualitativa: abierta, axial y selectiva"
+ },
+ {
+  "id": "anki-041",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es un tipo de muestreo probabilístico?",
+  "opciones": {
+   "A": "Por conveniencia",
+   "B": "Por conglomerados",
+   "C": "Por bola de nieve"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: en los probabilísticos cada unidad tiene una probabilidad conocida de salir. Las otras opciones («Por conveniencia» y «Por bola de nieve») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-042",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es un ejemplo de muestreo por conveniencia?",
+  "opciones": {
+   "A": "Encuestar a quienes estén en la cafetería de la universidad",
+   "B": "Sortear 80 matrículas de la lista completa de inscritos",
+   "C": "Encuestar a cada décimo alumno de la lista tras un inicio al azar"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se toma a quien está a la mano, sin azar. Las otras opciones («Sortear 80 matrículas de la lista completa de inscritos» y «Encuestar a cada décimo alumno de la lista tras un inicio al azar») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-043",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Una tienda encuesta a cada décimo cliente que entra, empezando por uno elegido al azar. ¿Qué muestreo usa?",
+  "opciones": {
+   "A": "Aleatorio simple",
+   "B": "Por conglomerados",
+   "C": "Sistemático"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se avanza con un intervalo fijo desde un arranque aleatorio. Las otras opciones («Aleatorio simple» y «Por conglomerados») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-044",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Por qué la temperatura en grados Celsius es de intervalo y no de razón?",
+  "opciones": {
+   "A": "Porque su cero no indica ausencia de temperatura",
+   "B": "Porque sus valores no se pueden ordenar de menor a mayor",
+   "C": "Porque las distancias entre sus grados no son iguales"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 0 °C es una marca convencional; por eso 20 °C no es «el doble» de 10 °C. Las otras opciones («Porque las distancias entre sus grados no son iguales» y «Porque sus valores no se pueden ordenar de menor a mayor») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-045",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Una variable clasifica a las personas como solteras, casadas o divorciadas. ¿En qué escala está?",
+  "opciones": {
+   "A": "Ordinal",
+   "B": "De intervalo",
+   "C": "Nominal"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: son categorías sin un orden obligatorio. Las otras opciones («Ordinal» y «De intervalo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-046",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál es el resultado de 18 − 2[3 + (−5)]?",
+  "opciones": {
+   "A": "−32",
+   "B": "22",
+   "C": "14"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: 3 + (−5) = −2; 2·(−2) = −4; 18 − (−4) = 22. Las otras opciones («14» y «−32») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "anki-047",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál es el resultado de (−42) ÷ (+7)?",
+  "opciones": {
+   "A": "−35",
+   "B": "−6",
+   "C": "6"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: signos distintos dan resultado negativo. Las otras opciones («6» y «−35») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "anki-048",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál es el resultado de (−15) − (−7)?",
+  "opciones": {
+   "A": "−8",
+   "B": "−22",
+   "C": "8"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: restar −7 es sumar 7: −15 + 7 = −8. Las otras opciones («−22» y «8») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "anki-049",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál es el resultado de (−5 + 2) × (−4)?",
+  "opciones": {
+   "A": "−12",
+   "B": "−13",
+   "C": "12"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: primero el paréntesis: (−3)(−4) = 12. Las otras opciones («−12» y «−13») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "anki-050",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Al resolver 24 ÷ 4 × 2, ¿cuál es el resultado correcto?",
+  "opciones": {
+   "A": "48",
+   "B": "12",
+   "C": "3"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: división y multiplicación tienen el mismo nivel: se resuelven de izquierda a derecha. Las otras opciones («3» y «48») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Jerarquía de operaciones y números enteros"
+ },
+ {
+  "id": "anki-051",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál de estas afirmaciones sobre números primos es correcta?",
+  "opciones": {
+   "A": "El 1 es el primo más pequeño",
+   "B": "El 2 es el único primo par",
+   "C": "El 15 es primo porque es impar"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: un primo tiene exactamente dos divisores; el 1 solo tiene uno y el 15 tiene cuatro. Las otras opciones («El 1 es el primo más pequeño» y «El 15 es primo porque es impar») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-052",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Qué problema se resuelve con el máximo común divisor?",
+  "opciones": {
+   "A": "Saber cuándo volverán a coincidir dos eventos periódicos",
+   "B": "Hallar el menor número que dos cantidades dividen exactamente",
+   "C": "Repartir dos cantidades en el mayor número de grupos iguales sin sobras"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los otros dos describen el mínimo común múltiplo. Las otras opciones («Saber cuándo volverán a coincidir dos eventos periódicos» y «Hallar el menor número que dos cantidades dividen exactamente») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-053",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuál es el mínimo común múltiplo de 6, 8 y 12?",
+  "opciones": {
+   "A": "48",
+   "B": "2",
+   "C": "24"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: factores con mayor exponente: 2³·3 = 24; 2 es el máximo común divisor. Las otras opciones («48» y «2») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-054",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Dos luces parpadean cada 6 y 8 segundos y acaban de hacerlo juntas. ¿Cuándo volverán a coincidir?",
+  "opciones": {
+   "A": "En 24 s",
+   "B": "En 14 s",
+   "C": "En 48 s"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: es el mínimo común múltiplo de 6 y 8. Las otras opciones («En 48 s» y «En 14 s») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-055",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un autobús pasa cada 12 min y otro cada 18 min. Coinciden a las 8:00. ¿Cuándo vuelven a coincidir?",
+  "opciones": {
+   "A": "9:12",
+   "B": "8:30",
+   "C": "8:36"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: MCM(12, 18) = 36 minutos. Las otras opciones («8:30» y «9:12») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-056",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Tres alarmas suenan cada 4, 6 y 10 minutos. Si suenan juntas ahora, ¿en cuánto volverán a hacerlo?",
+  "opciones": {
+   "A": "30 min",
+   "B": "120 min",
+   "C": "60 min"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: MCM(4, 6, 10) = 60. Las otras opciones («30 min» y «120 min») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-057",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Se forman equipos iguales con dos grupos de 24 y 36 alumnos, sin mezclar ni dejar a nadie. ¿Cuántos alumnos como máximo por equipo?",
+  "opciones": {
+   "A": "6",
+   "B": "72",
+   "C": "12"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: MCD(24, 36) = 12. Las otras opciones («6» y «72») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-058",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Con 40 lápices y 56 plumas se arman paquetes idénticos sin sobrantes. ¿Cuál es el máximo de paquetes?",
+  "opciones": {
+   "A": "4",
+   "B": "8",
+   "C": "16"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: MCD(40, 56) = 8. Las otras opciones («4» y «16») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Divisibilidad, números primos, MCD y MCM"
+ },
+ {
+  "id": "anki-059",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Una familia gasta $24,000 al mes: 30 % en alimentos y 20 % en servicios. ¿Cuánto suman ambos gastos?",
+  "opciones": {
+   "A": "$12,000",
+   "B": "$7,200",
+   "C": "$14,400"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 50 % de 24,000. Las otras opciones («$7,200» y «$14,400») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Porcentajes y variaciones sucesivas"
+ },
+ {
+  "id": "anki-060",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "De 9 1/2 L se usan 1 1/4 L, luego 2/3 L más que la primera vez y después el doble de la primera. ¿Cuánto queda?",
+  "opciones": {
+   "A": "4 1/6 L",
+   "B": "3 1/3 L",
+   "C": "3 5/6 L"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se usan 1 1/4 + 1 11/12 + 2 1/2 = 5 2/3 L. Las otras opciones («4 1/6 L» y «3 1/3 L») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-061",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuánto es 7 2/3 + 1 5/6?",
+  "opciones": {
+   "A": "9 1/6",
+   "B": "8 7/9",
+   "C": "9 1/2"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 7 4/6 + 1 5/6 = 9 3/6. Las otras opciones («8 7/9» y «9 1/6») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-062",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Una persona recorrió 4 3/5 km por la mañana y 2 7/10 km por la tarde. ¿Cuánto recorrió?",
+  "opciones": {
+   "A": "7 3/10 km",
+   "B": "6 2/3 km",
+   "C": "6 3/10 km"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 4 6/10 + 2 7/10 = 7 3/10. Las otras opciones («6 2/3 km» y «6 3/10 km») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-063",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Cada lote lleva 2/3 kg de harina. ¿Cuánta se necesita para 9 lotes?",
+  "opciones": {
+   "A": "18 kg",
+   "B": "6 kg",
+   "C": "13 1/2 kg"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: 9 × 2/3 = 6. Las otras opciones («13 1/2 kg» y «18 kg») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-064",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Cuántos recipientes de 3/4 L se llenan con 9 L?",
+  "opciones": {
+   "A": "12",
+   "B": "27",
+   "C": "7"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 9 ÷ 3/4 = 9 × 4/3 = 12. Las otras opciones («7» y «27») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-065",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un almacén recibe 2 1/2 t y luego 1 3/4 t, y usa 1 1/2 t. ¿Cuánto queda?",
+  "opciones": {
+   "A": "2 3/4 t",
+   "B": "5 3/4 t",
+   "C": "3 1/4 t"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: 2 1/2 + 1 3/4 − 1 1/2 = 2 3/4. Las otras opciones («5 3/4 t» y «3 1/4 t») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+ },
+ {
+  "id": "anki-066",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Una máquina produce 3/5 de pieza por minuto. ¿Cuántas piezas produce en 10 minutos?",
+  "opciones": {
+   "A": "16",
+   "B": "5",
+   "C": "6"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 10 × 3/5 = 6. Las otras opciones («16» y «5») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-067",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un tanque pasa de 200 a 125 litros en 5 horas. ¿Cuál es su razón de cambio promedio?",
+  "opciones": {
+   "A": "−25 L/h",
+   "B": "−15 L/h",
+   "C": "15 L/h"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: (125 − 200)/5 = −15; el signo indica que pierde agua. Las otras opciones («15 L/h» y «−25 L/h») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-068",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es el desarrollo de (x − 7)²?",
+  "opciones": {
+   "A": "x² − 7x + 49",
+   "B": "x² − 14x + 49",
+   "C": "x² − 49"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: cuadrado de un binomio: el término central es −2·x·7. Las otras opciones («x² − 49» y «x² − 7x + 49») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-069",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es el desarrollo de (2x + 3)²?",
+  "opciones": {
+   "A": "4x² + 12x + 9",
+   "B": "4x² + 9",
+   "C": "2x² + 12x + 9"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: (2x)² + 2·2x·3 + 3². Las otras opciones («4x² + 9» y «2x² + 12x + 9») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-070",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es el resultado de (2x + 4)(2x − 4)?",
+  "opciones": {
+   "A": "4x² − 16",
+   "B": "4x² − 16x + 16",
+   "C": "2x² − 16"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: binomios conjugados: el cuadrado del primero menos el del segundo. Las otras opciones («4x² − 16x + 16» y «2x² − 16») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-071",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿En qué se diferencian (x − 7)² y (x + 7)(x − 7)?",
+  "opciones": {
+   "A": "El primero tiene término en x y el segundo no",
+   "B": "No se diferencian: ambos valen x² − 49",
+   "C": "El primero termina en −49 y el segundo en +49"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: (x − 7)² = x² − 14x + 49, y el producto conjugado es x² − 49. Las otras opciones («El primero termina en −49 y el segundo en +49» y «No se diferencian: ambos valen x² − 49») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-072",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es la factorización de x² + 10x + 25?",
+  "opciones": {
+   "A": "(x + 5)²",
+   "B": "(x + 5)(x − 5)",
+   "C": "(x + 10)(x + 25)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: es un trinomio cuadrado perfecto: 2·x·5 = 10x. Las otras opciones («(x + 5)(x − 5)» y «(x + 10)(x + 25)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Factorización de trinomios y método de “tijera”"
+ },
+ {
+  "id": "anki-073",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es la factorización de x² + 6x + 9?",
+  "opciones": {
+   "A": "(x + 3)²",
+   "B": "(x + 9)(x + 1)",
+   "C": "(x + 3)(x − 3)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: trinomio cuadrado perfecto: √9 = 3 y 2·x·3 = 6x. Las otras opciones («(x + 9)(x + 1)» y «(x + 3)(x − 3)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Factorización de trinomios y método de “tijera”"
+ },
+ {
+  "id": "anki-074",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es la factorización de x² − 8x + 16?",
+  "opciones": {
+   "A": "(x − 8)(x − 2)",
+   "B": "(x + 4)²",
+   "C": "(x − 4)²"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 2·x·4 = 8x y el signo del término central es negativo. Las otras opciones («(x + 4)²» y «(x − 8)(x − 2)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Factorización de trinomios y método de “tijera”"
+ },
+ {
+  "id": "anki-075",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es el desarrollo de (x + 5)(x − 5)?",
+  "opciones": {
+   "A": "x² + 10x + 25",
+   "B": "x² − 25",
+   "C": "x² − 10x + 25"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: los términos cruzados +5x y −5x se cancelan. Las otras opciones («x² + 10x + 25» y «x² − 10x + 25») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-076",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuántos mililitros de sustancia pura hay en 60 mL de solución al 40 %?",
+  "opciones": {
+   "A": "36 mL",
+   "B": "40 mL",
+   "C": "24 mL"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 0.40 × 60 = 24. Las otras opciones («40 mL» y «36 mL») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-077",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Se mezclan 40 mL de solución al 20 % con 80 mL al 40 %. ¿Cuál es la concentración final aproximada?",
+  "opciones": {
+   "A": "60 %",
+   "B": "30 %",
+   "C": "33.3 %"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: (8 + 32)/120 = 0.333; no es el promedio simple porque los volúmenes difieren. Las otras opciones («30 %» y «60 %») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-078",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Para obtener 120 mL al 30 % mezclando x mL al 20 % con el resto al 40 %, ¿qué ecuación es correcta?",
+  "opciones": {
+   "A": "0.20x + 0.40x = 0.30(120)",
+   "B": "0.40x + 0.20(x − 120) = 0.30(120)",
+   "C": "0.20x + 0.40(120 − x) = 0.30(120)"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los mililitros al 40 % son 120 − x y el soluto total es el 30 % de 120. Las otras opciones («0.20x + 0.40x = 0.30(120)» y «0.40x + 0.20(x − 120) = 0.30(120)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-079",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es el resultado de aplicar la propiedad distributiva en 0.40(120 − x)?",
+  "opciones": {
+   "A": "48 − x",
+   "B": "48 − 0.40x",
+   "C": "48 + 0.40x"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el factor multiplica a los dos términos y conserva el signo menos. Las otras opciones («48 + 0.40x» y «48 − x») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
+ },
+ {
+  "id": "anki-080",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuánto vale x en −0.20x = −12?",
+  "opciones": {
+   "A": "60",
+   "B": "2.4",
+   "C": "−60"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: −12 ÷ −0.20 = 60. Las otras opciones («−60» y «2.4») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "anki-081",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿En qué se diferencian una expresión algebraica y una ecuación?",
+  "opciones": {
+   "A": "La ecuación afirma una igualdad y la expresión no",
+   "B": "La expresión tiene letras y la ecuación solo números",
+   "C": "La ecuación tiene una sola letra y la expresión varias"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: una expresión representa una cantidad; la ecuación relaciona dos con el signo igual. Las otras opciones («La expresión tiene letras y la ecuación solo números» y «La ecuación tiene una sola letra y la expresión varias») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
+ },
+ {
+  "id": "anki-082",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Qué expresión representa «el triple de un número disminuido en 5»?",
+  "opciones": {
+   "A": "3(x − 5)",
+   "B": "5 − 3x",
+   "C": "3x − 5"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: primero se triplica el número y después se resta 5. Las otras opciones («3(x − 5)» y «5 − 3x») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "anki-083",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Si de un total de 120 una parte es x, ¿qué expresión representa la otra parte?",
+  "opciones": {
+   "A": "120x",
+   "B": "120 − x",
+   "C": "x − 120"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: las dos partes deben sumar 120. Las otras opciones («x − 120» y «120x») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "anki-084",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Por qué al resolver una ecuación se hace la misma operación en ambos lados?",
+  "opciones": {
+   "A": "Para que la solución sea un número entero",
+   "B": "Para conservar la igualdad",
+   "C": "Para reducir el número de incógnitas"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: las operaciones equivalentes no cambian el conjunto de soluciones. Las otras opciones («Para reducir el número de incógnitas» y «Para que la solución sea un número entero») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones lineales de una incógnita"
+ },
+ {
+  "id": "anki-085",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Dos cajas y tres frascos cuestan 144 pesos. Si x es el precio de la caja e y el del frasco, ¿qué ecuación lo expresa?",
+  "opciones": {
+   "A": "3x + 2y = 144",
+   "B": "5xy = 144",
+   "C": "2x + 3y = 144"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: cada cantidad multiplica al precio de su propio artículo. Las otras opciones («3x + 2y = 144» y «5xy = 144») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-086",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿En qué consiste el método de sustitución para un sistema 2×2?",
+  "opciones": {
+   "A": "Despejar una incógnita y reemplazarla en la otra ecuación",
+   "B": "Despejar la misma incógnita en ambas e igualarlas",
+   "C": "Sumar las ecuaciones para cancelar una incógnita"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: las otras dos descripciones son igualación y reducción. Las otras opciones («Despejar la misma incógnita en ambas e igualarlas» y «Sumar las ecuaciones para cancelar una incógnita») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-087",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "En el sistema y = 3 + x y 2x + 5y = 1, ¿qué queda al sustituir?",
+  "opciones": {
+   "A": "2(3 + x) + 5y = 1",
+   "B": "2x + 5(3 + x) = 1",
+   "C": "2x + 5·3 + x = 1"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la expresión completa de y va entre paréntesis. Las otras opciones («2x + 5·3 + x = 1» y «2(3 + x) + 5y = 1») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-088",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Si y = 2x + 1 y también y = 10 − x, ¿cuánto vale x?",
+  "opciones": {
+   "A": "9",
+   "B": "11",
+   "C": "3"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se igualan: 2x + 1 = 10 − x, así que 3x = 9. Las otras opciones («11» y «9») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-089",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Para eliminar x en 2x + 3y = 12 y 2x − y = 4, ¿qué conviene hacer?",
+  "opciones": {
+   "A": "Multiplicar la primera ecuación por cero",
+   "B": "Sumar las dos ecuaciones tal como están",
+   "C": "Restar la segunda ecuación a la primera"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los coeficientes de x son iguales y al restar se cancelan. Las otras opciones («Sumar las dos ecuaciones tal como están» y «Multiplicar la primera ecuación por cero») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-090",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Si x + y = 10 y x − y = 2, ¿cuál es la solución?",
+  "opciones": {
+   "A": "x = 8, y = 2",
+   "B": "x = 4, y = 6",
+   "C": "x = 6, y = 4"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: al sumar queda 2x = 12; luego y = 10 − 6. Las otras opciones («x = 8, y = 2» y «x = 4, y = 6») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-091",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es un error frecuente al usar el método de reducción?",
+  "opciones": {
+   "A": "Sustituir el valor hallado en la ecuación original",
+   "B": "Multiplicar solo algunos términos de la ecuación por el factor",
+   "C": "Despejar incógnitas distintas en cada ecuación"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el factor debe multiplicar todos los términos, incluido el independiente. Las otras opciones («Despejar incógnitas distintas en cada ecuación» y «Sustituir el valor hallado en la ecuación original») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
+ },
+ {
+  "id": "anki-092",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuánto vale 0! (cero factorial)?",
+  "opciones": {
+   "A": "No está definido",
+   "B": "0",
+   "C": "1"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: por definición 0! = 1. Las otras opciones («0» y «No está definido») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-093",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué permite la escala de razón que no permite la de intervalo?",
+  "opciones": {
+   "A": "Ordenar los valores de menor a mayor",
+   "B": "Decir que un valor es el doble de otro",
+   "C": "Saber cuánta distancia hay entre dos valores"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la escala de razón tiene cero absoluto. Las otras opciones («Ordenar los valores de menor a mayor» y «Saber cuánta distancia hay entre dos valores») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-094",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cuál es un enunciado no oracional?",
+  "opciones": {
+   "A": "«Cierren las ventanas»",
+   "B": "«Llovió toda la tarde»",
+   "C": "«¡Qué tarde tan agradable!»"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: no tiene verbo conjugado, así que es una frase. Las otras opciones (««Llovió toda la tarde»» y ««Cierren las ventanas»») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "anki-095",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Qué verbo está escrito correctamente?",
+  "opciones": {
+   "A": "Dezidir",
+   "B": "Decidir",
+   "C": "Desidir"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: los verbos terminados en -cidir se escriben con c. Las otras opciones («Desidir» y «Dezidir») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-096",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Cuál es una variable cuantitativa continua?",
+  "opciones": {
+   "A": "La nacionalidad",
+   "B": "La estatura de los alumnos",
+   "C": "El número de hijos"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: puede tomar cualquier valor dentro de un intervalo. Las otras opciones («El número de hijos» y «La nacionalidad») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-097",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Cuál es un ejemplo de variable discreta?",
+  "opciones": {
+   "A": "Número de mascotas en un hogar",
+   "B": "Peso de los recién nacidos",
+   "C": "Tiempo para resolver una prueba"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: toma valores contables y separados. Las otras opciones («Peso de los recién nacidos» y «Tiempo para resolver una prueba») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-098",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál de estas variables es ordinal?",
+  "opciones": {
+   "A": "Nivel de satisfacción: bajo, medio o alto",
+   "B": "Estado civil: soltero, casado o viudo",
+   "C": "Color de ojos: café, verde o azul"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: sus categorías tienen un orden. Las otras opciones («Color de ojos: café, verde o azul» y «Estado civil: soltero, casado o viudo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-099",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Qué caracteriza a una variable?",
+  "opciones": {
+   "A": "Se mantiene igual en todos los participantes",
+   "B": "Solo puede expresarse con números",
+   "C": "Puede tomar distintos valores entre los casos estudiados"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es la característica que varía y que interesa medir. Las otras opciones («Se mantiene igual en todos los participantes» y «Solo puede expresarse con números») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-100",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "En un experimento, ¿cuál es la variable independiente?",
+  "opciones": {
+   "A": "La causa que el investigador manipula",
+   "B": "El efecto que el investigador mide",
+   "C": "El factor que se mantiene igual"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el efecto es la dependiente y lo que se mantiene es la de control. Las otras opciones («El efecto que el investigador mide» y «El factor que se mantiene igual») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-101",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuándo se dice que un instrumento es válido?",
+  "opciones": {
+   "A": "Cuando da resultados parecidos al repetirse",
+   "B": "Cuando se aplica en poco tiempo y es fácil de usar",
+   "C": "Cuando mide realmente la variable que pretende medir"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la repetición consistente es confiabilidad, no validez. Las otras opciones («Cuando da resultados parecidos al repetirse» y «Cuando se aplica en poco tiempo y es fácil de usar») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
+ },
+ {
+  "id": "anki-102",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué afirma la hipótesis nula (H₀)?",
+  "opciones": {
+   "A": "Que la hipótesis del investigador es falsa en parte",
+   "B": "Que sí existe una relación entre las variables",
+   "C": "Que no existe efecto, diferencia ni relación"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es la afirmación que se intenta rechazar. Las otras opciones («Que sí existe una relación entre las variables» y «Que la hipótesis del investigador es falsa en parte») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Hipótesis, valor p y tipos de relación"
+ },
+ {
+  "id": "anki-103",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Si el valor p es mayor que α, ¿qué conclusión es correcta?",
+  "opciones": {
+   "A": "H₁ quedó demostrada como verdadera",
+   "B": "H₀ quedó demostrada como verdadera",
+   "C": "No hay evidencia suficiente para rechazar H₀"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: no rechazar no equivale a probar que H₀ es cierta. Las otras opciones («H₀ quedó demostrada como verdadera» y «H₁ quedó demostrada como verdadera») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Hipótesis, valor p y tipos de relación"
+ },
+ {
+  "id": "anki-104",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se rechaza una hipótesis nula que en realidad era verdadera. ¿Qué error es?",
+  "opciones": {
+   "A": "Tipo I",
+   "B": "Tipo II",
+   "C": "De muestreo no probabilístico"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el tipo II es no rechazar una H₀ falsa. Las otras opciones («Tipo II» y «De muestreo no probabilístico») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Hipótesis, valor p y tipos de relación"
+ },
+ {
+  "id": "anki-105",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué significa trabajar con α = 0.05?",
+  "opciones": {
+   "A": "Que el 5 % de los datos se descarta del análisis",
+   "B": "Que la hipótesis nula tiene 5 % de probabilidad de ser cierta",
+   "C": "Aceptar un 5 % de riesgo de rechazar una H₀ verdadera"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: α es la probabilidad de error tipo I que se tolera. Las otras opciones («Que la hipótesis nula tiene 5 % de probabilidad de ser cierta» y «Que el 5 % de los datos se descarta del análisis») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Hipótesis, valor p y tipos de relación"
+ },
+ {
+  "id": "anki-106",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "Se observa que quienes toman más café duermen menos, pero también trabajan de noche. ¿Qué papel puede tener el turno nocturno?",
+  "opciones": {
+   "A": "Variable dependiente",
+   "B": "Variable de control",
+   "C": "Variable de confusión"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: se relaciona con las dos y puede distorsionar la asociación. Las otras opciones («Variable dependiente» y «Variable de control») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+ },
+ {
+  "id": "anki-107",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué procedimiento reparte las variables de confusión entre los grupos sin necesidad de identificarlas?",
+  "opciones": {
+   "A": "La restricción de la muestra",
+   "B": "La asignación aleatoria",
+   "C": "El emparejamiento por edad"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el emparejamiento y la restricción solo controlan lo que ya se conoce. Las otras opciones («El emparejamiento por edad» y «La restricción de la muestra») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
+ },
+ {
+  "id": "anki-108",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué distingue al muestreo probabilístico?",
+  "opciones": {
+   "A": "Se eligen los casos más representativos a juicio del investigador",
+   "B": "Cada elemento tiene una probabilidad conocida y distinta de cero de salir",
+   "C": "Participan todos los elementos que quieran hacerlo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la selección se hace al azar, sin intervención subjetiva. Las otras opciones («Se eligen los casos más representativos a juicio del investigador» y «Participan todos los elementos que quieran hacerlo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-109",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué ventaja tiene el muestreo probabilístico frente al no probabilístico?",
+  "opciones": {
+   "A": "Permite estimar el error de muestreo",
+   "B": "Permite elegir a los casos más informativos",
+   "C": "Permite estudiar poblaciones difíciles de localizar"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: con probabilidades conocidas se puede inferir a la población. Las otras opciones («Permite elegir a los casos más informativos» y «Permite estudiar poblaciones difíciles de localizar») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-110",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se sortean 80 estudiantes de una lista de 800. ¿Qué muestreo es?",
+  "opciones": {
+   "A": "Estratificado",
+   "B": "Aleatorio simple",
+   "C": "Sistemático"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: no hay intervalos fijos ni estratos: es un sorteo sobre toda la lista. Las otras opciones («Sistemático» y «Estratificado») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-111",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Una universidad sortea alumnos dentro de cada una de sus facultades. ¿Qué muestreo es?",
+  "opciones": {
+   "A": "Estratificado",
+   "B": "Por conglomerados",
+   "C": "Por cuotas"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: hay selección aleatoria en todos los subgrupos. Las otras opciones («Por conglomerados» y «Por cuotas») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-112",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se sortean cuatro escuelas y se estudia a todos sus alumnos. ¿Qué muestreo es?",
+  "opciones": {
+   "A": "Por conglomerados",
+   "B": "Estratificado",
+   "C": "Aleatorio simple"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se eligen grupos completos, no individuos de todos los grupos. Las otras opciones («Estratificado» y «Aleatorio simple») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-113",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es la diferencia entre muestreo estratificado y por conglomerados?",
+  "opciones": {
+   "A": "El primero toma grupos completos; el segundo, casos de cada grupo",
+   "B": "El primero toma casos de todos los grupos; el segundo, solo algunos grupos",
+   "C": "El primero no usa azar; el segundo sí"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: estratos: todos participan; conglomerados: se sortean algunos. Las otras opciones («El primero no usa azar; el segundo sí» y «El primero toma grupos completos; el segundo, casos de cada grupo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-114",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se entrevista solo a docentes con más de diez años de experiencia porque interesan al estudio. ¿Qué muestreo es?",
+  "opciones": {
+   "A": "Por cuotas",
+   "B": "Intencional",
+   "C": "Por conveniencia"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: se eligen por sus características, no por facilidad de acceso. Las otras opciones («Por conveniencia» y «Por cuotas») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-115",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se entrevista a quienes estén disponibles hasta juntar 40 hombres y 60 mujeres. ¿Qué muestreo es?",
+  "opciones": {
+   "A": "Por cuotas",
+   "B": "Aleatorio simple",
+   "C": "Estratificado"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: hay cantidades por categoría, pero sin azar. Las otras opciones («Estratificado» y «Aleatorio simple») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-116",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Para qué población es especialmente útil el muestreo de bola de nieve?",
+  "opciones": {
+   "A": "Personas difíciles de localizar, que se recomiendan entre sí",
+   "B": "Habitantes de colonias que pueden sortearse",
+   "C": "Alumnos inscritos en una lista oficial completa"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la muestra crece con las recomendaciones de los participantes. Las otras opciones («Alumnos inscritos en una lista oficial completa» y «Habitantes de colonias que pueden sortearse») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-117",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué le falta a un diseño cuasiexperimental respecto de un experimento?",
+  "opciones": {
+   "A": "La asignación aleatoria a los grupos",
+   "B": "La medición de la variable dependiente",
+   "C": "La manipulación de la variable independiente"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se interviene, pero con grupos ya formados. Las otras opciones («La manipulación de la variable independiente» y «La medición de la variable dependiente») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
+ },
+ {
+  "id": "anki-118",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Para qué sirve estudiar una muestra representativa?",
+  "opciones": {
+   "A": "Para eliminar la necesidad de definir la población",
+   "B": "Para demostrar causalidad sin necesidad de grupo control",
+   "C": "Para inferir características de la población sin estudiar a todos"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la muestra debe reflejar a la población de la que sale. Las otras opciones («Para demostrar causalidad sin necesidad de grupo control» y «Para eliminar la necesidad de definir la población») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-119",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Por qué importa saber si la población es finita o infinita?",
+  "opciones": {
+   "A": "Porque cambia la fórmula para calcular el tamaño de la muestra",
+   "B": "Porque determina si la variable es cualitativa o cuantitativa",
+   "C": "Porque decide si se puede usar un cuestionario"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: en poblaciones finitas se conoce N y se aplica la corrección correspondiente. Las otras opciones («Porque determina si la variable es cualitativa o cuantitativa» y «Porque decide si se puede usar un cuestionario») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-120",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Una muestra grande garantiza que no haya sesgo?",
+  "opciones": {
+   "A": "Sí: a partir de 1,000 casos el sesgo desaparece",
+   "B": "Sí, siempre que responda la mayoría de los invitados",
+   "C": "No: un mal procedimiento de selección sigue sesgando"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el tamaño reduce el error aleatorio, no el sistemático. Las otras opciones («Sí: a partir de 1,000 casos el sesgo desaparece» y «Sí, siempre que responda la mayoría de los invitados») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-121",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Antes de aplicar un cuestionario, ¿qué se hace para revisar su confiabilidad y sus instrucciones?",
+  "opciones": {
+   "A": "Una prueba piloto",
+   "B": "Un muestreo por cuotas",
+   "C": "Una revisión de literatura"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el piloto se aplica a un grupo parecido antes del levantamiento. Las otras opciones («Un muestreo por cuotas» y «Una revisión de literatura») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
+ },
+ {
+  "id": "anki-122",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué mide el alfa de Cronbach?",
+  "opciones": {
+   "A": "El acuerdo del instrumento con un criterio externo",
+   "B": "La consistencia interna de una escala",
+   "C": "La estabilidad de las respuestas en el tiempo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: indica si los reactivos miden lo mismo. Las otras opciones («La estabilidad de las respuestas en el tiempo» y «El acuerdo del instrumento con un criterio externo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
+ },
+ {
+  "id": "anki-123",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "Un estudio parte de que a más información sobre vacunas, más disposición a vacunarse, y lo pone a prueba con datos. ¿Qué método sigue?",
+  "opciones": {
+   "A": "Inductivo",
+   "B": "Hipotético-deductivo",
+   "C": "Fenomenológico"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: formula una hipótesis antes de observar y busca contrastarla. Las otras opciones («Inductivo» y «Fenomenológico») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "anki-124",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Los puntajes de una prueba se comparan con un criterio externo, como el promedio posterior. ¿Qué validez se evalúa?",
+  "opciones": {
+   "A": "De criterio",
+   "B": "De contenido",
+   "C": "De constructo"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la de contenido revisa que los reactivos cubran el concepto. Las otras opciones («De contenido» y «De constructo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
+ },
+ {
+  "id": "anki-125",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se encuentra que las emociones se relacionan con la memoria, sin probar que una cause la otra. ¿Qué alcance tiene?",
+  "opciones": {
+   "A": "Exploratorio",
+   "B": "Correlacional",
+   "C": "Explicativo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: identifica una relación entre variables sin afirmar causalidad. Las otras opciones («Explicativo» y «Exploratorio») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-126",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "En una distribución continua, ¿cuál es la probabilidad de que la estatura sea exactamente 167 cm?",
+  "opciones": {
+   "A": "Cero",
+   "B": "La altura de la curva en 167",
+   "C": "La misma que entre 166 y 167 cm"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la probabilidad es un área; un solo punto no tiene ancho. Las otras opciones («La altura de la curva en 167» y «La misma que entre 166 y 167 cm») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad clásica, complemento y unión"
+ },
+ {
+  "id": "anki-127",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "En una distribución normal, ¿qué porcentaje aproximado de datos está entre μ − σ y μ + σ?",
+  "opciones": {
+   "A": "95 %",
+   "B": "50 %",
+   "C": "68 %"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: regla 68-95-99.7. Las otras opciones («95 %» y «50 %») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+ },
+ {
+  "id": "anki-128",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué distribución describe el número de éxitos en una cantidad fija de ensayos independientes con dos resultados?",
+  "opciones": {
+   "A": "Uniforme",
+   "B": "Binomial",
+   "C": "Poisson"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: Poisson cuenta eventos en un intervalo y la uniforme reparte igual probabilidad. Las otras opciones («Poisson» y «Uniforme») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Probabilidad clásica, complemento y unión"
+ },
+ {
+  "id": "anki-129",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué gráfica conviene para una variable cuantitativa continua agrupada en intervalos?",
+  "opciones": {
+   "A": "Gráfica circular",
+   "B": "Gráfica de barras separadas",
+   "C": "Histograma"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los intervalos son contiguos y las barras van juntas. Las otras opciones («Gráfica de barras separadas» y «Gráfica circular») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-130",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué gráfica conviene para comparar las ventas de varios productos?",
+  "opciones": {
+   "A": "De barras",
+   "B": "Histograma",
+   "C": "De dispersión"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: los productos son categorías separadas. Las otras opciones («Histograma» y «De dispersión») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-131",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué gráfica muestra mejor la tendencia de una variable a lo largo del tiempo?",
+  "opciones": {
+   "A": "De líneas",
+   "B": "Histograma",
+   "C": "Circular"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: une puntos ordenados en el tiempo. Las otras opciones («Circular» y «Histograma») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-132",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué gráfica permite ver la relación entre dos variables cuantitativas?",
+  "opciones": {
+   "A": "De dispersión",
+   "B": "Circular",
+   "C": "De barras"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: cada punto es un par de valores. Las otras opciones («De barras» y «Circular») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-133",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Una gráfica circular muestra alimentos 30 %, renta 25 %, servicios 20 %, educación 10 % y transporte. ¿Cuánto es transporte?",
+  "opciones": {
+   "A": "10 %",
+   "B": "25 %",
+   "C": "15 %"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: todos los sectores suman 100 %. Las otras opciones («25 %» y «10 %») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-134",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Cuatro escuelas tienen 120, 180, 150 y 210 alumnos. ¿Cuál es la diferencia entre la mayor y la menor?",
+  "opciones": {
+   "A": "330",
+   "B": "60",
+   "C": "90"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 210 − 120 = 90. Las otras opciones («60» y «330») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-135",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "De 40 alumnos, 10 aprobaron con honores. ¿Cuál es su frecuencia relativa?",
+  "opciones": {
+   "A": "25",
+   "B": "0.25",
+   "C": "10"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: es la proporción respecto al total; 25 sería el porcentaje. Las otras opciones («10» y «25») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-136",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Qué comunica principalmente una gráfica circular?",
+  "opciones": {
+   "A": "La evolución de una categoría a lo largo del tiempo",
+   "B": "La proporción de cada categoría respecto del total",
+   "C": "La distribución de datos numéricos por intervalos"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: cada sector representa una parte del todo. Las otras opciones («La evolución de una categoría a lo largo del tiempo» y «La distribución de datos numéricos por intervalos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "anki-137",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿En qué se distingue un histograma de una gráfica de barras?",
+  "opciones": {
+   "A": "El histograma agrupa datos numéricos en intervalos continuos",
+   "B": "El histograma muestra cada parte como sector de un total",
+   "C": "El histograma compara categorías sin orden entre sí"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: las barras comparan categorías; el histograma, una distribución numérica. Las otras opciones («El histograma compara categorías sin orden entre sí» y «El histograma muestra cada parte como sector de un total») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "anki-138",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "Para ver cómo se distribuyen las edades de un grupo por intervalos, ¿qué gráfica conviene más?",
+  "opciones": {
+   "A": "Gráfica de líneas",
+   "B": "Histograma",
+   "C": "Gráfica circular"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la edad es numérica y se agrupa en intervalos. Las otras opciones («Gráfica circular» y «Gráfica de líneas») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "anki-139",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es la clasificación correcta de las variables estadísticas?",
+  "opciones": {
+   "A": "Cualitativas: ordinales o discretas; cuantitativas: nominales o continuas",
+   "B": "Cualitativas: discretas o continuas; cuantitativas: nominales u ordinales",
+   "C": "Cualitativas: nominales u ordinales; cuantitativas: discretas o continuas"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: nominal y ordinal describen categorías; discreta y continua, cantidades. Las otras opciones («Cualitativas: discretas o continuas; cuantitativas: nominales u ordinales» y «Cualitativas: ordinales o discretas; cuantitativas: nominales o continuas») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-140",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es el orden de las escalas de medición, de la que menos información da a la que más?",
+  "opciones": {
+   "A": "Ordinal, nominal, razón, intervalo",
+   "B": "Nominal, intervalo, ordinal, razón",
+   "C": "Nominal, ordinal, intervalo, razón"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: cada una añade orden, distancias iguales y cero absoluto. Las otras opciones («Ordinal, nominal, razón, intervalo» y «Nominal, intervalo, ordinal, razón») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Niveles de medición"
+ },
+ {
+  "id": "anki-141",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría analítica y funciones",
+  "enunciado": "Para hallar la coordenada y del punto medio de un segmento, ¿qué se hace con las ordenadas de sus extremos?",
+  "opciones": {
+   "A": "Se restan y el resultado se divide entre 2",
+   "B": "Se multiplican y se saca la raíz cuadrada",
+   "C": "Se suman y el resultado se divide entre 2"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el punto medio promedia las coordenadas. Las otras opciones («Se restan y el resultado se divide entre 2» y «Se multiplican y se saca la raíz cuadrada») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Plano cartesiano, pendiente y distancia"
+ },
+ {
+  "id": "anki-142",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál es la media aritmética de 2, 4 y 9?",
+  "opciones": {
+   "A": "4",
+   "B": "5",
+   "C": "7"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: (2 + 4 + 9) ÷ 3 = 5; 4 es la mediana y 7 el rango. Las otras opciones («4» y «7») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-143",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál es la mediana de 2, 4, 7 y 9?",
+  "opciones": {
+   "A": "7",
+   "B": "4",
+   "C": "5.5"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: con cantidad par se promedian los dos centrales: (4 + 7) ÷ 2. Las otras opciones («4» y «7») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-144",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Si dos valores empatan con la frecuencia más alta, ¿cómo es el conjunto respecto de la moda?",
+  "opciones": {
+   "A": "Unimodal: la moda es el promedio de ambos",
+   "B": "Bimodal: tiene dos modas",
+   "C": "Sin moda, por existir empate"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: puede haber más de una moda. Las otras opciones («Sin moda, por existir empate» y «Unimodal: la moda es el promedio de ambos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-145",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Los salarios de un equipo son 10 mil, 11 mil y 100 mil. ¿Qué medida representa mejor el salario típico y por qué?",
+  "opciones": {
+   "A": "La media, porque usa todos los salarios",
+   "B": "La moda, porque señala el valor más alto",
+   "C": "La mediana, porque resiste los valores extremos"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el salario de 100 mil arrastra la media hacia arriba. Las otras opciones («La media, porque usa todos los salarios» y «La moda, porque señala el valor más alto») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-146",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Para los datos 2, 3, 3, 5 y 7, ¿cuáles son la media, la mediana y la moda, en ese orden?",
+  "opciones": {
+   "A": "4, 3 y 3",
+   "B": "3, 4 y 3",
+   "C": "4, 5 y 3"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: suma 20 entre 5 es 4; el central es 3 y el más repetido es 3. Las otras opciones («3, 4 y 3» y «4, 5 y 3») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Media, mediana, moda y rango"
+ },
+ {
+  "id": "anki-147",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Qué es la varianza de un conjunto de datos?",
+  "opciones": {
+   "A": "La diferencia entre el dato mayor y el dato menor",
+   "B": "El promedio de los cuadrados de las desviaciones respecto de la media",
+   "C": "El promedio de las desviaciones respecto de la media, con su signo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: se elevan al cuadrado para que no se cancelen. Las otras opciones («El promedio de las desviaciones respecto de la media, con su signo» y «La diferencia entre el dato mayor y el dato menor») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-148",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Si la varianza de unas estaturas es 16 cm², ¿cuál es la desviación estándar?",
+  "opciones": {
+   "A": "256 cm",
+   "B": "8 cm",
+   "C": "4 cm"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es la raíz cuadrada de la varianza y queda en las unidades originales. Las otras opciones («8 cm» y «256 cm») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-149",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Dos grupos tienen media 50. El grupo M tiene desviación estándar 2 y el grupo N, 20. ¿Qué se concluye?",
+  "opciones": {
+   "A": "El grupo N obtiene resultados más altos que M",
+   "B": "Los datos de M son, en promedio, diez veces menores",
+   "C": "Los datos de N están más dispersos alrededor de 50"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la desviación estándar mide dispersión, no nivel. Las otras opciones («Los datos de M son, en promedio, diez veces menores» y «El grupo N obtiene resultados más altos que M») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-150",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál de estas es una medida de dispersión?",
+  "opciones": {
+   "A": "Mediana",
+   "B": "Moda",
+   "C": "Desviación estándar"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: media, mediana y moda son de tendencia central. Las otras opciones («Mediana» y «Moda») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-151",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál es la varianza poblacional de 2, 4, 6 y 8?",
+  "opciones": {
+   "A": "20",
+   "B": "6.67",
+   "C": "5"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: media 5; (9 + 1 + 1 + 9) ÷ 4 = 5. Las otras opciones («20» y «6.67») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-152",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál es la varianza poblacional de 1, 2, 3, 4 y 5?",
+  "opciones": {
+   "A": "10",
+   "B": "2",
+   "C": "2.5"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: media 3; (4 + 1 + 0 + 1 + 4) ÷ 5 = 2. Las otras opciones («2.5» y «10») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-153",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Las calificaciones de cuatro estudiantes son 6, 7, 7 y 10. ¿Cuál es su varianza poblacional?",
+  "opciones": {
+   "A": "3",
+   "B": "1.5",
+   "C": "2.25"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: media 7.5; la suma de cuadrados es 9 y 9 ÷ 4 = 2.25. Las otras opciones («3» y «1.5») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-154",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "¿Cuál es la varianza muestral de 2, 4 y 6?",
+  "opciones": {
+   "A": "4",
+   "B": "8",
+   "C": "2.67"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: media 4; (4 + 0 + 4) ÷ (3 − 1) = 4. Las otras opciones («2.67» y «8») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Varianza y desviación estándar"
+ },
+ {
+  "id": "anki-155",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "En un diagrama de caja y bigotes, ¿qué marca la mediana (Q2)?",
+  "opciones": {
+   "A": "La distancia entre el primer y el tercer cuartil",
+   "B": "El valor que divide los datos ordenados en dos mitades",
+   "C": "El promedio de todos los datos del conjunto"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la mediana es el segundo cuartil. Las otras opciones («El promedio de todos los datos del conjunto» y «La distancia entre el primer y el tercer cuartil») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+ },
+ {
+  "id": "anki-156",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "En un conjunto, Q1 = 10 y Q3 = 18. ¿Cuál es el rango intercuartílico?",
+  "opciones": {
+   "A": "28",
+   "B": "14",
+   "C": "8"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: RIC = Q3 − Q1. Las otras opciones («14» y «28») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+ },
+ {
+  "id": "anki-157",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Probabilidad y estadística",
+  "enunciado": "Si un dato supera Q3 + 1.5 × RIC, ¿cómo se interpreta?",
+  "opciones": {
+   "A": "Como parte del 50 % central",
+   "B": "Como un posible valor atípico",
+   "C": "Como el máximo que marca el bigote"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: queda por encima del límite superior. Las otras opciones («Como el máximo que marca el bigote» y «Como parte del 50 % central») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+ },
+ {
+  "id": "anki-158",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿En qué se distingue una prueba bilateral de una unilateral?",
+  "opciones": {
+   "A": "La bilateral compara siempre dos grupos distintos",
+   "B": "La bilateral usa dos niveles de significancia a la vez",
+   "C": "La bilateral busca diferencias en cualquier dirección"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la unilateral solo prueba una dirección. Las otras opciones («La bilateral compara siempre dos grupos distintos» y «La bilateral usa dos niveles de significancia a la vez») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Hipótesis, valor p y tipos de relación"
+ },
+ {
+  "id": "anki-159",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué caracteriza al muestreo aleatorio simple?",
+  "opciones": {
+   "A": "Cada participante recluta a la siguiente persona",
+   "B": "Se elige a quienes resultan más fáciles de contactar",
+   "C": "Todos los individuos tienen la misma probabilidad de salir elegidos"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: es la base del muestreo probabilístico. Las otras opciones («Se elige a quienes resultan más fáciles de contactar» y «Cada participante recluta a la siguiente persona») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-160",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "En un muestreo sistemático con población de 1 000 y muestra de 100, ¿cuál es el intervalo de selección?",
+  "opciones": {
+   "A": "0.1",
+   "B": "10",
+   "C": "100"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: k = N ÷ n. Las otras opciones («100» y «0.1») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Población, muestra y tipos de muestreo"
+ },
+ {
+  "id": "anki-161",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Para qué sirve la prueba t de Student?",
+  "opciones": {
+   "A": "Saber si la diferencia entre dos medias es mayor que la esperable por azar",
+   "B": "Medir la fuerza de la relación lineal entre dos variables",
+   "C": "Comparar las frecuencias observadas con las esperadas de una categoría"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: compara promedios. Las otras opciones («Comparar las frecuencias observadas con las esperadas de una categoría» y «Medir la fuerza de la relación lineal entre dos variables») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Cómo elegir una prueba estadística"
+ },
+ {
+  "id": "anki-162",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué compara la prueba chi cuadrada?",
+  "opciones": {
+   "A": "Los promedios de dos grupos independientes",
+   "B": "Frecuencias observadas contra frecuencias esperadas",
+   "C": "Las varianzas de dos poblaciones normales"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: se usa con datos categóricos. Las otras opciones («Los promedios de dos grupos independientes» y «Las varianzas de dos poblaciones normales») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Cómo elegir una prueba estadística"
+ },
+ {
+  "id": "anki-163",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Para qué se usa la distribución F de Snedecor?",
+  "opciones": {
+   "A": "Comparar variabilidades, como en el análisis de varianza",
+   "B": "Comparar proporciones de dos categorías nominales",
+   "C": "Describir el orden de datos en una escala ordinal"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: F es un cociente de varianzas. Las otras opciones («Comparar proporciones de dos categorías nominales» y «Describir el orden de datos en una escala ordinal») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Cómo elegir una prueba estadística"
+ },
+ {
+  "id": "anki-164",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué supuestos pide la correlación de Pearson?",
+  "opciones": {
+   "A": "Variables ordinales con relación solo creciente",
+   "B": "Variables nominales con al menos cinco casos por celda",
+   "C": "Variables cuantitativas con distribución normal y relación lineal"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: para ordinales se usa Spearman. Las otras opciones («Variables nominales con al menos cinco casos por celda» y «Variables ordinales con relación solo creciente») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Cómo elegir una prueba estadística"
+ },
+ {
+  "id": "anki-165",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Qué permite afirmar una correlación entre dos variables?",
+  "opciones": {
+   "A": "Que están asociadas, sin demostrar que una cause la otra",
+   "B": "Que una de ellas provoca los cambios en la otra",
+   "C": "Que ambas tienen la misma media y dispersión"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: para hablar de causa se necesita un diseño explicativo. Las otras opciones («Que una de ellas provoca los cambios en la otra» y «Que ambas tienen la misma media y dispersión») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Descriptivos, tablas, porcentajes y correlación"
+ },
+ {
+  "id": "anki-166",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué indica un nivel de confianza de 95 %?",
+  "opciones": {
+   "A": "Que cada respuesta capturada en la encuesta tiene 95 % de ser verdadera",
+   "B": "Que de muchos intervalos así construidos, cerca del 95 % contendría el parámetro",
+   "C": "Que la muestra abarca el 95 % de las personas de la población estudiada"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: describe al método de estimación; de él se obtiene el valor Z. Las otras opciones («Que cada respuesta capturada en la encuesta tiene 95 % de ser verdadera» y «Que la muestra abarca el 95 % de las personas de la población estudiada») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-167",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué es el error muestral?",
+  "opciones": {
+   "A": "La equivocación que comete el encuestador al capturar las respuestas de la muestra",
+   "B": "La proporción de personas de la población que no contestaron el instrumento",
+   "C": "La diferencia entre el estadístico de la muestra y el parámetro de la población"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: surge por observar solo una parte de la población. Las otras opciones («La equivocación que comete el encuestador al capturar las respuestas de la muestra» y «La proporción de personas de la población que no contestaron el instrumento») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-168",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "En la fórmula del tamaño de muestra, ¿qué representan p y q?",
+  "opciones": {
+   "A": "El nivel de confianza y el margen de error",
+   "B": "El tamaño de la población y el de la muestra",
+   "C": "La probabilidad de éxito y la de fracaso"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: q = 1 − p. Las otras opciones («El tamaño de la población y el de la muestra» y «El nivel de confianza y el margen de error») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-170",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Si el tamaño de la muestra se cuadruplica, ¿qué pasa con el margen de error?",
+  "opciones": {
+   "A": "Se reduce aproximadamente en 4 puntos",
+   "B": "Se reduce aproximadamente a la cuarta parte",
+   "C": "Se reduce aproximadamente a la mitad"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el error es inversamente proporcional a √n. Las otras opciones («Se reduce aproximadamente a la cuarta parte» y «Se reduce aproximadamente en 4 puntos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tamaño de muestra, error, confianza y saturación"
+ },
+ {
+  "id": "anki-172",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un instrumento es confiable cuando...",
+  "opciones": {
+   "A": "produce resultados similares al aplicarse repetidamente al mismo sujeto",
+   "B": "mide con exactitud la variable que el investigador pretende medir en el estudio",
+   "C": "arroja los resultados que confirman la hipótesis planteada antes de aplicarlo"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: medir lo que se pretende es la validez. Las otras opciones («mide con exactitud la variable que el investigador pretende medir en el estudio» y «arroja los resultados que confirman la hipótesis planteada antes de aplicarlo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Validez y confiabilidad: tipos, consistencia interna y triangulación"
+ },
+ {
+  "id": "anki-173",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "¿En qué consiste el método analítico-sintético?",
+  "opciones": {
+   "A": "Partir de una teoría general para deducir un caso particular",
+   "B": "Comparar dos fenómenos para registrar sus diferencias",
+   "C": "Descomponer el fenómeno en partes y luego integrarlas para explicar el todo"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: combina análisis y síntesis. Las otras opciones («Partir de una teoría general para deducir un caso particular» y «Comparar dos fenómenos para registrar sus diferencias») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "anki-174",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "¿Cuál es la operación propia del método sintético?",
+  "opciones": {
+   "A": "Reunir las partes y sus relaciones para comprender la totalidad",
+   "B": "Separar la totalidad para examinar cada parte por sí sola",
+   "C": "Generalizar a partir de casos particulares observados"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: es el movimiento inverso al análisis. Las otras opciones («Separar la totalidad para examinar cada parte por sí sola» y «Generalizar a partir de casos particulares observados») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "anki-175",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "¿Cuál es un ejemplo de método analítico?",
+  "opciones": {
+   "A": "Contrastar los planes de estudio de dos universidades",
+   "B": "Reunir varias pistas en una sola explicación del caso",
+   "C": "Estudiar por separado cada sistema del cuerpo humano"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: analizar es descomponer en partes. Las otras opciones («Reunir varias pistas en una sola explicación del caso» y «Contrastar los planes de estudio de dos universidades») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "anki-176",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
+  "enunciado": "El método inductivo se caracteriza por ir...",
+  "opciones": {
+   "A": "de principios generales a casos particulares",
+   "B": "de una hipótesis a un experimento de control",
+   "C": "de observaciones particulares a conclusiones generales"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el deductivo va en sentido contrario. Las otras opciones («de principios generales a casos particulares» y «de una hipótesis a un experimento de control») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conocimiento, ciencia y método científico"
+ },
+ {
+  "id": "anki-177",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "¿Qué es un paradigma de investigación?",
+  "opciones": {
+   "A": "El procedimiento estadístico que permite decidir si la hipótesis de un estudio se rechaza o se conserva",
+   "B": "Un marco de supuestos sobre la realidad, el conocimiento y los valores que orienta cómo investigar",
+   "C": "El instrumento con el que se recogen, registran y ordenan los datos que un estudio obtiene en campo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: reúne ontología, epistemología y axiología. Las otras opciones («El instrumento con el que se recogen, registran y ordenan los datos que un estudio obtiene en campo» y «El procedimiento estadístico que permite decidir si la hipótesis de un estudio se rechaza o se conserva») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "anki-178",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "Dos investigadores interpretan de forma distinta un fenómeno social por sus experiencias y contextos. ¿Qué paradigma explica que ambas lecturas sean posibles?",
+  "opciones": {
+   "A": "Positivista",
+   "B": "Racionalismo crítico",
+   "C": "Interpretativo"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: admite múltiples realidades construidas. Las otras opciones («Positivista» y «Racionalismo crítico») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "anki-179",
+  "area": "metodologia",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Paradigmas de la investigación",
+  "enunciado": "¿Qué distingue a un paradigma que busca transformar la realidad del interpretativo?",
+  "opciones": {
+   "A": "Además de comprender significados, actúa para cambiar la situación estudiada",
+   "B": "Intenta refutar las hipótesis planteadas mediante experimentos",
+   "C": "Mide con precisión las variables para generalizar leyes universales"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: es propio de enfoques críticos como la investigación-acción. Las otras opciones («Mide con precisión las variables para generalizar leyes universales» y «Intenta refutar las hipótesis planteadas mediante experimentos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Positivismo, interpretativismo, dialéctica y racionalismo crítico"
+ },
+ {
+  "id": "anki-180",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué busca la investigación básica?",
+  "opciones": {
+   "A": "Describir una población antes de intervenir en ella",
+   "B": "Resolver un problema concreto con conocimientos ya existentes",
+   "C": "Ampliar el conocimiento sin un fin práctico inmediato"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la aplicada es la que resuelve problemas específicos. Las otras opciones («Resolver un problema concreto con conocimientos ya existentes» y «Describir una población antes de intervenir en ella») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-181",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un tema casi no se ha estudiado. ¿Qué alcance de investigación conviene?",
+  "opciones": {
+   "A": "Correlacional",
+   "B": "Exploratorio",
+   "C": "Explicativo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: primero hay que familiarizarse con el fenómeno. Las otras opciones («Correlacional» y «Explicativo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-182",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se quiere detallar cómo es una situación de la que ya hay información previa. ¿Qué alcance es?",
+  "opciones": {
+   "A": "Explicativo",
+   "B": "Descriptivo",
+   "C": "Exploratorio"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: especifica propiedades y características. Las otras opciones («Exploratorio» y «Explicativo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-183",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se quiere saber si dos variables ya identificadas están relacionadas. ¿Qué alcance es?",
+  "opciones": {
+   "A": "Descriptivo",
+   "B": "Correlacional",
+   "C": "Explicativo"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: mide asociación sin probar causas. Las otras opciones («Descriptivo» y «Explicativo») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-184",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Se quiere saber por qué ocurre un fenómeno. ¿Qué alcance es?",
+  "opciones": {
+   "A": "Descriptivo",
+   "B": "Explicativo",
+   "C": "Exploratorio"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: busca las causas. Las otras opciones («Descriptivo» y «Exploratorio») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-185",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Cuál es una característica del enfoque cuantitativo?",
+  "opciones": {
+   "A": "Prueba hipótesis midiendo variables y analizándolas con estadística",
+   "B": "Ajusta sus preguntas mientras profundiza en el campo",
+   "C": "Comprende significados a partir de relatos en profundidad"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: busca medir y estimar magnitudes. Las otras opciones («Ajusta sus preguntas mientras profundiza en el campo» y «Comprende significados a partir de relatos en profundidad») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "anki-186",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "En una investigación cuantitativa, ¿qué se intenta hacer con los hallazgos de una muestra?",
+  "opciones": {
+   "A": "Generalizarlos a una población mayor",
+   "B": "Limitarlos a las personas entrevistadas",
+   "C": "Convertirlos en categorías emergentes"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: por eso importa que la muestra sea representativa. Las otras opciones («Limitarlos a las personas entrevistadas» y «Convertirlos en categorías emergentes») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "anki-187",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué ocurre con las preguntas de investigación en el enfoque cualitativo?",
+  "opciones": {
+   "A": "Se sustituyen por hipótesis estadísticas",
+   "B": "Pueden ajustarse conforme avanza el estudio",
+   "C": "Se fijan antes de recoger datos y no cambian"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el proceso es flexible. Las otras opciones («Se fijan antes de recoger datos y no cambian» y «Se sustituyen por hipótesis estadísticas») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "anki-188",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un estudio explora lo que varias personas experimentan en común al vivir un mismo fenómeno. ¿Qué diseño es?",
+  "opciones": {
+   "A": "Fenomenológico",
+   "B": "De casos y controles",
+   "C": "Cuasiexperimental"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se centra en la esencia de las experiencias. Las otras opciones («Cuasiexperimental» y «De casos y controles») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+ },
+ {
+  "id": "anki-189",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué distingue a la investigación experimental?",
+  "opciones": {
+   "A": "Se observan los fenómenos en su ambiente natural sin intervenir",
+   "B": "Se revisan documentos para reconstruir lo ocurrido",
+   "C": "Se manipulan variables independientes para ver su efecto en las dependientes"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: hay intervención intencional del investigador. Las otras opciones («Se observan los fenómenos en su ambiente natural sin intervenir» y «Se revisan documentos para reconstruir lo ocurrido») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
+ },
+ {
+  "id": "anki-190",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué caracteriza a un estudio no experimental?",
+  "opciones": {
+   "A": "Observa los fenómenos sin manipular deliberadamente las variables",
+   "B": "Asigna al azar a los participantes a grupos de control",
+   "C": "Aplica un tratamiento y mide su efecto después"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: no hay intervención sobre las variables. Las otras opciones («Asigna al azar a los participantes a grupos de control» y «Aplica un tratamiento y mide su efecto después») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños de investigación: experimental, cuasiexperimental y no experimental"
+ },
+ {
+  "id": "anki-191",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un estudio recoge todos sus datos en un solo momento. ¿Cómo se clasifica?",
+  "opciones": {
+   "A": "Longitudinal",
+   "B": "Transversal o transeccional",
+   "C": "De cohorte"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: es como tomar una fotografía. Las otras opciones («Longitudinal» y «De cohorte») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles"
+ },
+ {
+  "id": "anki-192",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "¿Qué hace un estudio de cohorte?",
+  "opciones": {
+   "A": "Parte de quienes ya tienen el evento y busca sus antecedentes",
+   "B": "Sigue en el tiempo a grupos sin el evento para comparar quién lo desarrolla",
+   "C": "Mide exposición y evento en un solo momento"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: es observacional, analítico y longitudinal. Las otras opciones («Parte de quienes ya tienen el evento y busca sus antecedentes» y «Mide exposición y evento en un solo momento») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles"
+ },
+ {
+  "id": "anki-193",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Cuál de estos forma parte del planteamiento del problema?",
+  "opciones": {
+   "A": "La viabilidad del estudio",
+   "B": "La discusión de resultados",
+   "C": "La prueba de hipótesis"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: incluye objetivos, preguntas, justificación, viabilidad y delimitación. Las otras opciones («La discusión de resultados» y «La prueba de hipótesis») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Problema, pregunta, objetivos y justificación"
+ },
+ {
+  "id": "anki-194",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Cómo debe iniciar la redacción de un objetivo de investigación?",
+  "opciones": {
+   "A": "Con un verbo en infinitivo",
+   "B": "Con un verbo en pasado",
+   "C": "Con una pregunta abierta"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: por ejemplo: analizar, describir, comparar. Las otras opciones («Con una pregunta abierta» y «Con un verbo en pasado») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Problema, pregunta, objetivos y justificación"
+ },
+ {
+  "id": "anki-195",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
+  "enunciado": "¿Cuándo un resultado cuenta como aportación a la disciplina y no solo como respuesta a la pregunta?",
+  "opciones": {
+   "A": "Cuando coincide con la hipótesis que se planteó",
+   "B": "Cuando contesta exactamente lo que el estudio preguntó",
+   "C": "Cuando genera conocimiento útil para el campo académico"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la respuesta atiende la pregunta; la aportación beneficia al campo. Las otras opciones («Cuando contesta exactamente lo que el estudio preguntó» y «Cuando coincide con la hipótesis que se planteó») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Problema, pregunta, objetivos y justificación"
+ },
+ {
+  "id": "anki-196",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Cuál es una fuente primaria?",
+  "opciones": {
+   "A": "Un artículo que revisa estudios anteriores",
+   "B": "Un catálogo que indica dónde hallar documentos",
+   "C": "Las entrevistas hechas por el propio investigador"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: proviene directamente del fenómeno estudiado. Las otras opciones («Un artículo que revisa estudios anteriores» y «Un catálogo que indica dónde hallar documentos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Revisión de literatura, citas, referencias y resultados"
+ },
+ {
+  "id": "anki-197",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Cuál es una fuente secundaria?",
+  "opciones": {
+   "A": "Un directorio que lista bases de datos",
+   "B": "Los datos de una encuesta aplicada en campo",
+   "C": "Un artículo de revisión que sintetiza estudios"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: interpreta información que ya existe. Las otras opciones («Los datos de una encuesta aplicada en campo» y «Un directorio que lista bases de datos») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Revisión de literatura, citas, referencias y resultados"
+ },
+ {
+  "id": "anki-198",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Qué hacen las fuentes terciarias?",
+  "opciones": {
+   "A": "Organizan referencias para localizar otras fuentes",
+   "B": "Registran datos tomados directamente del fenómeno",
+   "C": "Analizan e interpretan un estudio en particular"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: funcionan como índices o catálogos. Las otras opciones («Registran datos tomados directamente del fenómeno» y «Analizan e interpretan un estudio en particular») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Revisión de literatura, citas, referencias y resultados"
+ },
+ {
+  "id": "anki-199",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un estudio se apoya en libros, periódicos y archivos. ¿Qué tipo de investigación es?",
+  "opciones": {
+   "A": "De campo",
+   "B": "Experimental",
+   "C": "Documental"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: puede ser bibliográfica, hemerográfica o archivística. Las otras opciones («De campo» y «Experimental») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-200",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Método",
+  "enunciado": "Un estudio obtiene sus datos con encuestas y observación en el lugar de los hechos. ¿Qué tipo es?",
+  "opciones": {
+   "A": "Documental",
+   "B": "De campo",
+   "C": "Básica"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la información se recoge donde ocurre el fenómeno. Las otras opciones («Documental» y «Básica») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
+ },
+ {
+  "id": "anki-201",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿En qué consiste la codificación de datos cualitativos?",
+  "opciones": {
+   "A": "Organizar la información sin procesar en categorías",
+   "B": "Calcular la frecuencia promedio de cada respuesta",
+   "C": "Transcribir las entrevistas sin alterar palabras"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: permite identificar temas y relaciones. Las otras opciones («Calcular la frecuencia promedio de cada respuesta» y «Transcribir las entrevistas sin alterar palabras») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Codificación, categorías, temas y análisis de contenido"
+ },
+ {
+  "id": "anki-202",
+  "area": "metodologia",
+  "subarea": "Proceso de la investigación",
+  "tema": "Resultados",
+  "enunciado": "¿Cuál de estas es una técnica de análisis cualitativo?",
+  "opciones": {
+   "A": "Análisis de varianza",
+   "B": "Correlación de Pearson",
+   "C": "Análisis del discurso"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: otras son el análisis temático y el de contenido. Las otras opciones («Análisis de varianza» y «Correlación de Pearson») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Codificación, categorías, temas y análisis de contenido"
+ },
+ {
+  "id": "anki-203",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Qué pregunta permite decidir si un conteo es permutación o combinación?",
+  "opciones": {
+   "A": "Si la cantidad total es par o impar",
+   "B": "Si al cambiar el orden cambia el resultado",
+   "C": "Si los elementos pueden repetirse o no"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: si el orden importa es permutación. Las otras opciones («Si la cantidad total es par o impar» y «Si los elementos pueden repetirse o no») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-204",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿En cuál caso se usa permutación?",
+  "opciones": {
+   "A": "Escoger dos sabores de helado para un vaso",
+   "B": "Elegir tres representantes entre diez alumnos",
+   "C": "Elegir presidente y secretario entre cinco personas"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: los cargos distinguen el orden. Las otras opciones («Elegir tres representantes entre diez alumnos» y «Escoger dos sabores de helado para un vaso») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-206",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿De cuántas formas se pueden elegir 2 personas de un grupo de 5?",
+  "opciones": {
+   "A": "10",
+   "B": "25",
+   "C": "20"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: C(5,2) = 10; 20 sería si importara el orden. Las otras opciones («20» y «25») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-207",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "En una carrera hay 8 corredores. ¿De cuántas formas pueden repartirse oro, plata y bronce?",
+  "opciones": {
+   "A": "512",
+   "B": "336",
+   "C": "56"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: P(8,3) = 8 · 7 · 6. Las otras opciones («56» y «512») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-208",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "De 8 alumnos se elige un comité de 3. ¿Cuántos comités distintos hay?",
+  "opciones": {
+   "A": "56",
+   "B": "24",
+   "C": "336"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: C(8,3) = 336 ÷ 6. Las otras opciones («336» y «24») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-209",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuál es la fórmula de las permutaciones de n elementos tomados de r en r?",
+  "opciones": {
+   "A": "n! ÷ r!",
+   "B": "n! ÷ [r! (n − r)!]",
+   "C": "n! ÷ (n − r)!"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: no se divide entre r! porque el orden importa. Las otras opciones («n! ÷ [r! (n − r)!]» y «n! ÷ r!») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-210",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuál es la fórmula de las combinaciones de n elementos tomados de r en r?",
+  "opciones": {
+   "A": "n! ÷ [r! (n − r)!]",
+   "B": "n! ÷ (n − r)!",
+   "C": "r! ÷ (n − r)!"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: r! elimina los ordenamientos repetidos. Las otras opciones («n! ÷ (n − r)!» y «r! ÷ (n − r)!») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-211",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "¿Cuánto vale P(5,3)?",
+  "opciones": {
+   "A": "125",
+   "B": "10",
+   "C": "60"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: 5 · 4 · 3 = 60. Las otras opciones («10» y «125») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Conteo: permutaciones y combinaciones"
+ },
+ {
+  "id": "anki-212",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Un móvil avanza en línea recta a 15 cm/s. ¿Cuánto tarda en recorrer 180 cm?",
+  "opciones": {
+   "A": "12 s",
+   "B": "2 700 s",
+   "C": "10 s"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: t = d ÷ v = 180 ÷ 15. Las otras opciones («2 700 s» y «10 s») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-213",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "¿Qué caracteriza al movimiento rectilíneo uniforme?",
+  "opciones": {
+   "A": "Trayectoria curva recorrida con rapidez constante",
+   "B": "Trayectoria recta y velocidad que aumenta de forma constante",
+   "C": "Trayectoria recta, velocidad constante y aceleración cero"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: al no cambiar la velocidad no hay aceleración. Las otras opciones («Trayectoria recta y velocidad que aumenta de forma constante» y «Trayectoria curva recorrida con rapidez constante») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-214",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Dos ciclistas salen del mismo punto en direcciones perpendiculares a 6 m/s y 8 m/s. ¿Qué distancia los separa a los 5 s?",
+  "opciones": {
+   "A": "10 m",
+   "B": "50 m",
+   "C": "70 m"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: recorren 30 m y 40 m; la hipotenusa es 50 m. Las otras opciones («70 m» y «10 m») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos"
+ },
+ {
+  "id": "anki-215",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Aritmética",
+  "enunciado": "Una persona camina 3 m al este y regresa 3 m al oeste. ¿Cuáles son la distancia recorrida y el desplazamiento?",
+  "opciones": {
+   "A": "6 m y 6 m",
+   "B": "0 m y 6 m",
+   "C": "6 m y 0 m"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: la distancia suma el camino; el desplazamiento compara posiciones. Las otras opciones («0 m y 6 m» y «6 m y 6 m») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Razones, tasas y proporcionalidad"
+ },
+ {
+  "id": "anki-216",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "La temperatura pasa de 18 °C a 30 °C en 4 horas. ¿Cuál es la razón de cambio promedio?",
+  "opciones": {
+   "A": "12 °C por hora",
+   "B": "3 °C por hora",
+   "C": "7.5 °C por hora"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: (30 − 18) ÷ 4. Las otras opciones («12 °C por hora» y «7.5 °C por hora») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
+ },
+ {
+  "id": "anki-217",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "Un dron está a 120 m en el minuto 8 y a 60 m en el minuto 12. ¿Cuál es su razón de cambio promedio?",
+  "opciones": {
+   "A": "−5 m/min",
+   "B": "−15 m/min",
+   "C": "15 m/min"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: (60 − 120) ÷ (12 − 8). Las otras opciones («−5 m/min» y «15 m/min») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
+ },
+ {
+  "id": "anki-218",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es la factorización de ab + ac por factor común?",
+  "opciones": {
+   "A": "a(b + c)",
+   "B": "a(bc)",
+   "C": "(a + b)(a + c)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: a multiplica a ambos términos. Las otras opciones («a(bc)» y «(a + b)(a + c)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-219",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál es la factorización de a²t² + b²t²?",
+  "opciones": {
+   "A": "t²(a² + b²)",
+   "B": "t²(a + b)²",
+   "C": "t⁴(a² + b²)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el factor común es t². Las otras opciones («t²(a + b)²» y «t⁴(a² + b²)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Productos notables y factorización"
+ },
+ {
+  "id": "anki-220",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿A qué es igual (vt)²?",
+  "opciones": {
+   "A": "v²t²",
+   "B": "vt²",
+   "C": "2vt"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: el exponente afecta a cada factor. Las otras opciones («2vt» y «vt²») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Potencias y leyes de exponentes"
+ },
+ {
+  "id": "anki-221",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Si 144 = t²(a² + b²), ¿cuál es la expresión de t²?",
+  "opciones": {
+   "A": "144 ÷ (a² + b²)",
+   "B": "144(a² + b²)",
+   "C": "144 − (a² + b²)"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: se divide entre el factor que multiplica a t². Las otras opciones («144 − (a² + b²)» y «144(a² + b²)») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "anki-222",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "Si t² = 25 y t representa un tiempo, ¿qué valor tiene t?",
+  "opciones": {
+   "A": "12.5",
+   "B": "5",
+   "C": "−5"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: la ecuación admite ±5, pero un tiempo no es negativo. Las otras opciones («−5» y «12.5») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "anki-223",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Qué expresa el modo imperativo?",
+  "opciones": {
+   "A": "Órdenes, peticiones o consejos",
+   "B": "Hechos que se dan por ciertos",
+   "C": "Deseos, dudas o posibilidades"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: los hechos van en indicativo y los deseos en subjuntivo. Las otras opciones («Hechos que se dan por ciertos» y «Deseos, dudas o posibilidades») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "anki-224",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Cuál de estas palabras es un verbo en infinitivo?",
+  "opciones": {
+   "A": "Recorrido",
+   "B": "Recorriendo",
+   "C": "Recorrer"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el infinitivo termina en -ar, -er o -ir. Las otras opciones («Recorriendo» y «Recorrido») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "anki-225",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Gramatical y semántica",
+  "enunciado": "¿Qué distingue a un enunciado oracional?",
+  "opciones": {
+   "A": "Termina siempre en punto y aparte",
+   "B": "Tiene al menos un verbo conjugado",
+   "C": "Está formado por una sola palabra"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: sin verbo es un enunciado no oracional. Las otras opciones («Termina siempre en punto y aparte» y «Está formado por una sola palabra») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+ },
+ {
+  "id": "anki-226",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Qué es la sílaba tónica?",
+  "opciones": {
+   "A": "La que se pronuncia con mayor fuerza en la palabra",
+   "B": "La que siempre lleva tilde al escribirse",
+   "C": "La última sílaba de cualquier palabra"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: no siempre se marca con tilde. Las otras opciones («La que siempre lleva tilde al escribirse» y «La última sílaba de cualquier palabra») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-227",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuándo lleva tilde una palabra aguda?",
+  "opciones": {
+   "A": "Cuando termina en n, s o vocal",
+   "B": "Siempre, sin importar cómo termine",
+   "C": "Cuando termina en consonante distinta de n y s"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: por ejemplo: café, canción, compás. Las otras opciones («Cuando termina en consonante distinta de n y s» y «Siempre, sin importar cómo termine») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-228",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál de estas palabras graves debe llevar tilde?",
+  "opciones": {
+   "A": "Joven",
+   "B": "Lápiz",
+   "C": "Mesa"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: las graves la llevan si no terminan en n, s o vocal. Las otras opciones («Joven» y «Mesa») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-229",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál regla siguen las palabras esdrújulas?",
+  "opciones": {
+   "A": "Siempre llevan tilde",
+   "B": "Llevan tilde si terminan en n, s o vocal",
+   "C": "Llevan tilde si terminan en consonante"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: la sílaba tónica es la antepenúltima. Las otras opciones («Llevan tilde si terminan en n, s o vocal» y «Llevan tilde si terminan en consonante») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-230",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿En qué sílaba recae la fuerza de una palabra sobresdrújula, como «cuéntamelo»?",
+  "opciones": {
+   "A": "Antes de la antepenúltima",
+   "B": "En la penúltima",
+   "C": "En la antepenúltima"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: cuén-ta-me-lo: la tónica es la cuarta desde el final. Las otras opciones («En la antepenúltima» y «En la penúltima») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-231",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál de estas palabras agudas está mal escrita si no lleva tilde?",
+  "opciones": {
+   "A": "Pared",
+   "B": "Sofa",
+   "C": "Reloj"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: sofá termina en vocal. Las otras opciones («Reloj» y «Pared») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-232",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Qué grupo de palabras está bien acentuado?",
+  "opciones": {
+   "A": "árbol, canción, teléfono",
+   "B": "árbol, cancion, télefono",
+   "C": "arbol, canción, teléfono"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: árbol es grave en l, canción aguda en n y teléfono esdrújula. Las otras opciones («arbol, canción, teléfono» y «árbol, cancion, télefono») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-233",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Identificación de información",
+  "enunciado": "¿Cómo se organiza normalmente un párrafo?",
+  "opciones": {
+   "A": "Una conclusión seguida de temas sin relación",
+   "B": "Varias ideas independientes de igual importancia",
+   "C": "Una oración principal y otras que la desarrollan"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: las secundarias apoyan la principal. Las otras opciones («Varias ideas independientes de igual importancia» y «Una conclusión seguida de temas sin relación») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Idea principal, tema y estructura del texto"
+ },
+ {
+  "id": "anki-234",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿En cuál oración la coma es obligatoria por vocativo?",
+  "opciones": {
+   "A": "La puerta, se cerró",
+   "B": "Luis cierra, la puerta",
+   "C": "Luis, cierra la puerta"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: el nombre de a quien se habla se separa con coma. Las otras opciones («Luis cierra, la puerta» y «La puerta, se cerró») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Acentuación y puntuación"
+ },
+ {
+  "id": "anki-235",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Cuál de estos verbos es una excepción a la regla de que los terminados en -bir se escriben con b?",
+  "opciones": {
+   "A": "Recibir",
+   "B": "Escribir",
+   "C": "Hervir"
+  },
+  "clave": "C",
+  "explicacion": "Correcta: las excepciones usuales son hervir, servir y vivir. Las otras opciones («Escribir» y «Recibir») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-236",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "¿Qué palabra ilustra que las voces que empiezan por bu-, bur- y bus- se escriben con b?",
+  "opciones": {
+   "A": "Burbuja",
+   "B": "Víspera",
+   "C": "Vuelta"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: burbuja empieza por bur-. Las otras opciones («Vuelta» y «Víspera») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-237",
+  "area": "redaccion",
+  "subarea": "Estudio",
+  "tema": "Ortográfica",
+  "enunciado": "Antes de otra consonante, como en «br» o «bl», ¿qué letra se escribe normalmente?",
+  "opciones": {
+   "A": "w",
+   "B": "b",
+   "C": "v"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: por ejemplo: brazo, blanco, obtener. Las otras opciones («v» y «w») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h"
+ },
+ {
+  "id": "anki-238",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Identificación de información",
+  "enunciado": "¿Qué pregunta ayuda a identificar el tema de un texto?",
+  "opciones": {
+   "A": "¿Cuándo fue escrito el texto?",
+   "B": "¿De qué o de quién habla el texto?",
+   "C": "¿Qué datos apoyan cada afirmación?"
+  },
+  "clave": "B",
+  "explicacion": "Correcta: el tema es el asunto general. Las otras opciones («¿Qué datos apoyan cada afirmación?» y «¿Cuándo fue escrito el texto?») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Tema e idea central"
+ },
+ {
+  "id": "anki-239",
+  "area": "lectora",
+  "subarea": "Ámbito literario",
+  "tema": "Identificación de información",
+  "enunciado": "¿Qué función tienen las ideas secundarias?",
+  "opciones": {
+   "A": "Apoyar y desarrollar la idea principal",
+   "B": "Introducir un tema distinto del texto",
+   "C": "Sustituir la idea principal al final"
+  },
+  "clave": "A",
+  "explicacion": "Correcta: suelen distribuirse por todo el texto. Las otras opciones («Sustituir la idea principal al final» y «Introducir un tema distinto del texto») no cumplen con eso.",
+  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
+  "origen": "material",
+  "dificultad": "intermedia",
+  "leccion": "Idea principal, tema y estructura del texto"
  }
 ]

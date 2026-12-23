@@ -4,11 +4,12 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let i = 0;
   let sel = null;
   let t0 = Date.now();
-  const aciertos = [], elegidas = [];
+  const aciertos = [], elegidas = [], intento = t0;
   const registra = async (q) => {
-    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now() });
+    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda && intento });
     aciertos.push(sel === q.clave); elegidas.push(sel);
     await persist();
+    if (sinAyuda) await cargaAprobados();
   };
   const conTexto = (...cuerpo) => texto ? [h('div', { class: 'con-texto' }, texto, h('div', {}, ...cuerpo))] : cuerpo;
   // Si «Volver» apunta a la pantalla donde ya estás no hay cambio de dirección: se vuelve a dibujar.
@@ -81,7 +82,7 @@ function bloqueFallados() {
 
 function viewPractica() {
   const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
-    Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
+    ORDEN_AREAS.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
   const temaSel = h('select', { 'aria-label': 'Tema' }, h('option', { value: '' }, 'Todos los temas'));
   const difSel = h('select', { 'aria-label': 'Dificultad' }, h('option', { value: '' }, 'Cualquier dificultad'),
     ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));

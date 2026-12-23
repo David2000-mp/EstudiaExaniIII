@@ -59,3 +59,11 @@ test('library_has_the_guide_provenance_and_references_document', () => {
   assert.ok(d && d.secciones.length >= 3);
   assert.ok(d.secciones.some((s) => /Aviso final/i.test(s.titulo)));
 });
+
+test('auditoría: cada lección de profundización tiene objetivo, previos y «Lo que debes dominar»', () => {
+  const lecciones = JSON.parse(fs.readFileSync(new URL('../data/lecciones.json', import.meta.url), 'utf8'));
+  const malas = Object.values(lecciones).flatMap((v) => v.profundizacion || [])
+    .filter((p) => !p.objetivo || !p.previos || p.secciones.at(-1).titulo !== 'Lo que debes dominar')
+    .map((p) => p.titulo);
+  assert.deepEqual(malas, []);
+});

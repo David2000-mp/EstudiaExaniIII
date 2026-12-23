@@ -4,7 +4,8 @@ export const INTERVALOS_DIAS = [1, 3, 7, 14];
 export function emptyState() { return { intentos: {}, log: [] }; }
 
 // Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube 1 -> 3 -> 7 -> 14 -> graduada.
-export function recordAttempt(state, { preguntaId, correcta, ms, now }) {
+// ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).
+export function recordAttempt(state, { preguntaId, correcta, ms, now, ex }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
   if (correcta) cur.aciertos += 1; else cur.errores += 1;
@@ -23,7 +24,7 @@ export function recordAttempt(state, { preguntaId, correcta, ms, now }) {
   }
   return {
     intentos: { ...state.intentos, [preguntaId]: cur },
-    log: [...state.log, { id: preguntaId, correcta, ms: ms || 0, now }],
+    log: [...state.log, { id: preguntaId, correcta, ms: ms || 0, now, ...(ex ? { ex } : {}) }],
   };
 }
 

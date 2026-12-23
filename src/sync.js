@@ -38,7 +38,7 @@ export function unirSnapshots(a, b) {
   for (const e of log) (porId[e.id] ||= []).push(e);
   for (const [id, es] of Object.entries(porId)) {
     let st = { intentos: {}, log: [] };
-    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now });
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex });
     intentos[id] = st.intentos[id];
   }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
