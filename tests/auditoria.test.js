@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos, UN_SOLO_EXAMEN } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -72,4 +72,19 @@ test('an_exam_is_compared_only_with_the_previous_one_of_the_same_kind', () => {
   const dos = comparaExamen([final(1, 1, { 'a|x': { aciertos: 1, total: 4 } })], final(2, 2, { 'a|x': { aciertos: 4, total: 4 } }), () => null);
   assert.equal(dos.antes, null);
   assert.equal(dos.temas[0].tema, 'x');
+});
+
+test('since_the_single_exam_only_the_topic_exam_marks_and_old_marks_stay', () => {
+  const bank = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + i, area: 'ingles', tema: 't', leccion: i < 6 ? 'uno' : 'dos', clave: 'A' }));
+  const resp = Object.fromEntries([0, 1, 2, 3, 4].map((i) => ['q' + i, 'A']));
+  const luego = UN_SOLO_EXAMEN + 1;
+  // Lo demostrado antes del cambio se conserva; después, otros exámenes ya no marcan.
+  assert.deepEqual([...subtemasVistos([{ fecha: 1, resp }], [], bank).keys()], ['ingles|uno']);
+  assert.deepEqual([...subtemasVistos([{ fecha: luego, resp }], [], bank).keys()], []);
+  // El examen del tema aprobado marca las lecciones de ese tema (no otras), también en inglés, que no suma al global.
+  const lecciones = { 'ingles|t': { profundizacion: [{ titulo: 'uno' }, { titulo: 'dos' }] } };
+  const examen = (aciertos) => ({ fecha: luego, resp: {}, tema: { area: 'ingles', tema: 't' }, resultado: { porArea: { ingles: { aciertos, total: 20 } }, global: { aciertos: 0, total: 0 } } });
+  assert.deepEqual([...subtemasVistos([examen(16)], [], bank, lecciones).keys()].sort(), ['ingles|dos', 'ingles|uno']);
+  assert.equal(subtemasVistos([examen(15)], [], bank, lecciones).size, 0);
+  assert.equal(subtemasVistos([{ ...examen(20), tema: { area: 'ingles', tema: 't', diag: true } }], [], bank, lecciones).size, 0);
 });
