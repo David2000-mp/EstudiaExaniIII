@@ -36,7 +36,7 @@ async function boot({ navigator, body, globals } = {}) {
   const win = { addEventListener() {} };
   const location = { hash: '' };
   const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
-    location, setInterval: () => 1, clearInterval() {}, setTimeout, Blob: class { constructor(p) { this.p = p; } },
+    location, setInterval: () => 1, clearInterval() {}, setTimeout, clearTimeout, Blob: class { constructor(p) { this.p = p; } },
     URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise, ...globals });
   win.window = win;
   ctx.window = win;
@@ -888,4 +888,54 @@ test('diagnostico_del_tema_desde_mi_ruta_dice_que_subtemas_repasar', async () =>
   A(`for (const q of A.bank.filter((x) => x.area === 'matematico' && x.leccion === ${JSON.stringify(subtemas[0])}).slice(0, 5)) A.state.log.push({ id: q.id, correcta: true, ex: true, ms: 1, now: Date.now() + 1000 });`);
   await A('cargaAprobados()');
   assert.equal(A('A.porRepasar.size'), 0);
+});
+
+// Sesión y red simuladas para probar equipos compartidos.
+async function equipo() {
+  const ls = new Map(), subidas = [], estado = { red: true, respuesta: true, recargas: 0 };
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
+  const fetch = async (url, o) => {
+    if (!estado.red) throw new Error('sin red');
+    if (url.includes('exani_cuenta_put')) subidas.push(JSON.parse(o.body).p_datos);
+    return { ok: true, status: 200, json: async () => (url.includes('exani_cuenta_put') ? { ok: true } : null) };
+  };
+  const app = await boot({ navigator: { userAgent: 'x' }, globals: { localStorage, fetch, confirm: () => estado.respuesta, setTimeout: (f, ms) => (ms < 1000 ? setTimeout(f, ms) : 0) } });
+  app.ctx.location.reload = () => { estado.recargas += 1; };
+  const entra = (email, extra = {}) => ls.set('exani-sync', JSON.stringify({ modo: 'cuenta', email, id: 'd', access: 't', expira: Date.now() + 3600000, ...extra }));
+  return { ...app, ls, subidas, estado, entra };
+}
+
+test('antes_de_heredar_el_avance_del_equipo_pregunta_si_es_tuyo', async () => {
+  const { A, ls, subidas, estado, entra } = await equipo();
+  A("A.state.log.push({ id: 'de-otro', correcta: true, ms: 1, now: 1 })");
+  entra('beto@x.mx');
+  estado.respuesta = false;   // «no es mío»
+  await A('sincronizar()');
+  assert.equal(subidas.length, 0, 'no se sube el avance ajeno');
+  assert.equal(estado.recargas, 1);
+  assert.equal(A('baseLocal()'), 'ceneval-lab:beto@x.mx');
+  assert.ok(!ls.has('exani-dueno'), 'el avance sigue sin dueño para quien sí sea');
+  A('A.pausada = false');
+  entra('ana@x.mx');
+  estado.respuesta = true;   // «es mío»
+  await A('sincronizar()');
+  assert.equal(ls.get('exani-dueno'), 'ana@x.mx');
+  assert.equal(subidas.at(-1).state.log.length, 1);
+});
+
+test('cerrar_sesion_quitando_el_avance_solo_si_ya_esta_en_la_nube', async () => {
+  const { A, ls, estado, entra } = await equipo();
+  entra('ana@x.mx');
+  await A('sincronizar()');
+  A("A.state.log.push({ id: 'q', correcta: true, ms: 1, now: 1 })");
+  await A("A.store.put('intentos', 'state', A.state)");
+  estado.red = false;
+  await A('cerrarYQuitar({})');
+  assert.ok(ls.has('exani-sync'), 'sin red no se cierra');
+  assert.ok(await A("A.store.get('intentos', 'state')"), 'sin red no se quita nada');
+  estado.red = true;
+  await A('cerrarYQuitar({})');
+  assert.equal(await A("A.store.get('intentos', 'state')"), undefined);
+  assert.ok(!ls.has('exani-sync') && !ls.has('exani-dueno'));
+  assert.equal(estado.recargas, 1);
 });
