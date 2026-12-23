@@ -7,17 +7,25 @@ const syncGuarda = (c) => (c ? localStorage.setItem(SYNC_LS, JSON.stringify(c)) 
 const sinCuentaEstaVisita = () => { try { return typeof sessionStorage === 'undefined' || !!sessionStorage.getItem('exani-sinCuenta'); } catch (e) { return true; } };
 const requiereLogin = () => !syncCfg() && !sinCuentaEstaVisita();
 // Cada cuenta guarda en su propia base local: al entrar con otra no se mezcla ni se le sube el progreso anterior. Ninguna base se borra.
-// La base original es de la primera cuenta que entra (lo estudiado sin cuenta pasa a ella). Sin sesión se sigue en la última usada.
+// La base original es de la primera cuenta que confirme que ese avance es suyo. Sin sesión se sigue en la última usada.
 function baseLocal() {
   try {
     const cfg = syncCfg();
     if (!cfg || cfg.modo !== 'cuenta') return localStorage.getItem('exani-base') || 'ceneval-lab';
-    let dueno = localStorage.getItem('exani-dueno');
-    if (!dueno) localStorage.setItem('exani-dueno', (dueno = cfg.email));
-    const base = cfg.email === dueno ? 'ceneval-lab' : 'ceneval-lab:' + cfg.email;
+    const dueno = localStorage.getItem('exani-dueno');
+    const base = (dueno ? cfg.email === dueno : !cfg.ajeno) ? 'ceneval-lab' : 'ceneval-lab:' + cfg.email;
     localStorage.setItem('exani-base', base);
     return base;
   } catch (e) { return 'ceneval-lab'; }   // sin localStorage tampoco hay sesión
+}
+// Si la base original no tiene dueño y guarda avance, solo se une a una cuenta cuando confirmas que es tuyo. -> false: no lo es.
+function reclamaBase(cfg) {
+  if (localStorage.getItem('exani-dueno')) return true;
+  const hay = A.state.log.length || Object.values(A.leidos || {}).some(Boolean) || Object.keys(A.apuntes || {}).length || Object.keys(A.tarjetaSrs || {}).length;
+  // Quien ya sincronizaba desde este equipo (cfg.ultima) no necesita responder.
+  if (!hay || cfg.ultima || confirm(`En este equipo hay avance guardado. ¿Es tuyo?\n\nAceptar: sí, se une a ${cfg.email}.\nCancelar: no, ${cfg.email} empieza sin él y ese avance se queda aquí.`)) { localStorage.setItem('exani-dueno', cfg.email); return true; }
+  syncGuarda({ ...cfg, ajeno: true, codigoViejo: undefined });
+  return false;
 }
 A.sync = { enCurso: false, aplicando: false, error: '', info: '', timer: null, fallos: 0 };
 
@@ -74,7 +82,7 @@ async function guardaLocal(m) {
 async function sincronizar() {
   let cfg = syncCfg();
   if (!cfg || A.sync.enCurso || A.pausada) return false;
-  if (baseLocal() !== A.base) { A.pausada = true; location.reload(); return true; }   // otra cuenta: se abre su base antes de unir nada
+  if (baseLocal() !== A.base || (cfg.modo === 'cuenta' && !cfg.ajeno && !reclamaBase(cfg))) { A.pausada = true; location.reload(); return true; }   // otra cuenta: se abre su base antes de unir nada
   if (!cfg.id) { cfg = { ...cfg, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random() }; syncGuarda(cfg); }
   A.sync.enCurso = true; A.sync.error = '';
   try {
@@ -192,6 +200,21 @@ function cerrarSesion(confirmar = true) {
   return true;
 }
 
+// Para equipos compartidos: cierra la sesión y quita de aquí el avance de esa cuenta. Antes confirma que todo está en la nube; si no, no quita nada.
+async function cerrarYQuitar(msg) {
+  msg.textContent = 'Guardando en la nube antes de quitar nada…';
+  const ok = await sincronizar();
+  if (A.pausada) return;
+  if (!ok) { msg.textContent = 'No se quitó nada: no se pudo comprobar que tu avance está en la nube. ' + A.sync.error; return; }
+  if (!confirm('Tu avance y tus notas ya están en la nube. Se quitarán de este equipo y se cerrará tu sesión. Un examen a medias no se guarda en la nube y se perderá. ¿Continuar?')) { msg.textContent = ''; return; }
+  A.pausada = true; clearTimeout(A.sync.timer);   // que nada vuelva a escribir mientras se quita
+  cerrarSesion(false);
+  await A.store.replaceAll({});
+  if (A.base === 'ceneval-lab') localStorage.removeItem('exani-dueno');
+  location.reload();
+}
+const botonQuitar = (msg) => h('button', { class: 'btn alt', onclick: () => cerrarYQuitar(msg) }, 'Cerrar sesión y quitar mi avance de este equipo');
+
 // Pop-up al abrir la app: si este dispositivo sincroniza con un código (sin cuenta), avisa y ofrece pasar a Google. «Ahora no» lo oculta hasta la próxima visita.
 function popupCuenta() {
   const cfg = syncCfg();
@@ -237,7 +260,7 @@ function viewSync() {
       h('p', { class: 'aviso-compl' }, 'Guárdalo como una contraseña (por ejemplo en tu gestor de contraseñas): quien lo tenga puede ver y cambiar tu progreso. No aparece en el respaldo JSON. Si crees que alguien lo vio, desconecta y crea uno nuevo.')]),
     listaDispositivos(cfg),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewSync(); } }, 'Sincronizar ahora'),
-      h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo')),
+      h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo'), cuenta ? botonQuitar(msg) : null),
   ] : [
     entrarCorreo(msg),
     h('details', {}, h('summary', {}, 'Avanzado: sincronizar con un código secreto, sin correo'),

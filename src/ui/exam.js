@@ -40,6 +40,12 @@ function buildFromSess(sess) {
 
 const TEMA_MIN = 5, TEMA_MAX = 20;  // un examen de tema necesita al menos 5 preguntas; con más se toman hasta 20 al azar
 
+// Por turnos entre las lecciones del tema (en cada una, lo menos contestado primero): aprobar el examen las marca todas.
+function repartido(pool, n) {
+  const turno = {}, suyas = new Set(pool.length ? filasDeTema(pool[0].area, pool[0].tema).map((f) => f.titulo) : []);
+  return sample(pool, pool.length).map((q) => { const k = suyas.has(q.leccion) ? q.leccion : ''; return [(turno[k] = (turno[k] || 0) + 1), q]; }).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+}
+
 // Examen cronometrado de un solo tema: sin ayuda hasta el final, con resultado, revisión e historial como el simulacro.
 // Con diag: diagnóstico del tema (2 preguntas por subtema y 2 más donde falles, sin reloj) para saber qué subtemas repasar.
 async function examenTema(area, tema, n = TEMA_MAX, diag = false) {
@@ -51,7 +57,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false) {
     if (diag && t && t.diag && t.area === area && t.tema === tema) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
     if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
   }
-  const ids = diag ? idsDiagTema(area, tema) : sample(pool, Math.min(n, pool.length)).map((q) => q.id);
+  const ids = diag ? idsDiagTema(area, tema) : repartido(pool, n).map((q) => q.id);
   if (!ids.length) return;
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
@@ -308,7 +314,7 @@ async function finishExam() {
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     cajaComparacion(comparaExamen(previos, registro, (id) => (A.bank.find((q) => q.id === id) || {}).tema), sess.adaptable ? 'En los diagnósticos se comparan solo las preguntas de la primera ronda.' : ''),
     temas ? tablaFinal(temas) : null, temas ? botonSegundaVuelta() : null,
-    sess.tema && !sess.tema.diag ? cajaPendientes(sess.tema.area, sess.tema.tema) : null,
+    sess.tema && !sess.tema.diag ? h('p', { class: 'aviso', role: 'status' }, examenDeTemaAprobado(registro) ? 'Aprobado: el tema queda como visto.' : 'Aún no: con 80 % o más el tema queda como visto.') : null,
     sess.tema && sess.tema.diag ? tablaDiagnostico(exam.secciones[0].preguntas, sess.resp, sess.tema) : null,
     sess.tema && sess.tema.diag ? h('p', {}, h('a', { class: 'btn', href: '#/ruta' }, 'Volver a Mi ruta')) : null,
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
