@@ -18,7 +18,7 @@ async function viewDashboard() {
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const ritmo = await miRitmo(fecha || '');
-  const inp = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
+  const inp = campoFecha(fecha || '', viewDashboard);
 
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';

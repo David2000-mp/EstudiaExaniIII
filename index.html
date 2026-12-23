@@ -39,6 +39,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 70px}
 .btn.grande{display:flex;justify-content:center;width:100%;box-sizing:border-box;margin:6px 0 10px;padding:16px 24px;font-size:1.15rem}
 .btn.mini-sig{padding:5px 12px;font-size:.82rem;border-width:1px}
 .form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fecha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 select,input[type=file]{max-width:100%}
 select,input[type=number],input[type=date],input:not([type]){padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(--primary)}
@@ -1466,6 +1467,11 @@ async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 // Con hora, para que la sincronización sepa cuál fecha es la más reciente.
 async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
+// El navegador avisa de un cambio en cada tecla del año (0002, 0020…): se guarda al pulsar «Guardar», no mientras escribes.
+function campoFecha(valor, alGuardar) {
+  const i = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', min: '2000-01-01', value: valor });
+  return h('form', { class: 'fecha', onsubmit: async (e) => { e.preventDefault(); await guardaFecha(i.value); alGuardar(); } }, i, h('button', { class: 'btn alt chico' }, 'Guardar'));
+}
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
@@ -1602,7 +1608,7 @@ async function viewDashboard() {
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const ritmo = await miRitmo(fecha || '');
-  const inp = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', value: fecha || '', onchange: async (e) => { await guardaFecha(e.target.value); viewDashboard(); } });
+  const inp = campoFecha(fecha || '', viewDashboard);
 
   const hora = new Date().getHours();
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
@@ -3007,7 +3013,7 @@ async function viewRuta() {
   const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
-  const inp = h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewRuta(); } });
+  const inp = campoFecha(fecha, viewRuta);
   // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
     const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
@@ -3025,7 +3031,7 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t)))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
-    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('p', {}, h('label', {}, 'Fecha de tu examen: ', inp)),
+    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
     h('ol', { class: 'ruta' },
@@ -3402,7 +3408,7 @@ async function viewCuenta() {
 
   const tile = (grande, texto) => h('div', { class: 'tile' }, h('big', {}, grande), texto);
   const ajustes = [
-    h('div', { class: 'form' }, h('label', {}, 'Fecha de tu examen: ', h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewCuenta(); } }))),
+    h('div', {}, 'Fecha de tu examen: ', campoFecha(fecha, viewCuenta)),
     cuenta ? listaDispositivos(cfg) : '',
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
@@ -3845,7 +3851,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'baa022d5d1';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'f87b3327a1';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

@@ -908,6 +908,20 @@ test('diagnostico_del_tema_marca_lo_que_dominas_y_deja_por_repasar_lo_demas', as
   assert.ok(textOf(app).includes('El tema queda marcado'));
 });
 
+test('the_exam_date_is_saved_only_when_you_press_save_not_on_each_digit', async () => {
+  const { app, render, A } = await boot();
+  for (const ruta of ['#/', '#/ruta', '#/cuenta']) {
+    await render(ruta);
+    const campo = findAll(app, (n) => n.tag === 'input' && n.attrs.type === 'date')[0];
+    assert.ok(!campo.listeners.change, ruta + ': no se guarda ni redibuja mientras escribes');
+    const forma = findAll(app, (n) => n.tag === 'form' && n.className === 'fecha')[0];
+    campo.value = '2027-03-15';
+    forma.listeners.submit[0]({ preventDefault() {} }); await tick();
+    assert.equal(await A("A.store.get('config', 'fechaExamen')"), '2027-03-15', ruta);
+    await A("guardaFecha('')");
+  }
+});
+
 // Sesión y red simuladas para probar equipos compartidos.
 async function equipo() {
   const ls = new Map(), subidas = [], estado = { red: true, respuesta: true, recargas: 0 };

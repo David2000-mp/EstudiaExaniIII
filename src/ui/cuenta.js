@@ -46,7 +46,7 @@ async function viewCuenta() {
 
   const tile = (grande, texto) => h('div', { class: 'tile' }, h('big', {}, grande), texto);
   const ajustes = [
-    h('div', { class: 'form' }, h('label', {}, 'Fecha de tu examen: ', h('input', { type: 'date', value: fecha, onchange: async (e) => { await guardaFecha(e.target.value); viewCuenta(); } }))),
+    h('div', {}, 'Fecha de tu examen: ', campoFecha(fecha, viewCuenta)),
     cuenta ? listaDispositivos(cfg) : '',
     h('div', { class: 'row' },
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
