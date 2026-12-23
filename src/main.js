@@ -65,7 +65,8 @@ async function boot() {
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
   A.tarjetas = (D.tarjetas || []).concat(D.tarjetas_imagen || []); A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
   await unaSolaPestana(typeof navigator !== 'undefined' && navigator.locks, pausaPestana);   // antes de leer nada
-  try { A.store = await createIdbStore(); }
+  A.base = baseLocal();
+  try { A.store = await createIdbStore(A.base); }
   catch (e) {
     A.store = createMemoryStore();
     A.aviso = 'Tu navegador no permite guardar datos locales: el progreso se perderá al cerrar. Usa Chrome o Edge en una ventana normal.';
