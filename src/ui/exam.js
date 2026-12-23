@@ -234,6 +234,15 @@ function resumeExam(sess) {
 
 async function saveSess() { await A.store.put('sesiones', 'actual', EX.sess); }
 
+// El mismo examen abierto en otra pestaña: se redibuja con lo último, para no guardar encima respuestas viejas.
+function sigueExamen(s) {
+  A.sesion = s || null;
+  if (!EX || EX.sess.fin || location.hash !== '#/simulacro') return;
+  clearInterval(EX.timer);
+  if (!s || s.fin) { EX = null; return render(); }
+  if (s.secIdx < buildFromSess(s).secciones.length) resumeExam(s);   // sin secciones pendientes: se está terminando allá
+}
+
 function paintExam() {
   clearInterval(EX.timer);
   const { sess, exam } = EX;

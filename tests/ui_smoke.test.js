@@ -727,29 +727,48 @@ test('my_notes_lists_notes_highlights_and_doubts', async () => {
   for (const s of ['Lección X', 'mi nota', 'Subrayados', 'texto subrayado', 'Dudas', 'no entiendo', 'Ir a esa pantalla']) assert.ok(txt.includes(s), s);
 });
 
-// Candado con la regla de Web Locks «steal»: el nuevo lo toma y la promesa del anterior se rechaza.
-function candados() {
-  let echa = null;
-  return { request: (nombre, opciones, cb) => new Promise((res, rej) => {
-    if (opciones.steal && echa) echa(new Error('AbortError'));
-    echa = rej;
-    Promise.resolve().then(cb).then(res, rej);
-  }) };
+// Dos pestañas del mismo dispositivo: comparten IndexedDB y se avisan por BroadcastChannel.
+function idbCompartida() {
+  const datos = new Map();   // «base/almacén» -> Map
+  const tabla = (n) => datos.get(n) || datos.set(n, new Map()).get(n);
+  const copia = (v) => (v === undefined ? v : structuredClone(v));
+  return { open(base) {
+    const db = { createObjectStore() {}, transaction: () => {
+      const tx = { objectStore: (s) => { const t = tabla(base + '/' + s); return {
+        get: (k) => ({ result: copia(t.get(k)) }), put: (v, k) => { t.set(k, copia(v)); return {}; },
+        getAll: () => ({ result: [...t.values()].map(copia) }), getAllKeys: () => ({ result: [...t.keys()] }), clear: () => t.clear() }; } };
+      queueMicrotask(() => tx.oncomplete()); return tx; } };
+    const req = { result: db }; queueMicrotask(() => req.onsuccess()); return req;
+  } };
 }
+function canales() {
+  const todos = [];
+  return class { constructor(n) { this.n = n; todos.push(this); }
+    postMessage(d) { for (const c of todos) if (c !== this && c.n === this.n) setTimeout(() => c.onmessage && c.onmessage({ data: structuredClone(d) }), 0); } };
+}
+const espera = () => new Promise((ok) => setTimeout(ok, 120));
 
-test('a_second_tab_pauses_the_first_one_so_it_cannot_overwrite_progress', async () => {
-  const locks = candados(), body = new Node_('body');
-  const vieja = await boot({ navigator: { locks }, body });
-  const nueva = await boot({ navigator: { locks }, body: new Node_('body') });
-  await tick();
-  await vieja.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
-  assert.equal(await vieja.A("A.store.get('intentos', 'state')"), undefined, 'la pestaña vieja no debe guardar');
-  assert.match(textOf(body), /otra pestaña/);
-  await vieja.render('#/progreso');
-  await nueva.A("A.store.put('intentos', 'state', { intentos: {}, log: [] })");
-  assert.ok(await nueva.A("A.store.get('intentos', 'state')"), 'la pestaña nueva sí guarda');
-  await nueva.render('#/progreso');
-  assert.match(textOf(nueva.app), /Estadísticas y respaldo/);
+test('two_tabs_share_the_progress_and_neither_overwrites_the_other', async () => {
+  const globals = { indexedDB: idbCompartida(), BroadcastChannel: canales() };
+  const uno = await boot({ navigator: { userAgent: 'x' }, globals }), dos = await boot({ navigator: { userAgent: 'x' }, globals });
+  const contesta = (app, id) => app.A(`A.state = recordAttempt(A.state, { preguntaId: '${id}', correcta: true, ms: 1, now: Date.now() }); persist()`);
+  await contesta(uno, 'a'); await espera();
+  await contesta(dos, 'b'); await espera();
+  const guardado = await uno.A("A.store.get('intentos', 'state')");
+  assert.deepEqual([...guardado.log.map((e) => e.id)], ['a', 'b']);
+  assert.equal(uno.A('A.state.log.length'), 2);
+  await uno.A("guardaApunte('x', 'X', { nota: 'de una' })"); await espera();
+  await dos.A("guardaApunte('y', 'Y', { nota: 'de otra' })"); await espera();
+  assert.deepEqual(Object.keys(await uno.A("A.store.get('config', 'apuntes')")).sort(), ['x', 'y']);
+  // El mismo examen en las dos: la otra ve la respuesta y, al terminarlo, no se cuenta dos veces.
+  await uno.A("examenTema('metodologia', 'Método')"); await espera();
+  await uno.render('#/simulacro'); await dos.render('#/simulacro'); await espera();
+  uno.A("EX.sess.resp[EX.sess.tema.ids[0]] = 'A'; saveSess()"); await espera();
+  assert.equal(dos.A('EX.sess.resp[EX.sess.tema.ids[0]]'), 'A');
+  uno.A('nextSection()'); await espera(); await espera();
+  assert.equal(uno.A('A.state.log.length'), 3);
+  assert.equal((await dos.A("A.store.get('intentos', 'state')")).log.length, 3);
+  assert.equal(dos.A('EX'), null, 'la otra deja el examen terminado');
 });
 
 test('saved_note_links_only_lead_to_screens_of_the_app', async () => {
