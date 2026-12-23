@@ -828,13 +828,15 @@ let aprobados = null, reprobados = null;function fijaAprobados(set, no = null) 
 
 // Subtema visto: en algún momento, 4 de sus últimas 5 preguntas distintas contestadas en exámenes estuvieron bien. Ya logrado, no se pierde.
 // Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Map «área|lección» -> cuándo se logró.const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;
-// Desde esta fecha solo el examen del tema aprobado marca subtemas como vistos. Lo demostrado antes (4 de 5) se conserva.const UN_SOLO_EXAMEN = Date.UTC(2026, 11, 25);
+// Desde esta fecha solo el examen del tema aprobado y el diagnóstico del tema marcan subtemas como vistos. Lo demostrado antes (4 de 5) se conserva.const UN_SOLO_EXAMEN = Date.UTC(2026, 11, 25);
 // Se mira el resultado de su área: inglés no suma al global.function examenDeTemaAprobado(v) {
   const r = v.tema && !v.tema.diag && !v.diag && v.resultado && ((v.resultado.porArea || {})[v.tema.area] || v.resultado.global);
   return !!(r && r.total && r.aciertos / r.total >= DOMINIO_UMBRAL);
-}function subtemasVistos(hist, log, bank, lecciones = {}) {
+}
+// Diagnóstico del tema: un subtema queda visto con 3 de 3, o con a lo más un fallo cuando ya van 5 preguntas o más.const diagnosticoDomina = (aciertos, total) => total >= 3 && (aciertos === total || (total >= 5 && total - aciertos <= 1));function subtemasVistos(hist, log, bank, lecciones = {}) {
   const byId = new Map(bank.map((q) => [q.id, q]));
-  const respuestas = hist.flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
+  // «marca»: diagnósticos con la regla nueva; sus respuestas no cuentan además por la de 4 de 5.
+  const respuestas = hist.filter((v) => !(v.tema && v.tema.marca)).flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
     .concat(log.filter((e) => e.ex).map((e) => ({ id: e.id, ok: e.correcta, now: e.now })));
   const ultimas = new Map(), vistos = new Map();
   for (const r of respuestas.filter((r) => r.now < UN_SOLO_EXAMEN).sort((a, b) => a.now - b.now)) {
@@ -843,6 +845,13 @@ let aprobados = null, reprobados = null;function fijaAprobados(set, no = null) 
     const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
     m.delete(r.id); m.set(r.id, r.ok);
     if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
+  }
+  for (const v of hist.filter((x) => x.tema && x.tema.marca)) {
+    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: q.leccion }));
+    for (const f of resumenDiagnostico(qs, v.resp || {})) {
+      const k = f.area + '|' + f.tema;
+      if (diagnosticoDomina(f.aciertos, f.total) && !(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
+    }
   }
   // Solo las lecciones de ese tema: hay preguntas suyas que apuntan a lecciones de otro.
   for (const v of hist.filter(examenDeTemaAprobado)) {
@@ -1653,7 +1662,7 @@ function detalleRitmo(r) {
         r.escenarios.map((e) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', { 'data-l': 'Por semana' }, uno(e.porSemana)), h('td', { 'data-l': 'Terminas' }, fecha(e.termina)),
           h('td', { 'data-l': 'Margen' }, e.margen === null ? 'sin fecha' : e.margen < 0 ? `no alcanza (${-e.margen} días después)` : plural(e.margen, 'día', 'días')),
           h('td', { 'data-l': 'Al examen' }, e.cubre === null ? 'sin fecha' : pct(e.cubre)))))
-        : h('p', { class: 'muted' }, 'Aún no puedo proyectar: en las últimas semanas no hay subtemas dominados. Se dominan al aprobar el examen de su tema.'),
+        : h('p', { class: 'muted' }, 'Aún no puedo proyectar: en las últimas semanas no hay subtemas dominados. Se dominan al aprobar el examen de su tema o en su diagnóstico.'),
       h('p', { class: 'muted' }, 'Conservador: 30 % menos que tu ritmo reciente. Optimista: 30 % más. Son proyecciones de tu plan de estudio, no una probabilidad de aprobar el examen.')) : null);
 }
 
@@ -1885,7 +1894,7 @@ function repartido(pool, n) {
 }
 
 // Examen cronometrado de un solo tema: sin ayuda hasta el final, con resultado, revisión e historial como el simulacro.
-// Con diag: diagnóstico del tema (2 preguntas por subtema y 2 más donde falles, sin reloj) para saber qué subtemas repasar.
+// Con diag: diagnóstico del tema (3 preguntas por subtema y 2 más donde falles una, sin reloj): marca lo que dominas y dice qué repasar.
 async function examenTema(area, tema, n = TEMA_MAX, diag = false) {
   const pool = A.bank.filter((q) => q.area === area && q.tema === tema);
   if (!diag && pool.length < TEMA_MIN) return;
@@ -1899,7 +1908,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false) {
   if (!ids.length) return;
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
-  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids, ...(diag ? { diag: true } : {}) }, ...(diag ? { adaptable: true } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids, ...(diag ? { diag: true, marca: true } : {}) }, ...(diag ? { adaptable: true } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
@@ -2116,7 +2125,9 @@ function segundaRonda() {
   const { sess, exam } = EX;
   if (!sess.adaptable || sess.ampliado) return false;
   const sec = exam.secciones[sess.secIdx];
-  const nuevas = seguimiento(A.bank, sec.preguntas, sess.resp, A.state.intentos, sess.tema ? (q) => q.leccion : (q) => q.tema, sess.seed);
+  let nuevas = seguimiento(A.bank, sec.preguntas, sess.resp, A.state.intentos, sess.tema ? (q) => q.leccion : (q) => q.tema, sess.seed);
+  // En el diagnóstico del tema solo tiene caso preguntar más donde fallaste una: con dos fallos ya no alcanza.
+  if (sess.tema) nuevas = nuevas.filter((q) => sec.preguntas.filter((x) => x.leccion === q.leccion && sess.resp[x.id] !== x.clave).length === 1);
   sess.ampliado = true;
   if (!nuevas.length) return false;
   (sess.tema ? sess.tema.ids : sess.diag[sec.area]).push(...nuevas.map((q) => q.id));
@@ -2191,14 +2202,17 @@ function tablaDiagnostico(qs, resp, dentro = null) {
   const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
   const que = dentro ? 'subtema' : 'tema';
   const filas = resumenDiagnostico(dentro ? qs.map((q) => ({ ...q, tema: q.leccion })) : qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
+  const marcados = dentro ? filas.filter((f) => diagnosticoDomina(f.aciertos, f.total)).length : 0;
   return h('div', {}, h('h2', {}, dentro ? 'Qué repasar' : 'Qué estudiar'),
+    dentro ? h('p', { class: 'aviso', role: 'status' }, A.aprobados.has(dentro.area + '|' + dentro.tema) ? 'El tema queda marcado como visto: no necesitas hacer su examen.'
+      : `${marcados} de ${filas.length} subtemas quedan marcados como vistos en tu ruta (3 de 3, o un fallo en 5 o más).`) : null,
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} ${que}s ${aEstudiar.length === 1 ? 'necesita' : 'necesitan'} trabajo. Empieza por los primeros.` : `Todos los ${que}s salieron bien. Sigue practicando para afianzarlos.`),
     qs.some((q) => !resp[q.id]) ? h('p', { class: 'aviso' }, `${qs.filter((q) => !resp[q.id]).length} en blanco: aquí cuentan como fallo, pero no cuentan para tu ruta.`) : null,
     h('p', { class: 'muted' }, `El riesgo de fallo es una estimación de la app con pocas preguntas por ${que}: sirve para priorizar, no es una medida exacta. Lo que fallas ya queda en tu laboratorio de errores.`),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, dentro ? 'Subtema' : 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Riesgo de fallo'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, dentro ? f.tema : `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`), h('td', {}, pct(riesgoFallo(f.aciertos, f.total)) + ' de riesgo'),
         h('td', {}, h('span', { class: 'chip ' + (f.nivel === 'bien' ? 'dominado' : f.nivel === 'reforzar' ? 'en-progreso' : '') }, NIVEL_TXT[f.nivel])),
-        h('td', {}, f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
+        h('td', {}, dentro && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
 }
 
 const FILTROS_REV = [['todas', 'Todas'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
@@ -2523,11 +2537,14 @@ function subtemas(area, t) {
 const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
 const poolLeccion = (area, t, f) => A.bank.filter((q) => q.area === area && (f.prof ? q.leccion === f.titulo : q.tema === t));
-// Diagnóstico de un tema: primera ronda de 2 preguntas por subtema, primero las que no has contestado.
-const idsDiagTema = (area, t) => armaDiagnostico(filasDeTema(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos, 2, Date.now() % 1000003, area).ids[area] || [];
+// Diagnóstico de un tema: solo los subtemas que aún no están vistos (todos, si ya lo están), primero las preguntas sin contestar.
+// 3 por subtema; 6 si el tema tiene uno solo, porque 3 son muy pocas para marcar un tema completo.
+const porVer = (area, t) => { const filas = filasDeTema(area, t), faltan = filas.filter((f) => !visto(area, f.titulo)); return faltan.length ? faltan : filas; };
+const idsDiagTema = (area, t) => armaDiagnostico(porVer(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos,
+  filasDeTema(area, t).length === 1 ? 6 : 3, Date.now() % 1000003, area).ids[area] || [];
 function botonDiagTema(area, t) {
-  const n = idsDiagTema(area, t).length;
-  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico del tema · desde ${n} preguntas`) : null;
+  const n = idsDiagTema(area, t).length, parte = porVer(area, t).length < filasDeTema(area, t).length;
+  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico ${parte ? 'de lo que falta' : 'del tema'} · desde ${n} preguntas`) : null;
 }
 const tarjetasLeccion = (area, t, f) => A.tarjetas.filter((c) => c.area === area && (f.prof ? (c.leccion || c.subtema) === f.titulo : c.tema === t));
 const etiquetaLeccion = (f) => !f.prof ? 'Esencial' : /Ceneval|Guía EXANI/i.test(f.fuente || '') ? 'Oficial Ceneval' : /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? 'Complementaria' : 'Refuerzo';
@@ -2605,7 +2622,7 @@ function viewAprender(areaPedida, tema, leccion) {
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
       h('div', { class: 'row' }, leida(t, f) ? h('span', { class: 'chip dominado' }, '✓ Subtema visto')
-        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar el examen del tema (80 %).')),
+        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar el examen del tema (80 %) o al dominarlo en su diagnóstico.')),
       h('h3', {}, '¿Y ahora?'),
       examen,
       h('div', { class: 'row acciones' },
@@ -2658,7 +2675,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya dominas. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.
@@ -2920,7 +2937,7 @@ async function popupRutaTema(area, tema, pedida = false) {
     h('ol', { class: 'ruta-pasos' },
       h('li', {}, nLec ? `Lee las lecciones de una en una (hay ${nLec}).` : 'Repasa la teoría en la Biblioteca (aún no tiene lección escrita).'),
       h('li', {}, nPreg ? 'Practica después de cada lección y revisa por qué fallaste.' : 'Este tema aún no tiene preguntas; pasa al siguiente.'),
-      h('li', {}, nPreg >= 5 ? 'Aprueba el examen del tema (80 %) para marcarlo como visto y dominarlo.' : 'Vuelve a él cuando haya más práctica.')),
+      h('li', {}, nPreg >= 5 ? 'Aprueba el examen del tema (80 %) para marcarlo como visto. Si ya lo sabes, su diagnóstico marca lo que domines.' : 'Vuelve a él cuando haya más práctica.')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => capa.cierra() }, 'Empezar'), h('button', { class: 'btn alt', onclick: () => capa.cierra() }, 'Ahora no'), h('a', { class: 'btn alt', href: '#/ruta', onclick: () => capa.cierra() }, 'Ver mi ruta completa')));
 }
 
@@ -3828,7 +3845,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '762c11e409';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'baa022d5d1';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

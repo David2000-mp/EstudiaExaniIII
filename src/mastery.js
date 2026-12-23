@@ -35,16 +35,19 @@ export function topicMastery(state, bank, area, tema) {
 // Subtema visto: en algún momento, 4 de sus últimas 5 preguntas distintas contestadas en exámenes estuvieron bien. Ya logrado, no se pierde.
 // Evidencia: los exámenes guardados (hist: {fecha, resp}) y las respuestas marcadas «ex» del registro. -> Map «área|lección» -> cuándo se logró.
 export const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;
-// Desde esta fecha solo el examen del tema aprobado marca subtemas como vistos. Lo demostrado antes (4 de 5) se conserva.
+// Desde esta fecha solo el examen del tema aprobado y el diagnóstico del tema marcan subtemas como vistos. Lo demostrado antes (4 de 5) se conserva.
 export const UN_SOLO_EXAMEN = Date.UTC(2026, 11, 25);
 // Se mira el resultado de su área: inglés no suma al global.
 export function examenDeTemaAprobado(v) {
   const r = v.tema && !v.tema.diag && !v.diag && v.resultado && ((v.resultado.porArea || {})[v.tema.area] || v.resultado.global);
   return !!(r && r.total && r.aciertos / r.total >= DOMINIO_UMBRAL);
 }
+// Diagnóstico del tema: un subtema queda visto con 3 de 3, o con a lo más un fallo cuando ya van 5 preguntas o más.
+export const diagnosticoDomina = (aciertos, total) => total >= 3 && (aciertos === total || (total >= 5 && total - aciertos <= 1));
 export function subtemasVistos(hist, log, bank, lecciones = {}) {
   const byId = new Map(bank.map((q) => [q.id, q]));
-  const respuestas = hist.flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
+  // «marca»: diagnósticos con la regla nueva; sus respuestas no cuentan además por la de 4 de 5.
+  const respuestas = hist.filter((v) => !(v.tema && v.tema.marca)).flatMap((v) => Object.entries(v.resp || {}).map(([id, l]) => ({ id, ok: !!byId.get(id) && byId.get(id).clave === l, now: v.fecha })))
     .concat(log.filter((e) => e.ex).map((e) => ({ id: e.id, ok: e.correcta, now: e.now })));
   const ultimas = new Map(), vistos = new Map();
   for (const r of respuestas.filter((r) => r.now < UN_SOLO_EXAMEN).sort((a, b) => a.now - b.now)) {
@@ -53,6 +56,13 @@ export function subtemasVistos(hist, log, bank, lecciones = {}) {
     const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
     m.delete(r.id); m.set(r.id, r.ok);
     if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
+  }
+  for (const v of hist.filter((x) => x.tema && x.tema.marca)) {
+    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: q.leccion }));
+    for (const f of resumenDiagnostico(qs, v.resp || {})) {
+      const k = f.area + '|' + f.tema;
+      if (diagnosticoDomina(f.aciertos, f.total) && !(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
+    }
   }
   // Solo las lecciones de ese tema: hay preguntas suyas que apuntan a lecciones de otro.
   for (const v of hist.filter(examenDeTemaAprobado)) {
