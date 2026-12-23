@@ -132,7 +132,7 @@ function examenCorto(area, t, siguiente) {
 function filasDeTema(area, t) {
   const lec = A.lecciones[area + '|' + t] || {};
   const filas = [];
-  (lec.profundizacion || []).forEach((p) => filas.push({ titulo: p.titulo, origen: origenLeccion(p.fuente), secciones: p.secciones, fuente: p.fuente, grupo: p.grupo, prof: true }));
+  (lec.profundizacion || []).forEach((p) => filas.push({ titulo: p.titulo, origen: origenLeccion(p.fuente), secciones: p.secciones, fuente: p.fuente, grupo: p.grupo, objetivo: p.objetivo, previos: p.previos, prof: true }));
   return filas;
 }
 
@@ -220,6 +220,8 @@ function viewAprender(areaPedida, tema, leccion) {
       h('span', { class: 'chip etiqueta' }, etiquetaLeccion(f)),
       h('h3', { class: 'tit' }, f.titulo),
       h('p', { class: 'muted' }, `Lección ${i + 1} de ${filas.length} · ${minutosDe(f.secciones)} min`),
+      f.objetivo ? h('p', {}, h('b', {}, 'Objetivo: '), f.objetivo) : null,
+      f.previos ? h('p', { class: 'muted' }, h('b', {}, 'Antes necesitas: '), f.previos) : null,
       f.prof && /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? h('p', { class: 'aviso-compl' }, 'Material complementario: no es oficial de Ceneval y algunos contenidos amplían el temario.') : null,
       cajaVideos(videosDe(area, t, f), true),
       bloques,

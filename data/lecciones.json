@@ -40,9 +40,29 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué enfoque prioriza comprender significados desde la perspectiva de los actores?\nRespuesta: Interpretativo\nProcedimiento: Busca reconstruir sentidos y contextos.\n\nEjercicio 2. ¿Qué significa que una hipótesis sea falsable?\nRespuesta: Que se puede especificar evidencia posible que la contradiga\nProcedimiento: No significa que ya esté refutada, sino que puede someterse a prueba."
+     },
+     {
+      "titulo": "Paradigma sociocrítico y comparación de paradigmas",
+      "texto": "El paradigma sociocrítico une conocimiento y cambio: parte de que la realidad social está atravesada por relaciones de poder y busca transformarla con la participación de los propios implicados. Su método típico es la investigación-acción participativa. Se apoya en la tradición dialéctica y en la teoría crítica.\n\nPositivista\n• Realidad: objetiva, existe fuera del investigador.\n• Relación con lo estudiado: distancia para no influir.\n• Busca: explicar, predecir y generalizar.\n• Métodos: experimentos, encuestas, estadística.\n\nInterpretativo\n• Realidad: múltiple y construida por las personas.\n• Relación: cercana; el investigador interpreta.\n• Busca: comprender significados en su contexto.\n• Métodos: entrevistas, observación participante, etnografía.\n\nSociocrítico\n• Realidad: histórica y con desigualdades que se pueden cambiar.\n• Relación: los participantes son coinvestigadores.\n• Busca: transformar.\n• Métodos: investigación-acción.\n\nLa reflexividad es que el investigador reconozca cómo su posición e ideas influyen en el estudio; es propia de los enfoques interpretativo y crítico.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Otros nombres con los que aparecen",
+      "texto": "Positivismo y neopositivismo: el conocimiento viene de la experiencia observable; se mide y cuantifica.\nHermenéutica (Dilthey): base de lo interpretativo; todo dato se comprende interpretándolo en su contexto.\nDialéctica (Marx, Engels): la realidad es una totalidad en cambio y la práctica es criterio de verdad; es raíz del enfoque sociocrítico.\nRacionalismo crítico (Popper): la ciencia propone hipótesis e intenta refutarlas; lo que resiste se acepta de forma provisional.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Ontología, epistemología y axiología de cada paradigma, en una frase.\n• Positivista → explicar y generalizar; interpretativo → comprender; sociocrítico → transformar.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 35 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 35 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Reconocer el paradigma de un estudio por lo que supone y por lo que busca.",
+    "previos": "Ninguno."
    }
   ]
  },
@@ -98,9 +118,53 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué vuelve científico un conocimiento?\nRespuesta: Su sistematicidad, contrastación y apoyo en evidencia\nProcedimiento: No basta con que una afirmación parezca razonable o se repita.\n\nEjercicio 2. ¿Qué diferencia una pregunta investigable de una pregunta de opinión?\nRespuesta: La investigable puede abordarse con evidencia y procedimientos explícitos\nProcedimiento: Debe delimitar un fenómeno que pueda observarse, documentarse o analizarse."
+     },
+     {
+      "titulo": "Tipos de conocimiento y rasgos del científico",
+      "texto": "• Empírico o cotidiano: surge de la experiencia, sin método.\n• Religioso: se apoya en la fe y la revelación.\n• Filosófico: reflexión racional sobre problemas generales (el ser, el valor, el saber).\n• Científico: sistemático, metódico y contrastable con evidencia.\n\nEl conocimiento científico es objetivo (busca reducir sesgos), racional, sistemático (organizado), verificable o falsable (puede ponerse a prueba), replicable (otro puede repetirlo) y provisional o perfectible (se corrige con nueva evidencia). Según Popper, una afirmación es científica si puede concebirse una observación que la refute. La parsimonia recomienda preferir la explicación más simple que dé cuenta de los datos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Epistemología, ontología y axiología",
+      "texto": "• Ontología: ¿qué es la realidad que se estudia? (su naturaleza).\n• Epistemología: ¿cómo se puede conocer y qué relación hay entre quien conoce y lo conocido?\n• Axiología: ¿qué papel tienen los valores del investigador y de los participantes?\n• Metodología: ¿con qué procedimientos se investigará?\n\nEjemplo: «la pobreza existe como hecho medible» es una postura ontológica; «solo la conozco entrevistando a quienes la viven» es epistemológica; «respetaré su punto de vista y declararé mi posición» es axiológica.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Etapas del proceso y tipos de investigación",
+      "texto": "Etapas habituales: idea → planteamiento del problema → revisión de literatura y marco teórico → alcance e hipótesis → diseño → muestra → recolección de datos → análisis → reporte y difusión. En el enfoque cualitativo las etapas son flexibles y se repiten.\n\nPor su finalidad:\n• Básica: amplía el conocimiento teórico.\n• Aplicada: resuelve un problema práctico.\nPor la fuente de datos: documental (libros, archivos) o de campo (datos obtenidos donde ocurre el fenómeno).\n\nPor el razonamiento:\n• Inductivo: de casos particulares a una conclusión general (observo varios cisnes blancos → «los cisnes son blancos»; puede fallar).\n• Deductivo: de premisas generales a un caso particular; si las premisas son verdaderas, la conclusión también.\n• Hipotético-deductivo: problema → hipótesis → se deducen consecuencias → se contrastan con datos.\n• Analítico: separa un todo en partes; sintético: las integra.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Fuentes de información",
+      "texto": "• Primarias: presentan información original de quien la produjo: artículo con resultados propios, tesis, patente, entrevista, documento de archivo.\n• Secundarias: resumen, comentan o analizan primarias: revisiones, metaanálisis, libros de texto.\n• Terciarias: orientan para localizar otras fuentes: catálogos, directorios, índices y listas de bibliografías.\n\nUna revisión sistemática reúne estudios con un protocolo explícito de búsqueda y selección; un metaanálisis combina estadísticamente sus resultados.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Sujeto, objeto y dos posturas",
+      "texto": "En el conocimiento hay un sujeto cognoscente (quien busca conocer), un objeto de conocimiento (lo que se estudia) y el resultado de su relación: el conocimiento.\nMaterialismo: el objeto existe aunque nadie lo piense; se enfatiza el objeto. Idealismo: el objeto se construye a partir de las ideas del sujeto; se enfatiza el sujeto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Ciencias formales y fácticas",
+      "texto": "Formales (lógica, matemática): estudian entes ideales y símbolos; validan sus enunciados por demostración.\nFácticas o empíricas (naturales y sociales): estudian hechos; necesitan contrastar sus enunciados con la observación o el experimento.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Los tipos de conocimiento y las características del científico.\n• Ontología, epistemología, axiología y metodología.\n• Básica/aplicada, inductivo/deductivo/hipotético-deductivo y fuentes primarias/secundarias/terciarias.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 34 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 34 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Distinguir tipos de conocimiento, de investigación y de fuentes, y ordenar el proceso científico.",
+    "previos": "Ninguno."
    }
   ]
  },
@@ -144,9 +208,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué sección responde “para qué se hará el estudio”?\nRespuesta: Objetivos\nProcedimiento: Los objetivos expresan las acciones de investigación.\n\nEjercicio 2. ¿Qué sección responde “por qué vale la pena hacerlo”?\nRespuesta: Justificación\nProcedimiento: Explica pertinencia, aporte e implicaciones."
+     },
+     {
+      "titulo": "Elementos del planteamiento y redacción de objetivos",
+      "texto": "Elementos: descripción del problema y su contexto, preguntas de investigación, objetivos, justificación, viabilidad y delimitación (población, lugar, periodo y variables).\n\nUna buena pregunta es clara, delimitada, contestable con datos y no tiene la respuesta ya establecida.\n\nEl objetivo empieza con un verbo en infinitivo que se pueda lograr: identificar, describir, comparar, relacionar, explicar, evaluar. Evita «conocer bien», «demostrar que» o actividades («aplicar encuestas» es un medio, no un objetivo).\n• General: la meta completa del estudio.\n• Específicos: pasos que, juntos, cumplen el general.\n\nJustificación: conveniencia, relevancia social, implicaciones prácticas, valor teórico y utilidad metodológica. Viabilidad: tiempo, recursos, acceso a participantes y aspectos éticos.\n\nEjemplo: Problema: deserción en primer año. Pregunta: ¿qué relación hay entre horas de trabajo y deserción en alumnos de primer año de la universidad X en 2025? Objetivo general: analizar esa relación.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Los elementos del planteamiento y cómo delimitarlo.\n• Que pregunta, objetivo e hipótesis hablen de las mismas variables y población.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 36 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 36 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Plantear un problema investigable y redactar objetivos congruentes.",
+    "previos": "Saber qué es una variable."
    },
    {
     "n": 2,
@@ -171,9 +249,35 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. En “a mayor conectividad, mayor frecuencia de uso”, ¿cuáles son las variables?\nRespuesta: Conectividad y frecuencia de uso\nProcedimiento: Ambas pueden tomar distintos valores y se relacionan en la hipótesis.\n\nEjercicio 2. ¿Qué aporta operacionalizar una variable?\nRespuesta: Establece cómo observarla o medirla\nProcedimiento: Conecta el concepto teórico con evidencia empírica."
+     },
+     {
+      "titulo": "Clasificación de las variables",
+      "texto": "Por su papel:\n• Independiente: la causa supuesta o lo que se manipula.\n• Dependiente: el efecto que se mide.\n• De control: se mantiene constante a propósito.\n• Extraña o de confusión: no prevista, se asocia con ambas y puede explicar el resultado.\n• Mediadora: explica cómo actúa la causa (ejercicio → mejor sueño → mejor ánimo).\n• Moderadora: cambia la fuerza o dirección de la relación (el efecto difiere según la edad).\n\nPor su naturaleza: cualitativa (categorías: nominal u ordinal) o cuantitativa, discreta (se cuenta) o continua (se mide).\n\nOperacionalizar: definición conceptual (qué significa) → definición operacional (cómo se medirá) → dimensiones → indicadores → ítems. Ejemplo: rendimiento académico → promedio semestral de 0 a 10.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Componentes y tipos de hipótesis",
+      "texto": "Componentes: unidades de análisis (de quién se habla), variables y la relación lógica entre ellas. «En estudiantes de posgrado (unidades), más horas de estudio (variable) se asocian con (relación) mayor puntaje (variable)».\n\nTipos:\n• De investigación (Hi): lo que se supone que ocurre.\n• Nula (H0): no hay relación o diferencia.\n• Alternativa (Ha): otra explicación distinta de Hi y de H0; en estadística inferencial, «alternativa» suele nombrar a la que se opone a H0.\n• Descriptiva de un valor; correlacional; de diferencia entre grupos; causal.\n• Direccional (indica el sentido: «mayor que») o no direccional («hay diferencia»).\n\nLos estudios exploratorios no suelen llevar hipótesis y los descriptivos solo cuando pronostican un dato.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Para qué sirve el marco teórico",
+      "texto": "Evita repetir errores de estudios previos, orienta cómo hacer el estudio, mantiene el foco en el problema, sustenta las hipótesis, sugiere nuevas líneas y da el marco para interpretar los resultados.\nSe construye revisando la literatura y adoptando una teoría o desarrollando una perspectiva teórica.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Distinguir VI, VD, control, confusora, mediadora y moderadora.\n• Pasar de un concepto a un indicador medible.\n• Escribir hipótesis nula y de investigación.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 37 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 37 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Clasificar variables, operacionalizarlas y reconocer las partes de una hipótesis.",
+    "previos": "Planteamiento del problema."
    }
   ]
  },
@@ -233,10 +337,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué enfoque conviene para estimar prevalencia?\nRespuesta: Cuantitativo\nProcedimiento: La prevalencia es una proporción estimable mediante datos.\n\nEjercicio 2. ¿Qué enfoque conviene para reconstruir experiencias de participantes?\nRespuesta: Cualitativo\nProcedimiento: El interés central es comprender significados y procesos."
+     },
+     {
+      "titulo": "Lógica de cada enfoque y diseños mixtos",
+      "texto": "Cuantitativo: deductivo, secuencial y probatorio; mide variables, usa estadística y busca generalizar.\nCualitativo: inductivo, flexible y emergente; usa palabras, imágenes y observación; busca comprender en profundidad.\nMixto: recoge e integra datos de ambos.\n• Convergente o concurrente: los dos a la vez y luego se comparan.\n• Explicativo secuencial: primero cuantitativo, después cualitativo para explicar resultados.\n• Exploratorio secuencial: primero cualitativo, después cuantitativo (por ejemplo, para construir y probar un cuestionario).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Palabras clave: medir y generalizar (cuantitativo), comprender significados (cualitativo), combinar e integrar (mixto).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 38 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Diseño y ética"
+    "grupo": "Diseño y ética",
+    "objetivo": "Elegir el enfoque según la pregunta.",
+    "previos": "Problema y objetivos."
    },
    {
     "n": 9,
@@ -261,10 +379,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué alcance busca medir asociación entre dos variables?\nRespuesta: Correlacional\nProcedimiento: La asociación es el objeto directo.\n\nEjercicio 2. ¿Qué alcance tiene un estudio que caracteriza perfiles de estudiantes?\nRespuesta: Descriptivo\nProcedimiento: Busca describir características del grupo."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Exploratorio: tema poco estudiado. Descriptivo: características. Correlacional: asociación. Explicativo: causas.\n• El alcance depende de lo que ya se sabe y del objetivo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 39 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Diseño y ética"
+    "grupo": "Diseño y ética",
+    "objetivo": "Identificar el alcance de una investigación.",
+    "previos": "Variables."
    },
    {
     "n": 15,
@@ -306,9 +432,35 @@
      {
       "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
       "texto": "Ejercicio 1. Un investigador asigna al azar participantes a tratamiento y control. ¿Qué diseño es?\nRespuesta: Experimental aleatorizado\nProcedimiento: La manipulación y la asignación aleatoria lo caracterizan.\n\nEjercicio 2. Una encuesta única mide ansiedad y rendimiento. ¿Qué tipo de diseño?\nRespuesta: No experimental transversal\nProcedimiento: No manipula variables y mide en un punto temporal."
+     },
+     {
+      "titulo": "Validez interna de un experimento",
+      "texto": "Un experimento tiene validez interna cuando los cambios en la variable dependiente se deben a la independiente. Amenazas frecuentes:\n• Historia: ocurre un suceso externo durante el estudio.\n• Maduración: los participantes cambian con el tiempo.\n• Administración de pruebas: el pretest enseña.\n• Instrumentación: cambia el instrumento o quien evalúa.\n• Selección: los grupos ya eran distintos.\n• Mortalidad o desgaste: se pierden participantes de forma desigual.\n• Regresión a la media: los casos extremos tienden a acercarse al promedio.\n\nLa asignación al azar y el grupo control reducen estas amenazas. Preexperimento: un solo grupo o sin control adecuado; cuasiexperimento: grupos ya formados; experimento puro: asignación aleatoria y control. La validez externa es la posibilidad de generalizar.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Diseños cualitativos",
+      "texto": "• Fenomenológico: la experiencia vivida de un fenómeno (¿cómo viven la migración?).\n• Etnográfico: la cultura, prácticas y significados de un grupo, con estancia prolongada en el campo.\n• Teoría fundamentada: construir una teoría a partir de los datos, con codificación y comparación constante.\n• Narrativo: historias de vida y relatos en orden temporal.\n• Investigación-acción: diagnosticar un problema, intervenir y evaluar en ciclos con la comunidad.\n• Estudio de caso: examinar a profundidad un caso delimitado con varias fuentes (puede incluir datos cuantitativos).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Dos amenazas más a la validez interna",
+      "texto": "Inestabilidad: las mediciones son poco confiables y varían sin que intervenga el tratamiento.\nAdministración de pruebas: haber contestado la primera prueba cambia las respuestas de la segunda.\nControl: grupos de comparación equivalentes en todo salvo en la variable independiente (lo mejor es la asignación al azar).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Manipulación + azar + control = experimental puro.\n• Las amenazas a la validez interna.\n• Qué pregunta responde cada diseño cualitativo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Diseño y ética"
+    "grupo": "Diseño y ética",
+    "objetivo": "Reconocer diseños cuantitativos y cualitativos y sus límites.",
+    "previos": "Variables y alcances."
    },
    {
     "n": 11,
@@ -333,10 +485,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Mismas personas medidas cada año durante cuatro años: ¿diseño?\nRespuesta: Longitudinal de panel\nProcedimiento: Se repiten mediciones sobre las mismas unidades.\n\nEjercicio 2. Prevalencia de hipertensión en una encuesta única: ¿diseño?\nRespuesta: Transversal\nProcedimiento: La medición es un corte temporal."
+     },
+     {
+      "titulo": "Variantes longitudinales",
+      "texto": "• De tendencia: se sigue a una población general con muestras distintas cada vez.\n• De cohorte (evolución de grupo): se sigue a un subgrupo con algo en común, como una generación.\n• Panel: se mide a las mismas personas en todos los momentos.\n\nEn epidemiología, la cohorte parte de la exposición y sigue hacia el resultado (permite calcular riesgo); casos y controles parte del resultado y busca hacia atrás la exposición (estima razón de momios). Un estudio ex post facto analiza causas que ya ocurrieron sin manipularlas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Transversal: un momento. Longitudinal: varios.\n• Cohorte: de la exposición al resultado; casos-controles: del resultado a la exposición.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 41 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Diseño y ética"
+    "grupo": "Diseño y ética",
+    "objetivo": "Clasificar diseños según el tiempo y la dirección del seguimiento.",
+    "previos": "Diseño no experimental."
    },
    {
     "n": 16,
@@ -361,10 +527,30 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué significa participación voluntaria?\nRespuesta: La persona decide sin coerción y puede retirarse según las condiciones informadas\nProcedimiento: La participación no debe depender de presiones indebidas.\n\nEjercicio 2. ¿Qué principio orienta recolectar solo los datos necesarios?\nRespuesta: Minimización de datos\nProcedimiento: Reduce exposición y riesgo para participantes."
+     },
+     {
+      "titulo": "Principios éticos y documentos de referencia",
+      "texto": "El informe Belmont resume tres principios:\n• Respeto por las personas: autonomía y consentimiento informado; protección de quienes tienen autonomía reducida.\n• Beneficencia: maximizar beneficios y minimizar riesgos (incluye no dañar).\n• Justicia: repartir cargas y beneficios sin seleccionar participantes por conveniencia.\n\nLa Declaración de Helsinki orienta la investigación médica con seres humanos. Un comité de ética revisa el protocolo antes de empezar. Con menores se requiere permiso de padres o tutores y el asentimiento del menor. Participar es voluntario y se puede abandonar sin castigo.\n\nAnonimato: nadie, ni el investigador, puede saber quién respondió. Confidencialidad: se sabe, pero se protege. En México los datos personales se protegen por ley y los datos sensibles (salud, origen étnico, creencias, preferencia sexual) requieren consentimiento expreso.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Ética en el análisis y la publicación",
+      "texto": "Faltas graves: fabricar datos, falsificarlos (cambiarlos u omitirlos para lograr un resultado) y plagiar (presentar ideas o texto ajenos como propios). También son malas prácticas probar muchos análisis y reportar solo el significativo, ocultar resultados contrarios o firmar sin haber contribuido. Declara conflictos de interés y limitaciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Respeto, beneficencia y justicia.\n• Consentimiento, asentimiento, anonimato y confidencialidad.\n• Fabricación, falsificación y plagio.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 48 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Diseño y ética"
+    "grupo": "Diseño y ética",
+    "objetivo": "Aplicar los principios éticos en la recolección y el análisis de datos.",
+    "previos": "Ninguno."
    },
    {
     "n": 16,
@@ -406,9 +592,23 @@
      {
       "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
       "texto": "Ejercicio 1. Seleccionar escuelas al azar y encuestar a todos sus estudiantes: ¿qué técnica puede ser?\nRespuesta: Muestreo por conglomerados\nProcedimiento: Las escuelas funcionan como grupos naturales.\n\nEjercicio 2. Seleccionar al azar dentro de zonas previamente definidas: ¿qué técnica?\nRespuesta: Estratificado\nProcedimiento: Se garantiza representación por estrato."
+     },
+     {
+      "titulo": "Muestreo cuantitativo y cualitativo",
+      "texto": "Probabilístico (cada unidad tiene probabilidad conocida y distinta de cero; permite generalizar): aleatorio simple, sistemático (cada k-ésimo), estratificado (se sortea dentro de cada estrato) y por conglomerados (se sortean grupos completos).\n\nNo probabilístico: por conveniencia, por cuotas, intencional y en cadena o bola de nieve.\n\nEn cualitativo se elige a quien puede aportar información rica: casos típicos, extremos, de máxima variación, homogéneos o expertos. El tamaño no se fija con fórmula: se amplía hasta la saturación (cuando los datos nuevos ya no aportan categorías).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Estratos: se muestrea en todos. Conglomerados: se eligen algunos grupos.\n• Solo el muestreo probabilístico sustenta la generalización estadística.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Muestra"
+    "grupo": "Muestra",
+    "objetivo": "Elegir un muestreo y reconocer su alcance.",
+    "previos": "Población y variable."
    },
    {
     "n": 13,
@@ -437,10 +637,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué criterio suele orientar el tamaño en una investigación cualitativa?\nRespuesta: Saturación y suficiencia de información\nProcedimiento: Se busca profundidad y cobertura conceptual, no representatividad estadística.\n\nEjercicio 2. ¿Qué ocurre normalmente con el margen de error al aumentar una muestra aleatoria, manteniendo lo demás constante?\nRespuesta: Disminuye\nProcedimiento: Mayor tamaño suele aumentar precisión, con rendimientos decrecientes.\n\nEjercicio 3. Para estimar una proporción con 95% de confianza y E=0.03, si no hay estimación previa, ¿qué p se usa para obtener una muestra conservadora?\nRespuesta: p=0.5 y q=0.5\nProcedimiento: La varianza p·q alcanza el máximo cuando ambos valen 0.5; así se obtiene el tamaño más conservador.\n\nEjercicio 4. ¿Cómo debe tratarse un tamaño calculado de n=152.2 personas?\nRespuesta: Redondear hacia arriba a 153.\nProcedimiento: Redondear hacia arriba asegura no quedar por debajo del tamaño requerido por la fórmula."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Menor margen de error o mayor confianza exigen más muestra.\n• Saturación es el criterio cualitativo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 43 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Muestra"
+    "grupo": "Muestra",
+    "objetivo": "Entender qué modifica el tamaño de muestra.",
+    "previos": "Muestreo."
    },
    {
     "n": 18,
@@ -466,9 +674,17 @@
      {
       "titulo": "Ejemplo de clasificación",
       "texto": "- Código postal: nominal, aunque contenga números.\n- Nivel educativo ordenado: ordinal.\n- Temperatura Celsius: intervalo.\n- Número de horas de estudio: razón.\n- Ítem individual Likert de “totalmente en desacuerdo” a “totalmente de acuerdo”: ordinal. Una puntuación sumada de varios ítems a veces se analiza como aproximadamente intervalar, pero requiere justificación y revisión de la escala.\n\nError frecuente: creer que cualquier variable escrita con números es de razón. El número puede ser solo una etiqueta."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Nominal, ordinal, intervalo y razón.\n• Solo en la escala de razón el cero significa ausencia y se pueden comparar proporciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Instrumentos"
+    "grupo": "Instrumentos",
+    "objetivo": "Clasificar variables para elegir estadísticos.",
+    "previos": "Variables."
    },
    {
     "n": 14,
@@ -493,10 +709,36 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué técnica permite explorar respuestas inesperadas con preguntas de seguimiento?\nRespuesta: Entrevista semiestructurada\nProcedimiento: Combina guía común con flexibilidad.\n\nEjercicio 2. ¿Qué técnica registra conductas en su contexto?\nRespuesta: Observación\nProcedimiento: El investigador registra eventos, interacciones y condiciones."
+     },
+     {
+      "titulo": "Técnicas y sus sesgos",
+      "texto": "• Cuestionario: preguntas cerradas o abiertas; llega a muchas personas.\n• Escala Likert: grado de acuerdo con afirmaciones; es ordinal y la suma de ítems suele tratarse como de intervalo.\n• Entrevista estructurada (guion fijo), semiestructurada (guía flexible) o abierta.\n• Grupo focal: conversación moderada entre pocas personas; interesa la interacción.\n• Observación participante (el investigador se integra) o no participante; estructurada (con guía de registro) o abierta.\n• Análisis de documentos y materiales.\n\nAntes de aplicar se hace una prueba piloto para detectar preguntas confusas. Evita preguntas tendenciosas, dobles («¿es rápido y barato?») o con doble negación.\nSesgos: deseabilidad social (responder lo «bien visto»), efecto Hawthorne (cambiar por sentirse observado) y aquiescencia (decir que sí a todo).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Investigación documental, de campo y fichas",
+      "texto": "Documental: la información sale de documentos (libros, artículos, archivos). De campo: se recoge en contacto directo con personas o fenómenos.\nFicha bibliográfica: datos para localizar un libro (autor, título, editorial, lugar, año). Hemerográfica: publicación periódica. De trabajo: la cita textual (entre comillas, con página), el resumen o el comentario sobre un tema.\nCenso: se mide a toda la población. Encuesta: a una muestra. Registro: se anota de forma continua conforme ocurren los hechos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Preparar una entrevista y un cuestionario",
+      "texto": "Entrevista: planear (propósito y guía), ejecutar (presentarse, escuchar, no sugerir respuestas), controlar (que no queden preguntas sin respuesta ni contradicciones) y cerrar.\nCuestionario: preguntas claras, de un solo aspecto cada una y sin inducir la respuesta; cerradas (opciones fijas, fáciles de codificar) o abiertas. Antes de aplicarlo se hace una prueba piloto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Ventajas y límites de cada técnica.\n• Reconocer preguntas mal redactadas y sesgos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 44 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Instrumentos"
+    "grupo": "Instrumentos",
+    "objetivo": "Elegir la técnica de recolección adecuada.",
+    "previos": "Variables y enfoques."
    },
    {
     "n": 17,
@@ -538,9 +780,23 @@
      {
       "titulo": "Para practicar (Maestro): Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué evalúa principalmente alfa de Cronbach?\nRespuesta: Consistencia interna\nProcedimiento: Estima cuánto covarían los ítems de una escala.\n\nEjercicio 2. ¿Qué busca la validez de contenido?\nRespuesta: Que los ítems representen adecuadamente el dominio del constructo\nProcedimiento: Se suele apoyar en revisión especializada y definición del dominio."
+     },
+     {
+      "titulo": "Validez interna y rigor en la investigación cualitativa",
+      "texto": "La guía oficial menciona los tipos de validez interna cualitativa sin fijar un autor. Conviene conocer las dos formas usuales.\n\nCriterios de rigor (Lincoln y Guba; los usa Hernández-Sampieri):\n• Credibilidad (equivale a la validez interna): los hallazgos reflejan lo que los participantes viven y piensan.\n• Transferencia (≈ validez externa): otro puede juzgar si aplica a su contexto, gracias a una descripción detallada.\n• Dependencia (≈ confiabilidad): el proceso es coherente y puede rastrearse.\n• Confirmación (≈ objetividad): las conclusiones se sostienen en los datos, no en sesgos del investigador.\n\nTipología de Maxwell:\n• Descriptiva: lo que se registra es fiel a lo dicho y hecho.\n• Interpretativa: los significados corresponden al punto de vista de los participantes.\n• Teórica: la explicación construida se sostiene con los datos.\n(Completa su propuesta con la generalización y la validez evaluativa.)\n\nEstrategias: trabajo de campo prolongado, triangulación (de datos, investigadores, teorías o métodos), verificación con los participantes, búsqueda de casos negativos, auditoría del proceso y reflexividad.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Confiabilidad no garantiza validez.\n• Validez de contenido, criterio y constructo.\n• Credibilidad, transferencia, dependencia y confirmación.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Instrumentos"
+    "grupo": "Instrumentos",
+    "objetivo": "Juzgar la calidad de mediciones cuantitativas y de estudios cualitativos.",
+    "previos": "Instrumentos."
    },
    {
     "n": 13,
@@ -570,9 +826,17 @@
      {
       "titulo": "Ejemplo integrado",
       "texto": "Una universidad compara el promedio de dos grupos de estudiantes. H0 sostiene que las medias son iguales; Ha sostiene que son distintas. La prueba produce p=0.02 con α=0.05.\n\nConclusión apropiada: “Se encontró evidencia estadística de una diferencia entre las medias de los grupos”.\nNo se puede concluir automáticamente que el programa causó la diferencia si los grupos no fueron asignados o comparados de manera que permita sostener causalidad."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• p pequeño: los datos serían raros si H0 fuera cierta; no es la probabilidad de H0.\n• Significancia no es importancia práctica; correlación no es causalidad.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Análisis"
+    "grupo": "Análisis",
+    "objetivo": "Interpretar una prueba de hipótesis sin exagerar.",
+    "previos": "Hipótesis y probabilidad."
    },
    {
     "n": 14,
@@ -614,9 +878,23 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Elegir la prueba solo por el número de grupos, sin revisar el tipo de variable.\n- Usar Pearson para categorías nominales.\n- Decir que ANOVA identifica por sí solo qué grupos son diferentes.\n- Interpretar correlación o regresión como causalidad sin diseño que lo sustente.\n- Reportar solo el valor p y omitir tamaño del efecto e intervalos de confianza."
+     },
+     {
+      "titulo": "Pruebas no paramétricas y otros casos",
+      "texto": "Las paramétricas (t, ANOVA, Pearson) suponen medidas numéricas y ciertas condiciones, como distribución aproximadamente normal. Si los datos son ordinales o no cumplen los supuestos, se usan no paramétricas:\n• Dos grupos independientes: U de Mann-Whitney (en lugar de t independiente).\n• Dos mediciones relacionadas: Wilcoxon (en lugar de t pareada).\n• Tres o más grupos independientes: Kruskal-Wallis (en lugar de ANOVA).\n• Tres o más mediciones relacionadas: Friedman.\n• Asociación ordinal: rho de Spearman.\n• Variables categóricas con frecuencias esperadas pequeñas: exacta de Fisher.\n\nOtros casos: resultado dicotómico (aprueba/no aprueba) con uno o más predictores → regresión logística; resultado numérico → regresión lineal; dos factores a la vez → ANOVA factorial; las mismas personas en tres o más momentos → ANOVA de medidas repetidas. El ANOVA usa el estadístico F y, si es significativo, pruebas post hoc indican qué grupos difieren.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Preguntar: ¿qué comparo?, ¿cuántos grupos?, ¿independientes o relacionados?, ¿qué nivel de medición?",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Análisis"
+    "grupo": "Análisis",
+    "objetivo": "Decidir qué prueba usar según variables, grupos y supuestos.",
+    "previos": "Niveles de medición e hipótesis."
    },
    {
     "n": 19,
@@ -646,9 +924,23 @@
      {
       "titulo": "Recomendaciones para codificar con rigor",
       "texto": "- Conserva una cita o fragmento que respalde cada código.\n- Define qué incluye y qué excluye cada código.\n- Compara casos semejantes y distintos.\n- Registra cambios en un memorando analítico.\n- No confundas frecuencia con importancia: un tema poco frecuente puede ser analíticamente decisivo.\n- Revisa casos que contradigan la interpretación dominante.\n- No presentes las categorías como si hubieran aparecido solas: explica cómo se construyeron y con qué evidencia."
+     },
+     {
+      "titulo": "Códigos, memos y saturación",
+      "texto": "• Código deductivo: definido antes a partir de la teoría. Inductivo: surge de los datos.\n• Código in vivo: usa las palabras textuales del participante.\n• Memo: nota analítica del investigador sobre ideas y relaciones.\n• Comparación constante: cada fragmento nuevo se compara con los ya codificados.\n• Saturación teórica: nuevos datos ya no cambian las categorías.\n\nEn teoría fundamentada: abierta (identificar conceptos), axial (relacionar categorías: condiciones, acciones y consecuencias) y selectiva (integrar todo en torno a una categoría central).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Orden: transcribir, segmentar, codificar, agrupar en categorías y temas, relacionar e interpretar.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Análisis"
+    "grupo": "Análisis",
+    "objetivo": "Seguir el proceso de análisis de datos cualitativos.",
+    "previos": "Diseños cualitativos."
    }
   ]
  },
@@ -695,9 +987,35 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. En una tabla, 30 de 120 personas eligieron opción A. ¿Porcentaje?\nRespuesta: 25%\nProcedimiento: 30/120×100=25%.\n\nEjercicio 2. Una correlación negativa indica que cuando una variable aumenta, la otra tiende a...\nRespuesta: Disminuir\nProcedimiento: La asociación lineal tiene dirección inversa.\n\nEjercicio 3. Si r=0.7, ¿qué indica el signo y qué indica la magnitud?\nRespuesta: Signo positivo: asociación directa; magnitud 0.7: asociación lineal relativamente fuerte.\nProcedimiento: El signo describe la dirección y el valor absoluto describe la fuerza lineal, siempre interpretados en contexto.\n\nEjercicio 4. ¿Es correcto afirmar que X causa Y porque r=0.9?\nRespuesta: No. Correlación no implica causalidad.\nProcedimiento: Puede existir causalidad inversa, variables de confusión, sesgo o una asociación no causal."
+     },
+     {
+      "titulo": "Tendencia central, dispersión y gráficas",
+      "texto": "• Media: suma entre número de datos; se distorsiona con extremos.\n• Mediana: valor central ordenado; preferible con datos asimétricos u ordinales.\n• Moda: valor más frecuente; la única útil en datos nominales.\n• Rango: máximo − mínimo. Varianza: promedio de las desviaciones al cuadrado. Desviación estándar: su raíz, en las unidades originales.\n\nGráficas: barras (categorías), circular (partes de un todo), histograma (distribución de una variable continua), dispersión (relación entre dos numéricas), líneas (tiempo) y cajas (mediana, cuartiles y atípicos).\n\nPasar de 40 % a 50 % es un aumento de 10 puntos porcentuales o de 25 % relativo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Cómo se caracterizan los resultados",
+      "texto": "Cuantitativos: primero la descripción de la muestra y de cada variable (frecuencias, media y desviación), después las pruebas de hipótesis (estadístico, grados de libertad, p y tamaño del efecto o intervalo de confianza). Se presentan sin interpretarlos en exceso.\nCualitativos: categorías o temas, su relación y citas textuales que los ilustren, además del contexto.\nLa discusión, aparte, interpreta los resultados, los compara con la literatura y reconoce limitaciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Qué gráfica usar y cómo titular",
+      "texto": "Barras separadas: comparar categorías (nominales u ordinales). Histograma: distribución de una variable continua, con barras juntas. Polígono de frecuencias: la misma distribución con puntos unidos. Sectores: partes de un total. Dispersión: relación entre dos variables numéricas.\nUn buen título de tabla o gráfica dice qué se muestra, de quién, dónde y cuándo, e indica la fuente.\nRazón: una categoría entre otra (30 mujeres / 20 hombres = 1,5). Proporción: una categoría entre el total (30/50 = 0,6). Porcentaje: proporción × 100 (60 %).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Elegir la medida y la gráfica según el tipo de variable.\n• Distinguir resultados de discusión.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 46 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 46 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Describir e interpretar resultados cuantitativos.",
+    "previos": "Niveles de medición y porcentajes."
    },
    {
     "n": 2,
@@ -722,9 +1040,17 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué es un código en análisis cualitativo?\nRespuesta: Una etiqueta analítica asignada a un fragmento relevante\nProcedimiento: Ayuda a ordenar los datos por significado.\n\nEjercicio 2. ¿Por qué revisar casos negativos o excepciones?\nRespuesta: Para refinar categorías y evitar una explicación simplista\nProcedimiento: Los casos discrepantes pueden revelar condiciones o límites del patrón."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Código → categoría → tema.\n• Las categorías deben definirse y respaldarse con fragmentos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 47 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 47 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Organizar datos cualitativos en categorías y temas.",
+    "previos": "Codificación."
    },
    {
     "n": 3,
@@ -749,9 +1075,29 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué diferencia resultados de discusión?\nRespuesta: Resultados reportan hallazgos; discusión los interpreta\nProcedimiento: La discusión los relaciona con teoría, literatura y límites.\n\nEjercicio 2. ¿Para qué sirve citar una fuente?\nRespuesta: Para atribuir ideas y permitir verificación\nProcedimiento: La trazabilidad es parte de la integridad académica."
+     },
+     {
+      "titulo": "Citar sin plagiar y estructura del reporte",
+      "texto": "• Cita textual: palabras exactas, entre comillas, con autor, año y página (formato APA 7).\n• Paráfrasis: la idea con tus palabras; también se cita.\n• Cita secundaria («como se cita en»): solo si no consigues el original.\n• Cada cita del texto aparece en la lista de referencias y viceversa.\n\nMarco teórico: conceptos y teorías que sustentan el estudio. Estado del arte o antecedentes: qué han encontrado otros estudios. Sesgo de publicación: se publican más los resultados significativos.\n\nUn artículo empírico suele seguir IMRyD: introducción, método, resultados y discusión, además de título, resumen y referencias.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Abreviaturas en notas y partes del informe",
+      "texto": "ibíd.: misma obra que la nota anterior. op. cit.: obra ya citada. loc. cit.: misma obra y página. apud: citado en otra fuente. sic: así aparece en el original. et al.: y otros. véase (vid.), supra (arriba), infra (abajo). APA actual ya no usa ibíd. ni op. cit.\nEl informe suele tener: parte preliminar (portada, índice, resumen), cuerpo (introducción, marco teórico, método, resultados, conclusiones) y parte final (referencias, apéndices y anexos). Apéndice: material elaborado por quien investiga. Anexo: material de terceros.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio (los apuntes de Metodología); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Citar texto y paráfrasis.\n• Qué va en cada sección del reporte.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 49 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 49 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Buscar, citar y reportar correctamente.",
+    "previos": "Fuentes de información."
    }
   ]
  },
@@ -802,9 +1148,17 @@
      {
       "titulo": "Ruta para identificar el tiempo",
       "texto": "- Every day, usually, always: suele indicar hábito; considera present simple.\n- Now, at the moment: acción en curso; considera present continuous.\n- Yesterday, last year, ago: tiempo pasado terminado; considera past simple.\n- Since, for, already, yet, ever: pueden apuntar a present perfect, según la estructura.\n- By the time + evento pasado: puede requerir past perfect para la acción anterior."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Present, past y perfect: forma, uso y marcadores de tiempo.\n• Elegir por el contexto completo, no por una sola palabra.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Verbos y tiempos"
+    "grupo": "Verbos y tiempos",
+    "objetivo": "Elegir el tiempo verbal que expresa cuándo y cómo ocurre una acción.",
+    "previos": "Sujeto, verbo y auxiliares en inglés."
    },
    {
     "n": 32,
@@ -838,9 +1192,17 @@
      {
       "titulo": "Modales en pasado",
       "texto": "Modal + have + participio pasado:\n- must have + participio: deducción fuerte sobre el pasado.\n- may/might/could have + participio: posibilidad pasada.\n- should have + participio: algo que habría sido aconsejable.\n\nEjemplos:\n“She must have forgotten the meeting”.\n“You should have called me”.\n\nNo confundas “must have” con obligación en pasado. Para obligación pasada ordinaria suele usarse had to."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Modal + verbo base; modal + have + participio para el pasado.\n• Diferenciar must, have to, should, may y might.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Verbos y tiempos"
+    "grupo": "Verbos y tiempos",
+    "objetivo": "Expresar capacidad, permiso, obligación, consejo y deducción.",
+    "previos": "Verbo en forma base."
    },
    {
     "n": 33,
@@ -874,9 +1236,17 @@
      {
       "titulo": "Unless",
       "texto": "Unless significa “a menos que” y suele introducir una condición negativa equivalente.\n“Unless you hurry, you will miss the bus” ≈ “If you don't hurry, you will miss the bus”.\n\nEvita duplicar la negación sin necesidad: “Unless you don't hurry…” cambia el sentido y suele ser incorrecto para la intención común."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Zero, first, second y third conditional.\n• unless = if… not.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Verbos y tiempos"
+    "grupo": "Verbos y tiempos",
+    "objetivo": "Relacionar condición y resultado con los tiempos correctos.",
+    "previos": "Present, past y past perfect."
    },
    {
     "n": 35,
@@ -906,9 +1276,17 @@
      {
       "titulo": "Cómo deducir una palabra desconocida",
       "texto": "1. Busca prefijo, raíz y sufijo.\n2. Identifica si la palabra funciona como sustantivo, verbo, adjetivo o adverbio.\n3. Lee la oración completa y las frases cercanas.\n4. Sustituye mentalmente por una definición posible.\n5. Comprueba que la opción funcione gramatical y semánticamente.\n\nNo atribuyas una definición exacta solo por la raíz: el contexto y la historia de la palabra pueden modificar el significado."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• be + participio, conservando el tiempo.\n• Prefijos, raíces y sufijos como pistas, confirmadas con el contexto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Oraciones y conectores"
+    "grupo": "Oraciones y conectores",
+    "objetivo": "Transformar a voz pasiva y deducir palabras por sus partes.",
+    "previos": "Participios."
    },
    {
     "n": 34,
@@ -934,9 +1312,23 @@
      {
       "titulo": "Orden de palabras en cláusulas subordinadas",
       "texto": "En una cláusula adverbial se usa el orden normal sujeto + verbo. No inviertas el orden como si fuera pregunta directa.\n\nCorrecto: “I don't know when she arrives”.\nIncorrecto: “I don't know when does she arrive”."
+     },
+     {
+      "titulo": "Relative (adjective) clauses and noun clauses",
+      "texto": "Cláusula adjetiva o relativa: describe un sustantivo. who (personas), which (cosas), that (personas o cosas en cláusulas especificativas), whose (posesión), where (lugar), when (tiempo). The student who passed is my friend. Entre comas añade información extra y no admite that: My car, which is old, still runs.\nCláusula sustantiva: funciona como sujeto u objeto. I think that it works; I don't know where she lives. Dentro de ella el orden es de afirmación (where she lives, no where does she live).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• although/because + oración; despite/because of + sustantivo o -ing.\n• Orden sujeto-verbo en la subordinada.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Oraciones y conectores"
+    "grupo": "Oraciones y conectores",
+    "objetivo": "Unir ideas de tiempo, causa, contraste, propósito y resultado.",
+    "previos": "Oración simple en inglés."
    },
    {
     "n": 6,
@@ -961,10 +1353,42 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Complete: “The researcher ___ the interviews yesterday.”\nRespuesta: conducted\nProcedimiento: Yesterday indicates simple past.\n\nEjercicio 2. Complete: “The data were limited; ___, the conclusion is tentative.”\nRespuesta: therefore\nProcedimiento: The second clause is a consequence of the limitation."
+     },
+     {
+      "titulo": "Paráfrasis, síntesis, tono y registro (escritura)",
+      "texto": "Una paráfrasis dice lo mismo con otras palabras; una síntesis conserva solo lo esencial. La mejor opción no añade, quita ni invierte información.\n• Voz: “Researchers conducted the study” = “The study was conducted by researchers”.\n• Conectores: “Although it rained, we went” = “Despite the rain, we went”.\n• Modalidad: “It is possible that he left” = “He may have left” (no “He left”).\n• Cantidad: “few students” (pocos, casi ninguno) no es “a few students” (algunos).\n\nRegistro formal (informe, ensayo): sin contracciones ni frases coloquiales: “children” en vez de “kids”, “However” en vez de “But” al inicio.\nLenguaje concreto (“three interviews”), abstracto (“freedom”) e idiomático (“a piece of cake” = muy fácil).\nUn subtítulo resume la idea de la sección, sin ser demasiado amplio ni referirse a un solo detalle.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Pronouns",
+      "texto": "Sujeto: I, you, he, she, it, we, they. Objeto (después de verbo o preposición): me, you, him, her, it, us, them.\nPosesivos antes del sustantivo: my, your, his, her, its, our, their. Posesivos solos: mine, yours, his, hers, ours, theirs. Reflexivos: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves.\nEjemplos: between you and me (no «you and I»); The book is hers; She taught herself.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Adjectives, adverbs and comparisons",
+      "texto": "El adjetivo describe un sustantivo (a careful reader) y va antes de él o después de be; el adverbio describe un verbo, adjetivo u otro adverbio (she reads carefully).\nComparativo: adjetivos cortos + -er than (older than; happy → happier); largos con more ... than (more useful than). Superlativo: the + -est / the most (the oldest, the most useful). Irregulares: good–better–best, bad–worse–worst, far–farther/further.\nIgualdad: as ... as.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Adverbs of frequency, present simple and continuous",
+      "texto": "always, usually, often, sometimes, seldom, never van antes del verbo principal (she often studies) y después de be (he is always late).\nPresent simple: hábitos, horarios y verdades generales (water boils at 100 °C). Present continuous: algo en curso o temporal (she is studying this week) o un plan ya acordado (we are meeting tomorrow). «always» con continuous expresa queja: he is always interrupting.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Concordancia sujeto-verbo y conectores por relación lógica.\n• Reconocer una paráfrasis fiel y el registro adecuado.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 51 (nivel Intermediate B1-B2); material didáctico no oficial",
-    "grupo": "Oraciones y conectores"
+    "grupo": "Oraciones y conectores",
+    "objetivo": "Revisar concordancia, conectores y reescrituras sin cambiar el sentido.",
+    "previos": "Tiempos verbales."
    }
   ]
  },
@@ -994,9 +1418,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. In “The findings are consistent with prior research”, consistent means…\nRespuesta: In agreement with\nProcedimiento: The phrase indicates compatibility with earlier findings.\n\nEjercicio 2. In “The authors address a limitation”, address most likely means…\nRespuesta: Deal with or discuss\nProcedimiento: In academic context, address means tratar o abordar."
+     },
+     {
+      "titulo": "Expresiones idiomáticas y falsos amigos",
+      "texto": "El sentido figurado no se traduce palabra por palabra: “break the ice” (romper el hielo), “on the other hand” (por otra parte), “a drop in the ocean” (algo insignificante), “carry out” (realizar), “look into” (investigar), “point out” (señalar).\n\nFalsos amigos frecuentes: actually = en realidad; eventually = finalmente; sensible = sensato; assist = ayudar; library = biblioteca; support = apoyar; realize = darse cuenta.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Usar el contexto antes que el parecido con el español.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 52 (nivel Intermediate B1-B2); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 52 (nivel Intermediate B1-B2); material didáctico no oficial",
+    "objetivo": "Deducir el significado de palabras en textos académicos.",
+    "previos": "Lectura básica en inglés."
    },
    {
     "n": 36,
@@ -1038,8 +1476,28 @@
      {
       "titulo": "Mini-ejemplo",
       "texto": "Passage: “Although online courses make education more flexible, students may struggle when they lack reliable internet access or academic support”.\n\nPregunta: What is the author's main point?\n\nA) Online courses are always better than classroom learning.\nB) Online courses offer flexibility, but access and support remain important challenges.\nC) Students do not need academic support when studying online.\n\nPaso 1. La oración reconoce una ventaja: flexibility.\nPaso 2. Introduce un contraste con “although”.\nPaso 3. La segunda parte menciona internet y apoyo académico.\nRespuesta: B. A y C exageran y contradicen el texto."
+     },
+     {
+      "titulo": "Leer para orientarse: tipo de texto, audiencia e ideas",
+      "texto": "Antes de responder, identifica:\n• Text type: advertisement, email, notice, leaflet, news report, article, review.\n• Audience: a quién se dirige (students, applicants, customers) según tono y vocabulario.\n• Purpose: inform, advertise, warn, invite, complain.\n\nMain idea: responde “What is this mostly about?”. Supporting details: datos que la apoyan. Para un dato específico, haz scanning de cifras, fechas, nombres y sinónimos (deadline = closing date; fee = cost; free = no charge).\n\nEjemplo: “The library will close early on Friday for maintenance. Returns can still be left in the box by the entrance.” Audience: usuarios; purpose: informar; dato: se puede devolver en el buzón.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Estructuras del texto, título e inferencias",
+      "texto": "• Argument / persuasive: claim + reasons (I believe, should, therefore).\n• Factual: hechos y datos sin opinión.\n• Cause and effect: because, as a result, leads to.\n• Problem and solution: the issue is…, one way to…\n\nTitle: el mejor abarca todo el texto. Inference: lo que se deduce aunque no se diga; busca la pista y no vayas más allá (“She grabbed her umbrella” → she expects rain).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Tipo de texto, audiencia y propósito.\n• Idea principal frente a detalles; estructura, título e inferencia.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Orientarse en un texto, localizar datos y seguir su argumento.",
+    "previos": "Vocabulario académico básico."
    },
    {
     "n": 2,
@@ -1064,9 +1522,17 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. In academic writing, “therefore” introduces what relation?\nRespuesta: A conclusion or consequence\nProcedimiento: It signals that the next statement follows from prior evidence.\n\nEjercicio 2. What is the safest interpretation of “may indicate”?\nRespuesta: It possibly indicates; certainty is limited\nProcedimiento: May marks uncertainty."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Afirmación, evidencia y grado de certeza (may, suggest, prove).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 50 (nivel Intermediate B1-B2); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 50 (nivel Intermediate B1-B2); material didáctico no oficial",
+    "objetivo": "Distinguir tesis, evidencia e inferencias en un texto académico.",
+    "previos": "Comprensión B2."
    }
   ]
  },
@@ -1135,14 +1601,58 @@
      },
      {
       "titulo": "Ejemplos resueltos",
-      "texto": "Ejemplo 1. Ordena: (1) Por último, se compararon los resultados. (2) Primero se definieron las variables. (3) Después se recolectaron los datos.\nSolución: 2 → 3 → 1.\nPor qué: La secuencia respeta primero la preparación, después la recolección y al final el análisis/comparación.\n\nEjemplo 2. Corrige: “La mayoría de los estudiantes entregaron su tarea tarde”.\nSolución: La mayoría de los estudiantes entregó su tarea tarde.\nPor qué: El núcleo del sujeto es “mayoría”, singular. También puede aceptarse concordancia ad sensum en ciertos contextos; para el reactivo, atender el núcleo gramatical y la norma exigida."
+      "texto": "Ejemplo 1. Ordena: (1) Por último, se compararon los resultados. (2) Primero se definieron las variables. (3) Después se recolectaron los datos.\nSolución: 2 → 3 → 1.\nPor qué: La secuencia respeta primero la preparación, después la recolección y al final el análisis/comparación.\n\nEjemplo 2. ¿Es incorrecta “La mayoría de los estudiantes entregaron su tarea tarde”?\nSolución: No. Se admiten «entregaron» (lo más habitual) y «entregó».\nPor qué: Con «la mayoría de» + plural, el verbo puede concordar con «mayoría» o con el sustantivo plural (RAE)."
      },
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Elige la versión más precisa: “En virtud de que llovía, se canceló el evento” o “Como llovía, se canceló el evento”.\nRespuesta: Como llovía, se canceló el evento.\nProcedimiento: En contexto neutro expresa la causa con menos rodeos, sin perder el sentido.\n\nEjercicio 2. Ordena: conclusión, evidencia, afirmación.\nRespuesta: Afirmación → evidencia → conclusión.\nProcedimiento: Primero se presenta la idea, luego el respaldo y finalmente lo que se deriva de ambos."
+     },
+     {
+      "titulo": "Registro lingüístico",
+      "texto": "El registro es la forma de hablar o escribir que pide la situación: quién escribe, a quién, para qué y por qué medio.\nFormal académico: preciso, sin coloquialismos ni exageraciones, con términos definidos; usa construcciones impersonales o primera persona del plural.\n\n• Protocolo de investigación: formal, objetivo y en futuro («se analizará»); plantea lo que se hará.\n• Artículo de divulgación científica: claro y accesible para público no especialista; explica los tecnicismos y puede usar ejemplos, sin perder exactitud.\n• Carta de exposición de motivos: formal, en primera persona; explica trayectoria, razones e intereses, con hechos y sin adulación.\n• Convocatoria: impersonal y directiva («las personas interesadas deberán…»); datos exactos y ordenados.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Géneros: reseña y editorial",
+      "texto": "Reseña: texto breve que identifica una obra (autor, título), resume su contenido y la valora con argumentos; termina recomendando o no. Combina descripción y opinión fundamentada.\n\nEditorial de periódico: texto argumentativo que expresa la postura del medio sobre un asunto actual; normalmente sin firma. Estructura: presentación del hecho, postura y argumentos, y cierre con una propuesta o exigencia.\n\nNo confundas: la noticia informa sin opinar; el artículo de opinión lleva la firma y la postura de una persona.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "El párrafo y el orden de sus oraciones",
+      "texto": "Un párrafo desarrolla una sola idea principal, apoyada por datos, ejemplos o explicaciones. Un texto suele avanzar en introducción (presenta el tema y la tesis), desarrollo (la sostiene) y conclusión (cierra).\nPara ordenar oraciones: 1) la primera presenta el tema y no depende de nada anterior (no empieza con «esto», «sin embargo» o «además»); 2) sigue las pistas de tiempo, causa o de lo general a lo particular; 3) comprueba que cada pronombre tenga antes su referente; 4) deja al final la consecuencia o el cierre.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Cualidades y elección de palabras",
+      "texto": "Un buen texto es claro (sin dobles sentidos), concreto (sin relleno), sencillo, ordenado, adecuado al lector y a la situación, y original.\nAl revisar: evita repetir la misma palabra (usa sinónimo o pronombre); quita muletillas («o sea», «pues bueno»); cambia las palabras comodín (cosa, algo, hacer, tener) por términos precisos; prefiere la palabra usual a la rebuscada; no abuses de los adverbios en -mente.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Redundancia y extranjerismos",
+      "texto": "Redundancia: repetir un significado que ya está dicho: «subir arriba», «colaborar conjuntamente», «lapso de tiempo», «totalmente gratis». Basta «subir», «colaborar», «lapso», «gratis».\nExtranjerismos y calcos con equivalente en español: attachment → archivo adjunto; accesar → acceder; printear → imprimir. Ojo con «eventualmente»: en español culto significa «posiblemente», no «finalmente».",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Proceso de escritura",
+      "texto": "Tres momentos: planificar (lluvia de ideas, delimitar tema, propósito y lector, hacer un esquema), redactar (desarrollar el esquema en párrafos) y revisar (contenido primero; después cohesión, ortografía y puntuación).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• El registro adecuado para cada texto.\n• Partes de una reseña y de un editorial.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 60 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 60 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Escoger la versión clara, precisa y ordenada según la situación.",
+    "previos": "Oración: sujeto y predicado."
    },
    {
     "n": 1,
@@ -1167,9 +1677,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Completa: “No se obtuvo significancia estadística; ___, no se rechaza la hipótesis nula”.\nRespuesta: por ello\nProcedimiento: La conclusión se presenta como consecuencia del resultado.\n\nEjercicio 2. Completa: “La muestra fue amplia; ___, hubo sesgo de selección”.\nRespuesta: sin embargo\nProcedimiento: La segunda idea contrasta con la primera."
+     },
+     {
+      "titulo": "Correferencia, elipsis, sinonimia y antonimia",
+      "texto": "Correferencia: dos expresiones que nombran lo mismo («Ana presentó su tesis; la investigadora la defendió»).\n• Anáfora: remite hacia atrás. Catáfora: anuncia lo que viene («Solo pido esto: silencio»).\nElipsis: se omite lo que se entiende («Luis estudia Derecho; su hermana, Medicina»). La coma marca el verbo omitido.\n\nSinonimia contextual: palabras que equivalen en ese texto («la muestra fue reducida / pequeña»).\nAntonimia contextual: se oponen en ese texto («el ingreso aumentó; en cambio, el ahorro cayó»).\nAntes de sustituir, comprueba que conserve el sentido y el registro. Evita repetir sin necesidad, pero no cambies un término técnico por otro que signifique algo distinto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Identificar a qué se refiere un pronombre o una omisión.\n• Elegir el conector por la relación lógica.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 32 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 32 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Unir ideas con el conector y la referencia correctos.",
+    "previos": "Oración compuesta."
    }
   ]
  },
@@ -1257,10 +1781,42 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Corrige: “El grupo de investigadoras presentaron el informe”.\nRespuesta: El grupo de investigadoras presentó el informe.\nProcedimiento: El núcleo “grupo” es singular.\n\nEjercicio 2. ¿Cuál es el verbo en “Los resultados preliminares fueron publicados ayer”?\nRespuesta: fueron publicados\nProcedimiento: Es la forma verbal compuesta en voz pasiva."
+     },
+     {
+      "titulo": "Concordancia nominal",
+      "texto": "Artículos, adjetivos y pronombres toman el género y número del sustantivo: «las hipótesis planteadas», «esos datos recientes».\n• Varios sustantivos de distinto género y un adjetivo pospuesto: masculino plural («el informe y la carta firmados»).\n• Sustantivos femeninos que empiezan con a tónica usan «el» y «un», pero siguen siendo femeninos: «el agua fría», «las aguas», «esta área».\n• Pronombres: «lo, la, los, las» (objeto directo) y «le, les» (indirecto). Leísmo (usar «le» por «lo»), laísmo y loísmo son usos a evitar; se admite «le» referido a un hombre en singular.\n• «Le» concuerda en número: «les dije a los alumnos».",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Casos difíciles de concordancia verbal",
+      "texto": "• Sujeto coordinado: verbo en plural («Ana y Luis llegaron»).\n• «La mayoría de», «el resto de», «la mitad de» + plural: se admiten singular y plural; el plural es lo más habitual y el preferido con verbos copulativos («la mayoría de las respuestas son correctas»). Si las opciones traen ambas formas sin otro error, revisa género y sentido.\n• «El grupo de», «la lista de», con artículo definido: concuerda con el núcleo («la lista de propuestas fue aprobada»).\n• Haber impersonal va en singular: «hubo problemas», no «hubieron».\n• «Hacer» temporal: «hace dos años».\n• Pasiva refleja con «se»: concuerda con el sujeto («se publicaron los resultados»). Impersonal con persona: «se busca a los responsables».\n• «Uno de los que»: el verbo va en plural («fue uno de los que más estudiaron»).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Oración completa e incompleta",
+      "texto": "Una oración completa necesita un predicado con verbo conjugado (dijimos, estudiará). El sujeto puede estar escrito o sobrentendido: «Lo dijimos claro» tiene sujeto tácito (nosotros).\nLas formas no personales no bastan por sí solas: infinitivo (-ar, -er, -ir), gerundio (-ando, -iendo) y participio (-ado, -ido, dicho, escrito). «Tratar de atender sus necesidades» o «Permaneciendo callados» son fragmentos.\nTampoco basta una cláusula que empieza con cuando, porque, aunque, si o que: «Cuando pasen cinco años» queda suspendida hasta que se añade la idea principal («…podremos renovar el contrato»).\nOración simple: un solo verbo conjugado. Oración compuesta: dos o más. Una perífrasis como «voy a estudiar» cuenta como un solo verbo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Referentes: a quién señala cada pronombre",
+      "texto": "Cada pronombre debe concordar con aquello que sustituye. «Marcelo tomó el libro y se los entregó a sus hijos» es incorrecto en la lengua culta: lo entregado es un libro, así que corresponde «se lo entregó»; el plural de «hijos» ya lo recoge «se».\nSi un pronombre o «su» puede señalar a dos personas («Rosario ofreció una fiesta a Carolina en su casa»), hay anfibología: nombra al poseedor («en casa de Carolina»).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Hallar el núcleo del sujeto.\n• Haber impersonal, «se», colectivos y coordinados.\n• Género y número en artículos, adjetivos y pronombres.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 31 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Estructura y cohesión"
+    "grupo": "Estructura y cohesión",
+    "objetivo": "Concordar sujeto y verbo, y sustantivo con sus acompañantes.",
+    "previos": "Categorías: sustantivo, adjetivo, verbo, pronombre, artículo."
    },
    {
     "n": 25,
@@ -1282,9 +1838,17 @@
      {
       "titulo": "Cohesión no es lo mismo que coherencia",
       "texto": "Cohesión: las oraciones están enlazadas mediante recursos lingüísticos.\nCoherencia: las ideas tienen sentido en conjunto y no se contradicen de forma injustificada.\n\nUn texto puede tener muchos conectores y seguir siendo incoherente. No agregues “por consiguiente” si la oración siguiente no se deriva de la anterior."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Adición, contraste, causa, consecuencia, orden, reformulación y conclusión.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Estructura y cohesión"
+    "grupo": "Estructura y cohesión",
+    "objetivo": "Elegir marcadores según la relación entre ideas.",
+    "previos": "Conectores básicos."
    },
    {
     "n": 20,
@@ -1301,10 +1865,18 @@
      },
      {
       "titulo": "Tres cuidados prácticos",
-      "texto": "1. Simultaneidad: el gerundio puede expresar una acción que acompaña al verbo principal.\n2. Posterioridad: si el gerundio introduce un hecho posterior, sobre todo si hay distancia temporal o una nueva acción, suele ser mejor coordinar con “y”, “después” o una oración independiente.\n3. Función adjetiva: evita usarlo como si describiera directamente a un sustantivo cuando no expresa una circunstancia verbal.\n\nEjemplo:\nPoco recomendable: “Se publicó una resolución regulando los horarios”.\nMás claro: “Se publicó una resolución que regula los horarios”.\n\nHay usos de resultado inmediato o consecuencia que pueden aceptarse según el contexto y la norma; por eso no conviene memorizar que todo gerundio posterior es siempre incorrecto. Para el examen y la escritura cuidada, identifica si el gerundio está funcionando como una segunda acción autónoma y, en caso de duda, reescribe.\n\nEl PDF de redacción trabaja el gerundio en las páginas 49–53 y subraya que la acción del gerundio debe ser simultánea o anterior en los usos que explica."
+      "texto": "1. Simultaneidad: el gerundio puede expresar una acción que acompaña al verbo principal.\n2. Posterioridad: si el gerundio introduce un hecho posterior, sobre todo si hay distancia temporal o una nueva acción, suele ser mejor coordinar con “y”, “después” o una oración independiente.\n3. Función adjetiva: evita usarlo como si describiera directamente a un sustantivo cuando no expresa una circunstancia verbal.\n\nEjemplo:\nPoco recomendable: “Se publicó una resolución regulando los horarios”.\nMás claro: “Se publicó una resolución que regula los horarios”.\n\nHay usos de resultado inmediato o consecuencia que pueden aceptarse según el contexto y la norma; por eso no conviene memorizar que todo gerundio posterior es siempre incorrecto. Para el examen y la escritura cuidada, identifica si el gerundio está funcionando como una segunda acción autónoma y, en caso de duda, reescribe.\n\nEn resumen: la acción del gerundio debe ser simultánea o anterior a la del verbo principal."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Correcto: acción simultánea o anterior, o modo.\n• Evitar: acción posterior y gerundio usado como adjetivo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Errores frecuentes"
+    "grupo": "Errores frecuentes",
+    "objetivo": "Usar el gerundio solo cuando es correcto.",
+    "previos": "Formas no personales del verbo."
    },
    {
     "n": 21,
@@ -1322,9 +1894,17 @@
      {
       "titulo": "Prueba práctica: sustituir la subordinada por “eso”",
       "texto": "Pregunta: “¿Qué pienso?”\nRespuesta: “Pienso eso”. No aparece “de”; por tanto: “Pienso que…”.\n\nPregunta: “¿De qué me di cuenta?”\nRespuesta: “Me di cuenta de eso”. La preposición permanece; por tanto: “Me di cuenta de que…”.\n\nOtros ejemplos:\n- “Estoy seguro de que vendrá”: “Estoy seguro de eso”.\n- “Me alegra que hayas venido”: “Me alegra eso”.\n- “Insistió en que lo escucharan”: “Insistió en eso”.\n- “Tengo la impresión de que falta información”: “Tengo la impresión de eso”.\n\nNo todas las expresiones se resuelven por intuición. Aprende qué preposición exige cada verbo o locución: confiar en, depender de, insistir en, acordarse de, darse cuenta de, estar convencido de."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Sustituir por «eso» y ver si la preposición se mantiene.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Errores frecuentes"
+    "grupo": "Errores frecuentes",
+    "objetivo": "Decidir cuándo va «de que».",
+    "previos": "Verbos con preposición."
    },
    {
     "n": 22,
@@ -1345,10 +1925,18 @@
      },
      {
       "titulo": "Errores por sustitución, aumento, omisión o dislocación",
-      "texto": "- Sustitución: usar una preposición en lugar de la requerida.\n- Aumento: introducir una preposición innecesaria.\n- Omisión: quitar una preposición requerida.\n- Dislocación: colocar la preposición o complemento en una relación incorrecta.\n\nEjemplo de sustitución:\nPoco recomendable: “Insistió de que lo escucharan”.\nCorrecto: “Insistió en que lo escucharan”.\n\nEjemplo de omisión:\nIncorrecto: “Se dio cuenta que había un error”.\nCorrecto: “Se dio cuenta de que había un error”.\n\nLos apuntes de redacción desarrollan estos problemas y presentan ejemplos en las páginas 55–61; varios ejemplos aparecen como imagen, por lo que conviene revisar el escaneo cuando se estudie el reactivo concreto."
+      "texto": "- Sustitución: usar una preposición en lugar de la requerida.\n- Aumento: introducir una preposición innecesaria.\n- Omisión: quitar una preposición requerida.\n- Dislocación: colocar la preposición o complemento en una relación incorrecta.\n\nEjemplo de sustitución:\nPoco recomendable: “Insistió de que lo escucharan”.\nCorrecto: “Insistió en que lo escucharan”.\n\nEjemplo de omisión:\nIncorrecto: “Se dio cuenta que había un error”.\nCorrecto: “Se dio cuenta de que había un error”.\n\nAntes de elegir, comprueba qué preposición exige el verbo, el sustantivo o el adjetivo."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Aclarar el referente o mover el modificador.\n• Recordar el régimen: depender de, insistir en, confiar en.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Errores frecuentes"
+    "grupo": "Errores frecuentes",
+    "objetivo": "Eliminar ambigüedades y elegir la preposición exigida.",
+    "previos": "Pronombres y complementos."
    }
   ]
  },
@@ -1405,13 +1993,33 @@
      },
      {
       "titulo": "C, S y Z",
-      "texto": "La pronunciación puede variar entre regiones, por lo que conviene observar la escritura de las familias de palabras.\n\nC:\n- Antes de e, i puede representar el sonido /s/ en gran parte de Hispanoamérica: cena, ciudad.\n- En muchas palabras se conserva c en derivados: educación/educar; dirección/directo.\n\nS:\n- Aparece en terminaciones frecuentes como -oso/-osa: cuidadoso, hermosa; -ísimo/-ísima: rapidísimo.\n- Muchas familias mantienen s: decisión/decidir no es una regla automática; aprende cada familia y su grafía.\n\nZ:\n- Aparece en muchas palabras terminadas en -azo/-aza: golpazo, manaza; -ez/-eza en ciertos sustantivos: niñez, belleza.\n- En plural, la z suele cambiar a c ante e: lápiz/lápices; voz/voces.\n\nPares útiles:\n- cima: parte alta; sima: cavidad profunda.\n- abrasar: quemar; abrazar: rodear con los brazos.\n- tasa: tarifa o proporción; taza: recipiente."
+      "texto": "La pronunciación puede variar entre regiones, por lo que conviene observar la escritura de las familias de palabras.\n\nC:\n- Antes de e, i puede representar el sonido /s/ en gran parte de Hispanoamérica: cena, ciudad.\n- En muchas palabras se conserva c en derivados: educación/educar; dirección/directo.\n\nS:\n- Aparece en terminaciones frecuentes como -oso/-osa: cuidadoso, hermosa; -ísimo/-ísima: rapidísimo.\n- Muchas familias no comparten una sola grafía (decidir, decisión): aprende cada familia.\n\nZ:\n- Aparece en muchas palabras terminadas en -azo/-aza: golpazo, manaza; -ez/-eza en ciertos sustantivos: niñez, belleza.\n- En plural, la z suele cambiar a c ante e: lápiz/lápices; voz/voces.\n\nPares útiles:\n- cima: parte alta; sima: cavidad profunda.\n- abrasar: quemar; abrazar: rodear con los brazos.\n- tasa: tarifa o proporción; taza: recipiente."
      },
      {
       "titulo": "H",
-      "texto": "La h no representa sonido en la pronunciación general del español, por eso se confunde con frecuencia. No existe una regla breve que resuelva todos los casos. Conviene memorizar familias y pares.\n\nEjemplos:\n- hecho: participio de hacer; echo: forma del verbo echar.\n- habría: forma de haber; abría: forma de abrir.\n- hasta: preposición; asta: cuerno o palo de una bandera.\n- hola: saludo; ola: movimiento del mar.\n- haber: verbo; a ver: secuencia formada por preposición y verbo ver.\n\nMétodo para resolver\n1. Identifica la función de la palabra en la oración.\n2. Sustitúyela por un sinónimo o cambia el tiempo verbal para comprobar su familia.\n3. Revisa la palabra en el diccionario cuando no haya regla segura.\n\nEl material de redacción presenta homófonos y parónimos, y ejercicios con pares como vasto/basto, bienes/vienes, tuvo/tubo y revelar/rebelar. Se localizan alrededor de las páginas 67–69."
+      "texto": "La h no representa sonido en la pronunciación general del español, por eso se confunde con frecuencia. No existe una regla breve que resuelva todos los casos. Conviene memorizar familias y pares.\n\nEjemplos:\n- hecho: participio de hacer; echo: forma del verbo echar.\n- habría: forma de haber; abría: forma de abrir.\n- hasta: preposición; asta: cuerno o palo de una bandera.\n- hola: saludo; ola: movimiento del mar.\n- haber: verbo; a ver: secuencia formada por preposición y verbo ver.\n\nMétodo para resolver\n1. Identifica la función de la palabra en la oración.\n2. Sustitúyela por un sinónimo o cambia el tiempo verbal para comprobar su familia.\n3. Revisa la palabra en el diccionario cuando no haya regla segura.\n\nOtros pares frecuentes: vasto/basto, revelar/rebelar."
+     },
+     {
+      "titulo": "Más pistas y secuencias",
+      "texto": "• -aba, -abas (pretérito imperfecto) con b; -ivo, -iva, -ave, -eve con v (activo, suave, breve).\n• bu-, bur-, bus- al inicio suelen ir con b (burbuja, buscar).\n• hie-, hue- al inicio llevan h (hielo, hueso).\n• -ción corresponde a muchas palabras con derivado en -to o -do (atento → atención); -sión a las de -so, -sor o -sivo (expreso → expresión).\n• mp y mb: antes de p y b se escribe m; nv: antes de v se escribe n.\n• r suena fuerte al inicio y tras l, n, s; entre vocales, el sonido fuerte se escribe rr (carro).\n• Secuencias: «cc» cuando la familia lleva «ct» (acción/acto, dirección/directo).\n• x en examen, éxito y en los prefijos ex- y extra- (excepción, extraordinario).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Homófonos y parónimos",
+      "texto": "Homófonos: suenan igual y se escriben distinto. Parónimos: se parecen, pero no significan lo mismo. Decide por el significado dentro de la oración.\nvasto (extenso) / basto (tosco); tubo (cilindro) / tuvo (de tener); revelar (descubrir) / rebelar (sublevar); absolver (declarar inocente) / absorber (retener un líquido, incorporar); hibernar (pasar el invierno aletargado) / invernar (pasarlo en un lugar).\nhecho (de hacer) / echo (de echar; «echo de menos»); a ver (mirar) / haber (verbo); hallar (encontrar) / haya (de haber o árbol); ahí (lugar) / hay (existe) / ¡ay! (queja); honda (profunda) / onda (curva); desecho (residuo) / deshecho (de deshacer); aprehender (capturar) / aprender; azar (casualidad) / azahar (flor); ingerir (tragar) / injerirse (entrometerse).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Pistas de b/v, g/j, c/s/z, h y x.\n• Homófonos frecuentes según el sentido.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Escribir correctamente las grafías que se confunden.",
+    "previos": "Sílaba y familia léxica."
    },
    {
     "n": 24,
@@ -1441,8 +2049,28 @@
      {
       "titulo": "Método de revisión",
       "texto": "1. Localiza el verbo principal.\n2. Identifica el sujeto y evita separarlos con coma.\n3. Comprueba dónde termina cada idea.\n4. Usa coma para incisos y enumeraciones, no como pausa respiratoria arbitraria.\n5. Revisa tildes después de corregir la estructura."
+     },
+     {
+      "titulo": "Casos especiales de acentuación",
+      "texto": "• Monosílabos no llevan tilde (fue, fui, dio, vio, pie, guion, truhan), salvo la diacrítica.\n• Interrogativos y exclamativos llevan tilde, también en preguntas indirectas: «no sé cuándo llega».\n• «Aún» = todavía; «aun» = incluso («aun así»).\n• Adverbios en -mente conservan la tilde del adjetivo: rápida → rápidamente; fácil → fácilmente.\n• Diptongo: sigue las reglas generales (canción, después). Hiato con i o u tónica: tilde siempre (río, reír, búho).\n• Las mayúsculas llevan tilde (Ángel).\n• En compuestos sin guion cuenta solo el último elemento (decimoséptimo); con guion, cada parte conserva la suya (teórico-práctico).\n\n«Solo» y los demostrativos (este, ese, aquel): la Ortografía de 2010 recomienda no ponerles tilde; la RAE admite tildarlos solo si hay riesgo de ambigüedad. La guía oficial EXANI-III 2025 indica que sus preguntas se basan en la edición original de 2005 del Diccionario panhispánico de dudas, que sí usaba la tilde diacrítica en casos de ambigüedad. Revisa el contexto de la opción.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Todos los signos",
+      "texto": "• Puntos suspensivos (…): suspenso, duda o enumeración incompleta; no se combinan con «etc.».\n• Comillas: citas textuales, ironía, palabras usadas con sentido especial o títulos de partes de una obra.\n• Paréntesis y rayas: incisos; la raya también introduce diálogos.\n• Corchetes: añadidos dentro de una cita ([sic], […]).\n• Guion: une o divide palabras.\n\nCombinaciones: el punto se escribe después de cerrar comillas y paréntesis (dijo «ya voy».). Tras ? o ! no se escribe punto, pero sí puede ir coma. La coma nunca precede a un paréntesis de apertura.\nComa obligatoria: vocativos, incisos, aposiciones («Sor Juana, poeta novohispana, …»), elipsis verbal y antes de «pero», «sino» o «aunque» cuando separan oraciones. Punto y coma antes de «sin embargo» entre oraciones largas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Agudas, graves, esdrújulas, hiatos y diacrítica.\n• Función de cada signo y cómo se combinan.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Aplicar las reglas de tilde y los signos de puntuación.",
+    "previos": "División silábica."
    },
    {
     "n": 3,
@@ -1467,9 +2095,17 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Corrige: “María, y Carlos entregaron los datos”.\nRespuesta: María y Carlos entregaron los datos.\nProcedimiento: No se separan miembros de sujeto coordinado con coma en este caso.\n\nEjercicio 2. Elige: “No entiendo (que/qué) ocurrió”.\nRespuesta: qué\nProcedimiento: Es interrogativo indirecto y lleva tilde."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• No separar sujeto y verbo con coma.\n• Comprobar interrogativos, diacríticos y grafías por familia.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 33 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 33 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Revisar un fragmento y elegir la opción sin errores.",
+    "previos": "Reglas de acentuación y puntuación."
    }
   ]
  },
@@ -1540,10 +2176,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula 24 ÷ 3 × 2 + 5.\nRespuesta: 21\nProcedimiento: 24 ÷ 3 = 8; 8 × 2 = 16; 16 + 5 = 21.\n\nEjercicio 2. Calcula 5 - 2(4 - 7)².\nRespuesta: -13\nProcedimiento: 4-7=-3; (-3)²=9; 2×9=18; 5-18=-13."
+     },
+     {
+      "titulo": "Números enteros: signos, valor absoluto y paridad",
+      "texto": "Los enteros son los positivos, los negativos y el cero. El valor absoluto es la distancia al cero: |−7| = 7.\n\nSignos al sumar: si son iguales, se suman y se conserva el signo (−4 + (−3) = −7); si son distintos, se restan y queda el signo del de mayor valor absoluto (−9 + 5 = −4).\nRestar es sumar el opuesto: 6 − (−2) = 6 + 2 = 8.\nSignos al multiplicar o dividir: iguales dan positivo, distintos dan negativo.\n\nParidad: un par se escribe 2n y un impar 2n + 1, con n entero. Par ± par = par; impar ± impar = par; par ± impar = impar. Un producto es impar solo si todos sus factores son impares. Para saber qué expresión es siempre impar, sustituye n por dos valores (uno par y uno impar) y compara.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Aplicar el orden: agrupadores, potencias, multiplicación y división, suma y resta.\n• Distinguir −3² (= −9) de (−3)² (= 9).\n• Predecir el signo y la paridad de un resultado.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 1 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Operaciones y jerarquía"
+    "grupo": "Operaciones y jerarquía",
+    "objetivo": "Resolver operaciones combinadas con enteros respetando signos y jerarquía.",
+    "previos": "Tablas de multiplicar y las cuatro operaciones."
    },
    {
     "n": 8,
@@ -1572,10 +2222,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula MCD(24, 36).\nRespuesta: 12\nProcedimiento: 24=2³·3; 36=2²·3²; comunes con exponentes mínimos: 2²·3=12.\n\nEjercicio 2. Dos alarmas suenan cada 8 y 14 minutos. ¿Cuándo coinciden?\nRespuesta: 56 minutos\nProcedimiento: MCM(8,14)=2³·7=56."
+     },
+     {
+      "titulo": "Criterios de divisibilidad y residuos",
+      "texto": "Un número es divisible entre:\n• 2 si termina en cifra par.\n• 3 si la suma de sus cifras es múltiplo de 3 (471: 4+7+1 = 12, sí).\n• 4 si sus dos últimas cifras forman un múltiplo de 4.\n• 5 si termina en 0 o 5.\n• 6 si es divisible entre 2 y entre 3.\n• 9 si la suma de sus cifras es múltiplo de 9.\n• 10 si termina en 0.\n\nEn una división: dividendo = divisor × cociente + residuo, con el residuo menor que el divisor. Si al dividir entre 3 y entre 5 el residuo es 2, el número es un múltiplo de 15 más 2 (17, 32, 47, 62…).\n\nAdemás, para dos números a y b: a × b = MCD(a, b) × MCM(a, b).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Descomponer en factores primos y aplicar los criterios de divisibilidad.\n• MCD: repartir o cortar en partes iguales lo más grandes posible. MCM: volver a coincidir.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 5 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Operaciones y jerarquía"
+    "grupo": "Operaciones y jerarquía",
+    "objetivo": "Factorizar números y decidir cuándo un problema pide MCD y cuándo MCM.",
+    "previos": "Multiplicación, división y potencias."
    },
    {
     "n": 5,
@@ -1604,10 +2268,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula 5/6 - 1/4.\nRespuesta: 7/12\nProcedimiento: MCDen=12; 10/12 - 3/12 = 7/12.\n\nEjercicio 2. Calcula (4/7)(14/3).\nRespuesta: 8/3\nProcedimiento: 56/21; dividir entre 7 da 8/3.\n\nEjercicio 3. Calcula 3/8 ÷ 9/16.\nRespuesta: 2/3\nProcedimiento: 3/8 × 16/9 = 48/72 = 2/3."
+     },
+     {
+      "titulo": "Comparar fracciones, números mixtos y recta numérica",
+      "texto": "Para comparar a/b con c/d (denominadores positivos) multiplica en cruz: compara a×d con b×c. Ejemplo: 5/8 y 3/5 → 25 > 24, así que 5/8 es mayor.\n\nNúmero mixto a fracción: 3 2/5 = (3×5 + 2)/5 = 17/5. De fracción a mixto: divide; 17/5 = 3 y sobran 2 → 3 2/5.\n\nEn una recta numérica, si el tramo de 1 a 2 está dividido en 5 partes iguales, cada marca vale 1/5: la tercera marca después del 1 es 1 3/5 = 8/5.\n\n«La fracción de» significa multiplicar: 2/5 de 40 = 40 × 2 / 5 = 16. Si de un tanque lleno a 3/4 se usa 1/3 de lo que tiene, se gasta 1/4 de la capacidad y queda 1/2.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Sumar, restar, multiplicar y dividir fracciones y mixtos, y simplificar.\n• Ubicar y comparar fracciones en la recta.\n• Calcular una fracción de una cantidad y lo que queda.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 2 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Fracciones, razones y porcentajes"
+    "grupo": "Fracciones, razones y porcentajes",
+    "objetivo": "Operar con fracciones y números mixtos y compararlas.",
+    "previos": "MCD y MCM."
    },
    {
     "n": 1,
@@ -1641,9 +2319,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Sumar fracciones con denominadores diferentes sin igualarlos.\n- Invertir la primera fracción en una división en vez de la segunda.\n- Comparar razones en orden distinto: 2/5 no es lo mismo que 5/2.\n- Usar regla de tres directa en un problema inversamente proporcional."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Simplificar, operar y convertir fracciones.\n• Plantear una proporción y decidir si es directa o inversa antes de calcular.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Fracciones, razones y porcentajes"
+    "grupo": "Fracciones, razones y porcentajes",
+    "objetivo": "Relacionar fracciones, razones y reglas de tres directas e inversas.",
+    "previos": "Operaciones con fracciones."
    },
    {
     "n": 6,
@@ -1672,10 +2358,30 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. 3 kg de fruta cuestan $84. ¿Cuánto cuestan 5 kg?\nRespuesta: $140\nProcedimiento: 84/3=28 por kg; 28×5=140.\n\nEjercicio 2. 8 máquinas fabrican un lote en 6 horas. ¿Cuántas horas requieren 12 máquinas iguales?\nRespuesta: 4 horas\nProcedimiento: 8×6=12×t; t=4."
+     },
+     {
+      "titulo": "Unidades, velocidad y razón de cambio promedio",
+      "texto": "Para convertir unidades multiplica por fracciones que valen 1. Ejemplo: 75 km/h = 75 km / 60 min = 1.25 km/min. De m/s a km/h se multiplica por 3.6.\n\nVelocidad media = distancia total / tiempo total. No es el promedio de las velocidades salvo que los tiempos sean iguales: 2 h a 70 km/h y 5 h a 60 km/h → (140 + 300)/7 ≈ 62.9 km/h.\n\nRazón de cambio promedio = (valor final − valor inicial) / (tiempo final − tiempo inicial). Si un tanque pasa de 200 a 125 L en 5 h: (125 − 200)/5 = −15 L/h; el signo negativo indica disminución.\n\nLa distancia recorrida suma todos los tramos; el desplazamiento solo compara posición final e inicial (3 m al este y 3 m al oeste: distancia 6 m, desplazamiento 0). En movimiento rectilíneo uniforme la velocidad es constante y d = v × t.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Proporcionalidad compuesta",
+      "texto": "Cuando intervienen tres magnitudes, calcula primero el rendimiento unitario. Ejemplo: 3 personas arman 10 sillas en 72 h → cada persona-hora produce 10/(3×72) sillas. Para 30 sillas con 6 personas: horas = 30 / (6 × 10/216) = 108 h.\n\nComprueba el sentido: más trabajo pide más horas (directa); más personas piden menos horas (inversa).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Convertir unidades y calcular velocidad media y razón de cambio promedio.\n• Resolver proporciones directas, inversas y compuestas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 3 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Fracciones, razones y porcentajes"
+    "grupo": "Fracciones, razones y porcentajes",
+    "objetivo": "Usar tasas, unidades y proporciones simples y compuestas en problemas.",
+    "previos": "Fracciones y ecuaciones sencillas."
    },
    {
     "n": 7,
@@ -1704,10 +2410,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Un precio de $800 recibe un descuento de 15%. ¿Precio final?\nRespuesta: $680\nProcedimiento: 800×0.85=680.\n\nEjercicio 2. Una población pasa de 240 a 300. ¿Cuál fue la variación porcentual?\nRespuesta: 25%\nProcedimiento: (300-240)/240×100=25%.\n\nEjercicio 3. Un precio aumenta 10% y luego 5%. ¿Cuál es el factor total?\nRespuesta: 1.155; aumento de 15.5%\nProcedimiento: 1.10×1.05=1.155."
+     },
+     {
+      "titulo": "Precio original, ganancia, IVA e interés",
+      "texto": "Hallar la base: si tras 20 % de descuento se pagan $660, entonces 0.80 × original = 660 → original = 825. No se suma 20 % a 660.\nSi 48 es el 39 % de una cantidad, el 26 % es 48 × 26/39 = 32.\n\nGanancia sobre el costo: venta = costo × (1 + g). Con 35 % de ganancia y venta de $1 340: costo = 1340/1.35 ≈ 992.6.\nIVA: precio con IVA = precio × 1.16 (o × 1.15 si el problema usa 15 %).\n\nInterés simple: I = C × r × t (siempre sobre el capital inicial).\nInterés compuesto: M = C(1 + r)ⁿ (cada periodo se calcula sobre el nuevo total). 2 000 habitantes que crecen 5 % anual serán 2000 × 1.05² = 2 205 en dos años.\n\nUn porcentaje que pasa de 20 % a 25 % subió 5 puntos porcentuales, que equivalen a un 25 % de aumento.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Obtener la parte, el porcentaje o la base.\n• Multiplicar factores en cambios sucesivos.\n• Distinguir puntos porcentuales de porcentaje, e interés simple de compuesto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 4 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Fracciones, razones y porcentajes"
+    "grupo": "Fracciones, razones y porcentajes",
+    "objetivo": "Calcular porcentajes, descuentos, recargos e interés.",
+    "previos": "Fracciones y decimales."
    },
    {
     "n": 2,
@@ -1741,9 +2461,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Calcular todos los cambios sobre el precio original.\n- Confundir “aumentó 20 %” con “ahora representa 20 % del precio”.\n- Dividir la diferencia entre el valor nuevo en lugar del inicial."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Calcular variación con el valor inicial como denominador.\n• Hallar el factor total y el descuento único equivalente (30 % y 10 % → 37 %).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Fracciones, razones y porcentajes"
+    "grupo": "Fracciones, razones y porcentajes",
+    "objetivo": "Comparar valores con variación porcentual y encadenar aumentos y descuentos.",
+    "previos": "Porcentaje como parte de cien."
    },
    {
     "n": 3,
@@ -1773,9 +2501,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Sumar exponentes cuando se tiene una potencia elevada a otra potencia.\n- Aplicar la regla del producto de potencias a bases diferentes.\n- Convertir √a + √b en √(a+b), operación que en general es incorrecta.\n- Olvidar que un exponente negativo produce el recíproco."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Usar las leyes de exponentes solo con bases iguales.\n• Simplificar radicales antes de sumarlos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Potencias y raíces"
+    "grupo": "Potencias y raíces",
+    "objetivo": "Aplicar las leyes de exponentes y simplificar radicales.",
+    "previos": "Multiplicación repetida y raíz cuadrada."
    }
   ]
  },
@@ -1855,10 +2591,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Simplifica y⁴·y⁻².\nRespuesta: y²\nProcedimiento: 4+(-2)=2.\n\nEjercicio 2. Simplifica (3x²)³.\nRespuesta: 27x⁶\nProcedimiento: 3³x^(2·3)=27x⁶.\n\nEjercicio 3. Simplifica 5⁰ + 2³.\nRespuesta: 9\nProcedimiento: 5⁰=1 y 2³=8; suma 9."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Sumar, restar o multiplicar exponentes según la operación.\n• Recordar a⁰ = 1 y a⁻ⁿ = 1/aⁿ (a ≠ 0).\n• Comparar potencias igualando bases: 4⁵ = 2¹⁰.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 6 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Potencias y radicales"
+    "grupo": "Potencias y radicales",
+    "objetivo": "Simplificar expresiones con potencias.",
+    "previos": "Exponentes enteros."
    },
    {
     "n": 4,
@@ -1866,7 +2610,7 @@
     "secciones": [
      {
       "titulo": "Explicación",
-      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz positiva. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
+      "texto": "La raíz n-ésima deshace una potencia n-ésima. La raíz cuadrada principal de un número no negativo es la raíz no negativa. Para simplificar una raíz, separa factores que sean potencias perfectas. No se puede repartir una raíz sobre una suma: √(a+b) no es, en general, √a+√b."
      },
      {
       "titulo": "Paso a paso",
@@ -1887,10 +2631,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Simplifica √200.\nRespuesta: 10√2\nProcedimiento: √(100·2)=10√2.\n\nEjercicio 2. Calcula 27^(2/3).\nRespuesta: 9\nProcedimiento: (∛27)²=3²=9."
+     },
+     {
+      "titulo": "Sumar radicales y racionalizar",
+      "texto": "Solo se suman radicales semejantes (mismo índice y mismo radicando, ya simplificados): √12 + √27 = 2√3 + 3√3 = 5√3.\nRacionalizar es quitar el radical del denominador. Un solo término: 6/√3 = 6√3/3 = 2√3. Binomio: multiplica arriba y abajo por el conjugado: 12/(√6 − √2) = 12(√6 + √2)/(6 − 2) = 3(√6 + √2).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• a^(m/n) es la raíz n-ésima de aᵐ.\n• No separar raíces sobre sumas; √(x²) = |x|.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 7 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Potencias y radicales"
+    "grupo": "Potencias y radicales",
+    "objetivo": "Pasar de radical a exponente fraccionario y simplificar.",
+    "previos": "Leyes de exponentes."
    },
    {
     "n": 5,
@@ -1919,10 +2677,36 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Reduce 7a - 3a + 2 - 9.\nRespuesta: 4a - 7\nProcedimiento: 7a-3a=4a; 2-9=-7.\n\nEjercicio 2. Desarrolla 4(2x-3)-x.\nRespuesta: 7x - 12\nProcedimiento: 8x-12-x=7x-12."
+     },
+     {
+      "titulo": "Del lenguaje común al algebraico",
+      "texto": "• «Un número aumentado en 5»: x + 5.\n• «El doble de un número disminuido en 3»: 2x − 3; «el doble de la diferencia»: 2(x − 3).\n• «La mitad del triple»: 3x/2.\n• «A es cuatro veces B»: A = 4B (B es la cantidad menor).\n• Enteros consecutivos: n, n + 1; impares consecutivos: n, n + 2.\n\nTraduce por partes, en el orden en que se agrupan las ideas, y comprueba con un número concreto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Representación algebraica del área",
+      "texto": "El área de una figura compuesta se escribe sumando o restando áreas conocidas.\nEjemplo: un rectángulo de base (x + 5) y altura x tiene área x(x + 5) = x² + 5x. Si se recorta un cuadrado de lado 2, queda x² + 5x − 4.\nEjemplo: un marco de ancho 1 alrededor de un cuadrado de lado x tiene área (x + 2)² − x² = 4x + 4.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Multiplicar y dividir polinomios",
+      "texto": "Multiplicar: cada término de uno por cada término del otro y después sumar semejantes. (x + 2)(x² − 3x + 1) = x³ − x² − 5x + 2.\nDividir (división larga): ordena por potencias decrecientes (con 0 en las que falten); divide el primer término del dividendo entre el primero del divisor; multiplica ese resultado por todo el divisor y réstalo; repite hasta que el grado del residuo sea menor que el del divisor.\n(x² + 5x + 7) ÷ (x + 2) = x + 3 con residuo 1. Comprobación: (x + 2)(x + 3) + 1 = x² + 5x + 7.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Sumar solo términos semejantes y distribuir con su signo.\n• Traducir un enunciado a una expresión, incluida el área de una figura.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 8 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Expresiones y factorización"
+    "grupo": "Expresiones y factorización",
+    "objetivo": "Simplificar expresiones y traducir enunciados al lenguaje algebraico.",
+    "previos": "Operaciones con signos."
    },
    {
     "n": 6,
@@ -1951,10 +2735,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Desarrolla (2x-3)².\nRespuesta: 4x²-12x+9\nProcedimiento: (2x)²-2(2x)(3)+3².\n\nEjercicio 2. Factoriza x²-49.\nRespuesta: (x-7)(x+7)\nProcedimiento: Diferencia de cuadrados."
+     },
+     {
+      "titulo": "Cubos, binomio al cubo y fracciones algebraicas",
+      "texto": "• Diferencia de cubos: a³ − b³ = (a − b)(a² + ab + b²).\n• Suma de cubos: a³ + b³ = (a + b)(a² − ab + b²).\n• Binomio al cubo: (a ± b)³ = a³ ± 3a²b + 3ab² ± b³.\n• Binomios con un término común: (x + a)(x + b) = x² + (a + b)x + ab.\n\nPara simplificar una fracción algebraica, factoriza arriba y abajo y cancela factores, nunca sumandos: (x² − 9)/(x + 3) = x − 3, con x ≠ −3.\n\nPara (x + y)ⁿ, el desarrollo tiene n + 1 términos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Desarrollar y factorizar cuadrados, diferencia de cuadrados y cubos.\n• Simplificar fracciones algebraicas cancelando factores comunes.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 9 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Expresiones y factorización"
+    "grupo": "Expresiones y factorización",
+    "objetivo": "Reconocer productos notables en ambos sentidos.",
+    "previos": "Distributiva y exponentes."
    },
    {
     "n": 4,
@@ -1984,9 +2782,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Buscar números que sumen b, pero cuyo producto no sea ac.\n- Cambiar signos al agrupar.\n- No comprobar multiplicando de nuevo.\n- Confundir diferencia de cuadrados con suma de cuadrados: a²+b² no se factoriza sobre los reales con la fórmula anterior."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Buscar los dos números por su producto y su suma.\n• Comprobar siempre multiplicando.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Expresiones y factorización"
+    "grupo": "Expresiones y factorización",
+    "objetivo": "Factorizar trinomios x² + bx + c y ax² + bx + c.",
+    "previos": "Productos notables y factor común."
    },
    {
     "n": 7,
@@ -2015,10 +2821,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Resuelve 5x-7=18.\nRespuesta: x=5\nProcedimiento: 5x=25; x=5.\n\nEjercicio 2. Resuelve 4(x+2)=2x+18.\nRespuesta: x=5\nProcedimiento: 4x+8=2x+18; 2x=10; x=5."
+     },
+     {
+      "titulo": "Cómo plantear un problema",
+      "texto": "1. Define la incógnita con sus unidades (x = edad actual de Ana).\n2. Escribe las demás cantidades en función de x.\n3. Traduce la condición del enunciado a una igualdad.\n4. Resuelve y comprueba en el enunciado, no solo en la ecuación.\n\nEjemplo: dos impares consecutivos suman 104 → x + (x + 2) = 104 → x = 51; los números son 51 y 53.\nEjemplo de promedio: tres de cuatro números son 45, 30 y 25 y el promedio es 30 → (45 + 30 + 25 + x)/4 = 30 → x = 20.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Despejar haciendo la misma operación en ambos lados.\n• Convertir un problema verbal en una ecuación y verificar la respuesta.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 10 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Ecuaciones y sistemas"
+    "grupo": "Ecuaciones y sistemas",
+    "objetivo": "Plantear y resolver ecuaciones de primer grado.",
+    "previos": "Operaciones con signos y distributiva."
    },
    {
     "n": 8,
@@ -2047,10 +2867,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Resuelve x+y=9 y x-y=1.\nRespuesta: x=5, y=4\nProcedimiento: Suma: 2x=10; x=5; luego y=4.\n\nEjercicio 2. Resuelve y=x+2 y 2x+y=11.\nRespuesta: x=3, y=5\nProcedimiento: 2x+x+2=11; 3x=9; x=3 y y=5."
+     },
+     {
+      "titulo": "Igualación y planteamiento",
+      "texto": "Igualación: despeja la misma variable en las dos ecuaciones e iguala. Con y = 2x + 1 y y = 10 − x: 2x + 1 = 10 − x → x = 3, y = 7.\n\nPara problemas, asigna una letra a cada incógnita y escribe una ecuación por cada dato independiente. Ejemplo: 36 frutas y 12 manzanas más que naranjas → m + n = 36 y m − n = 12 → m = 24, n = 12.\n\nGráficamente la solución es el punto donde se cruzan las dos rectas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Sustitución, eliminación e igualación.\n• Reconocer una, ninguna o infinitas soluciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 11 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Ecuaciones y sistemas"
+    "grupo": "Ecuaciones y sistemas",
+    "objetivo": "Resolver sistemas y problemas con dos incógnitas.",
+    "previos": "Ecuaciones lineales."
    },
    {
     "n": 10,
@@ -2079,10 +2913,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Resuelve x²−9=0.\nRespuesta: x=−3 o x=3\nProcedimiento: Diferencia de cuadrados: (x−3)(x+3)=0.\n\nEjercicio 2. ¿Cuántas raíces reales tiene x²+2x+5=0?\nRespuesta: Ninguna raíz real\nProcedimiento: Δ=2²−4(1)(5)=−16<0."
+     },
+     {
+      "titulo": "Raíces, factores y grado de un polinomio",
+      "texto": "El grado de un polinomio es su mayor exponente. Una raíz es un valor r con P(r) = 0; entonces (x − r) es factor de P(x). Un polinomio de grado n tiene como máximo n raíces reales.\nEjemplo: si 2 y 3 son raíces de una cuadrática con a = 1, es (x − 2)(x − 3) = x² − 5x + 6.\nEn ax² + bx + c las raíces suman −b/a y su producto es c/a.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Resolver por factorización o fórmula general.\n• Leer el discriminante: dos, una o ninguna raíz real.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 61 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Ecuaciones y sistemas"
+    "grupo": "Ecuaciones y sistemas",
+    "objetivo": "Resolver ecuaciones de segundo grado e interpretar sus raíces.",
+    "previos": "Factorización y radicales."
    },
    {
     "n": 5,
@@ -2112,9 +2960,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Olvidar que la fórmula general lleva ±.\n- Usar b como positivo cuando la ecuación tiene b negativo.\n- Dividir por 2a antes de sustituir todos los términos.\n- Concluir que dos ecuaciones son diferentes solo porque están escritas de manera distinta: primero simplifica y compara."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Aplicar la fórmula general con sus signos.\n• Decidir por los coeficientes si un sistema tiene una, ninguna o infinitas soluciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Ecuaciones y sistemas"
+    "grupo": "Ecuaciones y sistemas",
+    "objetivo": "Clasificar soluciones de ecuaciones y sistemas.",
+    "previos": "Fórmula general y sistemas 2×2."
    },
    {
     "n": 9,
@@ -2143,10 +2999,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Encuentra los siguientes dos términos: 4, 7, 10, 13, ...\nRespuesta: 16, 19\nProcedimiento: Se suma 3 cada vez.\n\nEjercicio 2. Encuentra el siguiente término: 1, 4, 9, 16, ...\nRespuesta: 25\nProcedimiento: Son cuadrados: 1², 2², 3², 4², 5²."
+     },
+     {
+      "titulo": "Sucesión geométrica y patrones mixtos",
+      "texto": "Geométrica: cada término se multiplica por la misma razón r; aₙ = a₁ · r^(n−1). En 2, 6, 18, 54 la razón es 3.\nSi las diferencias no son constantes, prueba cocientes, dos sucesiones intercaladas (posiciones pares e impares) o cuadrados y cubos desplazados (n² + 1, n³ − 1).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Distinguir sucesión aritmética, geométrica y cuadrática.\n• Probar la regla con todos los términos dados.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 12 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Sucesiones y desigualdades"
+    "grupo": "Sucesiones y desigualdades",
+    "objetivo": "Descubrir la regla de una sucesión y predecir términos.",
+    "previos": "Potencias y ecuaciones."
    },
    {
     "n": 11,
@@ -2171,10 +3041,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Resuelve 5−x<2.\nRespuesta: x>3\nProcedimiento: Restar 5 da −x<−3; dividir por −1 invierte el signo: x>3.\n\nEjercicio 2. Resuelve 2≤x+1<6.\nRespuesta: 1≤x<5\nProcedimiento: Resta 1 en los tres miembros de la desigualdad compuesta."
+     },
+     {
+      "titulo": "Sistemas de inecuaciones: la región solución",
+      "texto": "Una inecuación con dos variables, como y ≤ 2x + 1, representa medio plano.\n1. Grafica la recta y = 2x + 1. Línea continua con ≤ o ≥ (la recta sí cuenta); punteada con < o >.\n2. Prueba un punto que no esté en la recta, casi siempre (0, 0): 0 ≤ 1 es cierto, así que se sombrea el lado del origen.\n3. En un sistema, la solución es la zona donde se traslapan todas las regiones.\n\nEjemplo: x ≥ 0, y ≥ 0 y x + y ≤ 4 forman el triángulo con vértices (0, 0), (4, 0) y (0, 4), de área 8. El punto (1, 2) pertenece; (3, 3) no.\n\nAtajo: con la variable y despejada, «y >» o «y ≥» sombrea arriba de la recta; «y <» o «y ≤», abajo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Invertir el signo al multiplicar o dividir por un negativo.\n• Escribir intervalos con corchetes (incluye) y paréntesis (excluye).\n• Identificar la región de un sistema de inecuaciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 62 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Sucesiones y desigualdades"
+    "grupo": "Sucesiones y desigualdades",
+    "objetivo": "Resolver inecuaciones y reconocer la región solución en el plano.",
+    "previos": "Ecuaciones lineales y graficar rectas."
    }
   ]
  },
@@ -2241,10 +3125,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Un ángulo es 38°. ¿Cuál es su complementario?\nRespuesta: 52°\nProcedimiento: 90°-38°=52°.\n\nEjercicio 2. ¿Cuánto suman los ángulos interiores de un pentágono?\nRespuesta: 540°\nProcedimiento: (5-2)×180°=540°.\n\nEjercicio 3. Dos rectas paralelas son cortadas por una transversal. Un ángulo colateral interno mide 124°. ¿Cuánto mide el otro?\nRespuesta: 56°\nProcedimiento: Los colaterales internos son suplementarios: 180°−124°=56°."
+     },
+     {
+      "titulo": "Triángulos, ángulo exterior y polígonos regulares",
+      "texto": "Tipos de triángulo: equilátero (3 lados y ángulos de 60°), isósceles (2 lados y 2 ángulos iguales), escaleno (ninguno igual).\nUn ángulo exterior de un triángulo es la suma de los dos interiores no adyacentes.\nEn un polígono regular de n lados cada ángulo interior mide (n − 2)·180°/n (hexágono: 120°).\nEn cuadriláteros los interiores suman 360°.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Relacionar ángulos: complementarios, suplementarios, opuestos y entre paralelas.\n• Usar 180° en triángulos y (n − 2)·180° en polígonos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 14 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Ángulos y polígonos"
+    "grupo": "Ángulos y polígonos",
+    "objetivo": "Calcular ángulos usando relaciones entre rectas y polígonos.",
+    "previos": "Ecuaciones lineales."
    },
    {
     "n": 3,
@@ -2273,10 +3171,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Catetos 6 y 8. Encuentra la hipotenusa.\nRespuesta: 10\nProcedimiento: √(36+64)=10.\n\nEjercicio 2. Hipotenusa 10 y cateto 8. Encuentra el otro cateto.\nRespuesta: 6\nProcedimiento: √(100-64)=6."
+     },
+     {
+      "titulo": "Ternas, recíproco y distancias perpendiculares",
+      "texto": "Ternas comunes: 3-4-5, 6-8-10, 9-12-15, 12-16-20 y 5-12-13; reconocerlas ahorra cálculos.\nRecíproco: si c² = a² + b² (c el lado mayor), el triángulo es rectángulo. 7, 24, 25 sí lo es; 5, 6, 8 no.\nLa diagonal de un rectángulo de lados a y b es √(a² + b²).\nDos móviles que salen juntos en direcciones perpendiculares (norte y este, oeste y sur) están separados por la hipotenusa: con 72 y 96 km/h, al cabo de 1 h la distancia es √(72² + 96²) = 120 km.\nEn el triángulo 45°-45°-90° la hipotenusa es cateto × √2.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Identificar la hipotenusa y despejar el lado que falta.\n• Aplicar el teorema a escaleras, diagonales y distancias.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 15 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Triángulos y semejanza"
+    "grupo": "Triángulos y semejanza",
+    "objetivo": "Hallar lados y distancias en triángulos rectángulos.",
+    "previos": "Potencias y raíces."
    },
    {
     "n": 7,
@@ -2305,10 +3217,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Dos triángulos son semejantes. Un lado de 5 cm corresponde a otro de 15 cm. Si otro lado del primero mide 7 cm, ¿cuánto mide su correspondiente?\nRespuesta: 21 cm\nProcedimiento: k=15/5=3; 7·3=21 cm.\n\nEjercicio 2. La razón lineal de dos figuras semejantes es 2:5. ¿Cuál es la razón de sus áreas?\nRespuesta: 4:25\nProcedimiento: Las áreas cambian con el cuadrado del factor: 2²:5²=4:25."
+     },
+     {
+      "titulo": "Teorema de Tales y sombras",
+      "texto": "Si varias paralelas cortan dos rectas transversales, los segmentos que forman son proporcionales: AB/BC = DE/EF.\nCon sombras medidas a la misma hora los triángulos son semejantes: altura₁/sombra₁ = altura₂/sombra₂. Una persona de 1.6 m con sombra de 2 m y un árbol con sombra de 15 m → altura = 15 × 1.6/2 = 12 m.\nPara comparar dos mapas, pasa primero la medida a distancia real y después a la otra escala: 3.2 cm en 1:5000 son 16 000 cm reales, que en 1:2000 miden 8 cm.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Emparejar lados correspondientes.\n• Longitudes y perímetros cambian por k, áreas por k², volúmenes por k³.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 55 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Triángulos y semejanza"
+    "grupo": "Triángulos y semejanza",
+    "objetivo": "Usar la semejanza y las escalas para hallar medidas.",
+    "previos": "Proporciones."
    },
    {
     "n": 4,
@@ -2337,10 +3263,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Área de un paralelogramo con base 9 y altura 4.\nRespuesta: 36 unidades²\nProcedimiento: A=bh=9×4.\n\nEjercicio 2. Área de trapecio con bases 6 y 10 y altura 5.\nRespuesta: 40 unidades²\nProcedimiento: A=((6+10)/2)×5=40."
+     },
+     {
+      "titulo": "Relaciones entre área y perímetro",
+      "texto": "Dos figuras pueden tener el mismo perímetro y áreas distintas: con perímetro 20, un 9×1 tiene área 9 y un 5×5 área 25. Entre los rectángulos de igual perímetro, el cuadrado encierra la mayor área.\nSi todos los lados se multiplican por k, el perímetro se multiplica por k y el área por k². Si el perímetro de un cuadrado es 5 veces el de otro, su área es 25 veces mayor.\nRombo: A = diagonal mayor × diagonal menor / 2. Polígono regular: A = perímetro × apotema / 2.\nPara saber cuántas losetas cubren un piso, usa las mismas unidades: 16 m² / (0.2 m × 0.2 m) = 400.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Fórmulas de rectángulo, triángulo, paralelogramo, trapecio y rombo.\n• Obtener una medida a partir del área o del perímetro.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 16 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Áreas, círculo y volumen"
+    "grupo": "Áreas, círculo y volumen",
+    "objetivo": "Calcular perímetros y áreas, también de figuras compuestas.",
+    "previos": "Unidades y operaciones."
    },
    {
     "n": 5,
@@ -2369,10 +3309,30 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Diámetro 10 cm. Calcula la circunferencia.\nRespuesta: 10π cm\nProcedimiento: Radio 5; C=2πr=10π.\n\nEjercicio 2. Radio 2. Calcula el área.\nRespuesta: 4π unidades²\nProcedimiento: πr²=π·4."
+     },
+     {
+      "titulo": "Recta tangente y ángulos en la circunferencia",
+      "texto": "Una recta secante corta la circunferencia en dos puntos; una tangente la toca en uno solo, el punto de tangencia.\nPropiedad clave: el radio que llega al punto de tangencia es perpendicular a la tangente. Por eso se forman triángulos rectángulos: si desde P, a distancia d del centro, se traza una tangente a una circunferencia de radio r, la longitud hasta el punto de tangencia es √(d² − r²). Con d = 13 y r = 5 mide 12.\nDesde un punto exterior salen dos tangentes de igual longitud.\n\nÁngulo central: vértice en el centro, mide lo mismo que su arco. Ángulo inscrito: vértice en la circunferencia, mide la mitad del arco. Por eso un ángulo inscrito que abarca un diámetro mide 90°.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Ecuación de la circunferencia",
+      "texto": "Con centro (h, k) y radio r: (x − h)² + (y − k)² = r².\n(x − 2)² + (y + 1)² = 9 tiene centro (2, −1) y radio 3.\nSi el centro es el origen: x² + y² = r².\nUna recta es tangente si su distancia al centro es igual al radio.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• C = 2πr, A = πr², y sus fracciones θ/360 para arcos y sectores.\n• El radio es perpendicular a la tangente en el punto de contacto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 17 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Áreas, círculo y volumen"
+    "grupo": "Áreas, círculo y volumen",
+    "objetivo": "Medir circunferencias, arcos y sectores, y reconocer tangentes y cuerdas.",
+    "previos": "Perímetro, área y plano cartesiano."
    },
    {
     "n": 6,
@@ -2398,9 +3358,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Usar diámetro como si fuera radio: r = d/2.\n- Aplicar el factor k de semejanza directamente al área; el área usa k².\n- Olvidar unidades cuadradas en las áreas.\n- Utilizar θ/360 sin que θ sea el ángulo central correspondiente."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Dividir o restar figuras para hallar áreas compuestas.\n• Calcular sector y arco con θ/360.\n• Aplicar k² a las áreas de figuras semejantes.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Áreas, círculo y volumen"
+    "grupo": "Áreas, círculo y volumen",
+    "objetivo": "Resolver figuras compuestas combinando áreas conocidas.",
+    "previos": "Áreas básicas y semejanza."
    },
    {
     "n": 6,
@@ -2429,10 +3397,30 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Volumen de cubo de lado 4.\nRespuesta: 64 unidades³\nProcedimiento: V=4³=64.\n\nEjercicio 2. Volumen de cilindro r=3, h=2.\nRespuesta: 18π unidades³\nProcedimiento: V=π·9·2=18π."
+     },
+     {
+      "titulo": "Área superficial",
+      "texto": "Es la suma del área de todas las caras.\n• Cubo de arista a: 6a².\n• Prisma rectangular: 2(ab + ac + bc).\n• Cilindro: lateral 2πrh; total 2πrh + 2πr².\n• Cono: lateral πrg, donde g = √(r² + h²) es la generatriz; total πrg + πr².\n• Esfera: 4πr².",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Cuerpos de revolución (rotación)",
+      "texto": "Al girar una figura plana alrededor de un eje se genera un sólido.\n• Rectángulo alrededor de un lado → cilindro (ese lado es la altura y el otro, el radio).\n• Triángulo rectángulo alrededor de un cateto → cono (ese cateto es la altura, el otro el radio y la hipotenusa la generatriz).\n• Semicírculo alrededor de su diámetro → esfera.\nLa generatriz es la línea que, al girar, forma la superficie.\n\nEjemplo: un triángulo rectángulo de base 5 y altura 8 que gira sobre su base forma un cono de altura 5 y radio 8: V = π(8²)(5)/3 = 320π/3.\n\nPara girar un objeto (un dado, un libro), sigue una cara a la vez: en un giro de 90° alrededor de un eje, las dos caras que atraviesa el eje giran sin cambiar de lugar y las otras cuatro pasan a la posición siguiente.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Volumen (unidades cúbicas) de prisma, cilindro, cono y esfera; superficie (cuadradas).\n• Saber qué sólido genera cada giro y cuál es su radio y su altura.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 18 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Áreas, círculo y volumen"
+    "grupo": "Áreas, círculo y volumen",
+    "objetivo": "Calcular volúmenes y superficies y reconocer sólidos generados por rotación.",
+    "previos": "Áreas de figuras planas."
    }
   ]
  },
@@ -2483,9 +3471,29 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. En un triángulo 3-4-5, si el lado opuesto mide 4, ¿cuál es el seno?\nRespuesta: 4/5\nProcedimiento: Seno=opuesto/hipotenusa.\n\nEjercicio 2. Si opuesto=6 y adyacente=8, ¿cuál es la tangente?\nRespuesta: 3/4\nProcedimiento: tan=6/8=3/4."
+     },
+     {
+      "titulo": "Tabla de ángulos notables",
+      "texto": "θ = 30°: sen = 1/2, cos = √3/2, tan = √3/3.\nθ = 45°: sen = √2/2, cos = √2/2, tan = 1.\nθ = 60°: sen = √3/2, cos = 1/2, tan = √3.\n\nObserva que sen 30° = cos 60° y que, en general, sen θ = cos(90° − θ).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Ley de senos y de cosenos",
+      "texto": "Sirven en triángulos que no tienen ángulo recto. Cada lado se nombra como el ángulo opuesto (a frente a A).\n• Senos: a/sen A = b/sen B = c/sen C. Úsala si conoces un lado y su ángulo opuesto.\n• Cosenos: c² = a² + b² − 2ab·cos C. Úsala con dos lados y el ángulo entre ellos, o con los tres lados.\nSi C = 90°, cos C = 0 y queda Pitágoras.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Elegir la razón según los lados que hay respecto al ángulo.\n• Recordar los valores de 30°, 45° y 60°.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 19 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 19 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Usar las razones trigonométricas para hallar lados y ángulos.",
+    "previos": "Pitágoras y semejanza."
    },
    {
     "n": 7,
@@ -2511,8 +3519,16 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Usar el ángulo original como si siempre fuera agudo.\n- Olvidar el signo del cuadrante.\n- Confundir cateto opuesto y adyacente: dependen del ángulo elegido.\n- Elevar solo una parte de la expresión al cuadrado; sin²θ significa (sin θ)²."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Calcular el ángulo de referencia y poner el signo del cuadrante.\n• Usar sen²θ + cos²θ = 1 y tan θ = sen θ / cos θ.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Hallar razones de ángulos en cualquier cuadrante.",
+    "previos": "Razones trigonométricas y ángulos notables."
    }
   ]
  },
@@ -2563,9 +3579,35 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula la pendiente entre (2,1) y (5,10).\nRespuesta: 3\nProcedimiento: (10-1)/(5-2)=9/3=3.\n\nEjercicio 2. Calcula la distancia entre (0,0) y (6,8).\nRespuesta: 10\nProcedimiento: √(36+64)=10."
+     },
+     {
+      "titulo": "Punto medio de un segmento",
+      "texto": "El punto medio está a la misma distancia de los dos extremos; sus coordenadas son los promedios:\nM = ((x₁ + x₂)/2, (y₁ + y₂)/2).\nEjemplo: de A(2, 8) a B(10, 4), M = (6, 6).\nSi conoces A y M, el otro extremo es B = 2M − A. Si M es el punto medio, AM = MB = AB/2.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Ecuación de la recta y funciones lineales",
+      "texto": "y = mx + b: m es la pendiente y b la ordenada al origen (donde corta el eje y).\nParalelas: misma pendiente. Perpendiculares: m₁·m₂ = −1 (la perpendicular a y = 2x + 1 tiene pendiente −1/2).\nRecta por (0, 5) paralela a y = 3x − 2: y = 3x + 5.\n\nUna función asigna a cada valor de x un solo valor f(x). La función lineal f(x) = mx + b tiene razón de cambio constante m: por cada unidad que aumenta x, f(x) cambia m. Si un taxi cobra $12 más $8 por km, f(x) = 8x + 12; m = 8 es el costo por km y b = 12 el cobro inicial.\nEn una gráfica de distancia contra tiempo, la pendiente es la velocidad; un tramo horizontal significa que el objeto está detenido.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Rotación en el plano",
+      "texto": "Girar un punto alrededor del origen conserva su distancia al centro. En sentido antihorario (contrario a las manecillas):\n• 90°: (x, y) → (−y, x).\n• 180°: (x, y) → (−x, −y).\n• 270° (o 90° horario): (x, y) → (y, −x).\nEjemplos: A(4, 2) girado 90° antihorario queda en (−2, 4); D(−4, −1) girado 90° horario queda en (−1, 4).\nPara girar un segmento o una figura, gira cada vértice. Si el giro es alrededor de otro punto C, resta C, gira y vuelve a sumar C.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Distancia, punto medio y pendiente.\n• Escribir la recta y = mx + b e interpretar m y b.\n• Girar puntos 90°, 180° y 270°.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 13 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 13 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Ubicar puntos, analizar rectas y funciones lineales, y transformar figuras en el plano.",
+    "previos": "Pitágoras y ecuaciones lineales."
    }
   ]
  },
@@ -2617,10 +3659,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Deriva f(x)=5x³+2x.\nRespuesta: 15x²+2\nProcedimiento: Aplica la regla de potencia a cada término.\n\nEjercicio 2. Deriva f(x)=9.\nRespuesta: 0\nProcedimiento: La derivada de una constante es cero."
+     },
+     {
+      "titulo": "Posición, velocidad y otras derivadas",
+      "texto": "Si x(t) es la posición, x′(t) es la velocidad y x″(t) la aceleración. Con x(t) = t³, v(2) = 3·2² = 12.\nLa derivada en un punto es la pendiente de la recta tangente a la curva en ese punto.\nExponencial: (eˣ)′ = eˣ y, por la regla de la cadena, (e^(2x))′ = 2e^(2x).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Aplicar la regla de la potencia término a término.\n• Interpretar la derivada como velocidad o pendiente.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 53 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
-    "grupo": "Derivadas"
+    "grupo": "Derivadas",
+    "objetivo": "Derivar polinomios e interpretar el resultado como tasa de cambio.",
+    "previos": "Funciones y exponentes. Ampliación: no está en el temario publicado."
    },
    {
     "n": 4,
@@ -2649,10 +3705,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Para f(x)=x³, ¿x=0 es máximo o mínimo local?\nRespuesta: No es máximo ni mínimo local.\nProcedimiento: f′(x)=3x², f′(0)=0, pero la función sigue creciendo a ambos lados.\n\nEjercicio 2. En [−1,2], ¿qué se debe evaluar para encontrar extremos absolutos?\nRespuesta: Puntos críticos interiores y los dos extremos −1 y 2.\nProcedimiento: El teorema de extremos absolutos requiere comparar valores en puntos críticos y extremos del intervalo cerrado."
+     },
+     {
+      "titulo": "Vértice de una parábola sin derivar",
+      "texto": "f(x) = ax² + bx + c tiene su vértice en x = −b/(2a). Si a > 0 es un mínimo; si a < 0, un máximo.\nf(x) = x² − 8x + 1 tiene el mínimo en x = 4.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Igualar la derivada a cero y clasificar el punto.\n• Revisar los extremos en intervalos cerrados.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 63 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
-    "grupo": "Derivadas"
+    "grupo": "Derivadas",
+    "objetivo": "Localizar máximos y mínimos de una función.",
+    "previos": "Derivadas. Ampliación: no está en el temario publicado."
    },
    {
     "n": 8,
@@ -2686,9 +3756,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Confundir f'(x) con f(x): la derivada es una función nueva.\n- Derivar una constante como si fuera la variable.\n- En la regla de la cadena, olvidar multiplicar por la derivada de la función interior.\n- En optimización, resolver f'(x)=0 sin revisar si el resultado pertenece al dominio del problema."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Escribir la cantidad en una sola variable, derivar e igualar a cero.\n• Usar la regla de la cadena en razones relacionadas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Derivadas"
+    "grupo": "Derivadas",
+    "objetivo": "Resolver problemas de optimización y razones de cambio.",
+    "previos": "Derivadas. Ampliación: no está en el temario publicado."
    },
    {
     "n": 3,
@@ -2717,10 +3795,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula ∫4x³ dx.\nRespuesta: x⁴+C\nProcedimiento: 4·x⁴/4=x⁴.\n\nEjercicio 2. Calcula ∫₁³ 2 dx.\nRespuesta: 4\nProcedimiento: Una antiderivada es 2x; 2(3)-2(1)=4."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C (n ≠ −1).\n• Teorema fundamental: la integral definida es F(b) − F(a).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 54 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
-    "grupo": "Integrales"
+    "grupo": "Integrales",
+    "objetivo": "Calcular integrales sencillas e interpretarlas como área.",
+    "previos": "Derivadas. Ampliación: no está en el temario publicado."
    },
    {
     "n": 5,
@@ -2749,10 +3835,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula el área entre y=3 y y=1 en [2,5].\nRespuesta: 6 unidades²\nProcedimiento: A=∫₂⁵(3−1)dx=2·3=6.\n\nEjercicio 2. Si dos curvas se cruzan dentro del intervalo, ¿qué debe hacerse antes de calcular el área?\nRespuesta: Encontrar intersecciones y dividir el intervalo donde cambia cuál curva está arriba.\nProcedimiento: El área geométrica siempre integra superior menos inferior en cada tramo."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Integrar «la de arriba menos la de abajo».\n• Buscar los cruces para fijar los límites.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 64 (nivel Complementario); material didáctico no oficial · contenido complementario: no forma parte del núcleo del temario vigente",
-    "grupo": "Integrales"
+    "grupo": "Integrales",
+    "objetivo": "Calcular el área encerrada entre dos funciones.",
+    "previos": "Integral definida."
    }
   ]
  },
@@ -2804,10 +3898,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. En un grupo de 30, 20 juegan fútbol, 12 básquet y 5 ambos. ¿Cuántos juegan al menos uno?\nRespuesta: 27\nProcedimiento: 20+12-5=27.\n\nEjercicio 2. En el mismo grupo, ¿cuántos no juegan ninguno?\nRespuesta: 3\nProcedimiento: 30-27=3."
+     },
+     {
+      "titulo": "Diferencia y leyes de De Morgan",
+      "texto": "Diferencia A − B: lo que está en A y no en B; |A − B| = |A| − |A ∩ B|.\nComplemento A′: lo del universo que no está en A.\nLeyes de De Morgan: (A ∪ B)′ = A′ ∩ B′ («ni A ni B») y (A ∩ B)′ = A′ ∪ B′ («no ambos»).\nPara saber cuántos hay en ambos: |A ∩ B| = |A| + |B| − |A ∪ B|. Si de 30 personas 5 no leen ninguno, la unión es 25; con 18 de A y 15 de B, ambos = 8.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Unión, intersección, diferencia y complemento.\n• Llenar el diagrama desde la intersección y comprobar el total.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 20 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Conjuntos"
+    "grupo": "Conjuntos",
+    "objetivo": "Operar con conjuntos y contar con diagramas de Venn.",
+    "previos": "Sumas y restas."
    },
    {
     "n": 9,
@@ -2829,9 +3937,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Restar las intersecciones dobles y olvidarse de volver a sumar la triple.\n- Tratar “A y B” como si excluyera C; normalmente la intersección A∩B incluye a quienes también están en C.\n- Confundir “al menos uno” con “exactamente uno”."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Llenar primero el centro, después las parejas y al final las zonas solas.\n• Distinguir «al menos uno», «exactamente uno» y «ninguno».",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Conjuntos"
+    "grupo": "Conjuntos",
+    "objetivo": "Resolver problemas de tres conjuntos.",
+    "previos": "Venn de dos conjuntos."
    },
    {
     "n": 4,
@@ -2860,10 +3976,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Cuántos arreglos distintos se pueden formar con 4 libros distintos en una fila?\nRespuesta: 24\nProcedimiento: Es permutación de los cuatro: 4!=4·3·2·1=24.\n\nEjercicio 2. ¿Cuántos grupos de 3 personas pueden elegirse entre 6?\nRespuesta: 20\nProcedimiento: C(6,3)=6!/(3!3!)=720/36=20."
+     },
+     {
+      "titulo": "Repetición, círculos y saludos",
+      "texto": "• Con repetición, cada posición tiene todas las opciones: claves de 2 dígitos con 4 dígitos → 4² = 16.\n• Objetos repetidos: n!/(a!·b!…). Las letras de CASA se ordenan de 4!/2! = 12 formas.\n• En una mesa redonda, n personas se acomodan de (n − 1)! formas.\n• Saludos o partidos entre n participantes (cada par una vez): C(n, 2) = n(n − 1)/2. Con 10 personas, 45.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Decidir si importa el orden y si se permite repetir.\n• Multiplicar opciones de etapas independientes.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 56 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Conteo"
+    "grupo": "Conteo",
+    "objetivo": "Contar posibilidades sin enumerarlas.",
+    "previos": "Multiplicación y factorial."
    },
    {
     "n": 10,
@@ -2893,9 +4023,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Elegir combinación cuando los cargos son distintos.\n- Elegir permutación cuando solo se está formando un grupo.\n- No considerar si se permite repetir elementos."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Cargos o lugares distintos: permutación. Grupos: combinación.\n• C(n, r) = P(n, r)/r!.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Conteo"
+    "grupo": "Conteo",
+    "objetivo": "Elegir entre permutación y combinación.",
+    "previos": "Principio multiplicativo."
    }
   ]
  },
@@ -2947,10 +4085,36 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Calcula media y mediana de 4, 6, 8, 10.\nRespuesta: Media=7; mediana=7\nProcedimiento: Media=(28/4)=7; mediana=(6+8)/2=7.\n\nEjercicio 2. Moda de 2, 2, 3, 5, 5, 5, 8.\nRespuesta: 5\nProcedimiento: Es el valor con mayor frecuencia."
+     },
+     {
+      "titulo": "Medias con condiciones",
+      "texto": "Dato faltante: la suma total es media × n. Si 4 números promedian 30, suman 120.\nMedia de dos grupos: no promedies las medias si los tamaños difieren. 4 números con media 9 y 5 con media 8 → (36 + 40)/9 = 8.44.\nMedia ponderada: multiplica cada valor por su peso y divide entre la suma de los pesos.\nDatos agrupados: usa el punto medio de cada intervalo como valor y su frecuencia como peso.\nCon valores extremos (10, 11 y 100) la mediana representa mejor que la media.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Variables, tablas y gráficas",
+      "texto": "Variable discreta: se cuenta (hijos, aciertos). Continua: se mide y admite intermedios (estatura, tiempo).\nFrecuencia absoluta: cuántas veces aparece un valor. Relativa: frecuencia / total (10 de 40 = 0.25 = 25 %). Acumulada: la suma hasta ese valor.\n\nQué gráfica usar:\n• Barras (separadas): comparar categorías o datos discretos.\n• Histograma (barras pegadas): distribución de una variable continua en intervalos; el área refleja la frecuencia.\n• Circular: partes de un todo; el ángulo de cada sector es porcentaje × 360° (25 % = 90°).\n• Líneas: tendencia a lo largo del tiempo.\n• Dispersión: relación entre dos variables numéricas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Cómo sacar conclusiones de una gráfica",
+      "texto": "1. Lee título, ejes, unidades, escala y leyenda.\n2. Comprueba si el eje empieza en cero: un eje cortado exagera las diferencias.\n3. Distingue valor de cambio: una barra más alta indica más cantidad; una línea que sube indica aumento.\n4. Calcula diferencias (mayor − menor) o porcentajes antes de comparar.\n5. Concluye solo lo que los datos muestran: una tendencia no prueba la causa ni garantiza lo que pasará fuera del periodo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Calcular media, mediana, moda y rango, y despejar un dato faltante.\n• Elegir la gráfica adecuada y leer conclusiones sin exagerar.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 21 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Estadística descriptiva"
+    "grupo": "Estadística descriptiva",
+    "objetivo": "Resumir datos y leer tablas y gráficas.",
+    "previos": "Suma, división y porcentajes."
    },
    {
     "n": 4,
@@ -2979,10 +4143,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué conjunto tiene mayor dispersión: 4,5,6 o 1,5,9?\nRespuesta: 1,5,9\nProcedimiento: Ambos tienen media 5, pero el segundo se aleja más de la media.\n\nEjercicio 2. ¿Qué denominador usa la varianza muestral?\nRespuesta: n-1\nProcedimiento: La corrección muestral utiliza n-1 grados de libertad."
+     },
+     {
+      "titulo": "Qué pasa al transformar los datos",
+      "texto": "• Sumar o restar la misma constante a todos los datos cambia la media, pero no la desviación ni la varianza.\n• Multiplicar todos por k multiplica la media y la desviación por |k|, y la varianza por k².\n• Si todos los datos son iguales, la desviación es 0.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Calcular varianza y desviación de población (÷N) y de muestra (÷(n − 1)).\n• Comparar dispersión entre grupos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 22 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Estadística descriptiva"
+    "grupo": "Estadística descriptiva",
+    "objetivo": "Medir la dispersión de un conjunto de datos.",
+    "previos": "Media y raíces."
    },
    {
     "n": 7,
@@ -3011,10 +4189,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué representa el tercer cuartil Q3?\nRespuesta: El valor por debajo del cual queda aproximadamente 75% de los datos ordenados.\nProcedimiento: Los cuartiles dividen los datos en cuatro partes; Q3 es el límite del tercer cuarto.\n\nEjercicio 2. Una calificación está en el percentil 25. ¿Qué interpretación es correcta?\nRespuesta: Aproximadamente 25% del grupo obtuvo ese valor o uno menor.\nProcedimiento: El percentil indica posición relativa respecto del grupo de referencia."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Ordenar antes de calcular.\n• Q1, Q2 y Q3 equivalen a los percentiles 25, 50 y 75.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 57 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Estadística descriptiva"
+    "grupo": "Estadística descriptiva",
+    "objetivo": "Interpretar la posición de un dato dentro de un grupo.",
+    "previos": "Mediana y porcentajes."
    },
    {
     "n": 12,
@@ -3044,9 +4230,23 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Confundir desviación estándar con rango.\n- Calcular la media de las desviaciones sin elevarlas al cuadrado; las desviaciones positivas y negativas se compensan.\n- No ordenar los datos antes de calcular cuartiles.\n- Creer que los bigotes siempre llegan al mínimo y máximo absolutos; depende de la regla para valores atípicos."
+     },
+     {
+      "titulo": "Distribución normal y regla 68-95-99.7",
+      "texto": "La distribución normal tiene forma de campana, simétrica: media, mediana y moda coinciden.\nAproximadamente:\n• 68 % de los datos está entre μ − σ y μ + σ.\n• 95 % entre μ − 2σ y μ + 2σ.\n• 99.7 % entre μ − 3σ y μ + 3σ.\nCon media 70 y desviación 5, cerca de 95 % está entre 60 y 80, y alrededor de 2.5 % queda por encima de 80.\nSi la distribución tiene una cola larga a la derecha, la media suele quedar por encima de la mediana.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Obtener RIC y los límites 1.5 × RIC.\n• Interpretar el diagrama de caja y la regla 68-95-99.7.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Estadística descriptiva"
+    "grupo": "Estadística descriptiva",
+    "objetivo": "Leer diagramas de caja y detectar valores atípicos.",
+    "previos": "Mediana, cuartiles y desviación."
    },
    {
     "n": 5,
@@ -3075,10 +4275,30 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Probabilidad de no obtener 6 en un dado justo.\nRespuesta: 5/6\nProcedimiento: Complemento: 1-1/6=5/6.\n\nEjercicio 2. En una baraja de 52 cartas, probabilidad de sacar un as.\nRespuesta: 1/13\nProcedimiento: 4/52=1/13."
+     },
+     {
+      "titulo": "Espacio muestral",
+      "texto": "Es el conjunto de todos los resultados posibles; un evento es una parte de él. Las probabilidades de todos los resultados suman 1.\n• Una moneda: {cara, cruz}. Tres monedas: 2³ = 8 resultados.\n• Un dado: 6. Dos dados: 36 pares; suman 7 los pares (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6/36 = 1/6.\nHaz una lista, tabla o diagrama de árbol para no omitir ni repetir casos.\nEventos mutuamente excluyentes no ocurren a la vez: P(A o B) = P(A) + P(B).\nPara «al menos uno», suele ser más fácil 1 − P(ninguno).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Distribuciones de probabilidad",
+      "texto": "Una distribución indica qué valores toma una variable y con qué probabilidad.\n• Discreta: valores que se cuentan; las probabilidades suman 1.\n• Uniforme: todos los resultados valen lo mismo (un dado justo).\n• Binomial: número de éxitos en n ensayos independientes con la misma probabilidad p; P(k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ. La media es np. En 3 monedas, P(2 caras) = 3 × 1/8 = 3/8.\n• Continua (como la normal): la probabilidad es el área bajo la curva; la de un valor exacto es 0.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Listar el espacio muestral y contar casos favorables.\n• Usar complemento y regla de la suma.\n• Distinguir distribución discreta y continua.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 23 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Probabilidad"
+    "grupo": "Probabilidad",
+    "objetivo": "Calcular probabilidades a partir del espacio muestral.",
+    "previos": "Fracciones y conteo."
    },
    {
     "n": 11,
@@ -3104,9 +4324,17 @@
      {
       "titulo": "Errores frecuentes",
       "texto": "- Confundir “no puede ocurrir al mismo tiempo” con “no influye”.\n- Usar el total original después de una extracción sin reemplazo.\n- Leer P(A|B) como P(B|A): el orden de la condición importa."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Reducir el total a los casos que cumplen la condición.\n• Ajustar el total en extracciones sin reemplazo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Probabilidad"
+    "grupo": "Probabilidad",
+    "objetivo": "Recalcular una probabilidad cuando ya se sabe algo.",
+    "previos": "Probabilidad clásica."
    },
    {
     "n": 6,
@@ -3135,10 +4363,18 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. P(A∩B)=0.15 y P(B)=0.30. Calcula P(A|B).\nRespuesta: 0.5\nProcedimiento: 0.15/0.30=0.5.\n\nEjercicio 2. Si P(A)=0.2 y P(B)=0.4 son independientes, calcula P(A∩B).\nRespuesta: 0.08\nProcedimiento: 0.2×0.4=0.08."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• P(A|B) = P(A y B)/P(B).\n• Independientes: P(A y B) = P(A)·P(B).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 24 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Probabilidad"
+    "grupo": "Probabilidad",
+    "objetivo": "Aplicar la regla de multiplicación y probar independencia.",
+    "previos": "Probabilidad condicional."
    }
   ]
  },
@@ -3189,9 +4425,29 @@
      },
      {
       "titulo": "Método de tres pasos",
-      "texto": "1. Pregunta: “¿De qué habla principalmente?”. Responde con el tema.\n2. Pregunta: “¿Qué dice el autor sobre eso?”. Responde con la idea central.\n3. Comprueba que la idea central abarque la mayor parte del texto y no solo un párrafo.\n\nEjemplo basado en el texto de Musicofilia de tu PDF:\nTema: la relación entre música, cerebro y vida humana.\nIdea central posible: la música es una experiencia profundamente arraigada en las personas y puede influir en la identidad, la memoria y ciertos procesos terapéuticos."
+      "texto": "1. Pregunta: “¿De qué habla principalmente?”. Responde con el tema.\n2. Pregunta: “¿Qué dice el autor sobre eso?”. Responde con la idea central.\n3. Comprueba que la idea central abarque la mayor parte del texto y no solo un párrafo.\n\nEjemplo con un texto sobre música y cerebro:\nTema: la relación entre música, cerebro y vida humana.\nIdea central posible: la música es una experiencia profundamente arraigada en las personas y puede influir en la identidad, la memoria y ciertos procesos terapéuticos."
+     },
+     {
+      "titulo": "Tipos de texto que aparecen en el examen",
+      "texto": "Ámbito de estudio\n• Artículo de investigación: resumen, introducción, método, resultados, discusión y referencias. Informa hallazgos.\n• Ensayo académico: tesis, argumentos con fuentes y conclusión. Defiende una interpretación.\n\nÁmbito literario\n• Cuento: relato breve de ficción con pocos personajes y un conflicto.\n• Ensayo literario: reflexión personal y con estilo sobre un tema; la voz del autor es visible.\n\nÁmbito de participación social\n• Convocatoria: quién convoca, objeto, a quién va dirigida, requisitos, fechas, documentos, criterios de selección y contacto.\n• Noticia: titular, entrada que responde qué, quién, cuándo, dónde, cómo y por qué, y cuerpo de lo más a lo menos importante.\n\nReconocer el tipo de texto dice dónde buscar cada dato.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Cómo leer un cuento o un ensayo literario",
+      "texto": "• Narrador: en primera persona (participa) o en tercera (observa; si conoce los pensamientos, es omnisciente).\n• Personajes: qué quieren, qué les pasa y cómo cambian.\n• Trama: situación inicial, conflicto, clímax y desenlace.\n• Tema y mensaje: la idea sobre la vida que deja la historia; casi nunca se dice literalmente.\n\nLenguaje figurado\n• Metáfora: identifica una cosa con otra («el tiempo es un río»).\n• Símil: compara con «como».\n• Personificación: atribuye acciones humanas a lo que no lo es.\n• Hipérbole: exagera.\n• Ironía: da a entender lo contrario de lo que dice.\n• Símbolo: un objeto que representa una idea.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Tema (frase corta) frente a idea central (afirmación completa que abarca el texto).\n• Reconocer los seis tipos de texto y sus partes.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Distinguir de qué trata un texto y qué afirma sobre ello.",
+    "previos": "Ninguno."
    },
    {
     "n": 3,
@@ -3216,9 +4472,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Un texto presenta tres causas de la deserción y luego propone medidas. ¿Qué estructura predomina?\nRespuesta: Causa-problema y propuesta de solución\nProcedimiento: Primero explica factores causales y después plantea acciones.\n\nEjercicio 2. ¿Qué opción es más sólida como idea principal: repetir un ejemplo o sintetizar todos los párrafos?\nRespuesta: Sintetizar todos los párrafos\nProcedimiento: La idea central integra el desarrollo global."
+     },
+     {
+      "titulo": "Localizar información con criterios y distractores",
+      "texto": "1. Lee la pregunta y marca los criterios: quién, qué, cuándo, condición, excepción («no», «salvo», «además»).\n2. Busca la palabra clave o un sinónimo.\n3. Comprueba que el fragmento cumpla todos los criterios a la vez, no solo uno.\n4. Cuidado con datos parecidos (dos fechas, dos cifras), sinónimos engañosos y opciones que están en el texto pero responden otra pregunta.\n\nEjemplo: «Pueden participar estudiantes de maestría menores de 30 años que no tengan beca». Un estudiante de 28 años con beca no cumple, aunque cumpla los otros dos criterios.\n\nRelación causa-consecuencia: porque, ya que, debido a introducen la causa; por lo tanto, de modo que, así que introducen la consecuencia.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Resumir cada párrafo y obtener la idea global.\n• Cumplir todos los criterios de búsqueda.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 27 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 27 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Sintetizar un texto y localizar datos con varios criterios.",
+    "previos": "Tema e idea central."
    },
    {
     "n": 30,
@@ -3240,8 +4510,16 @@
      {
       "titulo": "Cuidado con las inferencias",
       "texto": "Una tabla puede mostrar asociación o diferencia, pero no necesariamente causalidad. Si una categoría tiene un valor mayor, no inventes la razón si la tabla no la proporciona.\n\nTambién revisa si el total cambia entre columnas. Comparar porcentajes con denominadores distintos puede ser engañoso si no se identifica la base."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Título, unidades, encabezados y base de cada porcentaje.\n• Diferencia absoluta frente a variación relativa; no atribuir causas.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Leer tablas sin confundir cantidades con porcentajes.",
+    "previos": "Porcentajes."
    }
   ]
  },
@@ -3303,10 +4581,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Si el autor afirma que el acceso aumentó, pero también que persisten brechas, ¿es correcto inferir que la desigualdad desapareció?\nRespuesta: No\nProcedimiento: El texto afirma explícitamente que persisten brechas.\n\nEjercicio 2. Si un argumento ofrece una cifra y después una interpretación, ¿qué parte es evidencia explícita?\nRespuesta: La cifra reportada\nProcedimiento: La interpretación es la conclusión que se construye a partir de ese dato."
+     },
+     {
+      "titulo": "Significado por contexto y frases figuradas",
+      "texto": "Para saber qué significa una palabra o frase en el texto:\n1. Lee la oración anterior y la siguiente.\n2. Busca definición, ejemplo, oposición («en cambio») o sinónimo cercano.\n3. Sustituye por cada opción y comprueba que el sentido se mantiene.\nUna expresión puede usarse en sentido figurado: «se me cayó el alma a los pies» significa que alguien sintió una gran decepción.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Toda inferencia debe señalar las pistas del texto que la apoyan.\n• El sentido de una palabra lo decide su contexto.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 28 (nivel Fundamental); material didáctico no oficial",
-    "grupo": "Inferir y concluir"
+    "grupo": "Inferir y concluir",
+    "objetivo": "Separar lo que el texto dice de lo que permite deducir.",
+    "previos": "Idea principal."
    },
    {
     "n": 26,
@@ -3328,9 +4620,17 @@
      {
       "titulo": "Cómo resolver",
       "texto": "1. Subraya la información explícita.\n2. Identifica la relación lógica entre las pistas.\n3. Formula una deducción que no vaya más allá del texto.\n4. Descarta opciones que introduzcan causas, intenciones o datos no mencionados.\n5. Si piden conclusión, revisa el conjunto del texto, no una frase aislada."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Combinar pistas y descartar opciones con datos nuevos o absolutos.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Inferir y concluir"
+    "grupo": "Inferir y concluir",
+    "objetivo": "Construir conclusiones sin ir más allá del texto.",
+    "previos": "Información explícita."
    },
    {
     "n": 29,
@@ -3348,9 +4648,23 @@
      {
       "titulo": "Ejemplo",
       "texto": "“Si bien la plataforma facilita el acceso a materiales, su diseño no resuelve las diferencias de conectividad y acompañamiento”.\n\nPostura: crítica o cautelosa, no totalmente negativa. El autor reconoce una ventaja, pero enfatiza limitaciones.\n\nNo concluyas que el autor “rechaza” la plataforma si el texto reconoce beneficios. Las respuestas absolutas —“siempre”, “nunca”, “completamente”— suelen exceder la evidencia."
+     },
+     {
+      "titulo": "Tono",
+      "texto": "El tono es el matiz del lenguaje: objetivo, entusiasta, crítico, irónico, nostálgico, preocupado, escéptico o exhortativo (invita a actuar).\nLa postura es qué opina; el tono, cómo lo dice. Un autor puede estar a favor (postura) con un tono preocupado.\nFíjate en adjetivos, adverbios («lamentablemente», «por fortuna»), preguntas retóricas y comillas usadas con distancia.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Postura (qué opina), tono (cómo lo dice) y propósito (para qué escribe).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "grupo": "Postura y propósito"
+    "grupo": "Postura y propósito",
+    "objetivo": "Reconocer la posición y el tono del autor.",
+    "previos": "Idea central."
    },
    {
     "n": 4,
@@ -3375,10 +4689,24 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. ¿Qué propósito predomina en un texto que compara dos teorías y explica sus diferencias sin defender una?\nRespuesta: Informar y comparar\nProcedimiento: El texto organiza información contrastiva.\n\nEjercicio 2. ¿Qué revela la frase “la propuesta resulta insuficiente”?\nRespuesta: Una postura crítica\nProcedimiento: El adjetivo evaluativo expresa una valoración."
+     },
+     {
+      "titulo": "Propósitos, funciones del lenguaje y valoración",
+      "texto": "• Informar o exponer: datos y explicaciones sin tomar partido.\n• Argumentar o persuadir: tesis y razones para convencer.\n• Narrar: contar hechos.\n• Convocar o instruir: pedir una acción y decir cómo.\n• Reseñar: describir una obra y valorarla.\n\nEvaluar el contenido es juzgarlo con un criterio: ¿la afirmación se sostiene con lo que presenta?, ¿la fuente es fiable?, ¿a qué situación externa se aplica? Una valoración extratextual relaciona el texto con un caso o conocimiento de fuera sin contradecir lo que dice.\nEvaluar la forma es juzgar la organización, el título, los recursos (ejemplos, cifras, citas, tablas) y el registro según el propósito.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). El tema figura en el temario oficial EXANI-III 2025.",
+      "auditoria": "O"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Propósito dominante de cada texto.\n• Elegir valoraciones apoyadas en el texto, no en opiniones personales.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
     "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 29 (nivel Intermedio); material didáctico no oficial",
-    "grupo": "Postura y propósito"
+    "grupo": "Postura y propósito",
+    "objetivo": "Identificar para qué se escribió un texto y seleccionar valoraciones adecuadas.",
+    "previos": "Tipos de texto."
    }
   ]
  },
@@ -3432,9 +4760,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Un texto afirma que dos variables se relacionan, pero no demuestra cuál causa a cuál. ¿Qué conclusión es prudente?\nRespuesta: Existe asociación, no causalidad demostrada\nProcedimiento: La correlación no basta para establecer una relación causal.\n\nEjercicio 2. “Todos lo creen, así que es verdadero” es un argumento válido?\nRespuesta: No\nProcedimiento: Apela a la popularidad en vez de aportar evidencia."
+     },
+     {
+      "titulo": "Partes del argumento, tipos y más falacias",
+      "texto": "Partes: tesis (lo que se defiende), premisas o razones, evidencias, contraargumento, refutación y conclusión.\n\nTipos de argumento: de autoridad (cita a un experto), de datos o estadístico, de ejemplo, de analogía y de causa y efecto.\n\nFalacias frecuentes:\n• Ad hominem: ataca a la persona, no la idea.\n• Autoridad irrelevante: cita a alguien ajeno al tema.\n• Popularidad (ad populum): «todos lo creen».\n• Falso dilema: ofrece solo dos opciones.\n• Generalización apresurada: pocos casos.\n• Falsa causa (post hoc): «ocurrió después, luego por eso».\n• Pendiente resbaladiza: encadena consecuencias sin probarlas.\n• Hombre de paja: deforma la postura contraria.\n• Circular: la conclusión ya está en la premisa.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Separar tesis, razones y evidencias.\n• Nombrar el fallo de un razonamiento.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 30 (nivel Intermedio); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 30 (nivel Intermedio); material didáctico no oficial",
+    "objetivo": "Analizar la estructura y la calidad de un argumento.",
+    "previos": "Idea central."
    },
    {
     "n": 28,
@@ -3456,8 +4798,16 @@
      {
       "titulo": "Cómo resolver una pregunta comparativa",
       "texto": "1. Lee cada texto por separado y resume su postura en una oración.\n2. Identifica si el segundo texto confirma, amplía, matiza, ejemplifica o contradice al primero.\n3. Verifica que la opción elegida se apoye en los dos pasajes.\n4. Evita atribuir a un autor afirmaciones del otro."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Coincidencia, diferencia y tipo de relación (apoya, amplía, matiza o contradice).",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
-    ]
+    ],
+    "objetivo": "Relacionar dos textos sobre un mismo tema.",
+    "previos": "Postura y argumentos."
    }
   ]
  },
@@ -3515,9 +4865,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Antónimo de “efímero”.\nRespuesta: Duradero\nProcedimiento: Efímero significa de muy corta duración.\n\nEjercicio 2. Sinónimo de “elocuente”.\nRespuesta: Expresivo\nProcedimiento: Elocuente es quien se expresa con claridad y eficacia."
+     },
+     {
+      "titulo": "Cómo descartar opciones",
+      "texto": "Piensa el antónimo antes de leer las opciones. Elimina las que no tengan la misma categoría gramatical. Si la palabra es positiva, su antónimo suele ser negativo (y al revés). Una palabra desconocida puede entenderse por sus partes o por una frase donde la hayas oído. Cuidado: una opción familiar o un sinónimo de la palabra dada son los distractores habituales.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Basado en los temas de tus guías de estudio («Explicación y ejemplos»); no es material oficial de Ceneval.",
+      "auditoria": "G"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Atender la acepción y el matiz; comprobar si piden sinónimo o antónimo.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 26 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 26 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Elegir sinónimos y antónimos según el contexto.",
+    "previos": "Categorías gramaticales."
    },
    {
     "n": 2,
@@ -3542,9 +4906,17 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Completa: “El estudio fue exploratorio, ____ no existían antecedentes suficientes”.\nRespuesta: porque\nProcedimiento: La segunda parte ofrece la causa del carácter exploratorio.\n\nEjercicio 2. Elige el antónimo contextual de “precario” en “un servicio precario”: suficiente / frágil / escaso.\nRespuesta: suficiente\nProcedimiento: Precario significa limitado, insuficiente o poco estable; el opuesto contextual es suficiente."
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Detectar la relación lógica antes de mirar opciones.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 59 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 59 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Completar oraciones con palabras coherentes en sentido y gramática.",
+    "previos": "Conectores."
    }
   ]
  },
@@ -3574,9 +4946,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Completa: 1, 3, 6, 10, 15, ...\nRespuesta: 21\nProcedimiento: Se suman 2,3,4,5 y después 6.\n\nEjercicio 2. Completa: A, C, F, J, O, ...\nRespuesta: U\nProcedimiento: Saltos de 2,3,4,5 letras; sigue salto de 6."
+     },
+     {
+      "titulo": "Patrones que conviene probar",
+      "texto": "• Diferencia constante: 3, 7, 11 (+4).\n• Razón constante: 2, 4, 8, 16 (×2).\n• Cuadrados o cubos: 1, 4, 9, 16; 1, 8, 27.\n• Diferencias que crecen: 1, 3, 6, 10 (+2, +3, +4).\n• Dos series intercaladas: 2, 5, 4, 7, 6 (impares: 2, 4, 6; pares: 5, 7) → sigue 9.\n• Cada término suma los dos anteriores: 1, 1, 2, 3, 5.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Probar la regla con todos los términos antes de elegir.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 25 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 25 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Descubrir patrones.",
+    "previos": "Operaciones básicas y orden alfabético."
    },
    {
     "n": 2,
@@ -3601,9 +4987,23 @@
      {
       "titulo": "Ejercicios con respuesta",
       "texto": "Ejercicio 1. Médico es a hospital como maestro es a ____.\nRespuesta: Escuela\nProcedimiento: Relación profesión-lugar habitual de trabajo.\n\nEjercicio 2. Si cada número se duplica y luego se suma 1, ¿en qué se transforma 4?\nRespuesta: 9\nProcedimiento: 4·2+1=9."
+     },
+     {
+      "titulo": "Tipos de relación",
+      "texto": "Sinonimia (veloz : rápido), oposición (penuria : prosperidad), categoría-ejemplo (fruta : mango), parte-todo (pétalo : flor), objeto-función, causa-efecto, ser y trampa que lo atrapa (ratón : ratonera), grado (tibio : caliente). Respeta el orden: A:B no es lo mismo que B:A.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026). Contenido complementario o de apoyo, no tomado de un documento oficial.",
+      "auditoria": "C"
+     },
+     {
+      "titulo": "Lo que debes dominar",
+      "texto": "• Nombrar la relación y conservar su dirección.",
+      "fuente": "Redacción propia de la plataforma (auditoría académica 2026).",
+      "auditoria": "R"
      }
     ],
-    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 58 (nivel Fundamental); material didáctico no oficial"
+    "fuente": "MAESTRO_EXANI_III.sqlite v2.3.0, tema 58 (nivel Fundamental); material didáctico no oficial",
+    "objetivo": "Reconocer la misma relación en otro par.",
+    "previos": "Vocabulario."
    }
   ]
  }
