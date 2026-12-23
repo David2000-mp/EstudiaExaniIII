@@ -343,6 +343,9 @@ function colaTarjetas({ area = null, titulos = null, nuevas = 10 } = {}) {
   const nuevasC = todas.filter((c) => !srs[c.id]).sort((x, y) => ordenTema(x) - ordenTema(y)).slice(0, nuevas);
   return [...venc, ...nuevasC];
 }
+// Todas las de imagen: primero las que no has visto y luego las más atrasadas.
+const colaImagen = (area) => { const toca = (c) => ((A.tarjetaSrs || {})[c.id] || {}).proximo || 0;
+  return A.tarjetas.filter((c) => c.imgF && (!area || c.area === area)).map(conEdiciones).sort((x, y) => toca(x) - toca(y)); };
 const cuentaCola = (area) => { const now = Date.now(), srs = A.tarjetaSrs || {}; const t = A.tarjetas.filter((c) => !area || c.area === area);
   return { vencidas: t.filter((c) => srs[c.id] && srs[c.id].proximo <= now).length, nuevas: t.filter((c) => !srs[c.id]).length, total: t.length }; };
 
@@ -407,6 +410,6 @@ function viewRepaso(areaPedida) {
     h('div', { class: 'grid' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar hoy'), h('div', { class: 'tile' }, h('big', {}, Math.min(10, c.nuevas)), `nuevas para hoy · ${c.nuevas} disponibles`), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => runRepaso(lista(10), { titulo: 'Repaso' + (area ? ': ' + AREA_NOMBRE[area] : '') }) }, 'Empezar (repasos + 10 nuevas)'),
       h('button', { class: 'btn alt', onclick: () => runRepaso(lista(0), { titulo: 'Solo repasos' }) }, 'Solo repasos vencidos'),
-      h('button', { class: 'btn alt', onclick: () => runRepaso(A.tarjetas.filter((t) => t.imgF && (!area || t.area === area)), { titulo: 'Tarjetas con imagen' }) }, 'Tarjetas con imagen')),
+      h('button', { class: 'btn alt', onclick: () => runRepaso(colaImagen(area), { titulo: 'Tarjetas con imagen' }) }, 'Tarjetas con imagen')),
     h('p', { class: 'muted' }, 'Las nuevas siguen el orden de la ruta de estudio, para que veas primero teoría y después tips, problemas y fórmulas de cada tema.'));
 }

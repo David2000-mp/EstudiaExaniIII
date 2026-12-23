@@ -12,6 +12,8 @@ test('read_and_mastered_are_counted_apart', () => {
   const r = analizaRitmo({ ...base, vistos: new Map([['a|1', now - DIA], ['a|2', now]]), abiertas: { 'a|3': now }, log: [respuesta(3, 0)] });
   assert.deepEqual([r.avance.dominados, r.avance.estudiados, r.avance.pendientes, r.avance.sinEmpezar, r.avance.temasHechos], [2, 2, 8, 6, 1]);
   assert.deepEqual([r.hoy.estudiados, r.hoy.dominados, r.semana.dominados], [2, 1, 2]);
+  // Los dos subtemas abiertos son del mismo tema; el otro tema se completó hoy.
+  assert.deepEqual([r.hoy.temasEstudiados, r.habitos.temasPorDia, r.ritmoTemas, r.habitos.temasPorSesion], [1, 1, 1 / 7, 1]);
 });
 
 test('pace_scenarios_and_indicator_follow_the_recent_rhythm', () => {

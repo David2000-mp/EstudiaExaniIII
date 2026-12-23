@@ -958,7 +958,7 @@
   ],
   "origen": "material",
   "tipo": "teoria",
-  "frente": "¿Cómo se halla el cateto a?",
+  "frente": "¿Cuánto mide el cateto a?",
   "reverso": "a² = c² − b² = 100 − 64 = 36, así que a = 6 cm.",
   "imgF": [
    "mazo/p-165181b7624f3fd7.jpg",
@@ -1119,7 +1119,7 @@
   "origen": "material",
   "tipo": "teoria",
   "frente": "¿Cuál gráfica representa un sistema 2×2 con solución única?",
-  "reverso": "La que tiene dos rectas que se cruzan en un solo punto.",
+  "reverso": "La primera: sus rectas se cruzan en un solo punto. En la segunda son paralelas (sin solución) y en la tercera coinciden (infinitas).",
   "imgF": [
    "mazo/p-3a75f2539b51b8a8.jpg"
   ],
@@ -1198,12 +1198,12 @@
   ],
   "origen": "material",
   "tipo": "teoria",
-  "frente": "¿Cuál de estas fórmulas es de permutaciones y cuál de combinaciones?",
-  "reverso": "Sin r! en el denominador: permutaciones. Con r!: combinaciones.",
-  "imgF": [
+  "frente": "Escribe de memoria las fórmulas de permutaciones y combinaciones. ¿Cuál lleva r! en el denominador?",
+  "reverso": "La de combinaciones: n! / [(n − r)! r!]. La de permutaciones es n! / (n − r)!.",
+  "imgF": [],
+  "imgB": [
    "mazo/p-f27eae497b232f0a.jpg"
-  ],
-  "imgB": []
+  ]
  },
  {
   "id": "img-049",
@@ -1390,10 +1390,10 @@
   "tipo": "teoria",
   "frente": "¿Qué alcances puede tener un diseño transversal?",
   "reverso": "Exploratorio, descriptivo o correlacional-causal.",
-  "imgF": [
+  "imgF": [],
+  "imgB": [
    "mazo/p-3bb327c4a9a73746.jpg"
-  ],
-  "imgB": []
+  ]
  },
  {
   "id": "img-059",
@@ -1407,8 +1407,8 @@
   ],
   "origen": "material",
   "tipo": "teoria",
-  "frente": "¿Qué tipos de diseño longitudinal muestra la imagen?",
-  "reverso": "De tendencia y de evolución de grupo (además existen los de panel).",
+  "frente": "¿Qué tipos de diseño longitudinal existen?",
+  "reverso": "De tendencia, de evolución de grupo (cohorte) y de panel. La imagen muestra los dos primeros.",
   "imgF": [],
   "imgB": [
    "mazo/p-97559dd67bd66617.jpg"

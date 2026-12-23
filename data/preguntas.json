@@ -45845,7 +45845,7 @@
   "id": "anki-033",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Álgebra",
+  "tema": "Aritmética",
   "enunciado": "La altura de un dron cambia en promedio −10 m/min durante 5 minutos. ¿Qué se puede afirmar?",
   "opciones": {
    "A": "Que al final está a 10 m menos de altura",
@@ -45857,7 +45857,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sucesiones numéricas y término general"
+  "leccion": "Razones, tasas y proporcionalidad"
  },
  {
   "id": "anki-034",
@@ -46978,8 +46978,8 @@
  {
   "id": "anki-096",
   "area": "metodologia",
-  "subarea": "Fundamentos de la investigación",
-  "tema": "Construcción del conocimiento científico",
+  "subarea": "Proceso de la investigación",
+  "tema": "Planteamiento del problema",
   "enunciado": "¿Cuál es una variable cuantitativa continua?",
   "opciones": {
    "A": "La nacionalidad",
@@ -46991,7 +46991,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Conocimiento, ciencia y método científico"
+  "leccion": "Marco teórico, hipótesis, variables e indicadores"
  },
  {
   "id": "anki-097",
@@ -48290,24 +48290,6 @@
   "leccion": "Tamaño de muestra, error, confianza y saturación"
  },
  {
-  "id": "anki-169",
-  "area": "metodologia",
-  "subarea": "Proceso de la investigación",
-  "tema": "Método",
-  "enunciado": "¿Qué ocurre con el margen de error al aumentar el tamaño de la muestra, sin cambiar lo demás?",
-  "opciones": {
-   "A": "Aumenta",
-   "B": "Disminuye",
-   "C": "Permanece igual"
-  },
-  "clave": "B",
-  "explicacion": "Correcta: la estimación gana precisión. Las otras opciones («Aumenta» y «Permanece igual») no cumplen con eso.",
-  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "leccion": "Tamaño de muestra, error, confianza y saturación"
- },
- {
   "id": "anki-170",
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
@@ -48320,24 +48302,6 @@
   },
   "clave": "C",
   "explicacion": "Correcta: el error es inversamente proporcional a √n. Las otras opciones («Se reduce aproximadamente a la cuarta parte» y «Se reduce aproximadamente en 4 puntos») no cumplen con eso.",
-  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "leccion": "Tamaño de muestra, error, confianza y saturación"
- },
- {
-  "id": "anki-171",
-  "area": "metodologia",
-  "subarea": "Proceso de la investigación",
-  "tema": "Método",
-  "enunciado": "¿Cuándo se alcanza la saturación teórica?",
-  "opciones": {
-   "A": "Cuando nuevos datos ya no producen categorías ni relaciones nuevas",
-   "B": "Cuando se entrevistó al número de personas calculado con la fórmula",
-   "C": "Cuando las respuestas confirman la hipótesis inicial"
-  },
-  "clave": "A",
-  "explicacion": "Correcta: es un criterio de la investigación cualitativa. Las otras opciones («Cuando se entrevistó al número de personas calculado con la fórmula» y «Cuando las respuestas confirman la hipótesis inicial») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48936,24 +48900,6 @@
   "origen": "material",
   "dificultad": "intermedia",
   "leccion": "Conteo: permutaciones y combinaciones"
- },
- {
-  "id": "anki-205",
-  "area": "matematico",
-  "subarea": "Comprensión de lo matemático",
-  "tema": "Conjuntos y conteo",
-  "enunciado": "¿De cuántas formas pueden sentarse 4 personas en una fila?",
-  "opciones": {
-   "A": "10",
-   "B": "24",
-   "C": "16"
-  },
-  "clave": "B",
-  "explicacion": "Correcta: 4! = 24. Las otras opciones («16» y «10») no cumplen con eso.",
-  "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
-  "origen": "material",
-  "dificultad": "intermedia",
-  "leccion": "Principio multiplicativo, factoriales, permutaciones y combinaciones"
  },
  {
   "id": "anki-206",

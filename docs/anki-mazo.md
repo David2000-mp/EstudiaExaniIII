@@ -2,8 +2,10 @@
 
 ## Qué se agregó
 
-- **239 preguntas** de opción múltiple (ids `anki-…`), origen «de mis materiales», clave no oficial: matemático 128, metodología 90, redacción 18, lectora 3.
+- **236 preguntas** de opción múltiple (ids `anki-…`), origen «de mis materiales», clave no oficial: matemático 127, metodología 88, redacción 18, lectora 3.
 - **69 tarjetas con imagen** (`data/tarjetas_imagen.json`, carpeta `mazo/`): 14 con recuadros que se destapan al tocarlos y 55 de pregunta → respuesta. Se ven en Estudiar › Repaso › «Tarjetas con imagen» y dentro de su lección.
+
+Salen de 494 de las 756 tarjetas de texto distintas; las otras 262 repiten lo mismo o no sirven como reactivo (ver «Qué quedó fuera»).
 
 ## Errores del mazo que conviene corregir en Anki
 

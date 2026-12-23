@@ -82,7 +82,7 @@ function bloqueFallados() {
 
 function viewPractica() {
   const areaSel = h('select', { 'aria-label': 'Área' }, h('option', { value: '' }, 'Todas las áreas (aleatoria)'),
-    Object.entries(AREA_NOMBRE).map(([a, n]) => h('option', { value: a }, n)));
+    ORDEN_AREAS.map((a) => h('option', { value: a }, AREA_NOMBRE[a])));
   const temaSel = h('select', { 'aria-label': 'Tema' }, h('option', { value: '' }, 'Todos los temas'));
   const difSel = h('select', { 'aria-label': 'Dificultad' }, h('option', { value: '' }, 'Cualquier dificultad'),
     ['basica', 'intermedia', 'avanzada'].map((d) => h('option', { value: d }, d)));

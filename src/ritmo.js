@@ -13,6 +13,8 @@ const agrupa = (a, clave) => a.reduce((m, x) => { const k = clave(x); (m.get(k) 
 // log: respuestas guardadas · examenes: registros del historial con su «id» (hora de inicio) · fecha: 'AAAA-MM-DD' o ''.
 export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fecha, now }) {
   const todos = new Set(temas.flatMap((t) => t.subtemas));
+  const temaDe = new Map(temas.flatMap((t) => t.subtemas.map((k) => [k, t.id])));
+  const temasDe = (lista) => unicos(lista.map((a) => temaDe.get(a.k)).filter(Boolean));
   const subDe = new Map(bank.map((q) => [q.id, q.area + '|' + q.leccion]));
   const act = log.map((e) => ({ t: e.now, k: todos.has(subDe.get(e.id)) ? subDe.get(e.id) : null }))
     .concat(Object.entries(abiertas).filter(([k]) => todos.has(k)).map(([k, t]) => ({ t, k })))
@@ -33,7 +35,7 @@ export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fec
   const d = new Date(now), ini = (atras) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - atras).getTime();
   const periodo = (desde, hasta) => {
     const a = act.filter((x) => x.t >= desde && x.t < hasta);
-    return { estudiados: unicos(claves(a)), dominados: dom.filter(([, t]) => t >= desde && t < hasta).length,
+    return { estudiados: unicos(claves(a)), temasEstudiados: temasDe(a), dominados: dom.filter(([, t]) => t >= desde && t < hasta).length,
       temas: temasHechos.filter((t) => t.cuando >= desde && t.cuando < hasta).length };
   };
   const hoy = periodo(ini(0), Infinity), semana = periodo(ini(6), Infinity), anterior = periodo(ini(13), ini(6));
@@ -81,6 +83,8 @@ export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fec
 
   const habitos = {
     diasActivos,
+    temasPorDia: diasActivos ? suma([...porDia.values()].map(temasDe)) / diasActivos : 0,
+    temasPorSesion: sesiones.length ? temasHechos.length / sesiones.length : 0,
     subtemasPorDia: diasActivos ? suma([...porDia.values()].map((a) => unicos(claves(a)))) / diasActivos : 0,
     subtemasPorSesion: porSesion.length ? suma(porSesion) / porSesion.length : 0,
     diaFuerte: diasActivos >= DATOS_MIN ? [...porSemanaDia].sort((a, b) => b[1].length - a[1].length)[0][0] : null,
@@ -92,5 +96,6 @@ export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fec
     minutosDia: diasConTiempo >= DATOS_MIN ? suma(tiempos.map((x) => x.ms)) / 60000 / diasConTiempo : null,
     tendencia: semana.estudiados > anterior.estudiados ? 'sube' : semana.estudiados < anterior.estudiados ? 'baja' : 'igual',
   };
-  return { avance, hoy, semana, anterior, ritmo, ventana, dias, meta, escenarios, estado, habitos };
+  const ritmoTemas = temasHechos.filter((t) => t.cuando > now - ventana * DIA).length / ventana;
+  return { avance, hoy, semana, anterior, ritmo, ritmoTemas, ventana, dias, meta, escenarios, estado, habitos };
 }
