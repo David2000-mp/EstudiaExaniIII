@@ -54,9 +54,10 @@ async function cargaAprobados() {
   const marca = (k, ok) => { (ok ? A.aprobados : A.reprobados).add(k); (ok ? A.reprobados : A.aprobados).delete(k); };
   for (const v of hist) {
     if (v.temas) Object.entries(v.temas).forEach(([k, r]) => marca(k, r.aprobado));
-    else if (v.tema && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
+    else if (v.tema && !v.tema.diag && !v.diag && v.resultado.global.total && v.resultado.global.aciertos / v.resultado.global.total >= DOMINIO_UMBRAL) marca(v.tema.area + '|' + v.tema.tema, true);
   }
   A.vistos = subtemasVistos(hist, A.state.log, A.bank);
+  A.porRepasar = porRepasar(hist, A.state.log, A.bank);
   for (const k of Object.keys(A.lecciones)) {
     const [area, t] = k.split('|'), filas = filasDeTema(area, t);
     if (!filas.length) continue;

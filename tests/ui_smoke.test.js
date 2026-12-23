@@ -856,3 +856,27 @@ test('otra_cuenta_no_recibe_el_progreso_de_la_anterior', async () => {
   entra('ana@x.mx');
   assert.equal(A('baseLocal()'), 'ceneval-lab', 'la primera cuenta conserva su base');
 });
+
+test('diagnostico_del_tema_desde_mi_ruta_dice_que_subtemas_repasar', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const boton = findAll(app, (n) => n.tag === 'button' && n.attrs['data-diagtema'] === 'Álgebra')[0];
+  assert.ok(boton, 'falta el botón en Mi ruta');
+  await A("examenTema('matematico', 'Álgebra', 0, true)");
+  const subtemas = A("filasDeTema('matematico', 'Álgebra').map((f) => f.titulo)");
+  const ids = A('A.sesion.tema.ids');
+  assert.equal(ids.length, subtemas.length * 3);
+  // Falla solo las del primer subtema; el resto, bien.
+  A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = q.leccion === ${JSON.stringify(subtemas[0])} ? Object.keys(q.opciones).find((l) => l !== q.clave) || 'Z' : q.clave;`);
+  A('location.hash = "#/simulacro"; EX = { sess: A.sesion, exam: buildFromSess(A.sesion), timer: null }');
+  await A('finishExam()');
+  assert.ok(textOf(app).includes('Qué repasar'));
+  assert.deepEqual([...A('A.porRepasar.keys()')], ['matematico|' + subtemas[0]]);
+  assert.ok(!A("A.aprobados.has('matematico|Álgebra')"));
+  await render('#/ruta');
+  assert.ok(textOf(app).includes('1 por repasar'));
+  // Si después demuestras ese subtema en su examen (4 de 5), deja de salir por repasar.
+  A(`for (const q of A.bank.filter((x) => x.area === 'matematico' && x.leccion === ${JSON.stringify(subtemas[0])}).slice(0, 5)) A.state.log.push({ id: q.id, correcta: true, ex: true, ms: 1, now: Date.now() + 1000 });`);
+  await A('cargaAprobados()');
+  assert.equal(A('A.porRepasar.size'), 0);
+});
