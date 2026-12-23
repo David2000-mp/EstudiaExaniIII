@@ -352,7 +352,7 @@ test('reading_section_groups_every_question_under_its_text_without_repeats', asy
   const { app, render, A } = await boot();
   A('A.aviso = ""');
   assert.equal(A('textosLectura(A.bank).textos.length'), 18);
-  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 252);
+  assert.equal(A('textosLectura(A.bank).fragmentos.length'), 255);
   assert.equal(A("textosLectura(A.bank).textos.find((t) => t.id === 'sim1-086').preguntas.length"), 3, 'el texto repetido en dos simulacros cuenta una vez');
   await render('#/lectura');
   const txt = textOf(app);
