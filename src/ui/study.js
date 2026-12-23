@@ -92,7 +92,7 @@ const conEdiciones = (c) => ({ ...c, ...((A.ankiEdits || {})[c.id] || {}) });
 const guardaAnki = () => Promise.all([A.store.put('config', 'ankiEdits', A.ankiEdits), A.store.put('config', 'ankiExport', A.ankiExport)]);
 
 function seleccionAnki(a, t, contenido) {
-  const delTema = A.tarjetas.filter((c) => c.area === a && c.tema === t);
+  const delTema = A.tarjetas.filter((c) => c.area === a && c.tema === t && !c.imgF);   // el archivo de texto para Anki no lleva imágenes
   const lista = contenido === 'curado' ? delTema.filter((c) => deTipo(c, 'teoria', 'tip', 'problema'))
     : contenido === 'formulas' ? delTema.filter((c) => deTipo(c, 'formula'))
     : contenido === 'curado+formulas' ? delTema.filter((c) => c.curada) : delTema;

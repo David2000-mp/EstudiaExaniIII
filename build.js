@@ -63,6 +63,7 @@ async function main() {
     fs.mkdirSync(path.join(dist, 'icons'), { recursive: true });
     for (const f of ['index.html', 'sw.js', 'manifest.webmanifest']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
     for (const f of fs.readdirSync(path.join(root, 'icons'))) fs.copyFileSync(path.join(root, 'icons', f), path.join(dist, 'icons', f));
+    fs.cpSync(path.join(root, 'mazo'), path.join(dist, 'mazo'), { recursive: true });   // imágenes del mazo, se piden al verlas
   }
   console.log(`index.html: ${(html.length / 1024).toFixed(0)} KB, ${files.length} módulos`);
 }

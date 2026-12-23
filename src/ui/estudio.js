@@ -361,6 +361,12 @@ function cajaPorQue(area, t) {
     h('small', {}, antes ? ` Viene después de «${antes}»` : ' Es el primero de la ruta', despues ? ` y te lleva a «${despues}».` : ' y cierra la ruta de esta área.'));
 }
 
+// Imágenes de tu mazo. Con «tapas» (porcentajes), cada recuadro se destapa al tocarlo; al mostrar la respuesta ya no hay ninguno.
+function imagenes(rutas, tapas, etiqueta) {
+  return (rutas || []).map((src) => h('div', { class: 'tapada' }, h('img', { src, alt: etiqueta, loading: 'lazy' }),
+    (tapas || []).map(([x, y, w, alto], i) => h('button', { 'aria-label': 'Destapar recuadro ' + (i + 1), style: `left:${x}%;top:${y}%;width:${w}%;height:${alto}%`, onclick: (e) => e.target.remove() }, '?'))));
+}
+
 function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
   const cola0 = cola.slice(), q = cola.slice(); let hechas = 0, again = 0, revelada = false;
   const paint = () => {
@@ -383,8 +389,8 @@ function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
     const botones = [[1, 'Otra vez'], [2, 'Difícil'], [3, 'Bien'], [4, 'Fácil']].map(([cal, t]) =>
       h('button', { class: 'btn' + (cal === 3 ? '' : ' alt'), onclick: () => califica(cal) }, h('b', {}, t), h('small', {}, etiquetaIntervalo(programaTarjeta(srs[c.id], cal, now)))));
     page('#/aula', h('h1', {}, titulo), h('p', { class: 'muted' }, `Quedan ${q.length} · ${nueva ? 'Nueva' : 'Repaso'}${c.contexto ? ' · ' + c.contexto : ''}`),
-      h('div', { class: 'flash' }, h('div', { class: 'leccion' }, c.frente),
-        revelada ? h('div', { class: 'flashback' }, h('hr', {}), h('div', { class: 'leccion' }, c.reverso), c.explicacion ? h('div', { class: 'leccion muted' }, (c.tipo === 'formula' ? 'Significado y condiciones: ' : 'Por qué: ') + c.explicacion) : null) : null),
+      h('div', { class: 'flash' }, h('div', { class: 'leccion' }, c.frente), imagenes(c.imgF, revelada ? null : c.tapas, 'Imagen de la pregunta'),
+        revelada ? h('div', { class: 'flashback' }, h('hr', {}), h('div', { class: 'leccion' }, c.reverso), imagenes(c.imgB, null, 'Imagen de la respuesta'), c.explicacion ? h('div', { class: 'leccion muted' }, (c.tipo === 'formula' ? 'Significado y condiciones: ' : 'Por qué: ') + c.explicacion) : null) : null),
       revelada ? h('div', { class: 'row califica' }, botones) : h('button', { class: 'btn', onclick: () => { revelada = true; paint(); } }, 'Mostrar respuesta'),
       h('p', { class: 'muted' }, ORIGEN_ETIQUETA[c.origen] || ''));
   };
@@ -400,6 +406,7 @@ function viewRepaso(areaPedida) {
     h('p', {}, 'Repaso espaciado, como en Anki: ves la pregunta, intentas recordar, muestras la respuesta y dices qué tan bien la sabías. Lo que fallas vuelve en minutos; lo que dominas, en días y luego semanas.'),
     h('div', { class: 'grid' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar hoy'), h('div', { class: 'tile' }, h('big', {}, Math.min(10, c.nuevas)), `nuevas para hoy · ${c.nuevas} disponibles`), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => runRepaso(lista(10), { titulo: 'Repaso' + (area ? ': ' + AREA_NOMBRE[area] : '') }) }, 'Empezar (repasos + 10 nuevas)'),
-      h('button', { class: 'btn alt', onclick: () => runRepaso(lista(0), { titulo: 'Solo repasos' }) }, 'Solo repasos vencidos')),
+      h('button', { class: 'btn alt', onclick: () => runRepaso(lista(0), { titulo: 'Solo repasos' }) }, 'Solo repasos vencidos'),
+      h('button', { class: 'btn alt', onclick: () => runRepaso(A.tarjetas.filter((t) => t.imgF && (!area || t.area === area)), { titulo: 'Tarjetas con imagen' }) }, 'Tarjetas con imagen')),
     h('p', { class: 'muted' }, 'Las nuevas siguen el orden de la ruta de estudio, para que veas primero teoría y después tips, problemas y fórmulas de cada tema.'));
 }

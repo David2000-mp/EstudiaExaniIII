@@ -63,7 +63,7 @@ function pausaPestana() {
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
-  A.tarjetas = D.tarjetas || []; A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
+  A.tarjetas = (D.tarjetas || []).concat(D.tarjetas_imagen || []); A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
   await unaSolaPestana(typeof navigator !== 'undefined' && navigator.locks, pausaPestana);   // antes de leer nada
   try { A.store = await createIdbStore(); }
   catch (e) {

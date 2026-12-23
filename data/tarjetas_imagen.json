@@ -1,0 +1,1607 @@
+[
+ {
+  "id": "img-001",
+  "area": "matematico",
+  "tema": "Trigonometría",
+  "subtema": "Seno, coseno, tangente y ángulos notables",
+  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Teorema del seno. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmphvau90zt.jpg"
+  ],
+  "tapas": [
+   [
+    0.7,
+    2.7,
+    99.2,
+    24.8
+   ],
+   [
+    7,
+    44.7,
+    12.4,
+    18
+   ],
+   [
+    25.1,
+    39.4,
+    10,
+    23
+   ],
+   [
+    41.2,
+    39.1,
+    13.5,
+    23.6
+   ]
+  ]
+ },
+ {
+  "id": "img-002",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Niveles de medición",
+  "leccion": "Niveles de medición",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Tipos de variables estadísticas. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmp60g69cd7.jpg"
+  ],
+  "tapas": [
+   [
+    73.8,
+    10.5,
+    21.3,
+    7
+   ],
+   [
+    73.8,
+    35.8,
+    22.4,
+    5.9
+   ],
+   [
+    73.8,
+    60.5,
+    21.3,
+    9.4
+   ],
+   [
+    74.6,
+    88.8,
+    21.3,
+    8.2
+   ]
+  ]
+ },
+ {
+  "id": "img-003",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Giro en el plano. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmppx05ibgh.jpg"
+  ],
+  "tapas": [
+   [
+    58,
+    69.3,
+    18.3,
+    7.6
+   ]
+  ]
+ },
+ {
+  "id": "img-004",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Lados del triángulo rectángulo. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmpj5er4kit.jpg"
+  ],
+  "tapas": [
+   [
+    21.8,
+    13.6,
+    27,
+    46.6
+   ],
+   [
+    66,
+    9.2,
+    11,
+    74.9
+   ],
+   [
+    25.7,
+    87.4,
+    43.9,
+    10.6
+   ]
+  ]
+ },
+ {
+  "id": "img-005",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Volumen y área superficial de sólidos",
+  "leccion": "Volumen y área superficial de sólidos",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Cuerpo de revolución. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmppj1sx_fg.jpg"
+  ],
+  "tapas": [
+   [
+    46.8,
+    38.2,
+    8.7,
+    30.7
+   ],
+   [
+    22,
+    90.2,
+    16.4,
+    7.6
+   ],
+   [
+    14.8,
+    26.8,
+    22.1,
+    40.7
+   ]
+  ]
+ },
+ {
+  "id": "img-006",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Pasos para resolver un problema con ecuaciones. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmprz4eej7j.jpg"
+  ],
+  "tapas": [
+   [
+    10.6,
+    16.6,
+    77.3,
+    10.2
+   ],
+   [
+    12.1,
+    29.5,
+    64,
+    9.9
+   ],
+   [
+    12.4,
+    44.7,
+    77.6,
+    7.9
+   ],
+   [
+    12.4,
+    59,
+    82.4,
+    7.9
+   ],
+   [
+    13.3,
+    74.5,
+    31.5,
+    7
+   ],
+   [
+    12.4,
+    89.4,
+    33.1,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "img-007",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "leccion": "Razones, tasas y proporcionalidad",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Equivalencias de unidades. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmpqtcs57sa.jpg"
+  ],
+  "tapas": [
+   [
+    47.3,
+    11.3,
+    30,
+    33.6
+   ],
+   [
+    46.6,
+    51.6,
+    32.2,
+    30.1
+   ]
+  ]
+ },
+ {
+  "id": "img-008",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "leccion": "Codificación, categorías, temas y análisis de contenido",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Para qué sirve la codificación. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmp_5fubyzi.jpg"
+  ],
+  "tapas": [
+   [
+    41.9,
+    0,
+    52.3,
+    26.4
+   ]
+  ]
+ },
+ {
+  "id": "img-009",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "leccion": "Tamaño de muestra, error, confianza y saturación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Error muestral. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/p-0c837fa3bc972557.jpg"
+  ],
+  "tapas": [
+   [
+    4.7,
+    19.8,
+    79.9,
+    18.6
+   ],
+   [
+    22.8,
+    40.6,
+    62.7,
+    8
+   ],
+   [
+    22.3,
+    51.9,
+    62.7,
+    6.7
+   ]
+  ]
+ },
+ {
+  "id": "img-010",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Ortografía de los ordinales. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmp26ol23ix.jpg"
+  ],
+  "tapas": [
+   [
+    29.2,
+    3,
+    4.6,
+    16.5
+   ],
+   [
+    27.6,
+    30.4,
+    4.9,
+    15.3
+   ],
+   [
+    29.7,
+    55.1,
+    4.1,
+    14.6
+   ],
+   [
+    32,
+    80.3,
+    4.6,
+    16.8
+   ]
+  ]
+ },
+ {
+  "id": "img-011",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Terminaciones con s. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmpbte2hpyy.jpg"
+  ],
+  "tapas": [
+   [
+    32.2,
+    1.8,
+    8.4,
+    24
+   ],
+   [
+    36.5,
+    43.2,
+    11,
+    29.5
+   ],
+   [
+    80.1,
+    50.3,
+    4.3,
+    25.6
+   ],
+   [
+    82.4,
+    9.4,
+    4.3,
+    22.9
+   ]
+  ]
+ },
+ {
+  "id": "img-012",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Terminación de estos sustantivos. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmp30mj6n6_.jpg"
+  ],
+  "tapas": [
+   [
+    73.8,
+    2.4,
+    11.5,
+    21.6
+   ],
+   [
+    72.2,
+    30.6,
+    10.4,
+    19.5
+   ],
+   [
+    67.6,
+    61.7,
+    13.6,
+    20.7
+   ]
+  ]
+ },
+ {
+  "id": "img-013",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Terminación de estos sustantivos abstractos. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/tmpyb5qr5km.jpg"
+  ],
+  "tapas": [
+   [
+    17.5,
+    18.4,
+    6.4,
+    18.5
+   ],
+   [
+    54.7,
+    14.3,
+    5.7,
+    24.7
+   ],
+   [
+    86.1,
+    17.4,
+    7,
+    22.6
+   ]
+  ]
+ },
+ {
+  "id": "img-014",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Qué indica cada número de una fracción. Di qué va en cada recuadro y tócalo para comprobarlo.",
+  "reverso": "",
+  "imgF": [
+   "mazo/p-f77730f3b4befa82.jpg"
+  ],
+  "tapas": [
+   [
+    35.4,
+    7,
+    53.9,
+    33.8
+   ],
+   [
+    34.8,
+    59.1,
+    63.5,
+    36.5
+   ]
+  ]
+ },
+ {
+  "id": "img-015",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "leccion": "Jerarquía de operaciones y números enteros",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Por qué esta operación se resuelve en este orden?",
+  "reverso": "Primero la división y la multiplicación, de izquierda a derecha; al final la suma.",
+  "imgF": [
+   "mazo/p-51555a58d43e7ee0.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-016",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Jerarquía de operaciones y números enteros",
+  "leccion": "Jerarquía de operaciones y números enteros",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Por qué se resuelve primero el cuadrado?",
+  "reverso": "Porque se empieza dentro del paréntesis, y ahí la potencia va antes que la multiplicación.",
+  "imgF": [
+   "mazo/p-e870f28d447c4d1a.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-017",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Divisibilidad, números primos, MCD y MCM",
+  "leccion": "Divisibilidad, números primos, MCD y MCM",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se obtiene el máximo común divisor por factores primos?",
+  "reverso": "Se descomponen los números y se multiplican solo los factores primos comunes.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-17973dc12c358d3c.jpg"
+  ]
+ },
+ {
+  "id": "img-018",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Cuando los denominadores son iguales, ¿cómo se suman las fracciones?",
+  "reverso": "Se suman los numeradores y se conserva el denominador: 3/4.",
+  "imgF": [
+   "mazo/p-4659f67c557354ed.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-019",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve esta suma de fracciones.",
+  "reverso": "Multiplicación cruzada: 6/8, que se simplifica a 3/4.",
+  "imgF": [
+   "mazo/p-38a3250ea8c4dfcf.jpg"
+  ],
+  "imgB": [
+   "mazo/p-a14b87e9b4a0ff7d.jpg"
+  ]
+ },
+ {
+  "id": "img-020",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve esta suma de fracciones.",
+  "reverso": "31/20, es decir, 1 11/20.",
+  "imgF": [
+   "mazo/p-26d96108b176297d.jpg"
+  ],
+  "imgB": [
+   "mazo/p-a9a030f5155104d2.jpg"
+  ]
+ },
+ {
+  "id": "img-021",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve esta resta de fracciones.",
+  "reverso": "(9 − 4) / 12 = 5/12.",
+  "imgF": [
+   "mazo/p-edd9096c44209d46.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-022",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve esta multiplicación de fracciones.",
+  "reverso": "Numerador por numerador y denominador por denominador: 1/4.",
+  "imgF": [
+   "mazo/p-5d15621cff835191.jpg"
+  ],
+  "imgB": [
+   "mazo/p-d713f63f635726e2.jpg"
+  ]
+ },
+ {
+  "id": "img-023",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve esta división de fracciones.",
+  "reverso": "Multiplicación cruzada: (3 × 7) / (10 × 2) = 21/20.",
+  "imgF": [
+   "mazo/p-d62d97ab00f07880.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-024",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué es una recta tangente?",
+  "reverso": "La recta que toca la curva en un punto y lleva ahí su misma dirección.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-f2567f3dd6d9c55c.jpg"
+  ]
+ },
+ {
+  "id": "img-025",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuál es la fórmula del punto medio?",
+  "reverso": "Se promedian las coordenadas de los extremos.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-bc14ec005c592109.jpg",
+   "mazo/p-fd6816324c4a4023.jpg"
+  ]
+ },
+ {
+  "id": "img-026",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué es el punto medio de un segmento?",
+  "reverso": "El punto que lo divide en dos segmentos de igual longitud.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-01627adad57eee1b.jpg"
+  ]
+ },
+ {
+  "id": "img-027",
+  "area": "matematico",
+  "tema": "Geometría analítica y funciones",
+  "subtema": "Plano cartesiano, pendiente y distancia",
+  "leccion": "Plano cartesiano, pendiente y distancia",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Halla la medida de AM si M es el punto medio.",
+  "reverso": "Se iguala AM = MB, se despeja x = 4 y AM = 10.",
+  "imgF": [
+   "mazo/p-c319d3c678ff8586.jpg"
+  ],
+  "imgB": [
+   "mazo/p-9aa655805d8528c0.jpg",
+   "mazo/p-e8061bb634311747.jpg"
+  ]
+ },
+ {
+  "id": "img-028",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo: permutaciones y combinaciones",
+  "leccion": "Conteo: permutaciones y combinaciones",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuál es la fórmula de la permutación?",
+  "reverso": "nPr = n! / (n − r)!",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-d5704025f8077a1d.jpg"
+  ]
+ },
+ {
+  "id": "img-029",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo: permutaciones y combinaciones",
+  "leccion": "Conteo: permutaciones y combinaciones",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuál es la fórmula de la combinación?",
+  "reverso": "nCr = n! / [(n − r)! r!]",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-638864ebd9e47351.jpg"
+  ]
+ },
+ {
+  "id": "img-030",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "leccion": "Varianza y desviación estándar",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se calcula la varianza de una muestra?",
+  "reverso": "Suma de las diferencias al cuadrado respecto de la media, entre n − 1.",
+  "imgF": [],
+  "imgB": [
+   "mazo/460px-calculate_va.jpg"
+  ]
+ },
+ {
+  "id": "img-031",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "leccion": "Varianza y desviación estándar",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué cambia la fórmula de la varianza entre población y muestra?",
+  "reverso": "La población divide entre n y la muestra entre n − 1.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-5e9bb4e1849ee7cc.jpg"
+  ]
+ },
+ {
+  "id": "img-032",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "leccion": "Varianza y desviación estándar",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué se está calculando aquí?",
+  "reverso": "La varianza poblacional de las edades.",
+  "imgF": [
+   "mazo/p-e12bcc7ad8101f1b.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-033",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Varianza y desviación estándar",
+  "leccion": "Varianza y desviación estándar",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se obtiene la desviación estándar a partir de la varianza?",
+  "reverso": "Con su raíz cuadrada: √1.04 años.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-07a88578237bef34.jpg"
+  ]
+ },
+ {
+  "id": "img-034",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué teorema enuncia esta frase y cuál es su fórmula?",
+  "reverso": "El teorema de Pitágoras: a² + b² = c².",
+  "imgF": [
+   "mazo/p-537ac80bf8345e5e.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-035",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "En este triángulo, ¿cuál es la hipotenusa?",
+  "reverso": "El lado de 5 cm, el opuesto al ángulo de 90°.",
+  "imgF": [
+   "mazo/p-b865c02f7de29f7c.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-036",
+  "area": "matematico",
+  "tema": "Geometría",
+  "subtema": "Teorema de Pitágoras y triángulos rectángulos",
+  "leccion": "Teorema de Pitágoras y triángulos rectángulos",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se halla el cateto a?",
+  "reverso": "a² = c² − b² = 100 − 64 = 36, así que a = 6 cm.",
+  "imgF": [
+   "mazo/p-165181b7624f3fd7.jpg",
+   "mazo/p-1a0ddcd497123db7.jpg"
+  ],
+  "imgB": [
+   "mazo/p-7e1afbe2633ce74c.jpg"
+  ]
+ },
+ {
+  "id": "img-037",
+  "area": "matematico",
+  "tema": "Cálculo",
+  "subtema": "Derivadas: tasa de cambio y reglas básicas",
+  "leccion": "Derivadas: tasa de cambio y reglas básicas",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué calcula esta fórmula?",
+  "reverso": "La razón de cambio promedio.",
+  "imgF": [
+   "mazo/p-bf483f2f7e631ada.jpg"
+  ],
+  "imgB": [
+   "mazo/p-1d938b9116ab23c9.jpg"
+  ]
+ },
+ {
+  "id": "img-038",
+  "area": "matematico",
+  "tema": "Probabilidad y estadística",
+  "subtema": "Estadística: desviación estándar, cuartiles y diagrama de cajas",
+  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué representa cada marca del diagrama de caja?",
+  "reverso": "Mínimo, primer cuartil (Q1), mediana (Q2), tercer cuartil (Q3) y máximo.",
+  "imgF": [
+   "mazo/p-ba22d87c30e4fbaf.jpg"
+  ],
+  "imgB": [
+   "mazo/p-8523ea145f7eef97.jpg"
+  ]
+ },
+ {
+  "id": "img-039",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuáles son los pasos del método de sustitución?",
+  "reverso": "Despejar una incógnita, sustituirla en la otra ecuación, resolver y hallar la segunda.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-8f484502e952ba73.jpg"
+  ]
+ },
+ {
+  "id": "img-040",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo funciona el método de eliminación?",
+  "reverso": "Se suman o restan las ecuaciones para cancelar una incógnita.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-c9e88fe0c37b8986.jpg",
+   "mazo/p-150f8c282afc24f4.jpg"
+  ]
+ },
+ {
+  "id": "img-041",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo funciona el método de sustitución?",
+  "reverso": "Se despeja una incógnita y se reemplaza en la otra ecuación.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-ebba9bd51c5a5b2c.jpg"
+  ]
+ },
+ {
+  "id": "img-042",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo funciona el método de igualación?",
+  "reverso": "Se despeja la misma incógnita en ambas y se igualan.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-7a0f82a76f53252a.jpg"
+  ]
+ },
+ {
+  "id": "img-043",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Sistemas de ecuaciones lineales 2×2",
+  "leccion": "Sistemas de ecuaciones lineales 2×2",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Resuelve x + y = 42 con x = 5y.",
+  "reverso": "Por sustitución: 6y = 42, y = 7 (entonces x = 35).",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-0ad3809e251ea4c6.jpg"
+  ]
+ },
+ {
+  "id": "img-044",
+  "area": "matematico",
+  "tema": "Álgebra",
+  "subtema": "Ecuaciones cuadráticas y sistemas con casos especiales",
+  "leccion": "Ecuaciones cuadráticas y sistemas con casos especiales",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuál gráfica representa un sistema 2×2 con solución única?",
+  "reverso": "La que tiene dos rectas que se cruzan en un solo punto.",
+  "imgF": [
+   "mazo/p-3a75f2539b51b8a8.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-045",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "leccion": "Razones, tasas y proporcionalidad",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Convierte 75 km/h a km por minuto.",
+  "reverso": "75 ÷ 60 = 1.25 km/min.",
+  "imgF": [
+   "mazo/p-2699f01fe803ed2a.jpg"
+  ],
+  "imgB": [
+   "mazo/p-7ef67246282ee366.jpg"
+  ]
+ },
+ {
+  "id": "img-046",
+  "area": "matematico",
+  "tema": "Aritmética",
+  "subtema": "Razones, tasas y proporcionalidad",
+  "leccion": "Razones, tasas y proporcionalidad",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Convierte 3.0 km/h a metros por minuto.",
+  "reverso": "3 000 ÷ 60 = 50 m/min.",
+  "imgF": [
+   "mazo/p-add780540e735741.jpg"
+  ],
+  "imgB": [
+   "mazo/p-275b5d29684c6435.jpg"
+  ]
+ },
+ {
+  "id": "img-047",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Enfoques cuantitativo, cualitativo y mixto",
+  "leccion": "Enfoques cuantitativo, cualitativo y mixto",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuáles son las fases del proceso cualitativo?",
+  "reverso": "Idea, planteamiento, inmersión en el campo, diseño, muestra, recolección, análisis, interpretación y reporte.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-868247f666b425c5.jpg"
+  ]
+ },
+ {
+  "id": "img-048",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo: permutaciones y combinaciones",
+  "leccion": "Conteo: permutaciones y combinaciones",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuál de estas fórmulas es de permutaciones y cuál de combinaciones?",
+  "reverso": "Sin r! en el denominador: permutaciones. Con r!: combinaciones.",
+  "imgF": [
+   "mazo/p-f27eae497b232f0a.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-049",
+  "area": "matematico",
+  "tema": "Conjuntos y conteo",
+  "subtema": "Conteo: permutaciones y combinaciones",
+  "leccion": "Conteo: permutaciones y combinaciones",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué representan n y r en permutaciones y combinaciones?",
+  "reverso": "n es el total de elementos y r los que se seleccionan.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-75db9f096e8cb741.jpg"
+  ]
+ },
+ {
+  "id": "img-050",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Codificación cualitativa: abierta, axial y selectiva",
+  "leccion": "Codificación cualitativa: abierta, axial y selectiva",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cuáles son las tres fases de la codificación?",
+  "reverso": "Abierta, axial y selectiva.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-0bfec1621b36457b.jpg"
+  ]
+ },
+ {
+  "id": "img-051",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Codificación cualitativa: abierta, axial y selectiva",
+  "leccion": "Codificación cualitativa: abierta, axial y selectiva",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste la codificación abierta?",
+  "reverso": "En identificar conceptos y asignarles códigos.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-3f075755ccba2f18.jpg"
+  ]
+ },
+ {
+  "id": "img-052",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Codificación cualitativa: abierta, axial y selectiva",
+  "leccion": "Codificación cualitativa: abierta, axial y selectiva",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste la codificación axial?",
+  "reverso": "En agrupar y relacionar los códigos en categorías más amplias.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-370f90cd007c1357.jpg"
+  ]
+ },
+ {
+  "id": "img-053",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "leccion": "Codificación, categorías, temas y análisis de contenido",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste el análisis temático?",
+  "reverso": "En identificar y analizar patrones o temas dentro de los datos.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-818c591392ee512e.jpg"
+  ]
+ },
+ {
+  "id": "img-054",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "leccion": "Codificación, categorías, temas y análisis de contenido",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste el análisis de contenido?",
+  "reverso": "En revisar textos para identificar patrones, temas recurrentes e ideas clave.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-58cc3edf678c098e.jpg"
+  ]
+ },
+ {
+  "id": "img-055",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Codificación, categorías, temas y análisis de contenido",
+  "leccion": "Codificación, categorías, temas y análisis de contenido",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué es el análisis del discurso?",
+  "reverso": "El estudio de cómo el lenguaje refleja y construye la realidad.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-9fd3cead44c9ac05.jpg"
+  ]
+ },
+ {
+  "id": "img-056",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y tipos de muestreo",
+  "leccion": "Población, muestra y tipos de muestreo",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste el muestreo sistemático?",
+  "reverso": "El primer elemento se elige al azar y los demás a intervalos fijos.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-1794a486731811ff.jpg"
+  ]
+ },
+ {
+  "id": "img-057",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Población, muestra y tipos de muestreo",
+  "leccion": "Población, muestra y tipos de muestreo",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿En qué consiste el muestreo estratificado?",
+  "reverso": "La población se divide en grupos parecidos y se sortea dentro de cada uno.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-e8e6456f123aea56.jpg"
+  ]
+ },
+ {
+  "id": "img-058",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué alcances puede tener un diseño transversal?",
+  "reverso": "Exploratorio, descriptivo o correlacional-causal.",
+  "imgF": [
+   "mazo/p-3bb327c4a9a73746.jpg"
+  ],
+  "imgB": []
+ },
+ {
+  "id": "img-059",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "leccion": "Diseños transversales, longitudinales, cohorte y casos-controles",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Qué tipos de diseño longitudinal muestra la imagen?",
+  "reverso": "De tendencia y de evolución de grupo (además existen los de panel).",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-97559dd67bd66617.jpg"
+  ]
+ },
+ {
+  "id": "img-060",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "leccion": "Tamaño de muestra, error, confianza y saturación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se calcula el tamaño de muestra con población finita?",
+  "reverso": "Con la fórmula que incluye N, el tamaño de la población.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-03ab88b48d010371.jpg"
+  ]
+ },
+ {
+  "id": "img-061",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "leccion": "Tamaño de muestra, error, confianza y saturación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se calcula la muestra con población infinita?",
+  "reverso": "n = Z² p q / e²",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-a3bf2771b5e69cbf.jpg"
+  ]
+ },
+ {
+  "id": "img-062",
+  "area": "metodologia",
+  "tema": "Método",
+  "subtema": "Tamaño de muestra, error, confianza y saturación",
+  "leccion": "Tamaño de muestra, error, confianza y saturación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Si no se conocen p y q, ¿qué valores se usan?",
+  "reverso": "50 % y 50 %, que dan la muestra más grande.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-a1ed82a66103488c.jpg"
+  ]
+ },
+ {
+  "id": "img-063",
+  "area": "metodologia",
+  "tema": "Resultados",
+  "subtema": "Revisión de literatura, citas, referencias y resultados",
+  "leccion": "Revisión de literatura, citas, referencias y resultados",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se relacionan revisión de literatura, revisión sistemática y metaanálisis?",
+  "reverso": "El metaanálisis es un tipo de revisión sistemática, y esta un tipo de revisión de literatura; combina estadísticamente resultados.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-7b95b66635baf979.jpg"
+  ]
+ },
+ {
+  "id": "img-064",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación y puntuación",
+  "leccion": "Acentuación y puntuación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se usa la coma cuando la condición va antes de la consecuencia?",
+  "reverso": "Se separa la condición con coma, como en el ejemplo.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-10ba5e12bbff168c.jpg"
+  ]
+ },
+ {
+  "id": "img-065",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Acentuación y puntuación",
+  "leccion": "Acentuación y puntuación",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Cómo se usa la coma para no repetir un verbo?",
+  "reverso": "La coma ocupa el lugar del verbo omitido.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-e698f6cebdc683a4.jpg"
+  ]
+ },
+ {
+  "id": "img-066",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Con qué letra se escriben las terminaciones -aba, -abas, -aban?",
+  "reverso": "Con b. Ojo: la imagen dice «pretérito perfecto», pero es el pretérito imperfecto (copretérito).",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-9d670df4cce573e1.jpg"
+  ]
+ },
+ {
+  "id": "img-067",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Después de b, d o n, ¿se escribe b o v?",
+  "reverso": "v: advertencia, envolver, obvio.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-f3ae107484ac242a.jpg"
+  ]
+ },
+ {
+  "id": "img-068",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "¿Con qué letra se escriben esdrújulas como estas terminadas en -ice?",
+  "reverso": "Con c: índice, ápice, vértice.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-25adf9438ab10591.jpg"
+  ]
+ },
+ {
+  "id": "img-069",
+  "area": "redaccion",
+  "tema": "Ortográfica",
+  "subtema": "Ortografía: b/v, g/j, c/s/z y h",
+  "leccion": "Ortografía: b/v, g/j, c/s/z y h",
+  "dificultad": "intermedia",
+  "tags": [
+   "Mazo_CENEVAL"
+  ],
+  "origen": "material",
+  "tipo": "teoria",
+  "frente": "Cuando una palabra termina en z, ¿qué pasa en el plural?",
+  "reverso": "La z cambia a c: luz, luces.",
+  "imgF": [],
+  "imgB": [
+   "mazo/p-b39344c9398b57fb.jpg"
+  ]
+ }
+]

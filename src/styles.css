@@ -74,6 +74,8 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .temarow .nm{flex:1;font-weight:600}
 .temarow .ct{color:var(--muted);font-size:.85rem}
 .sub{margin:8px 0;color:var(--muted);font-size:.92rem}
+.tapada{position:relative;width:fit-content;max-width:100%;margin:10px auto}.tapada img{display:block;max-width:100%;height:auto}
+.tapada button{position:absolute;padding:0;background:#ffeba2;border:2px solid #2d2d2d;color:#2d2d2d;font-weight:700;cursor:pointer}
 .chip{padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:650;background:#ececf4;color:#555a78;white-space:nowrap}
 .chip.dominado{background:var(--ok-soft);color:#166534}.chip.en-progreso{background:var(--warn-soft);color:#92580a}.chip.por-reforzar{background:#fde8e8;color:#9b1c1c}.chip.no-aprobado{background:#9b1c1c;color:#fff}
 
