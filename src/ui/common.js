@@ -78,6 +78,11 @@ async function persist() { await A.store.put('intentos', 'state', A.state); }
 const go = (hash) => { location.hash = hash; };
 // Con hora, para que la sincronización sepa cuál fecha es la más reciente.
 async function guardaFecha(v) { await A.store.put('config', 'fechaExamenTs', Date.now()); await A.store.put('config', 'fechaExamen', v); }
+// El navegador avisa de un cambio en cada tecla del año (0002, 0020…): se guarda al pulsar «Guardar», no mientras escribes.
+function campoFecha(valor, alGuardar) {
+  const i = h('input', { 'aria-label': 'Fecha de tu examen', type: 'date', min: '2000-01-01', value: valor });
+  return h('form', { class: 'fecha', onsubmit: async (e) => { e.preventDefault(); await guardaFecha(i.value); alGuardar(); } }, i, h('button', { class: 'btn alt chico' }, 'Guardar'));
+}
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];

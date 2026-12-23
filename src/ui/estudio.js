@@ -127,11 +127,14 @@ function subtemas(area, t) {
 const porGrupo = (fs) => fs.reduce((r, f) => { const g = f.grupo || ''; const u = r[r.length - 1]; (u && u[0] === g ? u[1] : (r.push([g, []]), r[r.length - 1][1])).push(f); return r; }, []);
 
 const poolLeccion = (area, t, f) => A.bank.filter((q) => q.area === area && (f.prof ? q.leccion === f.titulo : q.tema === t));
-// Diagnóstico de un tema: primera ronda de 2 preguntas por subtema, primero las que no has contestado.
-const idsDiagTema = (area, t) => armaDiagnostico(filasDeTema(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos, 2, Date.now() % 1000003, area).ids[area] || [];
+// Diagnóstico de un tema: solo los subtemas que aún no están vistos (todos, si ya lo están), primero las preguntas sin contestar.
+// 3 por subtema; 6 si el tema tiene uno solo, porque 3 son muy pocas para marcar un tema completo.
+const porVer = (area, t) => { const filas = filasDeTema(area, t), faltan = filas.filter((f) => !visto(area, f.titulo)); return faltan.length ? faltan : filas; };
+const idsDiagTema = (area, t) => armaDiagnostico(porVer(area, t).flatMap((f) => poolLeccion(area, t, f)).map((q) => ({ ...q, tema: q.leccion })), A.state.intentos,
+  filasDeTema(area, t).length === 1 ? 6 : 3, Date.now() % 1000003, area).ids[area] || [];
 function botonDiagTema(area, t) {
-  const n = idsDiagTema(area, t).length;
-  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico del tema · desde ${n} preguntas`) : null;
+  const n = idsDiagTema(area, t).length, parte = porVer(area, t).length < filasDeTema(area, t).length;
+  return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico ${parte ? 'de lo que falta' : 'del tema'} · desde ${n} preguntas`) : null;
 }
 const tarjetasLeccion = (area, t, f) => A.tarjetas.filter((c) => c.area === area && (f.prof ? (c.leccion || c.subtema) === f.titulo : c.tema === t));
 const etiquetaLeccion = (f) => !f.prof ? 'Esencial' : /Ceneval|Guía EXANI/i.test(f.fuente || '') ? 'Oficial Ceneval' : /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? 'Complementaria' : 'Refuerzo';
@@ -209,7 +212,7 @@ function viewAprender(areaPedida, tema, leccion) {
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
       h('div', { class: 'row' }, leida(t, f) ? h('span', { class: 'chip dominado' }, '✓ Subtema visto')
-        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar el examen del tema (80 %).')),
+        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar el examen del tema (80 %) o al dominarlo en su diagnóstico.')),
       h('h3', {}, '¿Y ahora?'),
       examen,
       h('div', { class: 'row acciones' },
@@ -262,7 +265,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya dominas. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.

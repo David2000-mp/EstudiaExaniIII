@@ -88,3 +88,18 @@ test('since_the_single_exam_only_the_topic_exam_marks_and_old_marks_stay', () =>
   assert.equal(subtemasVistos([examen(15)], [], bank, lecciones).size, 0);
   assert.equal(subtemasVistos([{ ...examen(20), tema: { area: 'ingles', tema: 't', diag: true } }], [], bank, lecciones).size, 0);
 });
+
+test('a_topic_diagnostic_marks_a_subtopic_with_3_of_3_or_at_most_one_miss_in_5', () => {
+  const bank = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + i, area: 'a', tema: 't', leccion: i < 6 ? 'uno' : 'dos', clave: 'A' }));
+  const diag = (n, malas, marca = true) => ({ fecha: UN_SOLO_EXAMEN + 1, tema: { area: 'a', tema: 't', diag: true, marca, ids: bank.slice(0, n).map((q) => q.id) },
+    resp: Object.fromEntries(bank.slice(0, n).map((q, i) => [q.id, i < malas ? 'B' : 'A'])) });
+  const vistos = (v) => [...subtemasVistos([v], [], bank).keys()];
+  assert.deepEqual(vistos(diag(3, 0)), ['a|uno']);
+  assert.deepEqual(vistos(diag(2, 0)), [], 'dos preguntas son muy pocas');
+  assert.deepEqual(vistos(diag(3, 1)), []);
+  assert.deepEqual(vistos(diag(5, 1)), ['a|uno']);
+  assert.deepEqual(vistos(diag(6, 2)), []);
+  assert.deepEqual(vistos(diag(5, 1, false)), [], 'los diagnósticos anteriores no marcan');
+  // Tampoco por la regla vieja de 4 de 5, aunque sea antes del cambio.
+  assert.deepEqual(vistos({ ...diag(6, 2), fecha: 1 }), []);
+});

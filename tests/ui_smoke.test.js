@@ -871,33 +871,55 @@ test('otra_cuenta_no_recibe_el_progreso_de_la_anterior', async () => {
   assert.equal(A('baseLocal()'), 'ceneval-lab', 'la primera cuenta conserva su base');
 });
 
-test('diagnostico_del_tema_desde_mi_ruta_dice_que_subtemas_repasar', async () => {
+test('diagnostico_del_tema_marca_lo_que_dominas_y_deja_por_repasar_lo_demas', async () => {
   const { app, render, A } = await boot();
+  const subtemas = [...A("filasDeTema('matematico', 'Álgebra').map((f) => f.titulo)")];
+  const boton = () => findAll(app, (n) => n.tag === 'button' && n.attrs['data-diagtema'] === 'Álgebra')[0];
+  // Contesta todo bien salvo lo que diga «mal(subtema, posición dentro de él)».
+  const contesta = (mal) => A(`(() => { const van = {}; for (const id of A.sesion.tema.ids) { const q = A.bank.find((x) => x.id === id); const k = van[q.leccion] = (van[q.leccion] || 0) + 1;
+    A.sesion.resp[id] = (${mal})(q.leccion, k) ? Object.keys(q.opciones).find((l) => l !== q.clave) : q.clave; } })()`);
+  const abre = async () => { await A("examenTema('matematico', 'Álgebra', 0, true)"); A('location.hash = "#/simulacro"; EX = { sess: A.sesion, exam: buildFromSess(A.sesion), timer: null }'); };
   await render('#/ruta');
-  const boton = findAll(app, (n) => n.tag === 'button' && n.attrs['data-diagtema'] === 'Álgebra')[0];
-  assert.ok(boton, 'falta el botón en Mi ruta');
-  await A("examenTema('matematico', 'Álgebra', 0, true)");
-  const subtemas = A("filasDeTema('matematico', 'Álgebra').map((f) => f.titulo)");
-  const ids = A('A.sesion.tema.ids');
-  assert.equal(ids.length, subtemas.length * 2, 'primera ronda: 2 por subtema');
-  // Falla solo las del primer subtema; el resto, bien.
-  A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = q.leccion === ${JSON.stringify(subtemas[0])} ? Object.keys(q.opciones).find((l) => l !== q.clave) || 'Z' : q.clave;`);
-  A('location.hash = "#/simulacro"; EX = { sess: A.sesion, exam: buildFromSess(A.sesion), timer: null }');
+  assert.match(textOf(boton()), /^Diagnóstico del tema/);
+  await abre();
+  assert.equal(A('A.sesion.tema.ids.length'), subtemas.length * 3, 'primera ronda: 3 por subtema');
+  // El primer subtema falla todo; del segundo falla una.
+  const mal = `(s, k) => s === ${JSON.stringify(subtemas[0])} || (s === ${JSON.stringify(subtemas[1])} && k === 1)`;
+  contesta(mal);
   A('nextSection()'); await tick();
-  assert.equal(A('A.sesion.tema.ids.length'), subtemas.length * 2 + 2, 'solo el subtema fallado gana 2 preguntas');
-  assert.equal(A('A.sesion.fin'), false);
-  assert.ok(textOf(app).includes('Segunda ronda: 2 preguntas'));
+  assert.equal(A('A.sesion.tema.ids.length'), subtemas.length * 3 + 2, 'solo donde fallaste una hay 2 más');
+  contesta(mal);
   A('nextSection()'); await tick(); await tick();
   assert.equal(A('A.sesion.fin'), true, 'no hay tercera ronda');
-  assert.ok(textOf(app).includes('Qué repasar') && textOf(app).includes('Riesgo de fallo'));
+  assert.ok(textOf(app).includes('quedan marcados como vistos') && textOf(app).includes('Riesgo de fallo'));
   assert.deepEqual([...A('A.porRepasar.keys()')], ['matematico|' + subtemas[0]]);
+  assert.equal(A(`filasDeTema('matematico', 'Álgebra').filter((f) => visto('matematico', f.titulo)).length`), subtemas.length - 1, '4 de 5 y 3 de 3 quedan vistos');
   assert.ok(!A("A.aprobados.has('matematico|Álgebra')"));
+  // Al repetirlo solo pregunta lo que falta; con 3 de 3 el tema queda marcado sin hacer su examen.
   await render('#/ruta');
-  assert.ok(textOf(app).includes('1 por repasar'));
-  // Si después apruebas el examen del tema, deja de salir por repasar.
-  await A("A.store.put('sesiones', 'hist-luego', { fecha: Date.now() + 1000, tema: { area: 'matematico', tema: 'Álgebra' }, resultado: { porArea: { matematico: { aciertos: 20, total: 20 } }, global: { aciertos: 20, total: 20 } }, resp: {} })");
-  await A('cargaAprobados()');
+  assert.match(textOf(boton()), /^Diagnóstico de lo que falta/);
+  await new Promise((ok) => setTimeout(ok, 5));
+  await abre();
+  assert.equal(A('A.sesion.tema.ids.length'), 3);
+  contesta('() => false');
+  A('nextSection()'); await tick(); await tick();
+  assert.ok(A("A.aprobados.has('matematico|Álgebra')"));
   assert.equal(A('A.porRepasar.size'), 0);
+  assert.ok(textOf(app).includes('El tema queda marcado'));
+});
+
+test('the_exam_date_is_saved_only_when_you_press_save_not_on_each_digit', async () => {
+  const { app, render, A } = await boot();
+  for (const ruta of ['#/', '#/ruta', '#/cuenta']) {
+    await render(ruta);
+    const campo = findAll(app, (n) => n.tag === 'input' && n.attrs.type === 'date')[0];
+    assert.ok(!campo.listeners.change, ruta + ': no se guarda ni redibuja mientras escribes');
+    const forma = findAll(app, (n) => n.tag === 'form' && n.className === 'fecha')[0];
+    campo.value = '2027-03-15';
+    forma.listeners.submit[0]({ preventDefault() {} }); await tick();
+    assert.equal(await A("A.store.get('config', 'fechaExamen')"), '2027-03-15', ruta);
+    await A("guardaFecha('')");
+  }
 });
 
 // Sesión y red simuladas para probar equipos compartidos.
