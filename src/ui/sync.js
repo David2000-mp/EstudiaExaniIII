@@ -208,6 +208,7 @@ async function cerrarYQuitar(msg) {
   if (!ok) { msg.textContent = 'No se quitó nada: no se pudo comprobar que tu avance está en la nube. ' + A.sync.error; return; }
   if (!confirm('Tu avance y tus notas ya están en la nube. Se quitarán de este equipo y se cerrará tu sesión. Un examen a medias no se guarda en la nube y se perderá. ¿Continuar?')) { msg.textContent = ''; return; }
   A.pausada = true; clearTimeout(A.sync.timer);   // que nada vuelva a escribir mientras se quita
+  A.avisa({ pausa: true });   // las otras pestañas dejan de guardar; replaceAll las recarga al final
   cerrarSesion(false);
   await A.store.replaceAll({});
   if (A.base === 'ceneval-lab') localStorage.removeItem('exani-dueno');

@@ -51,20 +51,28 @@ function avisoActualizacion() {
     h('button', { class: 'btn', onclick: () => location.reload() }, 'Actualizar'), h('button', { class: 'btn alt', onclick: (e) => e.target.parentNode.remove() }, 'Luego')));
 }
 
-// Otra pestaña tomó el turno: aquí se quita todo y recargar vuelve a leer lo último del disco.
-function pausaPestana() {
-  A.pausada = true;
-  if (EX && EX.timer) clearInterval(EX.timer);
-  document.body.replaceChildren(h('main', { role: 'alert' }, h('h1', {}, 'La app está abierta en otra pestaña'),
-    h('p', {}, 'Solo una puede guardar a la vez, para no borrar respuestas ni notas. Lo que ya respondiste está guardado.'),
-    h('button', { class: 'btn', onclick: () => location.reload() }, 'Usar aquí')));
+// Varias pestañas a la vez: cada una avisa lo que guardó y las demás lo releen, para que ninguna escriba encima con datos viejos.
+const EN_MEMORIA = ['leidos', 'leidosTs', 'temaEnCurso', 'diagPartes', 'apuntes', 'ultima', 'tarjetaSrs', 'ankiEdits', 'ankiExport'];
+async function relee({ s, k, pausa, recarga }) {
+  if (recarga) return location.reload();
+  if (pausa) { A.pausada = true; clearTimeout(A.sync.timer); return; }   // otra pestaña está quitando los datos: no escribir
+  const v = await A.store.get(s, k);
+  if (k === 'actual') return sigueExamen(v);
+  if (s === 'intentos') A.state = v || emptyState();
+  else if (s === 'config' && EN_MEMORIA.includes(k)) A[k] = v;
+  if (s === 'intentos' || k.startsWith('hist-')) await cargaAprobados();
+}
+function enlazaPestanas() {
+  if (typeof BroadcastChannel === 'undefined') return () => {};
+  const canal = new BroadcastChannel('exani:' + A.base);
+  canal.onmessage = (e) => relee(e.data);
+  return (dato) => canal.postMessage(dato);
 }
 
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
   A.tarjetas = (D.tarjetas || []).concat(D.tarjetas_imagen || []); A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
-  await unaSolaPestana(typeof navigator !== 'undefined' && navigator.locks, pausaPestana);   // antes de leer nada
   A.base = baseLocal();
   try { A.store = await createIdbStore(A.base); }
   catch (e) {
@@ -91,8 +99,12 @@ async function boot() {
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   // Cualquier cambio de progreso programa una sincronización; al abrir o volver a la app también se sincroniza.
-  const put0 = A.store.put.bind(A.store);
-  A.store.put = (...a) => { if (A.pausada) return Promise.resolve(); const r = put0(...a); programaSync(); return r; };
+  const put0 = A.store.put.bind(A.store), borra0 = A.store.replaceAll.bind(A.store);
+  A.avisa = enlazaPestanas();
+  A.store.put = (s, k, v) => { if (A.pausada) return Promise.resolve(); const r = put0(s, k, v).then(() => A.avisa({ s, k })); programaSync(); return r; };
+  A.store.replaceAll = (d) => borra0(d).then(() => A.avisa({ recarga: true }));
+  // Entrar con otra cuenta en una pestaña cambia la base de datos de todas.
+  window.addEventListener('storage', (e) => { if (e.key === 'exani-sync' && !A.pausada && baseLocal() !== A.base) { A.pausada = true; location.reload(); } });
   if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', render);
