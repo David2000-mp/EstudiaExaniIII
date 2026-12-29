@@ -91,6 +91,9 @@ function pasosDeTema(volver = '#/ruta') {
     return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
 }
+// «Listo» es la única medida de avance por tema en toda la app.
+const LISTO_TXT = 'Un tema está listo cuando viste todos sus subtemas, aprobaste su examen (80 %), acertaste 4 de tus últimas 5 preguntas distintas y no tienes errores pendientes.';
+function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
 const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
@@ -169,7 +172,7 @@ async function viewRuta() {
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'En cada tema, el botón te lleva a lo que le falta. «Listo» = subtemas vistos y sin errores pendientes. Los temas van por lo que pesan en el examen (aproximado).'),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
     h('ol', { class: 'ruta' },
       h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' },
         h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('div', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),

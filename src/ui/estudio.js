@@ -83,14 +83,14 @@ function viewPlan() {
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
     h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
-    const ts = rutaPlana(a), dom = ts.filter((t) => estadoTema(a, t).estado === 'dominado').length;
+    const ts = rutaPlana(a), listos = temasListos(ts.map((t) => [a, t])).length;
     const of = A.temario.find((x) => x.area === a);
     return h('div', { class: 'arearow area-' + a }, h('span', { class: 'em' }, AREA_ICON[a]),
-      h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${dom} de ${ts.length} temas dominados` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
-      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(dom / ts.length * 100)}%` })),
+      h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${listos} de ${ts.length} temas listos` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })),
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Por tema'));
   });
-  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: examen del tema aprobado (80 %) y 4 de las últimas 5 preguntas distintas correctas.'),
+  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, LISTO_TXT),
     tarjeta, temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
@@ -174,7 +174,7 @@ function viewAprender(areaPedida, tema, leccion) {
           fs.length ? null : h('a', { class: 'lec-link', href: enlaceTema(area, tm) }, h('span', { class: 'nm' }, 'Sin lección escrita: estudia en la Biblioteca y practica')));
       }))));
 
-  const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${m.estado === 'dominado' ? 'dominado' : 'aún sin dominio'}`;
+  const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${temasListos([[area, t]]).length ? 'listo' : 'aún no está listo'}`;
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
   const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
@@ -262,7 +262,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya dominas. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.

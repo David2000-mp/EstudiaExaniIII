@@ -1607,7 +1607,7 @@ async function viewDashboard() {
   const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t));   // los mismos que cuenta Mi ruta
   const distintas = new Set(A.state.log.map((e) => e.id)).size;
   const hoy = accionHoy(now);
-  const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
+  const listos = temasListos(temas).length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const ritmo = await miRitmo(fecha || '');
@@ -1622,7 +1622,7 @@ async function viewDashboard() {
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
       indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo de estudio'))),
     h('div', { class: 'grid' },
-      h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
+      h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
       h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
       h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
@@ -1637,7 +1637,7 @@ async function viewDashboard() {
         h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'intento', 'intentos')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
-    h('p', { class: 'muted' }, 'Un tema se domina al aprobar su examen (80 %) con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
+    h('p', { class: 'muted' }, LISTO_TXT + ' Son los mismos temas que cuenta Mi ruta.'));
 }
 
 const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -1678,14 +1678,14 @@ function detalleRitmo(r) {
 // Solo aciertos propios: nada de calificaciones estimadas.
 function tuAvance() {
   const cambios = avanceSemanal(A.state, A.bank, Date.now()).filter((c) => c.area !== 'extra');
-  const fuertes = temasConPreguntas(true).filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').map(([, t]) => t);
+  const fuertes = temasListos(temasConPreguntas(true)).map(([, t]) => t);
   const flojo = temasDebiles(A.state, A.bank)[0];
   return h('div', {}, h('h2', {}, 'Tu avance'),
     h('h3', {}, 'Últimos 7 días contra los 7 anteriores'),
     cambios.length ? h('ul', {}, cambios.map((c) => h('li', {}, `${AREA_NOMBRE[c.area]}: ${pct(c.antes)} → ${pct(c.ahora)} (${c.nAhora} y ${c.nAntes} preguntas)`)))
       : h('p', { class: 'muted' }, `Aún no hay suficiente para comparar: hacen falta ${AVANCE_MIN} preguntas distintas de un área en cada semana.`),
     h('h3', {}, 'Tus puntos fuertes'),
-    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno: un tema cuenta al aprobar su examen (80 %).'),
+    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno. ' + LISTO_TXT),
     h('h3', {}, 'Lo que más te conviene reforzar'),
     flojo ? h('p', {}, flojo.tema + ' · ', h('a', { href: enlaceTema(flojo.area, flojo.tema) }, 'Estudiar este tema'))
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
@@ -2262,7 +2262,7 @@ async function viewRevision(id, filtro = 'todas') {
 
 ;
 // Ruta de estudio (orden temático) y exportación a Anki. Las pantallas de Estudiar están en estudio.js.
-const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Dominado ', 'por-reforzar': 'Por reforzar', 'no-aprobado': 'No aprobado' };
+const ESTADO_TXT = { 'sin-iniciar': 'Sin iniciar', 'en-progreso': 'En progreso', dominado: 'Listo', 'por-reforzar': 'Por reforzar', 'no-aprobado': 'No aprobado' };
 
 // Ruta de estudio: orden temático por área, en etapas. Los temas que no aparecen aquí se añaden al final de su área.
 const ORDEN_AREAS = ['lectora', 'redaccion', 'matematico', 'metodologia', 'ingles', 'extra'];
@@ -2502,14 +2502,14 @@ function viewPlan() {
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
     h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
-    const ts = rutaPlana(a), dom = ts.filter((t) => estadoTema(a, t).estado === 'dominado').length;
+    const ts = rutaPlana(a), listos = temasListos(ts.map((t) => [a, t])).length;
     const of = A.temario.find((x) => x.area === a);
     return h('div', { class: 'arearow area-' + a }, h('span', { class: 'em' }, AREA_ICON[a]),
-      h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${dom} de ${ts.length} temas dominados` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
-      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(dom / ts.length * 100)}%` })),
+      h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${listos} de ${ts.length} temas listos` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })),
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Por tema'));
   });
-  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, 'Un tema se marca dominado solo al demostrarlo: examen del tema aprobado (80 %) y 4 de las últimas 5 preguntas distintas correctas.'),
+  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, LISTO_TXT),
     tarjeta, temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
@@ -2593,7 +2593,7 @@ function viewAprender(areaPedida, tema, leccion) {
           fs.length ? null : h('a', { class: 'lec-link', href: enlaceTema(area, tm) }, h('span', { class: 'nm' }, 'Sin lección escrita: estudia en la Biblioteca y practica')));
       }))));
 
-  const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${m.estado === 'dominado' ? 'dominado' : 'aún sin dominio'}`;
+  const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${temasListos([[area, t]]).length ? 'listo' : 'aún no está listo'}`;
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
   const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
@@ -2681,7 +2681,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya dominas. Para dominarlo acierta además 4 de las últimas 5 preguntas distintas.'), ...filas);
+    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.
@@ -2990,6 +2990,9 @@ function pasosDeTema(volver = '#/ruta') {
     return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
 }
+// «Listo» es la única medida de avance por tema en toda la app.
+const LISTO_TXT = 'Un tema está listo cuando viste todos sus subtemas, aprobaste su examen (80 %), acertaste 4 de tus últimas 5 preguntas distintas y no tienes errores pendientes.';
+function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
 const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
@@ -3068,7 +3071,7 @@ async function viewRuta() {
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'En cada tema, el botón te lleva a lo que le falta. «Listo» = subtemas vistos y sin errores pendientes. Los temas van por lo que pesan en el examen (aproximado).'),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
     h('ol', { class: 'ruta' },
       h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' },
         h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('div', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
@@ -3427,7 +3430,7 @@ async function viewCuenta() {
   const total = A.state.log.length, aciertos = A.state.log.filter((e) => e.correcta).length;
   const horas = A.state.log.reduce((s, e) => s + e.ms, 0) / 3600000;
   const temas = temasConPreguntas();
-  const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
+  const listos = temasListos(temas).length;
   const simulacros = Object.keys(await A.store.all('sesiones')).filter((k) => k.startsWith('hist-')).length;
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
   const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
@@ -3456,7 +3459,7 @@ async function viewCuenta() {
   ];
   page('#/cuenta', h('h1', {}, 'Mi cuenta'), sesion,
     h('h2', {}, 'Tus estadísticas'),
-    h('div', { class: 'grid' }, tile(total, 'preguntas contestadas'), tile(total ? pct(aciertos / total) : '—', 'aciertos'), tile(dominados + ' / ' + temas.length, 'temas dominados'),
+    h('div', { class: 'grid' }, tile(total, 'preguntas contestadas'), tile(total ? pct(aciertos / total) : '—', 'aciertos'), tile(listos + ' / ' + temas.length, 'temas listos'),
       tile(rachaDias(A.state.log, now), 'días seguidos estudiando'), tile(diasEstudiados(A.state.log), 'días de estudio'), tile(horas.toFixed(1) + ' h', 'tiempo respondiendo'),
       tile((A.vistos || new Set()).size, 'subtemas vistos'), tile(Object.keys(A.tarjetaSrs).length, 'tarjetas en repaso'), tile(simulacros, 'simulacros presentados')),
     h('h2', {}, 'Ajustes'), ...ajustes, msg,
@@ -3887,7 +3890,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'd6baefe9f7';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'cd1afb59cb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

@@ -29,7 +29,7 @@ async function viewCuenta() {
   const total = A.state.log.length, aciertos = A.state.log.filter((e) => e.correcta).length;
   const horas = A.state.log.reduce((s, e) => s + e.ms, 0) / 3600000;
   const temas = temasConPreguntas();
-  const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
+  const listos = temasListos(temas).length;
   const simulacros = Object.keys(await A.store.all('sesiones')).filter((k) => k.startsWith('hist-')).length;
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
   const msg = h('p', { class: 'muted' }, A.sync.error ? 'Error: ' + A.sync.error : '');
@@ -58,7 +58,7 @@ async function viewCuenta() {
   ];
   page('#/cuenta', h('h1', {}, 'Mi cuenta'), sesion,
     h('h2', {}, 'Tus estadísticas'),
-    h('div', { class: 'grid' }, tile(total, 'preguntas contestadas'), tile(total ? pct(aciertos / total) : '—', 'aciertos'), tile(dominados + ' / ' + temas.length, 'temas dominados'),
+    h('div', { class: 'grid' }, tile(total, 'preguntas contestadas'), tile(total ? pct(aciertos / total) : '—', 'aciertos'), tile(listos + ' / ' + temas.length, 'temas listos'),
       tile(rachaDias(A.state.log, now), 'días seguidos estudiando'), tile(diasEstudiados(A.state.log), 'días de estudio'), tile(horas.toFixed(1) + ' h', 'tiempo respondiendo'),
       tile((A.vistos || new Set()).size, 'subtemas vistos'), tile(Object.keys(A.tarjetaSrs).length, 'tarjetas en repaso'), tile(simulacros, 'simulacros presentados')),
     h('h2', {}, 'Ajustes'), ...ajustes, msg,

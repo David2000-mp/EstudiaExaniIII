@@ -14,7 +14,7 @@ async function viewDashboard() {
   const temas = temasConPreguntas().filter(([a, t]) => rutaPlana(a).includes(t));   // los mismos que cuenta Mi ruta
   const distintas = new Set(A.state.log.map((e) => e.id)).size;
   const hoy = accionHoy(now);
-  const dominados = temas.filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').length;
+  const listos = temasListos(temas).length;
   const fecha = await A.store.get('config', 'fechaExamen');
   const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
   const ritmo = await miRitmo(fecha || '');
@@ -29,7 +29,7 @@ async function viewDashboard() {
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
       indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo de estudio'))),
     h('div', { class: 'grid' },
-      h('div', { class: 'tile' }, h('big', {}, dominados + ' / ' + temas.length), 'temas dominados'),
+      h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
       h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
       h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
@@ -44,7 +44,7 @@ async function viewDashboard() {
         h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'intento', 'intentos')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
-    h('p', { class: 'muted' }, 'Un tema se domina al aprobar su examen (80 %) con 4 de tus últimas 5 preguntas distintas correctas. El total de temas es el mismo de Mi ruta.'));
+    h('p', { class: 'muted' }, LISTO_TXT + ' Son los mismos temas que cuenta Mi ruta.'));
 }
 
 const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -85,14 +85,14 @@ function detalleRitmo(r) {
 // Solo aciertos propios: nada de calificaciones estimadas.
 function tuAvance() {
   const cambios = avanceSemanal(A.state, A.bank, Date.now()).filter((c) => c.area !== 'extra');
-  const fuertes = temasConPreguntas(true).filter(([a, t]) => topicMastery(A.state, A.bank, a, t).estado === 'dominado').map(([, t]) => t);
+  const fuertes = temasListos(temasConPreguntas(true)).map(([, t]) => t);
   const flojo = temasDebiles(A.state, A.bank)[0];
   return h('div', {}, h('h2', {}, 'Tu avance'),
     h('h3', {}, 'Últimos 7 días contra los 7 anteriores'),
     cambios.length ? h('ul', {}, cambios.map((c) => h('li', {}, `${AREA_NOMBRE[c.area]}: ${pct(c.antes)} → ${pct(c.ahora)} (${c.nAhora} y ${c.nAntes} preguntas)`)))
       : h('p', { class: 'muted' }, `Aún no hay suficiente para comparar: hacen falta ${AVANCE_MIN} preguntas distintas de un área en cada semana.`),
     h('h3', {}, 'Tus puntos fuertes'),
-    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno: un tema cuenta al aprobar su examen (80 %).'),
+    fuertes.length ? h('p', {}, fuertes.join(' · ')) : h('p', { class: 'muted' }, 'Aún ninguno. ' + LISTO_TXT),
     h('h3', {}, 'Lo que más te conviene reforzar'),
     flojo ? h('p', {}, flojo.tema + ' · ', h('a', { href: enlaceTema(flojo.area, flojo.tema) }, 'Estudiar este tema'))
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));

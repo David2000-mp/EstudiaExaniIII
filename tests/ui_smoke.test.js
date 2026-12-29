@@ -401,6 +401,19 @@ test('the_three_screens_recommend_the_same_thing_today', async () => {
   for (const h of ['#/', '#/aula', '#/ruta']) { await render(h); assert.match(textOf(app), /Corrige 1 pregunta fallada/, h); }
 });
 
+test('progress_is_counted_as_ready_topics_everywhere', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  A(`A.state = { intentos: {}, log: A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5).map((q, i) => ({ id: q.id, correcta: true, ms: 1, now: i })) }`);
+  assert.equal(A("temasListos([['redaccion', 'Ortográfica'], ['redaccion', 'Comunicativa']]).length"), 1);
+  for (const h of ['#/', '#/aula', '#/cuenta']) {
+    await render(h);
+    assert.match(textOf(app), /temas listos/, h);
+    assert.doesNotMatch(textOf(app), /temas dominados/, h);
+  }
+});
+
 test('my_route_names_every_topic', async () => {
   const { app, render } = await boot();
   await render('#/ruta');
