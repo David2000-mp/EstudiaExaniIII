@@ -124,7 +124,7 @@ details>summary{cursor:pointer;font-weight:650;color:var(--primary-d)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 
 /* ---- tablas ---- */
-table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);color:var(--ink)}
 th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
 th{background:#f3f2fb;font-size:.88rem;color:var(--muted)}
 
