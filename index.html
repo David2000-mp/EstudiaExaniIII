@@ -1837,6 +1837,45 @@ function viewPractica() {
     h('p', { class: 'muted' }, `Banco: ${A.bank.length} preguntas. Cada una muestra su origen (oficial, adaptada, de tus materiales o generada).`));
 }
 
+// Palabras de un enunciado sin sus números: dos ejercicios del mismo tipo comparten casi todas.
+const palabrasDe = (s) => new Set(String(s).toLowerCase().match(/\p{L}{3,}/gu) || []);
+const parecido = (a, b) => { let n = 0; a.forEach((w) => { if (b.has(w)) n++; }); return n / (a.size + b.size - n || 1); };
+const numerosDe = (s) => (String(s).match(/\d+(?:[.,]\d+)?/g) || []).join(' ');
+
+// Mazo de los errores para Anki. Por cada uno: 2 ejercicios distintos del mismo subtema (primero los que se redactan igual,
+// es decir, mismo tipo con otros números) y 3 tarjetas de explicación. La pregunta fallada no va: se memorizaría su resultado.
+function mazoDeErrores(errores) {
+  const usadas = new Set(errores.map((q) => q.id)), cartas = [];
+  let ejercicios = 0, explicaciones = 0;
+  const cerca = (q, x) => q.leccion && x.leccion === q.leccion ? 2 : x.tema === q.tema ? 1 : 0;
+  const tipo = (c) => ({ teoria: 2, tip: 1 })[c.tipo] || 0;
+  const texto = (p) => (p.contexto || '') + p.enunciado;
+  for (const q of errores) {
+    const forma = palabrasDe(q.enunciado), numeros = numerosDe(q.enunciado);
+    const copia = (p) => texto(p) === texto(q) || (numeros && numerosDe(p.enunciado) === numeros && parecido(forma, palabrasDe(p.enunciado)) > 0.8);
+    const otros = sample(A.bank.filter((p) => p.area === q.area && cerca(q, p) && !usadas.has(p.id) && !p.imagen && (p.figura || !figuraSvg(p.id)) && !copia(p)), Infinity)
+      .map((p) => ({ p, c: cerca(q, p), nueva: !A.state.intentos[p.id], s: parecido(forma, palabrasDe(p.enunciado)) }))
+      .sort((x, y) => y.c - x.c || y.nueva - x.nueva || y.s - x.s).slice(0, 2).map((x) => x.p);
+    const teoria = A.tarjetas.filter((c) => c.area === q.area && cerca(q, c) && !usadas.has(c.id) && !c.cloze && !c.imgF && c.tipo !== 'problema')
+      .sort((x, y) => cerca(q, y) - cerca(q, x) || tipo(y) - tipo(x)).slice(0, 3).map(conEdiciones);
+    otros.concat(teoria).forEach((x) => usadas.add(x.id));
+    ejercicios += otros.length; explicaciones += teoria.length;
+    cartas.push(...otros.map(tarjetaDePregunta), ...teoria.map((c) => ({ ...c, tags: [...(c.tags || []), 'Repaso_de_fallos', 'Explicacion'],
+      frente: [ORIGEN_ETIQUETA[c.origen], c.frente].filter(Boolean).join('\n\n') })));
+  }
+  return { cartas, ejercicios, explicaciones };
+}
+
+function exportaErrores(errores) {
+  if (!errores.length) return null;
+  const aviso = h('p', { class: 'muted' }, 'Por cada error: 2 ejercicios distintos del mismo subtema (primero los que solo cambian los números) y 3 tarjetas que explican el tema. La pregunta que fallaste no va, para que no memorices el resultado.');
+  return h('section', {}, h('button', { class: 'btn alt', onclick: () => {
+    const m = mazoDeErrores(errores);
+    descargaAnki(toAnkiTxt(m.cartas, { incluirExplicacion: true }), 'mis_errores_para_anki.txt');
+    aviso.textContent = `Descargado: ${plural(m.ejercicios, 'ejercicio', 'ejercicios')} y ${plural(m.explicaciones, 'tarjeta', 'tarjetas')} de explicación. En Anki: Archivo → Importar.`;
+  } }, `Exportar a Anki (${plural(errores.length, 'error', 'errores')})`), aviso);
+}
+
 function viewErrores() {
   const ids = dueQuestions(A.state, Date.now(), A.bank);
   const byId = new Map(A.bank.map((q) => [q.id, q]));
@@ -1846,6 +1885,7 @@ function viewErrores() {
     h('p', {}, `Por repasar hoy: ${ids.length}. En seguimiento: ${pend.length}.`),
     ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
       { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),
+    exportaErrores(pend.sort((a, b) => b[1].errores - a[1].errores).map(([id]) => byId.get(id))),
     h('h2', {}, 'En seguimiento'),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
       pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
@@ -3890,7 +3930,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '322d873b1c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'e8558babe3';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

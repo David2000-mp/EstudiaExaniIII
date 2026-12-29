@@ -1022,3 +1022,20 @@ test('cerrar_sesion_quitando_el_avance_solo_si_ya_esta_en_la_nube', async () => 
   assert.ok(!ls.has('exani-sync') && !ls.has('exani-dueno'));
   assert.equal(estado.recargas, 1);
 });
+
+test('each_error_exports_two_new_exercises_and_three_explanations_for_anki', async () => {
+  const { app, render, A } = await boot();
+  A(`globalThis.__e = A.bank.filter((q) => q.area === 'matematico' && q.leccion === 'Porcentajes y variaciones sucesivas' && /[0-9]/.test(q.enunciado)).slice(0, 2)`);
+  const r = A(`(() => { const m = mazoDeErrores(__e), txt = toAnkiTxt(m.cartas, { incluirExplicacion: true });
+    const lineas = txt.split(String.fromCharCode(10)).filter((l) => l && l[0] !== '#');
+    return { ej: m.ejercicios, ex: m.explicaciones, lineas: lineas.length, distintas: new Set(lineas.map((l) => l.split(String.fromCharCode(9))[0])).size,
+      repite: __e.some((q) => m.cartas.some((c) => c.frente.includes(q.enunciado + String.fromCharCode(10)))), sinOrigen: m.cartas.filter((c) => !Object.values(ORIGEN_ETIQUETA).some((o) => c.frente.startsWith(o))).length }; })()`);
+  assert.deepEqual([r.ej, r.ex, r.lineas, r.distintas], [4, 6, 10, 10], 'por error: 2 ejercicios y 3 explicaciones, sin repetir');
+  assert.equal(r.repite, false, 'la pregunta fallada no va en el mazo');
+  assert.equal(r.sinOrigen, 0, 'cada tarjeta dice su origen');
+  await render('#/errores');
+  assert.ok(!findAll(app, (n) => n.tag === 'button' && /Anki/.test(textOf(n))).length, 'sin errores no hay botón');
+  A(`A.state = { intentos: { [__e[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
+  await render('#/errores');
+  assert.equal(findAll(app, (n) => n.tag === 'button' && /Exportar a Anki/.test(textOf(n))).length, 1);
+});
