@@ -65,26 +65,35 @@ function viewVideos() {
     h('p', { class: 'muted' }, 'Elige materia y tema. Son videos externos de YouTube, no oficiales; necesitan internet y verlos no cambia tu dominio.'), grupos);
 }
 
-// Un solo estado por tema en Mi ruta: qué le falta y el botón que lo resuelve. Sin botón = listo.
-function pasoTema(a, t) {
-  const filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo)), estado = estadoTema(a, t).estado;
-  const pool = A.bank.filter((q) => q.area === a && q.tema === t), vencidas = new Set(dueQuestions(A.state, Date.now(), A.bank));
-  const errores = pool.filter((q) => vencidas.has(q.id));
-  const flojo = faltan.find((f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo)) || faltan[0];
-  const href = flojo ? enlaceLecc(a, t, flojo.titulo) : enlaceTema(a, t);
-  const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver: '#/ruta' });
-  if (A.reprobados && A.reprobados.has(a + '|' + t)) return { color: 'no-aprobado', texto: 'No aprobado en el examen final', boton: 'Estudiar', href };
-  const nuevo = estado === 'sin-iniciar' && faltan.length === filas.length;
-  if (faltan.length || nuevo) return { color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
-    texto: filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas' };
-  if (errores.length) return { color: 'en-progreso', texto: `Tienes ${plural(errores.length, 'error', 'errores')} por corregir`, boton: 'Corregir', onclick: practica('Reforzar: ' + t, errores) };
-  if (!temaListo(a, t)) return { color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
-  if (temasDebiles(A.state, A.bank).some((x) => x.area === a && x.tema === t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
-    return { color: 'en-progreso', texto: 'Falta afianzar: acierta 4 de 5', boton: 'Practicar', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
-  }
-  return { color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
+// Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
+// Los errores vencidos y los temas flojos se calculan una vez para toda la pantalla.
+function pasosDeTema(volver = '#/ruta') {
+  const vencidas = new Set(dueQuestions(A.state, Date.now(), A.bank));
+  const debiles = new Set(temasDebiles(A.state, A.bank).map((x) => x.area + '|' + x.tema));
+  return (a, t) => {
+    const filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo)), estado = estadoTema(a, t).estado;
+    const pool = A.bank.filter((q) => q.area === a && q.tema === t), errores = pool.filter((q) => vencidas.has(q.id));
+    const flojo = faltan.find((f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo)) || faltan[0];
+    const href = flojo ? enlaceLecc(a, t, flojo.titulo) : enlaceTema(a, t);
+    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver });
+    const n = errores.length, porCorregir = n ? `${plural(n, 'error', 'errores')} por corregir` : '';
+    const extra = { errores: n, corregir: n ? practica('Reforzar: ' + t, errores) : null };
+    const conErrores = (texto) => texto + (porCorregir ? ' · ' + porCorregir : '');
+    if (A.reprobados && A.reprobados.has(a + '|' + t)) return { ...extra, color: 'no-aprobado', texto: conErrores('No aprobado en el examen final'), boton: 'Estudiar', href };
+    const nuevo = estado === 'sin-iniciar' && faltan.length === filas.length;
+    if (faltan.length || nuevo) return { ...extra, color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
+      texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
+    if (n) return { ...extra, color: 'en-progreso', texto: 'Tienes ' + porCorregir, boton: 'Corregir', onclick: extra.corregir };
+    if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
+    if (debiles.has(a + '|' + t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
+      return { ...extra, color: 'en-progreso', texto: 'Falta afianzar: acierta 4 de 5', boton: 'Practicar', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+    }
+    return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
+  };
 }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
+// Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
+const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
 
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
@@ -94,7 +103,7 @@ function temaDeRuta(a, t, p) {
       p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
     h('details', {},
       h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
-      h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonDiagTema(a, t),
+      h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
       videos.filter((v) => !v.leccion).map(enlaceVideo),
       filas.map((f) => { const leida = visto(a, f.titulo);
         return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
@@ -133,7 +142,7 @@ async function viewRuta() {
   const ritmo = await miRitmo(fecha);
   // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
   const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
-  const pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, pasoTema(a, t)])));
+  const calcula1 = pasosDeTema(), pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, calcula1(a, t)])));
   const paso = (a, t) => pasos.get(a + '|' + t);
   // Lo pendiente primero y lo listo al final.
   const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));

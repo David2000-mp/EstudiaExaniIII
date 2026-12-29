@@ -536,8 +536,22 @@ test('each_topic_offers_one_main_action', async () => {
   await render('#/aula/practicar/metodologia');
   const filas = findAll(app, (n) => n.className === 'prow');
   assert.ok(filas.length > 0);
-  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-principal']).length, 1);
-  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-principal'])[0]), /Aprender tema/);
+  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-paso']).length, 1);
+  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-paso'])[0]), /Estudiar/);
+  assert.match(textOf(filas[0]), /Te faltan? \d+ de \d+ subtemas?/, 'dice lo mismo que Mi ruta');
+});
+
+test('a_passed_topic_exam_points_out_the_subtopic_you_failed', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const k = 'redaccion|Ortográfica', titulos = A.lecciones[k].profundizacion.map((p) => p.titulo);
+    const ids = [], resp = {};
+    titulos.forEach((titulo, i) => A.bank.filter((q) => q.area === 'redaccion' && q.leccion === titulo).slice(0, 2).forEach((q) => {
+      ids.push(q.id); resp[q.id] = i ? q.clave : (q.clave === 'A' ? 'B' : 'A'); }));
+    const hist = [{ fecha: UN_SOLO_EXAMEN + 1, tema: { area: 'redaccion', tema: 'Ortográfica', ids }, resp }];
+    return [[...porRepasar(hist, [], A.bank, A.lecciones).keys()].join(), 'redaccion|' + titulos[0]];
+  })()`);
+  assert.equal(r[0], r[1]);
 });
 
 test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
@@ -565,7 +579,7 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
 
 test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   const { app, render, A } = await boot();
-  const paso = () => A(`(() => { const p = pasoTema('redaccion', 'Ortográfica'); return [p.boton || 'listo', p.texto].join(' | '); })()`);
+  const paso = () => A(`(() => { const p = pasosDeTema()('redaccion', 'Ortográfica'); return [p.boton || 'listo', p.texto].join(' | '); })()`);
   await render('#/ruta');
   assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
   A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
