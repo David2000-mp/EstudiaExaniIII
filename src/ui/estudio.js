@@ -64,7 +64,7 @@ function accionHoy(now) {
   const diag = (txt) => () => h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, txt);
   if (diagPendiente()) return { tipo: 'diagnostico', titulo: 'Termina la parte del diagnóstico que empezaste', motivo: `Llevas ${plural(Object.keys(A.sesion.resp).length, 'respuesta', 'respuestas')} guardadas.`, boton: diag('Continuar diagnóstico') };
   if (r.tipo === 'diagnostico') { const p = siguienteParte() || PARTES[0]; return { ...r, titulo: 'Haz el diagnóstico', motivo: `Primera parte: ${p.nombre}, ${preguntasDeParte(p)} preguntas. Puedes pausar cuando quieras.`, boton: diag('Empezar diagnóstico') }; }
-  if (r.tipo === 'simulacro') return { ...r, titulo: 'Haz un simulacro', motivo: 'Dominaste los temas de la ruta.', boton: enlace('#/simulacro', 'Ir a simulacros') };
+  if (r.tipo === 'simulacro') return { ...r, titulo: 'Haz un simulacro', motivo: 'No te quedan temas pendientes en la ruta.', boton: enlace('#/simulacro', 'Ir a simulacros') };
   return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : porPrioridad(r), boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
 }
 

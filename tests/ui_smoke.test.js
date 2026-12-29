@@ -395,6 +395,12 @@ test('free_practice_lists_the_topics_of_the_chosen_area', async () => {
   assert.ok(findAll(temaSel, (n) => n.tag === 'option').some((o) => textOf(o) === 'Aritmética'));
 });
 
+test('the_three_screens_recommend_the_same_thing_today', async () => {
+  const { app, render, A } = await boot();
+  A(`A.state = { intentos: { [A.bank[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [{ id: A.bank[0].id, correcta: false, ms: 1, now: 1 }] }`);
+  for (const h of ['#/', '#/aula', '#/ruta']) { await render(h); assert.match(textOf(app), /Corrige 1 pregunta fallada/, h); }
+});
+
 test('my_route_names_every_topic', async () => {
   const { app, render } = await boot();
   await render('#/ruta');

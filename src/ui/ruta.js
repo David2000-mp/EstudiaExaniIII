@@ -144,9 +144,10 @@ async function viewRuta() {
   const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
   const calcula1 = pasosDeTema(), pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, calcula1(a, t)])));
   const paso = (a, t) => pasos.get(a + '|' + t);
-  // Lo pendiente primero y lo listo al final.
-  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));
-  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
+  const hoy = accionHoy(Date.now());   // lo mismo que Inicio y Plan
+  // El tema de hoy primero, luego lo pendiente y lo listo al final.
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => (y === hoy.tema) - (x === hoy.tema) || !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));
+  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: paso(a, t).listo ? 'dominado' : 'en-progreso' })) })), fecha, Date.now());
   const inp = campoFecha(fecha, viewRuta);
   // Donde vas en la materia: el primer tema pendiente (en el orden de la tarjeta) y el subtema en el que vas.
@@ -154,7 +155,6 @@ async function viewRuta() {
     const t = temasDe(a)[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
-  const sigue = plan.actual ? temasDe(plan.actual)[0] : null;
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
@@ -171,9 +171,8 @@ async function viewRuta() {
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'En cada tema, el botón te lleva a lo que le falta. «Listo» = subtemas vistos y sin errores pendientes. Los temas van por lo que pesan en el examen (aproximado).'),
     h('ol', { class: 'ruta' },
-      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, sigue
-        ? [h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, sigue), h('div', { class: 'muted' }, `${AREA_NOMBRE[plan.actual]} · ${paso(plan.actual, sigue).texto}`), botonPaso(paso(plan.actual, sigue), sigue, 'btn')]
-        : [h('b', {}, 'Todo listo'), h('div', {}, h('a', { class: 'btn', href: '#/simulacro' }, 'Hacer un simulacro'))])),
+      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' },
+        h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('div', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
