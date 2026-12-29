@@ -395,6 +395,27 @@ test('free_practice_lists_the_topics_of_the_chosen_area', async () => {
   assert.ok(findAll(temaSel, (n) => n.tag === 'option').some((o) => textOf(o) === 'Aritmética'));
 });
 
+test('the_three_screens_recommend_the_same_thing_today', async () => {
+  const { app, render, A } = await boot();
+  A(`A.state = { intentos: { [A.bank[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [{ id: A.bank[0].id, correcta: false, ms: 1, now: 1 }] }`);
+  for (const h of ['#/', '#/aula', '#/ruta']) { await render(h); assert.match(textOf(app), /Corrige 1 pregunta fallada/, h); }
+  const t = textOf(app);
+  assert.ok(t.indexOf('Hoy te toca') < t.indexOf('Fecha de tu examen'), 'en Mi ruta lo de hoy va arriba');
+});
+
+test('progress_is_counted_as_ready_topics_everywhere', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  A(`A.state = { intentos: {}, log: A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5).map((q, i) => ({ id: q.id, correcta: true, ms: 1, now: i })) }`);
+  assert.equal(A("temasListos([['redaccion', 'Ortográfica'], ['redaccion', 'Comunicativa']]).length"), 1);
+  for (const h of ['#/', '#/aula', '#/cuenta']) {
+    await render(h);
+    assert.match(textOf(app), /temas listos/, h);
+    assert.doesNotMatch(textOf(app), /temas dominados/, h);
+  }
+});
+
 test('my_route_names_every_topic', async () => {
   const { app, render } = await boot();
   await render('#/ruta');
@@ -1000,4 +1021,21 @@ test('cerrar_sesion_quitando_el_avance_solo_si_ya_esta_en_la_nube', async () => 
   assert.equal(await A("A.store.get('intentos', 'state')"), undefined);
   assert.ok(!ls.has('exani-sync') && !ls.has('exani-dueno'));
   assert.equal(estado.recargas, 1);
+});
+
+test('each_error_exports_two_new_exercises_and_three_explanations_for_anki', async () => {
+  const { app, render, A } = await boot();
+  A(`globalThis.__e = A.bank.filter((q) => q.area === 'matematico' && q.leccion === 'Porcentajes y variaciones sucesivas' && /[0-9]/.test(q.enunciado)).slice(0, 2)`);
+  const r = A(`(() => { const m = mazoDeErrores(__e), txt = toAnkiTxt(m.cartas, { incluirExplicacion: true });
+    const lineas = txt.split(String.fromCharCode(10)).filter((l) => l && l[0] !== '#');
+    return { ej: m.ejercicios, ex: m.explicaciones, lineas: lineas.length, distintas: new Set(lineas.map((l) => l.split(String.fromCharCode(9))[0])).size,
+      repite: __e.some((q) => m.cartas.some((c) => c.frente.includes(q.enunciado + String.fromCharCode(10)))), sinOrigen: m.cartas.filter((c) => !Object.values(ORIGEN_ETIQUETA).some((o) => c.frente.startsWith(o))).length }; })()`);
+  assert.deepEqual([r.ej, r.ex, r.lineas, r.distintas], [4, 6, 10, 10], 'por error: 2 ejercicios y 3 explicaciones, sin repetir');
+  assert.equal(r.repite, false, 'la pregunta fallada no va en el mazo');
+  assert.equal(r.sinOrigen, 0, 'cada tarjeta dice su origen');
+  await render('#/errores');
+  assert.ok(!findAll(app, (n) => n.tag === 'button' && /Anki/.test(textOf(n))).length, 'sin errores no hay botón');
+  A(`A.state = { intentos: { [__e[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
+  await render('#/errores');
+  assert.equal(findAll(app, (n) => n.tag === 'button' && /Exportar a Anki/.test(textOf(n))).length, 1);
 });
