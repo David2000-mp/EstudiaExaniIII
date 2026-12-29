@@ -170,12 +170,12 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t))))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
+    h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
+      h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
     h('ol', { class: 'ruta' },
-      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' },
-        h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('div', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),

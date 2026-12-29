@@ -348,12 +348,12 @@ main.entrar{max-width:520px;margin:5vh auto}
 .ruta{list-style:none;margin:18px auto;padding:0;max-width:760px;position:relative}
 .ruta::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:6px;margin-left:-3px;border-radius:6px;background:linear-gradient(var(--primary),var(--ok));opacity:.28}
 .estacion{position:relative;display:flex;margin:0 0 26px;min-height:64px}
-.estacion.izq{justify-content:flex-start}.estacion.der{justify-content:flex-end}.estacion.inicio,.estacion.meta{justify-content:center}
+.estacion.izq{justify-content:flex-start}.estacion.der{justify-content:flex-end}.estacion.meta{justify-content:center}
 .estacion .tarjeta-ruta{width:calc(50% - 38px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
-.estacion.inicio .tarjeta-ruta,.estacion.meta .tarjeta-ruta{width:auto;min-width:220px;text-align:center}
+.estacion.meta .tarjeta-ruta{width:auto;min-width:220px;text-align:center}
 .nodo{position:absolute;left:50%;top:14px;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff;border:4px solid var(--line);color:var(--muted);z-index:1}
-.estacion.inicio .nodo,.estacion.meta .nodo{position:static;margin:0 0 6px;display:inline-flex}
-.estacion.inicio,.estacion.meta{flex-direction:column;align-items:center}
+.estacion.meta .nodo{position:static;margin:0 0 6px;display:inline-flex}
+.estacion.meta{flex-direction:column;align-items:center}
 .estacion.st-completa .nodo{background:var(--ok);border-color:var(--ok);color:#fff}
 .estacion.st-actual .nodo{border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 6px var(--primary-soft)}
 .estacion.st-actual .tarjeta-ruta{border-color:var(--primary)}
@@ -376,9 +376,9 @@ main.entrar{max-width:520px;margin:5vh auto}
   .nodo{left:22px}
   .estacion.izq,.estacion.der{justify-content:flex-end}
   .estacion .tarjeta-ruta{width:calc(100% - 60px)}
-  .estacion.inicio,.estacion.meta{align-items:flex-start;padding-left:0}
-  .estacion.inicio .nodo,.estacion.meta .nodo{margin-left:0}
-  .estacion.inicio .tarjeta-ruta,.estacion.meta .tarjeta-ruta{text-align:left}
+  .estacion.meta{align-items:flex-start;padding-left:0}
+  .estacion.meta .nodo{margin-left:0}
+  .estacion.meta .tarjeta-ruta{text-align:left}
 }
 
 /* Aprender como recorrido: una lección a la vez */
@@ -3069,12 +3069,12 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t))))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
+    h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
+      h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
     h('ol', { class: 'ruta' },
-      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' },
-        h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('div', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
@@ -3890,7 +3890,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'cd1afb59cb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '322d873b1c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

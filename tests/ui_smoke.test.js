@@ -399,6 +399,8 @@ test('the_three_screens_recommend_the_same_thing_today', async () => {
   const { app, render, A } = await boot();
   A(`A.state = { intentos: { [A.bank[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [{ id: A.bank[0].id, correcta: false, ms: 1, now: 1 }] }`);
   for (const h of ['#/', '#/aula', '#/ruta']) { await render(h); assert.match(textOf(app), /Corrige 1 pregunta fallada/, h); }
+  const t = textOf(app);
+  assert.ok(t.indexOf('Hoy te toca') < t.indexOf('Fecha de tu examen'), 'en Mi ruta lo de hoy va arriba');
 });
 
 test('progress_is_counted_as_ready_topics_everywhere', async () => {
