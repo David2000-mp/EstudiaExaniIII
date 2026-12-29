@@ -242,24 +242,21 @@ function viewPracticarTemas(areaPedida) {
   const area = areaValida(areaPedida, rec.area || (siguientePaso() || [])[0]);
   const due = dueQuestions(A.state, Date.now(), A.bank);
   const volver = `#/aula/practicar/${area}`;
+  const paso = pasosDeTema(volver);
   const filas = rutaPlana(area).map((t) => {
-    const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t);
-    const dueT = due.filter((id) => pool.some((q) => q.id === id));
-    // Una sola acción principal según el estado del tema; las demás quedan en «Más opciones».
-    const lecs = filasDeTema(area, t), porLeer = m.estado !== 'dominado' && lecs.some((x) => !visto(area, x.titulo));
-    const tipo = dueT.length ? 'corregir' : m.estado === 'en-progreso' && !temaListo(area, t) ? 'examen' : lecs.length && (porLeer || !pool.length) ? 'aprender' : 'practicar';
-    const examen = (cls) => h('button', { class: cls, 'data-examen': t, 'data-principal': cls === 'btn' ? t : null, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`);
-    const practicar = (cls, txt) => h('button', { class: cls, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
-    const principal = tipo === 'corregir' ? h('button', { class: 'btn', 'data-principal': t, onclick: () => runPractice(dueT.map((id) => pool.find((q) => q.id === id)), { titulo: 'Reforzar: ' + t, volver }) }, `Corregir ${plural(dueT.length, 'error', 'errores')}`)
-      : tipo === 'examen' ? examen('btn') : tipo === 'aprender' ? h('a', { class: 'btn', 'data-principal': t, href: enlaceTema(area, t) }, m.estado === 'sin-iniciar' ? 'Aprender tema' : 'Continuar lección')
-        : pool.length ? practicar('btn', m.estado === 'dominado' ? 'Repasar: 10 preguntas' : 'Practicar 10') : null;
+    const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t), p = paso(area, t);
+    // El mismo estado y la misma acción principal que en Mi ruta; lo demás queda en «Más opciones».
+    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
+    const principal = !p.listo ? botonPaso(p, t, 'btn') : pool.length ? practicar('btn', 'Repasar: 10 preguntas', t) : null;
     const otras = [
-      pool.length && tipo !== 'practicar' ? practicar('btn alt', 'Practicar 10') : null,
-      pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema') : null,
-      tipo === 'examen' ? h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Continuar lección') : pool.length >= TEMA_MIN ? examen('btn alt') : null];
+      botonCorregir(p, 'btn alt'),
+      pool.length && !p.listo && p.boton !== 'Practicar' ? practicar('btn alt', 'Practicar 10') : null,
+      pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema')
+        : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
+      h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];
     return h('div', { class: 'prow' },
-      h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
-      h('span', { class: 'chip ' + estadoVisible(area, t) }, ESTADO_TXT[estadoVisible(area, t)]),
+      h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, h('b', {}, p.texto)), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
+      p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : null,
       h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))),
       subtemas(area, t));
   });

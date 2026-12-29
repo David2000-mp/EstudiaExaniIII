@@ -536,8 +536,22 @@ test('each_topic_offers_one_main_action', async () => {
   await render('#/aula/practicar/metodologia');
   const filas = findAll(app, (n) => n.className === 'prow');
   assert.ok(filas.length > 0);
-  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-principal']).length, 1);
-  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-principal'])[0]), /Aprender tema/);
+  for (const f of filas) assert.equal(findAll(f, (n) => n.attrs['data-paso']).length, 1);
+  assert.match(textOf(findAll(filas[0], (n) => n.attrs['data-paso'])[0]), /Estudiar/);
+  assert.match(textOf(filas[0]), /Te faltan? \d+ de \d+ subtemas?/, 'dice lo mismo que Mi ruta');
+});
+
+test('a_passed_topic_exam_points_out_the_subtopic_you_failed', async () => {
+  const { A } = await boot();
+  const r = A(`(() => {
+    const k = 'redaccion|Ortográfica', titulos = A.lecciones[k].profundizacion.map((p) => p.titulo);
+    const ids = [], resp = {};
+    titulos.forEach((titulo, i) => A.bank.filter((q) => q.area === 'redaccion' && q.leccion === titulo).slice(0, 2).forEach((q) => {
+      ids.push(q.id); resp[q.id] = i ? q.clave : (q.clave === 'A' ? 'B' : 'A'); }));
+    const hist = [{ fecha: UN_SOLO_EXAMEN + 1, tema: { area: 'redaccion', tema: 'Ortográfica', ids }, resp }];
+    return [[...porRepasar(hist, [], A.bank, A.lecciones).keys()].join(), 'redaccion|' + titulos[0]];
+  })()`);
+  assert.equal(r[0], r[1]);
 });
 
 test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
@@ -553,7 +567,7 @@ test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
 test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   const { app, render, A } = await boot();
   await render('#/ruta');
-  const saltos = () => findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Ir a la lección que falta').map((n) => n.attrs.href);
+  const saltos = () => findAll(app, (n) => n.tag === 'a' && n.attrs['data-paso'] && textOf(n) === 'Estudiar').map((n) => n.attrs.href);
   const antes = saltos();
   assert.ok(antes.length > 0);
   assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
@@ -561,6 +575,22 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   A(`A.vistos = new Map([[${JSON.stringify(area)} + '|' + ${JSON.stringify(leccion)}, 1]])`);
   await render('#/ruta');
   assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
+});
+
+test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
+  const { app, render, A } = await boot();
+  const paso = () => A(`(() => { const p = pasosDeTema()('redaccion', 'Ortográfica'); return [p.boton || 'listo', p.texto].join(' | '); })()`);
+  await render('#/ruta');
+  assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  assert.equal(paso().split(' | ')[0], 'Practicar');
+  A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
+     A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
+  assert.ok(paso().startsWith('Corregir | Tienes 1 error'), paso());
+  A(`A.state = { intentos: {}, log: __qs.map((q, i) => ({ id: q.id, correcta: true, now: i })) }`);
+  assert.equal(paso().split(' | ')[0], 'listo');
+  const botones = findAll(app, (n) => n.attrs['data-paso']);
+  assert.ok(botones.length > 20, 'cada tema pendiente tiene su botón a la vista, sin desplegar nada');
 });
 
 test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {

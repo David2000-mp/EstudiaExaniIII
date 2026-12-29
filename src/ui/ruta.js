@@ -65,20 +65,51 @@ function viewVideos() {
     h('p', { class: 'muted' }, 'Elige materia y tema. Son videos externos de YouTube, no oficiales; necesitan internet y verlos no cambia tu dominio.'), grupos);
 }
 
-function temaDeRuta(a, t) {
-  const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t);
-  const e = estadoVisible(a, t), filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo));
-  const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo), flojos = filas.filter(nivel).length;
-  return h('li', {}, h('details', {},
-    h('summary', {}, h('span', { class: 'punto ' + e }), h('span', { class: 'nm' }, t), h('small', {}, (flojos ? `${flojos} por repasar · ` : '') + (filas.length ? `${filas.length - faltan.length}/${filas.length} vistos · ` : '') + ESTADO_TXT[e].trim())),
-    faltan.length ? h('a', { class: 'btn chico', href: enlaceLecc(a, t, faltan[0].titulo) }, 'Ir a la lección que falta') : h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'),
-    ' ', botonDiagTema(a, t),
-    videos.filter((v) => !v.leccion).map(enlaceVideo),
-    filas.map((f) => { const leida = !faltan.includes(f);
-      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
-        nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
-        videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
-    videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
+// Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
+// Los errores vencidos y los temas flojos se calculan una vez para toda la pantalla.
+function pasosDeTema(volver = '#/ruta') {
+  const vencidas = new Set(dueQuestions(A.state, Date.now(), A.bank));
+  const debiles = new Set(temasDebiles(A.state, A.bank).map((x) => x.area + '|' + x.tema));
+  return (a, t) => {
+    const filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo)), estado = estadoTema(a, t).estado;
+    const pool = A.bank.filter((q) => q.area === a && q.tema === t), errores = pool.filter((q) => vencidas.has(q.id));
+    const flojo = faltan.find((f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo)) || faltan[0];
+    const href = flojo ? enlaceLecc(a, t, flojo.titulo) : enlaceTema(a, t);
+    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver });
+    const n = errores.length, porCorregir = n ? `${plural(n, 'error', 'errores')} por corregir` : '';
+    const extra = { errores: n, corregir: n ? practica('Reforzar: ' + t, errores) : null };
+    const conErrores = (texto) => texto + (porCorregir ? ' · ' + porCorregir : '');
+    if (A.reprobados && A.reprobados.has(a + '|' + t)) return { ...extra, color: 'no-aprobado', texto: conErrores('No aprobado en el examen final'), boton: 'Estudiar', href };
+    const nuevo = estado === 'sin-iniciar' && faltan.length === filas.length;
+    if (faltan.length || nuevo) return { ...extra, color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
+      texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
+    if (n) return { ...extra, color: 'en-progreso', texto: 'Tienes ' + porCorregir, boton: 'Corregir', onclick: extra.corregir };
+    if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
+    if (debiles.has(a + '|' + t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
+      return { ...extra, color: 'en-progreso', texto: 'Falta afianzar: acierta 4 de 5', boton: 'Practicar', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+    }
+    return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
+  };
+}
+const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
+// Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
+const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
+
+function temaDeRuta(a, t, p) {
+  const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
+  const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
+  return h('li', {},
+    h('div', { class: 'fila-tema' }, h('span', { class: 'punto ' + p.color }), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
+      p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
+    h('details', {},
+      h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
+      h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
+      videos.filter((v) => !v.leccion).map(enlaceVideo),
+      filas.map((f) => { const leida = visto(a, f.titulo);
+        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+          nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
+          videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
+      videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }
 
 // El ritmo de estudio, calculado al momento con lo guardado. Se ve en Inicio, Mi ruta y Progreso.
@@ -111,34 +142,40 @@ async function viewRuta() {
   const ritmo = await miRitmo(fecha);
   // Áreas y temas en el orden de la ruta personal; lo ya dominado va al final.
   const orden = miOrden(), puesto = (a, t) => { const i = orden.findIndex((f) => f.area === a && f.tema === t); return i < 0 ? orden.length : i; };
-  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => puesto(a, x) - puesto(a, y));
+  const calcula1 = pasosDeTema(), pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, calcula1(a, t)])));
+  const paso = (a, t) => pasos.get(a + '|' + t);
+  // Lo pendiente primero y lo listo al final.
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
-  const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: estadoTema(a, t).estado })) })), fecha, Date.now());
+  const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: paso(a, t).listo ? 'dominado' : 'en-progreso' })) })), fecha, Date.now());
   const inp = campoFecha(fecha, viewRuta);
-  // Donde vas en la materia: el primer tema sin dominar (en el orden de la tarjeta) y el subtema en el que vas.
+  // Donde vas en la materia: el primer tema pendiente (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
-    const temas = temasDe(a), t = temas.find((x) => estadoVisible(a, x) !== 'dominado') || temas[0], f = leccionActual(a, t);
+    const t = temasDe(a)[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
+  const sigue = plan.actual ? temasDe(plan.actual)[0] : null;
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
-      h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,summary,details'))) location.hash = dondeVoy(a.area); } },
+      h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,.temas-ruta,details'))) location.hash = dondeVoy(a.area); } },
         h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
-        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas dominados`),
+        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
         cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
-        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t)))));
+        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t))))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'Ordenada por lo que pesa cada tema en el examen (aproximado) y lo que te falta.'),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + 'En cada tema, el botón te lleva a lo que le falta. «Listo» = subtemas vistos y sin errores pendientes. Los temas van por lo que pesan en el examen (aproximado).'),
     h('ol', { class: 'ruta' },
-      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Hoy'), h('div', { class: 'muted' }, 'Aquí empieza tu ruta'))),
+      h('li', { class: 'estacion inicio' }, h('span', { class: 'nodo' }, '▶'), h('div', { class: 'tarjeta-ruta' }, sigue
+        ? [h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, sigue), h('div', { class: 'muted' }, `${AREA_NOMBRE[plan.actual]} · ${paso(plan.actual, sigue).texto}`), botonPaso(paso(plan.actual, sigue), sigue, 'btn')]
+        : [h('b', {}, 'Todo listo'), h('div', {}, h('a', { class: 'btn', href: '#/simulacro' }, 'Hacer un simulacro'))])),
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
-    h('p', { class: 'muted' }, 'El avance cuenta temas dominados con tus respuestas; no es una calificación oficial de Ceneval.'));
+    h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'));
 }

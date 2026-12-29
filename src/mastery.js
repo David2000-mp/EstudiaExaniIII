@@ -207,12 +207,14 @@ export function resumenDiagnostico(qs, resp) {
   return [...t.values()].map((f) => ({ ...f, nivel: nivelDiagnostico(f.aciertos, f.total) })).sort((a, b) => a.aciertos / a.total - b.aciertos / b.total || a.tema.localeCompare(b.tema));
 }
 
-// Del último diagnóstico de cada tema: los subtemas donde fallaste y que no has demostrado después (4 de 5). -> Map «área|lección» -> nivel.
+// Del último diagnóstico o examen de cada tema: los subtemas donde fallaste y que no has demostrado después. -> Map «área|lección» -> nivel.
 export function porRepasar(hist, log, bank, lecciones) {
   const byId = new Map(bank.map((q) => [q.id, q])), ultimo = new Map(), out = new Map();
-  for (const v of [...hist].sort((a, b) => a.fecha - b.fecha)) if (v.tema && v.tema.diag) ultimo.set(v.tema.area + '|' + v.tema.tema, v);
+  for (const v of [...hist].sort((a, b) => a.fecha - b.fecha)) if (v.tema) ultimo.set(v.tema.area + '|' + v.tema.tema, v);
   for (const v of ultimo.values()) {
-    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: q.leccion }));
+    // El examen del tema trae preguntas que apuntan a lecciones de otro: esas no dicen nada de sus subtemas.
+    const suyas = new Set((((lecciones || {})[v.tema.area + '|' + v.tema.tema] || {}).profundizacion || []).map((p) => p.titulo));
+    const qs = (v.tema.ids || []).map((id) => byId.get(id)).filter((q) => q && (v.tema.diag || suyas.has(q.leccion))).map((q) => ({ ...q, tema: q.leccion }));
     const despues = subtemasVistos(hist.filter((x) => x.fecha > v.fecha), log.filter((e) => e.now > v.fecha), bank, lecciones);
     for (const f of resumenDiagnostico(qs, v.resp || {})) {
       const k = f.area + '|' + f.tema;
