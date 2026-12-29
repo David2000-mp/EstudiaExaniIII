@@ -553,7 +553,7 @@ test('a_mastered_topic_with_due_errors_reads_as_needs_work', async () => {
 test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   const { app, render, A } = await boot();
   await render('#/ruta');
-  const saltos = () => findAll(app, (n) => n.tag === 'a' && textOf(n) === 'Ir a la lección que falta').map((n) => n.attrs.href);
+  const saltos = () => findAll(app, (n) => n.tag === 'a' && n.attrs['data-paso'] && textOf(n) === 'Estudiar').map((n) => n.attrs.href);
   const antes = saltos();
   assert.ok(antes.length > 0);
   assert.equal(findAll(app, (n) => n.className === 'ok' && textOf(n) === '✓').length, 0, 'sin leer nada no hay palomitas');
@@ -561,6 +561,22 @@ test('my_route_opens_each_topic_and_jumps_to_the_missing_lesson', async () => {
   A(`A.vistos = new Map([[${JSON.stringify(area)} + '|' + ${JSON.stringify(leccion)}, 1]])`);
   await render('#/ruta');
   assert.ok(!saltos().includes(antes[0]), 'ya leída: salta a la siguiente');
+});
+
+test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
+  const { app, render, A } = await boot();
+  const paso = () => A(`(() => { const p = pasoTema('redaccion', 'Ortográfica'); return [p.boton || 'listo', p.texto].join(' | '); })()`);
+  await render('#/ruta');
+  assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  assert.equal(paso().split(' | ')[0], 'Practicar');
+  A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
+     A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
+  assert.ok(paso().startsWith('Corregir | Tienes 1 error'), paso());
+  A(`A.state = { intentos: {}, log: __qs.map((q, i) => ({ id: q.id, correcta: true, now: i })) }`);
+  assert.equal(paso().split(' | ')[0], 'listo');
+  const botones = findAll(app, (n) => n.attrs['data-paso']);
+  assert.ok(botones.length > 20, 'cada tema pendiente tiene su botón a la vista, sin desplegar nada');
 });
 
 test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {
