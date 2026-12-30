@@ -27,6 +27,9 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
 // Forma: {state:{intentos,log}, leidos, leidosTs, tarjetaSrs, ankiEdits, fechaExamen, hist}
 export function unirSnapshots(a, b) {
   a = a || {}; b = b || {};
+  // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
+  const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
+  const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
   // 1) El registro de respuestas se une sin duplicar; 2) los intentos de cada pregunta se recalculan repitiendo ese registro,
   //    así lo contestado en dos dispositivos suma en vez de pisarse.
   const vistos = new Set(), log = [];
@@ -38,7 +41,7 @@ export function unirSnapshots(a, b) {
   for (const e of log) (porId[e.id] ||= []).push(e);
   for (const [id, es] of Object.entries(porId)) {
     let st = { intentos: {}, log: [] };
-    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex });
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex, fecha: fechaExamen });
     intentos[id] = st.intentos[id];
   }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
@@ -58,9 +61,6 @@ export function unirSnapshots(a, b) {
   for (const [k, t] of Object.entries(a.diagPartes || {})) diagPartes[k] = Math.max(t, diagPartes[k] || 0);
   for (const [k, t] of Object.entries(diagPartes)) if (k !== '_reinicio' && t <= (diagPartes._reinicio || 0)) delete diagPartes[k];
   const temaEnCurso = [a.temaEnCurso, b.temaEnCurso].filter(Boolean).sort((x, y) => y.t - x.t)[0] || null;   // gana el cambio más reciente
-  // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
-  const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
-  const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
   // Apuntes (notas y subrayados): por pantalla gana el cambio más reciente, así borrar también se propaga.
   const apuntes = { ...(b.apuntes || {}) };
   for (const [k, v] of Object.entries(a.apuntes || {})) if (!apuntes[k] || v.ts >= apuntes[k].ts) apuntes[k] = v;

@@ -50,3 +50,32 @@ test('recordAttempt_does_not_mutate_input', () => {
   miss(s0, 'q', t0);
   assert.deepEqual(s0, emptyState());
 });
+
+test('con_el_examen_cerca_el_repaso_usa_intervalos_cortos_y_no_pasa_de_la_vispera', () => {
+  const dia = 86400000, hoy = new Date('2027-03-01T10:00:00').getTime(), fecha = '2027-03-18';
+  let s = emptyState(), now = hoy;
+  const responde = (correcta) => { s = recordAttempt(s, { preguntaId: 'q', correcta, now, fecha }); return s.intentos.q.proximoRepaso; };
+  assert.equal(responde(false) - now, dia);
+  assert.equal(responde(false) - now, dia, 'segundo fallo');
+  for (const dias of [2, 3, 4, 5]) { now = s.intentos.q.proximoRepaso; assert.equal(responde(true) - now, dias * dia); }
+  now = s.intentos.q.proximoRepaso;
+  assert.equal(responde(true), null, 'graduada');
+  now = new Date('2027-03-16T10:00:00').getTime();
+  s = emptyState(); responde(false); now = s.intentos.q.proximoRepaso - dia + 1000;
+  assert.ok(responde(false) <= new Date('2027-03-17T10:00:00').getTime());
+  // sin fecha, con el examen lejos o ya pasado: como siempre
+  for (const f of [undefined, '', '2027-09-01', '2026-01-01']) {
+    let t = recordAttempt(emptyState(), { preguntaId: 'q', correcta: false, now: hoy, fecha: f });
+    t = recordAttempt(t, { preguntaId: 'q', correcta: true, now: hoy + dia, fecha: f });
+    assert.equal(t.intentos.q.proximoRepaso - (hoy + dia), 3 * dia, String(f));
+  }
+});
+
+test('sin_medicion_no_se_guarda_cero_y_primero_salen_los_temas_donde_mas_fallas', () => {
+  const bank = [{ id: 'a', area: 'm', tema: 'facil' }, { id: 'b', area: 'm', tema: 'dificil' }, { id: 'c', area: 'm', tema: 'dificil' }];
+  let s = emptyState();
+  for (const [id, ok] of [['a', false], ['b', false], ['c', false], ['c', false]]) s = recordAttempt(s, { preguntaId: id, correcta: ok, ms: 0, now: 1 });
+  s = recordAttempt(s, { preguntaId: 'a', correcta: true, now: 2 });
+  assert.ok(s.log.every((e) => e.ms === null));
+  assert.deepEqual(dueQuestions(s, 1e12, bank), ['c', 'b', 'a']);
+});

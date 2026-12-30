@@ -1314,3 +1314,22 @@ test('al_terminar_un_examen_hay_reporte_de_los_subtemas_fallados', async () => {
   await render('#/simulacro/revision/' + A('A.sesion.id') + '/reporte');
   assert.ok(textOf(reporte()).includes(fallados[0]), 'se puede volver a ver');
 });
+
+test('el_examen_guarda_el_tiempo_de_cada_pregunta_tambien_las_omitidas', async () => {
+  const { app, render, A } = await boot();
+  await A("examenTema('matematico', 'Aritmética')"); await tick();
+  await render('#/simulacro');
+  const ids = A('A.sesion.tema.ids.slice()');
+  await tick(); await tick();
+  const siguiente = findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Siguiente')[0];
+  siguiente.click(); await tick();   // la primera queda en blanco
+  A(`EX.sess.resp[${JSON.stringify(ids[1])}] = 'A'; EX.sess.secIdx = EX.exam.secciones.length; finishExam()`); await tick(); await tick();
+  const tiempos = A('A.sesion.tiempos'), log = A('A.state.log');
+  assert.ok(tiempos[ids[0]] > 0, 'omitida');
+  assert.ok(tiempos[ids[1]] > 0, 'contestada');
+  assert.equal(tiempos[ids[2]], undefined, 'la que no viste no tiene tiempo');
+  assert.equal(log.find((e) => e.id === ids[1]).ms, tiempos[ids[1]]);
+  assert.ok(!log.some((e) => e.id === ids[0]), 'omitir no cuenta como intento');
+  const reg = await A("A.store.get('sesiones', 'hist-' + A.sesion.id)");
+  assert.equal(reg.tiempos[ids[0]], tiempos[ids[0]]);
+});

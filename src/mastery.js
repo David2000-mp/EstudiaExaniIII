@@ -224,7 +224,7 @@ export function repasosPorDia(state, bank, now, n = 7) {
   return dias;
 }
 
-// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes no guardan el tiempo por pregunta: solo práctica.
+// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes anteriores a esta medición no tienen tiempo (ms null o 0).
 export function segundosPorArea(state, bank, minimo = 10) {
   const areaDe = new Map(bank.map((q) => [q.id, q.area])), tiempos = {};
   for (const e of state.log) if (e.ms > 0 && areaDe.has(e.id)) (tiempos[areaDe.get(e.id)] ||= []).push(e.ms);

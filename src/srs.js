@@ -1,39 +1,51 @@
 export const DAY_MS = 86400000;
 export const INTERVALOS_DIAS = [1, 3, 7, 14];
+export const INTERVALOS_EXAMEN = [1, 2, 3, 4, 5];   // cuando los de arriba (25 días) ya no caben antes del examen
+
+// Cuándo toca repasar: con el examen cerca se usa la tabla corta y nada queda para después de la víspera.
+// fecha: 'AAAA-MM-DD' o vacía. Devuelve null si con este nivel la pregunta ya está dominada.
+function fechaRepaso(nivel, now, fecha) {
+  const examen = fecha ? new Date(fecha + 'T00:00:00').getTime() : 0;
+  const cerca = examen > now && examen - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+  const tabla = cerca ? INTERVALOS_EXAMEN : INTERVALOS_DIAS;
+  if (nivel >= tabla.length) return null;
+  const toca = now + tabla[nivel] * DAY_MS, vispera = examen - DAY_MS;
+  return cerca && vispera > now ? Math.min(toca, vispera) : toca;
+}
 
 export function emptyState() { return { intentos: {}, log: [] }; }
 
-// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube 1 -> 3 -> 7 -> 14 -> graduada.
+// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube de nivel; al terminar la tabla queda graduada.
 // ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).
-export function recordAttempt(state, { preguntaId, correcta, ms, now, ex }) {
+export function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
   if (correcta) cur.aciertos += 1; else cur.errores += 1;
   if (!correcta) {
     cur.nivel = 0;
-    cur.proximoRepaso = now + INTERVALOS_DIAS[0] * DAY_MS;
+    cur.proximoRepaso = fechaRepaso(0, now, fecha);
   } else if (prev.nivel !== null && prev.proximoRepaso !== null && now >= prev.proximoRepaso) {   // antes de su fecha no avanza
-    const next = prev.nivel + 1;
-    if (next < INTERVALOS_DIAS.length) {
-      cur.nivel = next;
-      cur.proximoRepaso = now + INTERVALOS_DIAS[next] * DAY_MS;
-    } else {
-      cur.nivel = null;
-      cur.proximoRepaso = null; // graduada
-    }
+    cur.proximoRepaso = fechaRepaso(prev.nivel + 1, now, fecha);   // null = graduada
+    cur.nivel = cur.proximoRepaso === null ? null : prev.nivel + 1;
   }
   return {
     intentos: { ...state.intentos, [preguntaId]: cur },
-    log: [...state.log, { id: preguntaId, correcta, ms: ms || 0, now, ...(ex ? { ex } : {}) }],
+    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}) }],   // null = no se midió
   };
 }
 
 // bank: los ids que ya no están en el banco no se ofrecen (su progreso se conserva).
+// Primero las que más has fallado; a igual número, las del tema donde más fallas; después la más atrasada.
 export function dueQuestions(state, now, bank) {
-  const hay = bank && new Set(bank.map((q) => q.id));
+  const porId = bank && new Map(bank.map((q) => [q.id, q.area + '|' + q.tema])), temas = {};
+  for (const [id, v] of Object.entries(state.intentos)) {
+    const t = porId && porId.get(id);
+    if (t) { temas[t] = temas[t] || [0, 0]; temas[t][0] += v.errores; temas[t][1] += v.errores + v.aciertos; }
+  }
+  const fallo = (id) => { const t = porId && temas[porId.get(id)]; return t && t[1] ? t[0] / t[1] : 0; };
   return Object.entries(state.intentos)
-    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!hay || hay.has(id)))
-    .sort(([, a], [, b]) => (b.errores - a.errores) || (a.proximoRepaso - b.proximoRepaso))
+    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!porId || porId.has(id)))
+    .sort(([i, a], [j, b]) => (b.errores - a.errores) || (fallo(j) - fallo(i)) || (a.proximoRepaso - b.proximoRepaso))
     .map(([id]) => id);
 }
 
