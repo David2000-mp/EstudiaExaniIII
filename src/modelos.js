@@ -145,9 +145,13 @@ export function aciertosEstimados({ log, bank, now }) {
   const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
   const de = suman.reduce((s, f) => s + f.de, 0);
   const sinVer = new Set(bank.filter((q) => filas.some((f) => f.area === q.area)).map((q) => q.area + '|' + q.leccion).filter((k) => !subtemas.has(k))).size;
-  if (faltan.length) return { areas: filas, faltan, de, sinVer, esperados: null, bajo: null, alto: null };
+  // De 0 a 10, con las áreas que ya tienen datos («conDatos» de ellas). No es la escala de Ceneval.
+  const listas = suman.filter((f) => f.esperados !== null);
+  const calificacion = listas.length ? listas.reduce((s, f) => s + f.p, 0) / listas.length * 10 : null;
+  const base = { areas: filas, faltan, de, sinVer, calificacion, conDatos: listas.length, deAreas: suman.length };
+  if (faltan.length) return { ...base, esperados: null, bajo: null, alto: null };
   const esperados = suman.reduce((s, f) => s + f.esperados, 0);
   // Margen de 8 de cada 10: la suerte de qué preguntas salen más lo poco que se sabe con pocas respuestas.
   const margen = Z80 * Math.sqrt(suman.reduce((s, f) => s + f.p * (1 - f.p) * (f.de + f.de * f.de / (f.n + 2)), 0));
-  return { areas: filas, faltan, de, sinVer, esperados, bajo: Math.max(0, esperados - margen), alto: Math.min(de, esperados + margen) };
+  return { ...base, esperados, bajo: Math.max(0, esperados - margen), alto: Math.min(de, esperados + margen) };
 }
