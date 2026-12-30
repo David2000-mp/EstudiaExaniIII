@@ -95,7 +95,7 @@ function campoFecha(valor, alGuardar) {
   return h('form', { class: 'fecha', onsubmit: async (e) => { e.preventDefault(); await guardaFecha(i.value); alGuardar(); } }, i, h('button', { class: 'btn alt chico' }, 'Guardar'));
 }
 
-const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
+const MAS = [['#/reportes', 'Preguntas reportadas', 'Las que marcaste como malas o confusas.'], ['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Exámenes y respaldo', 'Simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 // En el celular la barra trae hasta cuatro accesos a tu elección y «Más»; lo demás se abre desde «Más». La elección es de cada dispositivo.
 const MENU = [['#/', 'Inicio', 'Tu preparación de hoy.'], ['#/aula', 'Estudiar', 'Plan, lecciones y práctica por tema.'], ['#/lectura', 'Lectura', 'Textos con sus preguntas.'],
@@ -222,7 +222,8 @@ function questionView(q, { seleccion, revelar, onSelect, sinTexto } = {}) {
     })),
     revelar ? h('div', { class: 'expl' }, h('b', {}, seleccion === q.clave ? 'Correcto. ' : `La correcta es ${q.clave}. `),
       /^Sin explicación/.test(q.explicacion || '') ? 'Esta pregunta no trae explicación en su fuente.' : q.explicacion,
-      enlaceLeccion(q), seleccion === q.clave ? null : repasoDeFallo(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null);
+      enlaceLeccion(q), seleccion === q.clave ? null : repasoDeFallo(q), h('div', { class: 'fuente' }, 'Fuente: ' + q.fuente)) : null,
+    cajaReporte(q));
 }
 
 // Videos de apoyo: enlaces externos (sin reproductor incrustado). Verlos no cambia el dominio.

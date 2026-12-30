@@ -569,3 +569,10 @@ details.ayuda>summary::after{content:none}
   details.menu-movil label{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line)}
   details.menu-movil input{width:22px;height:22px;flex:none}
 }
+
+/* ---- reportar preguntas ---- */
+details.reportar{margin-top:10px;font-size:.88rem}
+details.reportar>summary{color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer}
+details.reportar>summary::before{content:"⚑"}
+details.reportar>summary::after{content:none}
+.reporte{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:10px 0}

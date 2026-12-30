@@ -6,6 +6,7 @@ const RUTAS = [
   [/^#\/aula\/([^/]+)\/(.+)$/, (m) => viewAprender(m[1], decodeURIComponent(m[2]))], // enlaces antiguos a un tema
   [/^#\/aula$/, () => viewPlan()],
   [/^#\/practica$/, () => viewPractica()],
+  [/^#\/reportes$/, () => viewReportes()],
   [/^#\/videos$/, () => viewVideos()],
   [/^#\/notas$/, () => viewNotas()],
   [/^#\/lectura$/, () => viewLectura()],
@@ -53,7 +54,7 @@ function avisoActualizacion() {
 }
 
 // Varias pestañas a la vez: cada una avisa lo que guardó y las demás lo releen, para que ninguna escriba encima con datos viejos.
-const EN_MEMORIA = ['leidos', 'leidosTs', 'temaEnCurso', 'diagPartes', 'apuntes', 'ultima', 'tarjetaSrs', 'ankiEdits', 'ankiExport'];
+const EN_MEMORIA = ['leidos', 'leidosTs', 'temaEnCurso', 'diagPartes', 'apuntes', 'ultima', 'tarjetaSrs', 'ankiEdits', 'ankiExport', 'reportes'];
 async function relee({ s, k, pausa, recarga }) {
   if (recarga) return location.reload();
   if (pausa) { A.pausada = true; clearTimeout(A.sync.timer); return; }   // otra pestaña está quitando los datos: no escribir
@@ -98,6 +99,7 @@ async function boot() {
   A.ultima = (await A.store.get('config', 'ultima')) || {};   // última lección abierta de cada tema (solo en este dispositivo)
   A.tarjetaSrs = (await A.store.get('config', 'tarjetaSrs')) || {};   // repaso espaciado de tarjetas: una entrada por tarjeta vista
   A.ankiEdits = (await A.store.get('config', 'ankiEdits')) || {};     // correcciones del usuario a las tarjetas
+  A.reportes = (await A.store.get('config', 'reportes')) || {};       // preguntas marcadas como malas
   A.ankiExport = (await A.store.get('config', 'ankiExport')) || {};   // cuándo se descargó cada mazo
   // Cualquier cambio de progreso programa una sincronización; al abrir o volver a la app también se sincroniza.
   const put0 = A.store.put.bind(A.store), borra0 = A.store.replaceAll.bind(A.store);
