@@ -196,7 +196,7 @@ function graficaAciertos(m, fecha) {
       series: [['otro', linea(0, m.hasta, -g.error)], ['otro', linea(0, m.hasta, g.error)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]],
       marcas: [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]],
       pie: [diaCorto(en(primero)), (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta))] }),
-    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos al practicar en la app, no una calificación de Ceneval.`));
+    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.`));
 }
 
 // Regresión lineal múltiple (qué acompaña a tus aciertos) y una recta por área.
@@ -267,7 +267,7 @@ function graficaTiempo(pred = {}) {
   const filas = OFFICIAL_BLUEPRINT.filter((s) => seg[s.area] !== undefined).map((s) => ({ a: s.area, v: seg[s.area], limite: Math.round(s.minutos * 60 / s.n) }));
   const tope = Math.max(1, ...filas.map((f) => Math.max(f.v, f.limite)));
   return h('div', { class: 'graf' }, h('h2', {}, 'Tiempo por pregunta'),
-    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar al practicar, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando contestes 10 preguntas de práctica en un área.'),
+    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar por pregunta, en práctica y en exámenes, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando tengas 10 preguntas con tiempo medido en un área.'),
     filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`),
         pred[f.a] ? h('small', {}, `Predicción al final: ${Math.round(pred[f.a].al)} s`) : null),
       h('div', { class: 'bar' + (f.v > f.limite ? ' lento' : '') }, h('i', { style: `width:${Math.round(f.v / tope * 100)}%` }), h('b', { style: `left:${Math.round(f.limite / tope * 100)}%` })),

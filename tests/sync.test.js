@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { unirSnapshots, generaCodigo, normalizaCodigo, claveDe } from '../src/sync.js';
+import { recordAttempt, emptyState } from '../src/srs.js';
 
 const DAY = 86400000;
 test('codes_are_20_chars_in_groups_and_normalise_back_and_the_key_is_a_sha256', async () => {
@@ -82,4 +83,38 @@ test('merging_keeps_every_connected_device_with_its_most_recent_sighting', () =>
   assert.equal(m.dispositivos.pc.nombre, 'Mi PC', 'gana la vista más reciente (nombre incluido)');
   assert.deepEqual(m.dispositivos, m2.dispositivos);
   assert.deepEqual(unirSnapshots(null, null).dispositivos, {});
+});
+
+test('unir_dos_equipos_con_fecha_de_examen_no_toca_el_historial_ni_convierte_null_en_cero', () => {
+  const dia = 86400000, t = Date.parse('2027-03-01T12:00:00');
+  const copia = (log, fechaExamen) => ({ state: { intentos: {}, log }, fechaExamen, fechaExamenTs: fechaExamen ? 5 : 0 });
+  const tel = copia([{ id: 'q', correcta: false, ms: null, now: t }, { id: 'q', correcta: true, ms: 4000, now: t + 2 * dia }], '2027-03-18');
+  const pc = copia([{ id: 'q', correcta: false, ms: 0, now: t + dia }], '');
+  const ab = unirSnapshots(tel, pc), ba = unirSnapshots(pc, tel);
+  assert.deepEqual(ab.state, ba.state, 'da igual qué equipo una');
+  assert.deepEqual(ab.state.log.map((e) => e.ms), [null, 0, 4000], 'el registro se conserva tal cual');
+  const sinFecha = unirSnapshots(copia(tel.state.log, ''), pc).state;
+  assert.deepEqual(ab.state.log, sinFecha.log);
+  const cuenta = ({ aciertos, errores, tiempoTotal }) => ({ aciertos, errores, tiempoTotal });
+  assert.deepEqual(cuenta(ab.state.intentos.q), cuenta(sinFecha.intentos.q), 'la fecha solo cambia cuándo toca repasar');
+  assert.deepEqual(cuenta(ab.state.intentos.q), { aciertos: 1, errores: 2, tiempoTotal: 4000 });
+});
+
+// Regresión: unir repetía todo el registro con la fecha de examen de hoy y reabría preguntas ya dominadas.
+const contesta = (pasos, fecha) => pasos.reduce((s, [dia, correcta]) => recordAttempt(s, { preguntaId: 'p', correcta, now: Date.parse('2027-03-01T12:00:00') + dia * DAY, fecha }), emptyState());
+
+test('unir_con_fecha_de_examen_no_reactiva_una_pregunta_ya_dominada', () => {
+  const vieja = contesta([[-24, false], [-23, true], [-20, true], [-13, true], [1, true]]);   // contestada sin fecha: dominada
+  assert.equal(vieja.intentos.p.proximoRepaso, null);
+  const unido = unirSnapshots({ state: vieja, fechaExamen: '2027-03-18', fechaExamenTs: 1 }, null).state;
+  assert.deepEqual(unido.intentos.p, vieja.intentos.p);
+});
+
+test('unir_repite_el_repaso_corto_tal_como_se_calculo_aunque_la_fecha_cambie', () => {
+  const vivo = contesta([[0, false], [1, true], [3, true]], '2027-03-18');
+  assert.equal(vivo.intentos.p.nivel, 2);
+  for (const fechaExamen of ['2027-03-18', '', '2027-09-01']) {
+    const unido = unirSnapshots({ state: vivo, fechaExamen, fechaExamenTs: 1 }, null).state;
+    assert.deepEqual(unido.intentos.p, vivo.intentos.p, 'fecha ' + fechaExamen);
+  }
 });

@@ -890,37 +890,52 @@ function revisaRespaldo(d) {
 }
 
 ;
-const DAY_MS = 86400000;const INTERVALOS_DIAS = [1, 3, 7, 14];function emptyState() { return { intentos: {}, log: [] }; }
+const DAY_MS = 86400000;const INTERVALOS_DIAS = [1, 3, 7, 14];const INTERVALOS_EXAMEN = [1, 2, 3, 4, 5];   // cuando los de arriba (25 días) ya no caben antes del examen
 
-// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube 1 -> 3 -> 7 -> 14 -> graduada.
-// ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).function recordAttempt(state, { preguntaId, correcta, ms, now, ex }) {
+const inicioExamen = (fecha) => (fecha ? new Date(fecha + 'T00:00:00').getTime() : 0);
+// ¿Los intervalos normales ya no caben antes del examen?
+const examenCerca = (now, fecha) => inicioExamen(fecha) > now && inicioExamen(fecha) - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+
+// Cuándo toca repasar: con el examen cerca se usa la tabla corta y nada queda para después de la víspera.
+// fecha: 'AAAA-MM-DD' o vacía. Devuelve null si con este nivel la pregunta ya está dominada.
+function fechaRepaso(nivel, now, fecha) {
+  const examen = inicioExamen(fecha), cerca = examenCerca(now, fecha);
+  const tabla = cerca ? INTERVALOS_EXAMEN : INTERVALOS_DIAS;
+  if (nivel >= tabla.length) return null;
+  const toca = now + tabla[nivel] * DAY_MS, vispera = examen - DAY_MS;
+  return cerca && vispera > now ? Math.min(toca, vispera) : toca;
+}function emptyState() { return { intentos: {}, log: [] }; }
+
+// Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube de nivel; al terminar la tabla queda graduada.
+// ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).
+// fx (en el registro): fecha de examen con la que se usó la tabla corta; unir copias repite con ella y no recalcula lo ya contestado.function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
   if (correcta) cur.aciertos += 1; else cur.errores += 1;
   if (!correcta) {
     cur.nivel = 0;
-    cur.proximoRepaso = now + INTERVALOS_DIAS[0] * DAY_MS;
+    cur.proximoRepaso = fechaRepaso(0, now, fecha);
   } else if (prev.nivel !== null && prev.proximoRepaso !== null && now >= prev.proximoRepaso) {   // antes de su fecha no avanza
-    const next = prev.nivel + 1;
-    if (next < INTERVALOS_DIAS.length) {
-      cur.nivel = next;
-      cur.proximoRepaso = now + INTERVALOS_DIAS[next] * DAY_MS;
-    } else {
-      cur.nivel = null;
-      cur.proximoRepaso = null; // graduada
-    }
+    cur.proximoRepaso = fechaRepaso(prev.nivel + 1, now, fecha);   // null = graduada
+    cur.nivel = cur.proximoRepaso === null ? null : prev.nivel + 1;
   }
   return {
     intentos: { ...state.intentos, [preguntaId]: cur },
-    log: [...state.log, { id: preguntaId, correcta, ms: ms || 0, now, ...(ex ? { ex } : {}) }],
+    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}), ...(examenCerca(now, fecha) ? { fx: fecha } : {}) }],   // null = no se midió
   };
 }
 
-// bank: los ids que ya no están en el banco no se ofrecen (su progreso se conserva).function dueQuestions(state, now, bank) {
-  const hay = bank && new Set(bank.map((q) => q.id));
+// bank: los ids que ya no están en el banco no se ofrecen (su progreso se conserva).
+// Primero las que más has fallado; a igual número, las del tema donde más fallas; después la más atrasada.function dueQuestions(state, now, bank) {
+  const porId = bank && new Map(bank.map((q) => [q.id, q.area + '|' + q.tema])), temas = {};
+  for (const [id, v] of Object.entries(state.intentos)) {
+    const t = porId && porId.get(id);
+    if (t) { temas[t] = temas[t] || [0, 0]; temas[t][0] += v.errores; temas[t][1] += v.errores + v.aciertos; }
+  }
+  const fallo = (id) => { const t = porId && temas[porId.get(id)]; return t && t[1] ? t[0] / t[1] : 0; };
   return Object.entries(state.intentos)
-    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!hay || hay.has(id)))
-    .sort(([, a], [, b]) => (b.errores - a.errores) || (a.proximoRepaso - b.proximoRepaso))
+    .filter(([id, v]) => v.proximoRepaso !== null && v.proximoRepaso <= now && (!porId || porId.has(id)))
+    .sort(([i, a], [j, b]) => (b.errores - a.errores) || (fallo(j) - fallo(i)) || (a.proximoRepaso - b.proximoRepaso))
     .map(([id]) => id);
 }
 
@@ -976,7 +991,7 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
   for (const e of log) (porId[e.id] ||= []).push(e);
   for (const [id, es] of Object.entries(porId)) {
     let st = { intentos: {}, log: [] };
-    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex });
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex, fecha: e.fx });
     intentos[id] = st.intentos[id];
   }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
@@ -1301,7 +1316,7 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
   return dias;
 }
 
-// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes no guardan el tiempo por pregunta: solo práctica.function segundosPorArea(state, bank, minimo = 10) {
+// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes anteriores a esta medición no tienen tiempo (ms null o 0).function segundosPorArea(state, bank, minimo = 10) {
   const areaDe = new Map(bank.map((q) => [q.id, q.area])), tiempos = {};
   for (const e of state.log) if (e.ms > 0 && areaDe.has(e.id)) (tiempos[areaDe.get(e.id)] ||= []).push(e.ms);
   return Object.fromEntries(Object.entries(tiempos).filter(([, v]) => v.length >= minimo).map(([a, v]) => {
@@ -1551,9 +1566,12 @@ const diaRelativo = (t, now) => Math.round((new Date(t).setHours(12, 0, 0, 0) - 
   const calificables = evaluaciones.filter((e) => !e.diag && e.n);
   const alcance = Math.min(28, Math.max(7, antiguedad));
 
-  // Tiempo respondiendo: cada pregunta de práctica y la duración de cada examen (sin pasar de su límite).
+  // Tiempo respondiendo: cada pregunta del registro y, de cada examen, lo que no esté ya ahí.
+  // Con «tiempos» las contestadas ya cuentan en el registro y solo falta lo gastado en blanco; sin él, la duración del examen (sin pasar de su límite).
+  const delExamen = (v) => v.tiempos ? suma(Object.entries(v.tiempos).filter(([id]) => !(v.resp || {})[id]).map(([, ms]) => Math.min(ms, TOPE_PREGUNTA)))
+    : Math.max(0, Math.min(v.fecha - v.id, suma(Object.values(v.minutos)) * 60000));
   const tiempos = log.filter((e) => e.ms > 0).map((e) => ({ t: e.now, ms: Math.min(e.ms, TOPE_PREGUNTA) }))
-    .concat(examenes.filter((v) => v.id > 0 && v.minutos).map((v) => ({ t: v.fecha, ms: Math.max(0, Math.min(v.fecha - v.id, suma(Object.values(v.minutos)) * 60000)) })));
+    .concat(examenes.filter((v) => v.id > 0 && v.minutos).map((v) => ({ t: v.fecha, ms: delExamen(v) })));
   const diasConTiempo = unicos(tiempos.map((x) => diaTexto(x.t)));
 
   const habitos = {
@@ -2322,7 +2340,7 @@ function graficaAciertos(m, fecha) {
       series: [['otro', linea(0, m.hasta, -g.error)], ['otro', linea(0, m.hasta, g.error)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]],
       marcas: [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]],
       pie: [diaCorto(en(primero)), (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta))] }),
-    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos al practicar en la app, no una calificación de Ceneval.`));
+    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.`));
 }
 
 // Regresión lineal múltiple (qué acompaña a tus aciertos) y una recta por área.
@@ -2393,7 +2411,7 @@ function graficaTiempo(pred = {}) {
   const filas = OFFICIAL_BLUEPRINT.filter((s) => seg[s.area] !== undefined).map((s) => ({ a: s.area, v: seg[s.area], limite: Math.round(s.minutos * 60 / s.n) }));
   const tope = Math.max(1, ...filas.map((f) => Math.max(f.v, f.limite)));
   return h('div', { class: 'graf' }, h('h2', {}, 'Tiempo por pregunta'),
-    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar al practicar, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando contestes 10 preguntas de práctica en un área.'),
+    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar por pregunta, en práctica y en exámenes, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando tengas 10 preguntas con tiempo medido en un área.'),
     filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`),
         pred[f.a] ? h('small', {}, `Predicción al final: ${Math.round(pred[f.a].al)} s`) : null),
       h('div', { class: 'bar' + (f.v > f.limite ? ' lento' : '') }, h('i', { style: `width:${Math.round(f.v / tope * 100)}%` }), h('b', { style: `left:${Math.round(f.limite / tope * 100)}%` })),
@@ -2491,16 +2509,25 @@ async function viewProgreso() {
 
 ;
 // Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
+// Reloj que no avanza con la pestaña oculta (main.js le avisa): así no cuenta como tiempo de estudio.
+let ocultaDesde = null, tiempoOculto = 0;
+const relojVisible = () => (ocultaDesde ?? Date.now()) - tiempoOculto;
+function marcaPestana(visible) {
+  if (!visible) ocultaDesde ??= Date.now();
+  else if (ocultaDesde !== null) { tiempoOculto += Date.now() - ocultaDesde; ocultaDesde = null; }
+}
+
 // sinAyuda (mini examen): no hay retroalimentación hasta el final. Cuenta igual para el dominio.
 function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, seccion = '#/practica', texto = null }) {
   let i = 0;
   let sel = null;
-  let t0 = Date.now();
+  let t0 = relojVisible();
   let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
-  const aciertos = [], elegidas = [], intento = t0;
+  const aciertos = [], elegidas = [], intento = Date.now();
   const registra = async (q) => {
-    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda && intento });
-    aciertos.push(sel === q.clave); elegidas.push(sel);
+    const elegida = sel, ms = Math.min(relojVisible() - t0, TOPE_PREGUNTA), fecha = await A.store.get('config', 'fechaExamen');
+    A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: elegida === q.clave, ms, now: Date.now(), ex: sinAyuda && intento, fecha });
+    aciertos.push(elegida === q.clave); elegidas.push(elegida);
     await persist();
     if (sinAyuda) await cargaAprobados();
   };
@@ -2529,7 +2556,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
         if (pasando) return;
         pasando = true;
         if (sinAyuda) await registra(q);
-        i += 1; sel = null; t0 = Date.now(); paint(); pasando = false;
+        i += 1; sel = null; t0 = relojVisible(); paint(); pasando = false;
       } }, i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null,
       h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y → para seguir.')));
     if (caja) caja.scrollTop = pos;
@@ -2899,7 +2926,24 @@ function resumeExam(sess) {
   paintExam();
 }
 
-async function saveSess() { await A.store.put('sesiones', 'actual', EX.sess); }
+async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
+
+// Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
+// Como en Mi ritmo, una pregunta no suma más de TOPE_PREGUNTA: una pantalla olvidada no es estudio.
+let mirando = null;
+function anotaTiempo() {
+  if (!mirando || !mirando.desde) return;
+  const { sess, id, desde } = mirando, now = Date.now();
+  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = Math.min(TOPE_PREGUNTA, (sess.tiempos[id] || 0) + now - desde); mirando.desde = now; }
+}
+// Al esconder la pestaña o salir del examen se guarda lo medido y el reloj de la pregunta se detiene.
+function pausaTiempo(salir) {
+  if (!mirando) return;
+  anotaTiempo();
+  if (EX && EX.sess === mirando.sess && !EX.sess.fin) saveSess();
+  if (salir) mirando = null; else mirando.desde = null;
+}
+function sigueTiempo() { if (mirando && !mirando.desde) mirando.desde = Date.now(); }
 
 // El mismo examen abierto en otra pestaña: se redibuja con lo último, para no guardar encima respuestas viejas.
 function sigueExamen(s) {
@@ -2912,6 +2956,7 @@ function sigueExamen(s) {
 
 function paintExam() {
   clearInterval(EX.timer);
+  anotaTiempo();
   const { sess, exam } = EX;
   const sec = exam.secciones[sess.secIdx];
   if (!sec) return finishExam();
@@ -2919,6 +2964,7 @@ function paintExam() {
   const left = () => dur - (Date.now() - sess.secStart);  // negativo = pasado de tiempo; no corta, solo se marca en rojo
   if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
+  mirando = { sess, id: q.id, desde: document.visibilityState === 'hidden' ? null : Date.now() };
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
@@ -2992,10 +3038,12 @@ function reporteFallos(qs, resp) {
 
 async function finishExam() {
   const { sess, exam } = EX;
+  anotaTiempo(); mirando = null;
   sess.fin = true;
-  const g = grade(exam, sess.resp);
+  const g = grade(exam, sess.resp), tiempos = sess.tiempos || {};
+  const fecha = await A.store.get('config', 'fechaExamen');
   for (const s of exam.secciones) for (const q of s.preguntas) {
-    if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
+    if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: tiempos[q.id], now: Date.now(), fecha });
   }
   await persist();
   A.sesion = sess;
@@ -3006,7 +3054,7 @@ async function finishExam() {
   const previos = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-') && k !== 'hist-' + sess.id).map(([, v]) => v);
   const primera = sess.adaptable ? exam.secciones[0].preguntas.slice(0, exam.secciones[0].preguntas.length - (sess.extra || 0)) : null;
   const registro = { ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
-    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc };  // lo necesario para revisarlo después
+    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc, tiempos };  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'hist-' + sess.id, registro);
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
@@ -4902,7 +4950,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'a835e2cd3c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'c28ce162f5';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
@@ -4987,8 +5035,9 @@ async function boot() {
   // Entrar con otra cuenta en una pestaña cambia la base de datos de todas.
   window.addEventListener('storage', (e) => { if (e.key === 'exani-sync' && !A.pausada && baseLocal() !== A.base) { A.pausada = true; location.reload(); } });
   if (document.addEventListener) document.addEventListener('keydown', (e) => atajoDeTeclado(e));
-  if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
+  if (document.addEventListener) document.addEventListener('visibilitychange', () => { const visible = document.visibilityState === 'visible'; marcaPestana(visible); if (visible) { sigueTiempo(); sincronizar(); } else pausaTiempo(); });
   (await recogeSesionOAuth()) || sincronizar();
+  window.addEventListener('hashchange', () => { if (location.hash !== '#/simulacro') pausaTiempo(true); });
   window.addEventListener('hashchange', render);
   registrarSw();
   render();

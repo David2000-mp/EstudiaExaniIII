@@ -35,7 +35,10 @@ async function boot({ navigator, body, globals } = {}) {
   const app = new Node_('div');
   const win = { addEventListener() {} };
   const location = { hash: '' };
-  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
+  const oyentes = {};
+  const document = { createElement: (t) => new Node_(t), getElementById: () => app, body, visibilityState: 'visible', addEventListener: (t, f) => { (oyentes[t] ||= []).push(f); } };
+  const pestana = (estado) => { document.visibilityState = estado; (oyentes.visibilitychange || []).forEach((f) => f()); };
+  const ctx = vm.createContext({ window: win, document, navigator,
     location, setInterval: () => 1, clearInterval() {}, setTimeout, clearTimeout, Blob: class { constructor(p) { this.p = p; } },
     URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise, ...globals });
   win.window = win;
@@ -43,7 +46,7 @@ async function boot({ navigator, body, globals } = {}) {
   vm.runInContext(code, ctx);
   await tick();
   const render = async (hash) => { location.hash = hash; vm.runInContext('render()', ctx); await tick(); };
-  return { app, ctx, render, A: (e) => vm.runInContext(e, ctx) };
+  return { app, ctx, render, pestana, A: (e) => vm.runInContext(e, ctx) };
 }
 
 test('every_route_renders_with_its_heading', async () => {
@@ -1313,4 +1316,74 @@ test('al_terminar_un_examen_hay_reporte_de_los_subtemas_fallados', async () => {
   assert.equal(findAll(reporte(), (n) => n.tag === 'details' && n.className === 'subtema').length, new Set(fallados).size);
   await render('#/simulacro/revision/' + A('A.sesion.id') + '/reporte');
   assert.ok(textOf(reporte()).includes(fallados[0]), 'se puede volver a ver');
+});
+
+test('el_examen_guarda_el_tiempo_de_cada_pregunta_tambien_las_omitidas', async () => {
+  const { app, render, A } = await boot();
+  await A("examenTema('matematico', 'Aritmética')"); await tick();
+  await render('#/simulacro');
+  const ids = A('A.sesion.tema.ids.slice()');
+  await tick(); await tick();
+  const siguiente = findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Siguiente')[0];
+  siguiente.click(); await tick();   // la primera queda en blanco
+  A(`EX.sess.resp[${JSON.stringify(ids[1])}] = 'A'; EX.sess.secIdx = EX.exam.secciones.length; finishExam()`); await tick(); await tick();
+  const tiempos = A('A.sesion.tiempos'), log = A('A.state.log');
+  assert.ok(tiempos[ids[0]] > 0, 'omitida');
+  assert.ok(tiempos[ids[1]] > 0, 'contestada');
+  assert.equal(tiempos[ids[2]], undefined, 'la que no viste no tiene tiempo');
+  assert.equal(log.find((e) => e.id === ids[1]).ms, tiempos[ids[1]]);
+  assert.ok(!log.some((e) => e.id === ids[0]), 'omitir no cuenta como intento');
+  const reg = await A("A.store.get('sesiones', 'hist-' + A.sesion.id)");
+  assert.equal(reg.tiempos[ids[0]], tiempos[ids[0]]);
+});
+
+// Reloj que la prueba adelanta a mano: así «una hora oculta» dura un instante.
+function relojFalso() {
+  let ahora = Date.parse('2027-03-01T10:00:00');
+  const Falso = class extends Date { constructor(...a) { super(...(a.length ? a : [ahora])); } static now() { return ahora; } };
+  return { Date: Falso, avanza: (ms) => { ahora += ms; } };
+}
+
+test('la_practica_no_cuenta_el_tiempo_con_la_pestana_oculta', async () => {
+  const reloj = relojFalso();
+  const { app, render, A, pestana } = await boot({ globals: { Date: reloj.Date } });
+  await render('#/practica');
+  boton(app, 'Empezar').click(); await tick();
+  reloj.avanza(20000); pestana('hidden'); reloj.avanza(3600000); pestana('visible'); reloj.avanza(10000);
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  assert.equal(A('A.state.log[0].ms'), 30000);
+});
+
+test('una_pantalla_olvidada_no_suma_horas_de_estudio_en_examen_ni_en_practica', async () => {
+  const reloj = relojFalso();
+  const { app, render, A, pestana } = await boot({ globals: { Date: reloj.Date } });
+  await A("examenTema('matematico', 'Aritmética')"); await tick();
+  await render('#/simulacro');
+  const ids = A('A.sesion.tema.ids.slice()');
+  A(`EX.sess.resp[${JSON.stringify(ids[0])}] = 'A'; EX.sess.resp[${JSON.stringify(ids[1])}] = 'A'`);
+  reloj.avanza(60000); pestana('hidden'); reloj.avanza(3600000); pestana('visible'); reloj.avanza(30000);
+  boton(app, 'Siguiente').click(); await tick();
+  assert.equal(A('A.sesion.tiempos')[ids[0]], 90000, 'lo oculto no cuenta');
+  reloj.avanza(8 * 3600000);   // abierta toda la noche
+  A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  assert.equal(A('A.sesion.tiempos')[ids[1]], 300000, 'como mucho 5 minutos por pregunta');
+  assert.equal(A('A.state.log').find((e) => e.id === ids[1]).ms, 300000);
+
+  await render('#/practica');
+  boton(app, 'Empezar').click(); await tick();
+  reloj.avanza(8 * 3600000);
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  assert.equal(A('A.state.log').at(-1).ms, 300000, 'también en práctica');
+});
+
+test('las_etiquetas_no_dicen_que_los_datos_de_examenes_son_solo_de_practica', async () => {
+  const { app, render, A } = await boot();
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('10 preguntas con tiempo medido en un área'), 'sin datos');
+  A(`const qs = A.bank.filter((q) => q.area === 'matematico').slice(0, 80);
+    A.state.log = qs.map((q, i) => ({ id: q.id, correcta: i % 3 > 0, ms: 40000, now: Date.now() - (9 - Math.floor(i / 8)) * 86400000 }));`);
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('en práctica y en exámenes, contra lo que te toca'), 'tiempo por pregunta');
+  assert.ok(textOf(app).includes('Son aciertos en la app (práctica y exámenes)'), 'gráfica de aciertos');
+  assert.doesNotMatch(textOf(app), /al practicar|preguntas de práctica en un área/);
 });

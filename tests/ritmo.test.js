@@ -103,3 +103,12 @@ test('la_regresion_multiple_aparece_con_8_dias_variados', () => {
   assert.equal(analizaRendimiento({ log: log.slice(0, 40), bank: banco, fecha: '', now }).multiple, null);
 });
 
+
+test('el_tiempo_de_un_examen_no_se_cuenta_dos_veces', () => {
+  const dia = 86400000, now = Date.parse('2027-03-10T12:00:00'), dias = [2, 1, 0].map((n) => now - n * dia);
+  const log = dias.map((t, i) => ({ id: 'q' + i, correcta: true, ms: 60000, now: t }));
+  const examenes = dias.map((t, i) => ({ id: t - 600000, fecha: t, minutos: { m: 30 }, resultado: { global: { aciertos: 1, total: 2 } },
+    resp: { ['q' + i]: 'A' }, tiempos: { ['q' + i]: 60000, ['omitida' + i]: 30000 } }));
+  const h = analizaRitmo({ temas: [], vistos: new Map(), abiertas: {}, log, examenes, bank: [], fecha: '', now }).habitos;
+  assert.equal(h.minutosDia, 1.5);   // 1 min contestada (del registro) + 0.5 en blanco; no los 10 min de duración
+});

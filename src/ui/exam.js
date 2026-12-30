@@ -236,7 +236,24 @@ function resumeExam(sess) {
   paintExam();
 }
 
-async function saveSess() { await A.store.put('sesiones', 'actual', EX.sess); }
+async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
+
+// Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
+// Como en Mi ritmo, una pregunta no suma más de TOPE_PREGUNTA: una pantalla olvidada no es estudio.
+let mirando = null;
+function anotaTiempo() {
+  if (!mirando || !mirando.desde) return;
+  const { sess, id, desde } = mirando, now = Date.now();
+  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = Math.min(TOPE_PREGUNTA, (sess.tiempos[id] || 0) + now - desde); mirando.desde = now; }
+}
+// Al esconder la pestaña o salir del examen se guarda lo medido y el reloj de la pregunta se detiene.
+function pausaTiempo(salir) {
+  if (!mirando) return;
+  anotaTiempo();
+  if (EX && EX.sess === mirando.sess && !EX.sess.fin) saveSess();
+  if (salir) mirando = null; else mirando.desde = null;
+}
+function sigueTiempo() { if (mirando && !mirando.desde) mirando.desde = Date.now(); }
 
 // El mismo examen abierto en otra pestaña: se redibuja con lo último, para no guardar encima respuestas viejas.
 function sigueExamen(s) {
@@ -249,6 +266,7 @@ function sigueExamen(s) {
 
 function paintExam() {
   clearInterval(EX.timer);
+  anotaTiempo();
   const { sess, exam } = EX;
   const sec = exam.secciones[sess.secIdx];
   if (!sec) return finishExam();
@@ -256,6 +274,7 @@ function paintExam() {
   const left = () => dur - (Date.now() - sess.secStart);  // negativo = pasado de tiempo; no corta, solo se marca en rojo
   if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
+  mirando = { sess, id: q.id, desde: document.visibilityState === 'hidden' ? null : Date.now() };
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
@@ -329,10 +348,12 @@ function reporteFallos(qs, resp) {
 
 async function finishExam() {
   const { sess, exam } = EX;
+  anotaTiempo(); mirando = null;
   sess.fin = true;
-  const g = grade(exam, sess.resp);
+  const g = grade(exam, sess.resp), tiempos = sess.tiempos || {};
+  const fecha = await A.store.get('config', 'fechaExamen');
   for (const s of exam.secciones) for (const q of s.preguntas) {
-    if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: 0, now: Date.now() });
+    if (sess.resp[q.id]) A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sess.resp[q.id] === q.clave, ms: tiempos[q.id], now: Date.now(), fecha });
   }
   await persist();
   A.sesion = sess;
@@ -343,7 +364,7 @@ async function finishExam() {
   const previos = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-') && k !== 'hist-' + sess.id).map(([, v]) => v);
   const primera = sess.adaptable ? exam.secciones[0].preguntas.slice(0, exam.secciones[0].preguntas.length - (sess.extra || 0)) : null;
   const registro = { ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
-    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc };  // lo necesario para revisarlo después
+    solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc, tiempos };  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'hist-' + sess.id, registro);
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
