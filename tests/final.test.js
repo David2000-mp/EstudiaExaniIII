@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { armaExamenFinal, necesidadSubtemas, velocidad } from '../src/final.js';
+import { comparaExamen } from '../src/mastery.js';
 
 const DIA = 86400000;
 // Banco de juguete: subtemas 'S1'…, cada uno en su tema 'T1'…, con preguntas de enunciado propio.
@@ -81,4 +82,11 @@ test('un subtema pequeño no queda fuera mientras otro grande recibe preguntas r
   const bank = [...banco(3, 30, 3), ...banco(6, 8, 6).filter((q) => Number(q.id.slice(1, q.id.indexOf('-'))) > 3)];   // S1–S3 grandes, S4–S6 pequeños
   const r = arma(bank, 5);   // 6 subtemas y 5 lugares
   assert.equal(Object.keys(porSub(r.ids.m)).length, 5, JSON.stringify(porSub(r.ids.m)));
+});
+
+test('la comparación entre finales cuenta todas las preguntas, también las de un tema sin calificar', () => {
+  const final = (fecha, bien) => ({ fecha, final: { m: [] }, ronda: 1, temas: { 'm|A': { aciertos: bien, total: 3 } },   // el otro tema, con 1 pregunta, no se califica
+    resultado: { porArea: { m: { aciertos: bien + 1, total: 4 } }, global: { aciertos: bien + 1, total: 4 } } });
+  const r = comparaExamen([final(1, 1)], final(2, 2), () => '');
+  assert.deepEqual([r.antes.aciertos, r.antes.total, r.ahora.aciertos, r.ahora.total], [2, 4, 3, 4]);
 });

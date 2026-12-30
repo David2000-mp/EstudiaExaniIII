@@ -1297,7 +1297,8 @@ const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conoc
   const marcador = (v) => {
     if (v.base) return v.base;   // diagnóstico adaptable: solo la primera ronda es comparable
     const area = v.solo || (v.tema && v.tema.area);
-    return v.temas ? suma(Object.values(v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
+    // El final cuenta todas sus preguntas, inglés y temas sin calificar incluidos.
+    return v.temas ? suma(Object.values(v.resultado?.porArea || v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
   };
   const viejos = previos.filter((v) => v.fecha < actual.fecha).sort((a, b) => b.fecha - a.fecha);
   const k = tipo(actual), antes = k && viejos.find((v) => tipo(v) === k);
@@ -5173,7 +5174,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '479d502834';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '73dc77579e';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
