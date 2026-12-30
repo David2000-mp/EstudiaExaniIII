@@ -4,6 +4,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let i = 0;
   let sel = null;
   let t0 = Date.now();
+  let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
   const aciertos = [], elegidas = [], intento = t0;
   const registra = async (q) => {
     A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: sel === q.clave, ms: Date.now() - t0, now: Date.now(), ex: sinAyuda && intento });
@@ -27,12 +28,18 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
     const caja = texto && texto.children[0], pos = caja ? caja.scrollTop : 0;   // el pasaje no pierde el sitio al redibujar
     page(seccion, h('h1', {}, titulo), ...conTexto(h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
       questionView(q, { seleccion: sel, sinTexto: !!texto, revelar: !sinAyuda && sel !== null, onSelect: async (l) => {
+        if (!sinAyuda && sel !== null) return;
         sel = l;
         if (!sinAyuda) await registra(q);
         paint();
       } }),
-      sel !== null ? h('div', { class: 'pasar' }, h('button', { class: 'btn', onclick: async () => { if (sinAyuda) await registra(q); i += 1; sel = null; t0 = Date.now(); paint(); } },
-        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null));
+      sel !== null ? h('div', { class: 'pasar' }, h('button', { class: 'btn', 'data-tecla': 'ArrowRight', onclick: async () => {
+        if (pasando) return;
+        pasando = true;
+        if (sinAyuda) await registra(q);
+        i += 1; sel = null; t0 = Date.now(); paint(); pasando = false;
+      } }, i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null,
+      h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y → para seguir.')));
     if (caja) caja.scrollTop = pos;
   };
   paint();

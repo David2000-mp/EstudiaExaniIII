@@ -262,11 +262,12 @@ function paintExam() {
       onclick: () => { sess.qIdx = k; saveSess(); paintExam(); } }, k + 1))),
     questionView(q, { seleccion: sess.resp[q.id], revelar: false, onSelect: (l) => { sess.resp[q.id] = l; saveSess(); paintExam(); } }),
     h('div', { class: 'pasar' },
-      h('button', { class: 'btn alt', disabled: sess.qIdx === 0 ? true : null, onclick: () => { sess.qIdx -= 1; saveSess(); paintExam(); } }, 'Anterior'),
-      h('button', { class: 'btn alt', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente')),
+      h('button', { class: 'btn alt', 'data-tecla': 'ArrowLeft', disabled: sess.qIdx === 0 ? true : null, onclick: () => { sess.qIdx -= 1; saveSess(); paintExam(); } }, 'Anterior'),
+      h('button', { class: 'btn alt', 'data-tecla': 'ArrowRight', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente')),
     h('div', { class: 'row' },
       h('button', { class: 'btn alt', onclick: () => { sess.marc[q.id] = !sess.marc[q.id]; saveSess(); paintExam(); } }, sess.marc[q.id] ? 'Quitar marca' : 'Marcar para revisar'),
-      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')));
+      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')),
+    h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y ← → para cambiar de pregunta.'));
   const actual = document.querySelector && document.querySelector('.qn.cur');   // en el celular la tira de números se desliza hasta la actual
   if (actual && actual.parentNode) actual.parentNode.scrollLeft = actual.offsetLeft - actual.parentNode.offsetLeft - actual.parentNode.clientWidth / 2 + 22;
   EX.timer = setInterval(() => {

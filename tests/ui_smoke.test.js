@@ -523,6 +523,23 @@ test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
   assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
 });
 
+test('atajos_de_teclado_contestan_y_no_estorban_al_escribir', async () => {
+  const { A } = await boot();
+  const atajo = A('atajoDeTeclado'), clics = [];
+  const boton = (x, disabled) => ({ disabled, click: () => clics.push(x) });
+  const pregunta = { querySelectorAll: () => [boton('a'), boton('b')] };
+  const raiz = (preguntas) => ({ querySelectorAll: () => preguntas, querySelector: (s) => (s.includes('ArrowRight') ? boton('sigue') : s.includes('ArrowLeft') ? boton('atras', true) : null) });
+  const tecla = (key, mas = {}) => ({ key, target: { closest: () => null }, preventDefault() {}, ...mas });
+  atajo(tecla('B'), raiz([pregunta]));
+  atajo(tecla('ArrowRight'), raiz([pregunta]));
+  atajo(tecla('ArrowLeft'), raiz([pregunta]));                       // desactivado
+  atajo(tecla('a', { repeat: true }), raiz([pregunta]));             // tecla mantenida
+  atajo(tecla('a', { ctrlKey: true }), raiz([pregunta]));
+  atajo(tecla('a', { target: { closest: () => ({}) } }), raiz([pregunta]));   // escribiendo una nota
+  atajo(tecla('a'), raiz([pregunta, pregunta]));                     // repaso de varias preguntas
+  assert.deepEqual(clics, ['b', 'sigue']);
+});
+
 test('en_el_celular_la_barra_deja_cinco_y_mas_lleva_a_lo_demas', async () => {
   const { app, render } = await boot();
   await render('#/mas');

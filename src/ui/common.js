@@ -45,6 +45,17 @@ function modal(capa, cierra) {
   const b = capa.querySelector && capa.querySelector('button');
   if (b) b.focus();
 }
+// Atajos en prácticas y exámenes: la letra contesta y ← → cambia de pregunta. Solo con una pregunta en pantalla.
+function atajoDeTeclado(e, raiz = document.getElementById('app')) {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.herramientas,[role=dialog]'))) return;
+  if (document.querySelector && document.querySelector('.popup-fondo')) return;
+  let boton = null;
+  if (/^[a-e]$/i.test(e.key)) {
+    const q = raiz.querySelectorAll('.q');
+    if (q.length === 1) boton = q[0].querySelectorAll('.op')[e.key.toLowerCase().charCodeAt(0) - 97];
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') boton = raiz.querySelector(`[data-tecla="${e.key}"]`);
+  if (boton && !boton.disabled) { e.preventDefault(); boton.click(); }
+}
 // Qué está aprobado, calculado siempre del historial (no se reescribe nada guardado).
 // Subtema visto: lo demuestran los exámenes. Tema aprobado: todos sus subtemas vistos y no reprobado en el examen final.
 // Un tema sin lecciones se aprueba con su examen (80 %).
