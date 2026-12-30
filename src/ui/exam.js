@@ -130,16 +130,32 @@ function armaFinal(usados = new Set(), soloTemas = null) {
   return out;
 }
 
+// Todo lo que un examen ya te puso delante, esté como esté guardado.
+const idsDe = (v) => [...Object.values(v.ids || v.final || v.diag || {}).flat(), ...((v.tema && v.tema.ids) || [])];
+const usosDe = (hist) => [...hist.map((v) => ({ t: v.fecha, final: !!v.final, ids: idsDe(v) })),
+  ...Object.entries(A.expuestas || {}).map(([k, v]) => ({ t: Number(k), final: !!v.final, ids: v.ids }))];
+
+// El final principal: por subtema según lo que necesitas y sin repetir mientras haya ejercicios nuevos.
+function finalInteligente(hist, seed) {
+  const temas = Object.fromEntries(OFFICIAL_BLUEPRINT.map((b) => [b.area, rutaPlana(b.area)]));
+  const subtemas = new Set(OFFICIAL_BLUEPRINT.flatMap((b) => temas[b.area].flatMap((t) => filasDeTema(b.area, t).map((f) => b.area + '|' + f.titulo))));
+  // Lo que quedó fuera del último final completo entra ahora; la segunda vuelta no cuenta para rotar.
+  const ultimo = hist.filter((v) => v.final && (v.ronda || 1) === 1).sort((a, b) => a.fecha - b.fecha).pop();
+  const salieron = new Set(ultimo ? idsDe(ultimo).map((id) => A.bank.find((q) => q.id === id)).filter(Boolean).map((q) => q.area + '|' + q.leccion) : []);
+  return armaExamenFinal({ bank: A.bank, blueprint: OFFICIAL_BLUEPRINT, temas, subtemas, seed, usos: usosDe(hist), practicadas: new Set(Object.keys(A.state.intentos)),
+    necesidad: necesidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() }), omitidos: new Set(ultimo ? [...subtemas].filter((k) => !salieron.has(k)) : []) });
+}
+
 async function examenFinal(segundaVuelta = false) {
   const actual = await A.store.get('sesiones', 'actual');
   if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
-  const previos = Object.entries(await A.store.all('sesiones')).filter(([k, v]) => k.startsWith('hist-') && v.final).map(([, v]) => v);
-  const usados = new Set(previos.flatMap((v) => Object.values(v.final).flat()));
-  const final = armaFinal(usados, segundaVuelta ? A.reprobados : null);
+  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v), seed = Date.now() % 1000003;
+  const previos = hist.filter((v) => v.final);
+  const { ids: final, novedad } = segundaVuelta ? { ids: armaFinal(new Set(usosDe(hist).flatMap((u) => u.ids)), A.reprobados) } : finalInteligente(hist, seed);
   if (!Object.keys(final).length) return;
   const minutos = Object.fromEntries(Object.entries(final).map(([a, ids]) => { const b = OFFICIAL_BLUEPRINT.find((x) => x.area === a); return [a, Math.max(5, Math.ceil(ids.length * b.minutos / b.n))]; }));
   const ronda = segundaVuelta ? Math.max(1, ...previos.map((v) => v.ronda || 1)) + 1 : 1;
-  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, final, ronda, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed, minutos, solo: null, final, ronda, ...(novedad ? { novedad } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
@@ -200,7 +216,7 @@ async function viewSimulacro() {
     const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
     // Primero las preguntas que no has contestado ni te han salido en un examen anterior; los ids quedan fijos en la sesión.
     const vistas = new Set(Object.keys(A.state.intentos));
-    for (const [k, v] of Object.entries(await A.store.all('sesiones'))) if (k.startsWith('hist-')) Object.values(v.ids || v.final || v.diag || {}).forEach((ids) => ids.forEach((id) => vistas.add(id)));
+    usosDe(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v)).forEach((u) => u.ids.forEach((id) => vistas.add(id)));
     const nuevo = buildExam(A.bank, OFFICIAL_BLUEPRINT.filter((b) => !solo || b.area === solo), sess.seed, vistas, true);
     sess.ids = Object.fromEntries(nuevo.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)]));
     A.sesion = sess;
@@ -223,7 +239,7 @@ async function viewSimulacro() {
     h('p', {}, `2 preguntas de cada tema y 2 más donde falles, en partes cortas y sin reloj: puedes salir y continuar después. Al terminar cada parte se ajusta tu ruta. Llevas ${partesHechas()} de ${partesObligatorias().length} partes.`),
     h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, siguienteParte() ? 'Iniciar diagnóstico' : 'Repetir diagnóstico'),
     h('h2', {}, 'Examen final'),
-    h('p', {}, '150 reactivos repartidos entre todos los temas de tu ruta. Necesitas 80 % o más en cada tema; los que no apruebes quedan marcados en Mi ruta y puedes repetir solo esos, con preguntas distintas mientras el banco alcance.'),
+    h('p', {}, '150 reactivos repartidos entre los subtemas de tu ruta: entran más de los que te cuestan, lo que quede fuera sale en el siguiente y no se repiten ejercicios mientras haya nuevos. Necesitas 80 % o más en cada tema; los que no apruebes quedan marcados en Mi ruta y puedes repetir solo esos, con preguntas distintas mientras el banco alcance.'),
     h('div', { class: 'row' }, botonSegundaVuelta(), h('button', { class: 'btn' + (A.reprobados && A.reprobados.size ? ' alt' : ''), 'data-final': 'si', onclick: () => examenFinal() }, 'Iniciar examen final')),
     h('h2', {}, 'Examen por tema'),
     h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
@@ -234,6 +250,12 @@ function resumeExam(sess) {
   EX = { sess, exam: buildFromSess(sess), timer: null };
   if (!sess.tema && !sess.diag && !sess.final && !sess.ids) { sess.ids = Object.fromEntries(EX.exam.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)])); saveSess(); }
   paintExam();
+}
+
+// Lo que ya se te mostró en un examen cuenta como visto aunque lo abandones. Se guarda aparte porque «actual» se sobrescribe.
+function anotaExpuesta(sess, id) {
+  const e = ((A.expuestas ||= {})[sess.id] ||= { ids: [], ...(sess.final ? { final: true } : {}) });
+  if (!e.ids.includes(id)) { e.ids.push(id); A.store.put('config', 'expuestas', A.expuestas); }
 }
 
 async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
@@ -275,6 +297,7 @@ function paintExam() {
   if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   mirando = { sess, id: q.id, desde: document.visibilityState === 'hidden' ? null : Date.now() };
+  anotaExpuesta(sess, q.id);
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
@@ -325,6 +348,39 @@ function nextSection() {
   paintExam();
 }
 
+// Lo que añade el final: qué tan nuevo fue, qué estudiar y por qué, tu velocidad y el resultado por subtema.
+function informeFinal(sess, qs) {
+  const nov = sess.novedad, ahora = Date.now();
+  const nombre = (q) => (ubicarLeccion(q) || {}).titulo || q.tema;
+  const grupos = new Map();
+  for (const q of qs) {
+    const k = q.area + '|' + q.leccion, g = grupos.get(k) || grupos.set(k, { k, area: q.area, tema: q.tema, nombre: nombre(q), total: 0, bien: 0 }).get(k);
+    g.total += 1;
+    if (sess.resp[q.id] === q.clave) g.bien += 1;
+  }
+  const nec = necesidadSubtemas({ log: A.state.log, bank: A.bank, now: ahora });
+  const flojos = [...grupos.values()].filter((g) => nec.has(g.k) && nec.get(g.k).necesidad > 0).sort((a, b) => nec.get(b.k).necesidad - nec.get(a.k).necesidad).slice(0, 5);
+  const sinDatos = [...grupos.values()].filter((g) => !nec.has(g.k)).length;
+  const motivo = (e) => [`${e.aciertos} de tus últimas ${e.de} bien`, e.recurrentes ? plural(e.recurrentes, 'ejercicio fallado más de una vez', 'ejercicios fallados más de una vez') : null,
+    e.dias ? `${plural(e.dias, 'día', 'días')} sin repasar` : null].filter(Boolean).join(' · ');
+  const v = velocidad({ qs, resp: sess.resp, tiempos: sess.tiempos, log: A.state.log, bank: A.bank, antes: sess.id });
+  return h('div', { class: 'informe' },
+    nov ? [h('h2', {}, 'Qué tan nuevo fue'), h('p', {}, `${nov.nuevas} de ${nov.total} preguntas nuevas`
+      + [nov.conocidas ? `${nov.conocidas} que ya habías visto fuera de un final` : null, nov.variantes ? `${nov.variantes} de un ejercicio ya visto con otros datos` : null,
+        nov.repetidas ? `${nov.repetidas} repetidas porque ya no quedaban nuevas` : null].filter(Boolean).map((x) => ', ' + x).join('')
+      + `. Cubrió ${nov.subtemas} de ${nov.de} subtemas` + (nov.fuera.length ? `; en el siguiente entran: ${nov.fuera.join(', ')}.` : '.'))] : null,
+    h('h2', {}, 'Qué estudiar primero'),
+    flojos.length ? h('ol', {}, flojos.map((g) => h('li', {}, h('a', { href: enlaceLecc(g.area, g.tema, g.nombre) }, g.nombre), ` · ${AREA_NOMBRE[g.area]}: ${motivo(nec.get(g.k))}.`)))
+      : h('p', {}, 'Todavía no hay respuestas suficientes para ordenar tus subtemas.'),
+    h('p', { class: 'muted' }, (sinDatos ? `${plural(sinDatos, 'subtema tiene', 'subtemas tienen')} menos de 5 respuestas: aún no se sabe cómo vas ahí. ` : '') + 'El orden es una estimación de la app, no una predicción de tu resultado.'),
+    h('h2', {}, 'Velocidad'),
+    h('p', {}, v.comparadas ? `Comparado con tu tiempo típico en ${v.comparadas} preguntas: ${v.lentasBien.length} te salieron bien pero lentas y ${v.rapidasMal.length} las fallaste contestando muy rápido.`
+      : 'Todavía no hay tiempos suficientes para comparar tu velocidad.'),
+    h('details', { class: 'subtema' }, h('summary', {}, h('span', { class: 'nm' }, 'Resultado por subtema')),
+      h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Subtema'), h('th', {}, 'Aciertos'), h('th', {}, 'Porcentaje')),
+        [...grupos.values()].map((g) => h('tr', {}, h('td', {}, `${AREA_NOMBRE[g.area]} · ${g.nombre}`), h('td', { 'data-l': 'Aciertos' }, `${g.bien} de ${g.total}`), h('td', { 'data-l': 'Porcentaje' }, pct(g.bien / g.total)))))));
+}
+
 // Reporte de un examen: los subtemas donde fallaste (primero el peor), dónde repasarlos y cada pregunta con su explicación.
 // Lo que dejaste en blanco también sale: tampoco lo acertaste.
 function reporteFallos(qs, resp) {
@@ -360,12 +416,13 @@ async function finishExam() {
   if (sess.diag) await fijaTema(null);   // un diagnóstico nuevo reordena la ruta
   if (sess.parte) { A.diagPartes = { ...A.diagPartes, [sess.parte]: Date.now() }; await A.store.put('config', 'diagPartes', A.diagPartes); }
   const temas = sess.final ? Object.fromEntries(resumenDiagnostico(exam.secciones.flatMap((s) => s.preguntas), sess.resp)
-    .map((f) => [f.area + '|' + f.tema, { aciertos: f.aciertos, total: f.total, aprobado: f.aciertos / f.total >= DOMINIO_UMBRAL }])) : null;
+    .filter((f) => f.total >= MIN_POR_TEMA).map((f) => [f.area + '|' + f.tema, { aciertos: f.aciertos, total: f.total, aprobado: f.aciertos / f.total >= DOMINIO_UMBRAL }])) : null;
   const previos = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-') && k !== 'hist-' + sess.id).map(([, v]) => v);
   const primera = sess.adaptable ? exam.secciones[0].preguntas.slice(0, exam.secciones[0].preguntas.length - (sess.extra || 0)) : null;
-  const registro = { ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
+  const registro = { ...(sess.novedad ? { novedad: sess.novedad } : {}), ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
     solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc, tiempos };  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'hist-' + sess.id, registro);
+  if ((A.expuestas || {})[sess.id]) { delete A.expuestas[sess.id]; await A.store.put('config', 'expuestas', A.expuestas); }
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
@@ -375,6 +432,7 @@ async function finishExam() {
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
     cajaComparacion(comparaExamen(previos, registro, (id) => (A.bank.find((q) => q.id === id) || {}).tema), sess.adaptable ? 'En los diagnósticos se comparan solo las preguntas de la primera ronda.' : ''),
     temas ? tablaFinal(temas) : null, temas ? botonSegundaVuelta() : null,
+    sess.final ? informeFinal(sess, exam.secciones.flatMap((s) => s.preguntas)) : null,
     sess.tema && !sess.tema.diag ? h('p', { class: 'aviso', role: 'status' }, examenDeTemaAprobado(registro) ? 'Aprobado: el tema queda como visto.' : examenDeSubtemaAprobado(registro) ? 'Aprobado: el subtema queda como visto.'
       : `Aún no: con 80 % o más el ${sess.tema.leccion ? 'subtema' : 'tema'} queda como visto.`) : null,
     sess.tema && sess.tema.leccion ? h('p', {}, h('a', { class: 'btn', href: '#/ruta' }, 'Volver a Mi ruta')) : null,

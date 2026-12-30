@@ -1478,3 +1478,49 @@ test('mi_ruta_deja_los_videos_dentro_de_cada_tema', async () => {
   await render('#/videos');
   assert.ok(textOf(app).includes('curso completo de matemáticas'));
 });
+
+test('lo_visto_en_un_examen_abandonado_queda_guardado_y_se_une_entre_equipos', async () => {
+  const { render, A } = await boot();
+  await A('examenFinal()'); await tick();
+  await render('#/simulacro');
+  const guardado = async () => JSON.parse(await A("A.store.get('config', 'expuestas').then((v) => JSON.stringify(v || {}))"));
+  const id = A('EX.exam.secciones[0].preguntas[0].id'), sesion = A('EX.sess.id');
+  assert.deepEqual(await guardado(), { [sesion]: { ids: [id], final: true } });
+  const u = JSON.parse(A(`JSON.stringify(unirSnapshots(
+    { expuestas: { 1: { ids: ['a'] }, 3: { ids: ['z'] } } },
+    { expuestas: { 1: { ids: ['b'], final: true }, 2: { ids: ['c'] } }, hist: { 'hist-3': {} }, algoNuevo: 7 }))`));
+  assert.deepEqual(u.expuestas, { 1: { ids: ['b', 'a'], final: true }, 2: { ids: ['c'] } }, 'se suman; lo ya terminado vive en el historial');
+  assert.equal(u.algoNuevo, 7, 'lo que esta versión no conoce no se borra');
+  A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  assert.deepEqual(await guardado(), {}, 'al terminar, sus preguntas ya están en el historial');
+});
+
+test('diez_finales_seguidos_no_repiten_ni_dejan_un_subtema_fuera_dos_veces', async () => {
+  const { app, render, A } = await boot();
+  const ids = new Set(), moldes = new Set(), filas = [];
+  let fueraAntes = [];
+  for (let n = 1; n <= 10; n++) {
+    await new Promise((ok) => setTimeout(ok, 3));
+    await A('examenFinal()'); await tick();
+    await render('#/simulacro');
+    const r = JSON.parse(A(`JSON.stringify((() => {
+      const qs = EX.exam.secciones.flatMap((s) => s.preguntas);
+      qs.forEach((q, i) => { EX.sess.resp[q.id] = (i + ${n}) % 3 ? q.clave : 'Z'; });
+      const porTema = {}; qs.forEach((q) => { porTema[q.area + q.tema] = (porTema[q.area + q.tema] || 0) + 1; });
+      return { areas: EX.exam.secciones.map((s) => s.preguntas.length), ids: qs.map((q) => q.id), moldes: qs.map(molde), nov: EX.sess.novedad, temas: Object.values(porTema) };
+    })())`));
+    assert.deepEqual(r.areas, [30, 30, 30, 30, 30], 'final ' + n);
+    assert.equal(new Set(r.ids).size, 150);
+    filas.push({ final: n, repetidas: r.ids.filter((x) => ids.has(x)).length, ejercicios: r.moldes.filter((x) => moldes.has(x)).length,
+      fuera: r.nov.fuera.length, dosVeces: r.nov.fuera.filter((x) => fueraAntes.includes(x)).length, temas: r.temas.length, minTema: Math.min(...r.temas), nuevas: r.nov.nuevas });
+    fueraAntes = r.nov.fuera;
+    r.ids.forEach((x) => ids.add(x)); r.moldes.forEach((x) => moldes.add(x));
+    A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  }
+  if (process.env.MEDIR) console.table(filas);
+  for (const f of filas) assert.deepEqual([f.repetidas, f.ejercicios, f.dosVeces, f.temas], [0, 0, 0, 21], JSON.stringify(f));
+  // «Geometría analítica» solo tiene 18 ejercicios: no da 3 por final diez veces sin repetir.
+  assert.ok(filas.slice(0, 3).every((f) => f.minTema >= 3), JSON.stringify(filas));
+  const t = textOf(app);
+  for (const parte of ['preguntas nuevas', 'Qué estudiar primero', 'Velocidad', 'Resultado por subtema']) assert.ok(t.includes(parte), parte);
+});

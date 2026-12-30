@@ -8,7 +8,7 @@ export const OFFICIAL_BLUEPRINT = [
 ];
 const SIN_GLOBAL = ['ingles', 'extra'];
 
-function rng(seed) { // mulberry32
+export function rng(seed) { // mulberry32
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -18,7 +18,7 @@ function rng(seed) { // mulberry32
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function shuffle(arr, rand) {
+export function shuffle(arr, rand) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
