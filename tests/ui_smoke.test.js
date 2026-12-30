@@ -550,6 +550,18 @@ test('en_el_celular_la_barra_deja_cinco_y_mas_lleva_a_lo_demas', async () => {
   for (const a of fuera) assert.ok(tarjetas.includes(a.attrs.href), 'en Más falta ' + a.attrs.href);
 });
 
+test('en_el_celular_puedes_elegir_los_botones_de_la_barra', async () => {
+  const ls = new Map([['exani-menu', JSON.stringify(['#/notas', '#/', '#/no-existe'])]]);
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
+  const { app, render } = await boot({ globals: { localStorage } });
+  await render('#/mas');
+  const barra = () => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a' && !n.className.includes('solo-pc')).map((a) => a.attrs.href);
+  assert.deepEqual(barra(), ['#/', '#/notas', '#/mas']);
+  findAll(app, (n) => n.tag === 'input' && n.attrs['data-menu'] === '#/videos')[0].listeners.change[0]({ target: { checked: true } });
+  assert.deepEqual(barra(), ['#/', '#/videos', '#/notas', '#/mas']);
+  assert.equal(ls.get('exani-menu'), JSON.stringify(['#/', '#/notas', '#/videos']));
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)
