@@ -118,30 +118,37 @@ function anotaPlegado(clave, abierto) {
   plegado()[clave] = abierto;
   try { localStorage.setItem(PLEGADO_LS, JSON.stringify(A.plegado)); } catch (e) { /* sin almacenamiento: dura hasta recargar */ }
 }
-function plegable(clave, porDefecto, clase, ...kids) {
-  const d = h('details', { class: clase, 'data-plegar': clave, open: plegado()[clave] ?? porDefecto, ontoggle: () => anotaPlegado(clave, !!d.open) }, ...kids);
-  return d;
+// La flechita que baja o sube un panel.
+function flecha(clave, porDefecto, panel, nombre) {
+  const b = h('button', { class: 'flecha', type: 'button', 'data-plegar': clave });
+  const pinta = (abierto) => {
+    panel.hidden = !abierto;
+    b.setAttribute('aria-expanded', String(abierto));
+    b.setAttribute('aria-label', `${abierto ? 'Ocultar' : 'Mostrar'} ${nombre}`);
+  };
+  pinta(plegado()[clave] ?? porDefecto);
+  b.addEventListener('click', () => { const abierto = !!panel.hidden; anotaPlegado(clave, abierto); pinta(abierto); });
+  return b;
 }
-// Los tres niveles de vista: [nombre, ¿temas a la vista?, ¿subtemas a la vista?]
-const NIVELES = [['Materias', false, false], ['Temas', true, false], ['Subtemas', true, true]];
 
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
   const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+  const panel = h('div', { class: 'panel-ruta' },
+    h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
+    videos.filter((v) => !v.leccion).map(enlaceVideo),
+    filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
+      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
+        nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
+        botonSubtema(a, t, f, 'btn alt chico sub-examen'),
+        videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
+    videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null);
   return h('li', {},
     h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
-      p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
-    plegable(a + '|' + t, false, 'subs',
-      h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
-      h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
-      videos.filter((v) => !v.leccion).map(enlaceVideo),
-      filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
-        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
-          nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
-          botonSubtema(a, t, f, 'btn alt chico sub-examen'),
-          videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
-      videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
+      p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico'),
+      flecha(a + '|' + t, false, panel, `${filas.length ? plural(filas.length, 'subtema', 'subtemas') : 'más opciones'} de ${t}`)),
+    panel);
 }
 
 // El ritmo de estudio, calculado al momento con lo guardado. Se ve en Inicio, Mi ruta y Progreso.
@@ -189,28 +196,20 @@ async function viewRuta() {
     const t = temasDe(a)[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
-  const plegables = [];
-  const nivelVista = (temas, subtemas) => plegables.forEach((d) => {
-    const clave = d.getAttribute('data-plegar');
-    d.open = clave.includes('|') ? subtemas : temas;
-    anotaPlegado(clave, d.open);
-  });
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
+    const panel = h('div', { class: 'panel-ruta' },
+      cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
+      h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))));
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
       h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,.temas-ruta,details'))) location.hash = dondeVoy(a.area); } },
-        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado])),
+        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'ruta-der' }, h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado]),
+            flecha(a.area, true, panel, 'los temas de ' + AREA_NOMBRE[a.area]))),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
-        cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
-        plegable(a.area, true, 'materia', h('summary', {}, plural(a.total, 'tema', 'temas')),
-          h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))))));
+        panel));
   };
-  const estaciones = plan.areas.map(estacion);
-  // Los botones de arriba actúan sobre estos mismos elementos, sin volver a armar la página.
-  const junta = (n) => { if (n.nodeType !== 1) return; if (n.getAttribute('data-plegar')) plegables.push(n); [...n.children].forEach(junta); };
-  estaciones.forEach(junta);
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
     h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
@@ -224,10 +223,8 @@ async function viewRuta() {
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'))),
     h('div', { class: 'ruta-col' },
-    h('div', { class: 'row ruta-niveles', role: 'group', 'aria-label': 'Cuánto ver de la ruta' }, h('span', { class: 'muted' }, 'Ver:'),
-      NIVELES.map(([nombre, temas, subtemas]) => h('button', { class: 'btn alt chico', 'data-nivel': nombre, onclick: () => nivelVista(temas, subtemas) }, nombre))),
     h('ol', { class: 'ruta' },
-      estaciones,
+      plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
     h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'))));

@@ -1252,16 +1252,17 @@ test('each_error_exports_two_new_exercises_and_three_explanations_for_anki', asy
   assert.equal(findAll(app, (n) => n.tag === 'button' && /Exportar a Anki/.test(textOf(n))).length, 1);
 });
 
-test('mi_ruta_se_pliega_por_niveles_y_lo_recuerda', async () => {
+test('mi_ruta_abre_y_cierra_con_la_flechita_y_lo_recuerda', async () => {
   const { app, render } = await boot();
-  const abiertos = () => { const d = findAll(app, (n) => n.tag === 'details' && n.attrs['data-plegar']), de = (sub) => d.filter((n) => n.attrs['data-plegar'].includes('|') === sub);
-    return [de(false), de(true)].map((l) => { assert.ok(l.length); return new Set(l.map((n) => n.open ?? n.attrs.open !== undefined)); }).map((s) => { assert.equal(s.size, 1); return [...s][0]; }); };
-  const ver = (nivel) => findAll(app, (n) => n.attrs['data-nivel'] === nivel)[0].click();
+  const flechas = () => findAll(app, (n) => n.attrs['data-plegar']);
+  const de = (clave) => flechas().find((n) => n.attrs['data-plegar'] === clave);
+  const abierta = (clave) => de(clave).attrs['aria-expanded'];
   await render('#/ruta');
-  assert.deepEqual(abiertos(), [true, false], 'al entrar se ven los temas');
-  ver('Materias'); assert.deepEqual(abiertos(), [false, false]);
-  ver('Subtemas'); assert.deepEqual(abiertos(), [true, true]);
-  ver('Materias');
+  assert.equal(abierta('redaccion'), 'true', 'al entrar se ven los temas');
+  assert.equal(abierta('redaccion|Ortográfica'), 'false');
+  de('redaccion|Ortográfica').click(); de('redaccion').click();
+  assert.equal(abierta('redaccion|Ortográfica'), 'true');
+  assert.equal(abierta('redaccion'), 'false');
   await render('#/'); await render('#/ruta');
-  assert.deepEqual(abiertos(), [false, false], 'vuelve como lo dejaste');
+  assert.deepEqual([abierta('redaccion'), abierta('redaccion|Ortográfica')], ['false', 'true'], 'vuelve como lo dejaste');
 });
