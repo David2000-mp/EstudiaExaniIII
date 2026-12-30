@@ -192,7 +192,8 @@ export function comparaExamen(previos, actual, temaDe) {
   const marcador = (v) => {
     if (v.base) return v.base;   // diagnóstico adaptable: solo la primera ronda es comparable
     const area = v.solo || (v.tema && v.tema.area);
-    return v.temas ? suma(Object.values(v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
+    // El final cuenta todas sus preguntas, inglés y temas sin calificar incluidos.
+    return v.temas ? suma(Object.values(v.resultado?.porArea || v.temas)) : area ? v.resultado.porArea[area] : v.diag ? suma(Object.values(v.resultado.porArea)) : v.resultado.global;
   };
   const viejos = previos.filter((v) => v.fecha < actual.fecha).sort((a, b) => b.fecha - a.fecha);
   const k = tipo(actual), antes = k && viejos.find((v) => tipo(v) === k);
