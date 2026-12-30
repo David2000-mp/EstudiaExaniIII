@@ -258,6 +258,9 @@ function anotaExpuesta(sess, id) {
   if (!e.ids.includes(id)) { e.ids.push(id); A.store.put('config', 'expuestas', A.expuestas); }
 }
 
+const actividadExamen = (sess) => ({ clave: 'examen|' + sess.id, tipo: sess.diag || (sess.tema && sess.tema.diag) ? 'diagnostico' : 'examen',
+  area: (sess.tema && sess.tema.area) || sess.solo || null, tema: (sess.tema && sess.tema.tema) || null, sub: (sess.tema && sess.tema.leccion) || null });
+
 async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
 
 // Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
@@ -298,6 +301,7 @@ function paintExam() {
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   mirando = { sess, id: q.id, desde: document.visibilityState === 'hidden' ? null : Date.now() };
   anotaExpuesta(sess, q.id);
+  estudiando(actividadExamen(sess));
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
@@ -426,6 +430,7 @@ async function finishExam() {
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
+  estudiando({ ...actividadExamen(sess), fin: true });
   page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? (sess.tema.leccion ? `Resultado · ${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : (sess.tema.diag ? 'Resultado del diagnóstico: ' : 'Resultado del tema: ') + sess.tema.tema) : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),

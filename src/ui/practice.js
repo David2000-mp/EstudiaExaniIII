@@ -25,6 +25,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   // Si «Volver» apunta a la pantalla donde ya estás no hay cambio de dirección: se vuelve a dibujar.
   const salir = () => h('a', { class: 'btn', href: volver || '#/practica', onclick: () => { if (location.hash === (volver || '#/practica')) render(); } }, 'Volver');
   const paint = () => {
+    estudiando({ clave: 'practica|' + intento, tipo: 'practica', ...loComun(preguntas), fin: i >= preguntas.length });
     if (i >= preguntas.length) {
       const ok = aciertos.filter(Boolean).length;
       const extra = alTerminar ? alTerminar(ok) : null;

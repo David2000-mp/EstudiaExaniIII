@@ -167,6 +167,7 @@ function viewAprender(areaPedida, tema, leccion) {
     A.leidos[leidaK] = true; A.leidosTs[leidaK] = Date.now();
     A.store.put('config', 'leidosTs', A.leidosTs).then(() => A.store.put('config', 'leidos', A.leidos));
   }
+  estudiando(f ? { clave: `leccion|${area}|${t}|${f.titulo}`, tipo: 'leccion', area, tema: t, sub: f.titulo } : null);
   const m = estadoTema(area, t);
   const temario = h('details', { class: 'temario' }, h('summary', {}, 'Ver temario'),
     rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),
@@ -367,7 +368,10 @@ function imagenes(rutas, tapas, etiqueta) {
 
 function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
   const cola0 = cola.slice(), q = cola.slice(); let hechas = 0, again = 0, revelada = false;
+  const clave = 'tarjetas|' + Date.now();
+  let calificando = false;   // dos toques seguidos no califican dos veces
   const paint = () => {
+    estudiando(cola0.length ? { clave, tipo: 'tarjetas', ...loComun(cola0), fin: !q.length } : null);
     if (!q.length) {
       page('#/aula', h('h1', {}, titulo), h('h2', {}, cola0.length ? `Sesión terminada: ${plural(cola0.length, 'tarjeta', 'tarjetas')}` : 'No hay tarjetas para repasar ahora'),
         h('p', {}, cola0.length ? `Marcaste «Otra vez» ${again} vez/veces. Esas volverán pronto; el resto, cada vez más espaciadas.` : 'Vuelve mañana o estudia lecciones nuevas para desbloquear tarjetas.'),
@@ -377,9 +381,14 @@ function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
     const c = q[0], srs = A.tarjetaSrs, now = Date.now();
     const nueva = !srs[c.id];
     const califica = async (cal) => {
-      const act = A.tarjetaSrs;   // una sincronización pudo reemplazarlo mientras pensabas
-      act[c.id] = programaTarjeta(act[c.id], cal, Date.now());
-      await A.store.put('config', 'tarjetaSrs', act);   // se guarda en cada tarjeta, no al final
+      if (calificando) return;
+      calificando = true;
+      const act = A.tarjetaSrs, t = Date.now(), antes = act[c.id];   // una sincronización pudo reemplazarlo mientras pensabas
+      act[c.id] = programaTarjeta(antes, cal, t);
+      try {
+        await A.store.put('config', 'tarjetaSrs', act);   // se guarda en cada tarjeta, no al final
+        await A.store.put('tarjetas', c.id + '|' + t, registroRepaso(cal, antes, act[c.id]));
+      } finally { calificando = false; }   // si guardar falla, se puede volver a calificar
       q.shift(); hechas += 1;
       if (cal === 1) { again += 1; q.push(c); }
       revelada = false; paint();

@@ -65,6 +65,8 @@ export function programaTarjeta(prev, cal, now) {
   else dias = n === 0 ? 4 : Math.round(Math.max(dias, 3) * ef * 1.3);
   return { n: n + 1, ef, dias, lapsos, proximo: now + dias * DAY_MS };
 }
+// Un repaso en el historial: [calificación, intervalo anterior en días (null si era nueva), intervalo nuevo, lapsos].
+export const registroRepaso = (cal, antes, despues) => [cal, antes ? antes.dias : null, despues.dias, despues.lapsos];
 export function etiquetaIntervalo(est) {
   if (est.dias === 0) return '10 min';
   return est.dias < 30 ? est.dias + ' d' : est.dias < 365 ? Math.round(est.dias / 30) + ' mes' : '1 año+';
