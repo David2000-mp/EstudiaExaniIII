@@ -1379,7 +1379,7 @@
   "origen": "adaptada",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
  },
  {
   "id": "paep-III-02",
@@ -1561,7 +1561,7 @@
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta dos cantidades, una en la Columna A y otra en la Columna B. Debe comparar ambas cantidades y marcar el espacio de la letra correspondiente en la hoja de respuestas, de acuerdo con lo siguiente:\n(A) si la cantidad de la Columna A es mayor\n(B) si la cantidad de la Columna B es mayor\n(C) si ambas cantidades son iguales\n(D) si la relación NO puede determinarse utilizando la información que se proporciona\nNotas:\n1. En algunas preguntas la información referente a una o a ambas cantidades que habrán de compararse está ubicada arriba de ambas columnas.\n2. Un símbolo que aparezca en ambas columnas representa lo mismo en la Columna A que en la B.\n3. Las letras, tales como x, n, k, representan números reales.\n4. Como sólo hay cuatro opciones para la respuesta, NUNCA MARQUE (E).",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Productos notables y factorización"
  },
  {
   "id": "paep-III-10",
@@ -1943,7 +1943,7 @@
   "origen": "adaptada",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Seno, coseno, tangente y ángulos notables"
+  "leccion": "Trigonometría: ángulo de referencia e identidades"
  },
  {
   "id": "paep-IV-07",
@@ -2057,7 +2057,7 @@
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta dos cantidades, una en la Columna A y otra en la Columna B. Debe comparar ambas cantidades y marcar el espacio de la letra correspondiente en la hoja de respuestas, de acuerdo con lo siguiente:\n(A) si la cantidad de la Columna A es mayor\n(B) si la cantidad de la Columna B es mayor\n(C) si ambas cantidades son iguales\n(D) si la relación NO puede determinarse utilizando la información que se proporciona\nNotas:\n1. En algunas preguntas la información referente a una o a ambas cantidades que habrán de compararse está ubicada arriba de ambas columnas.\n2. Un símbolo que aparezca en ambas columnas representa lo mismo en la Columna A que en la B.\n3. Las letras, tales como x, n, k, representan números reales.\n4. Como sólo hay cuatro opciones para la respuesta, NUNCA MARQUE (E).",
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Ángulos, rectas paralelas y polígonos"
  },
  {
   "id": "paep-IV-12",
@@ -2102,7 +2102,7 @@
   "dificultad": "intermedia",
   "contexto": "Instrucciones: Cada uno de los siguientes ejercicios presenta dos cantidades, una en la Columna A y otra en la Columna B. Debe comparar ambas cantidades y marcar el espacio de la letra correspondiente en la hoja de respuestas, de acuerdo con lo siguiente:\n(A) si la cantidad de la Columna A es mayor\n(B) si la cantidad de la Columna B es mayor\n(C) si ambas cantidades son iguales\n(D) si la relación NO puede determinarse utilizando la información que se proporciona\nNotas:\n1. En algunas preguntas la información referente a una o a ambas cantidades que habrán de compararse está ubicada arriba de ambas columnas.\n2. Un símbolo que aparezca en ambas columnas representa lo mismo en la Columna A que en la B.\n3. Las letras, tales como x, n, k, representan números reales.\n4. Como sólo hay cuatro opciones para la respuesta, NUNCA MARQUE (E).",
   "explicacion_manual": true,
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Volumen y área superficial de sólidos"
  },
  {
   "id": "paep-IV-14",
@@ -7302,7 +7302,7 @@
   "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Ecuaciones cuadráticas y discriminante",
+  "leccion": "Productos notables y factorización",
   "explicacion_manual": true
  },
  {
@@ -7444,7 +7444,7 @@
   "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "leccion": "Trigonometría: ángulo de referencia e identidades",
   "explicacion_manual": true
  },
  {
@@ -7464,7 +7464,7 @@
   "fuente": "FORMULARIOEXANIIII.pdf, págs. 2-4; CONSEJOSEXANIIII.pdf · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Seno, coseno, tangente y ángulos notables",
+  "leccion": "Trigonometría: ángulo de referencia e identidades",
   "explicacion_manual": true
  },
  {
@@ -7950,7 +7950,7 @@
   "id": "sim1-007",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría analítica y funciones",
+  "tema": "Conjuntos y conteo",
   "enunciado": "En una prueba, 20 estudiantes respondieron correctamente a la primera pregunta, 23, a la segunda; 9 respondieron correctamente ambas preguntas y 12 respondieron incorrectamente a las 2. El número total de estudiantes que participó en la prueba es...",
   "opciones": {
    "A": "46",
@@ -7964,7 +7964,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Plano cartesiano, pendiente y distancia"
+  "leccion": "Unión, intersección, complemento y diagramas de Venn"
  },
  {
   "id": "sim1-008",
@@ -7990,7 +7990,7 @@
   "id": "sim1-009",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Álgebra",
   "enunciado": "Una alcancía contiene un número de monedas de $5, que es 2 veces el número de monedas de $10. Si se añaden 4 monedas de cada denominación, entonces la proporción de monedas de $10 a monedas de $5 es de 4 : 7. ¿Cuántas monedas de $5 contiene la alcancía?",
   "opciones": {
    "A": "6",
@@ -8004,7 +8004,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
  },
  {
   "id": "sim1-010",
@@ -8109,7 +8109,7 @@
   "id": "sim1-015",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Conjuntos y conteo",
+  "tema": "Álgebra",
   "enunciado": "Con $4,100 se cubrió la factura de una compra de 2 tipos de piezas. El tipo S costó $46 y el P $44. ¿Cuál de los conjuntos es imposible haber comprado?",
   "opciones": {
    "A": "4S y 89P",
@@ -8123,7 +8123,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Unión, intersección, complemento y diagramas de Venn"
+  "leccion": "Ecuaciones lineales de una incógnita"
  },
  {
   "id": "sim1-016",
@@ -8287,7 +8287,7 @@
   "id": "sim1-027",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "Todo triángulo equilátero es equiángulo; todo triángulo equiángulo es equilátero; luego,...",
   "opciones": {
    "A": "un equiángulo es triángulo solo si es equilátero",
@@ -8300,7 +8300,6 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 1, pregunta 27, pág. 22 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas",
   "explicacion_manual": true
  },
  {
@@ -10461,7 +10460,7 @@
   "id": "sim2-001",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Trigonometría",
+  "tema": "Aritmética",
   "enunciado": "Una señora tiene 5 hijas. Las hijas tienen 4 hijas y, a su vez, cada una tiene 3 hijos. ¿Cuántos son en la familia?",
   "opciones": {
    "A": "60",
@@ -10475,7 +10474,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Seno, coseno, tangente y ángulos notables"
+  "leccion": "Jerarquía de operaciones y números enteros"
  },
  {
   "id": "sim2-002",
@@ -10575,7 +10574,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Ecuaciones lineales de una incógnita"
  },
  {
   "id": "sim2-007",
@@ -10758,7 +10757,7 @@
   "id": "sim2-016",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Aritmética",
   "enunciado": "Una llave vierte agua en un contenedor a razón de 4 L/min, mientras que un orificio en el contenedor lo vacía a razón de 1/2 L/min. Si la capacidad del contenedor es de 700 L y se empieza a verter agua cuando el contenedor está vacío, ¿en cuántos minutos el contenedor estará lleno?",
   "opciones": {
    "A": "175",
@@ -10772,7 +10771,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Volumen y área superficial de sólidos"
+  "leccion": "Razones, tasas y proporcionalidad"
  },
  {
   "id": "sim2-017",
@@ -10798,7 +10797,7 @@
   "id": "sim2-018",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Álgebra",
   "enunciado": "De acuerdo con la ecuación, ¿cuál afirmación es verdadera? 1/3 x + 1/4 y = 7 Considere que las literales son números enteros positivos diferentes entre sí.",
   "opciones": {
    "A": "Si x es igual a 9, entonces y es igual a 16",
@@ -10812,7 +10811,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Ecuaciones lineales de una incógnita"
  },
  {
   "id": "sim2-019",
@@ -10898,7 +10897,7 @@
   "id": "sim2-023",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "Un hombre que tiene 9 monedas se ha enterado que 1 de ellas es falsa y pesa menos. ¿Cómo puede saber qué moneda es falsa, si cuenta para ello con una balanza de brazos iguales y solo puede utilizarla 2 veces?",
   "opciones": {
    "A": "Primero pesa 4 monedas en un platillo y 4 en el otro; en la segunda operación escoge el conjunto de monedas que pesó menos y pesa 2 monedas en cada platillo",
@@ -10911,8 +10910,7 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 23, pág. 69 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "explicacion_manual": true
  },
  {
   "id": "sim2-024",
@@ -10938,7 +10936,7 @@
   "id": "sim2-025",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Álgebra",
   "enunciado": "Un equipo deportivo está formado por 11 niños de 5 y 6 años de edad. Si la suma de sus edades es igual a 62, ¿cuántos tienen 5 años y cuántos 6, respectivamente?",
   "opciones": {
    "A": "7 y 4",
@@ -10952,7 +10950,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Porcentajes y variaciones sucesivas"
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
  },
  {
   "id": "sim2-026",
@@ -10996,7 +10994,7 @@
   "id": "sim2-028",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "¿Cuál es la opción que tiene un significado semejante? Al pan, pan y al vino, vino.",
   "opciones": {
    "A": "Cada cosa a su tiempo",
@@ -11009,8 +11007,7 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 28, pág. 70 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Semejanza de triángulos, escalas y proporciones"
+  "explicacion_manual": true
  },
  {
   "id": "sim2-033",
@@ -11035,7 +11032,7 @@
   "id": "sim2-034",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Álgebra",
+  "tema": "Aritmética",
   "enunciado": "Dos números enteros son consecutivos si la diferencia entre ellos es uno. ¿Cómo clasifica usted la relación entre los números 8 y 10?",
   "opciones": {
    "A": "Consecutivos",
@@ -11049,13 +11046,13 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Jerarquía de operaciones y números enteros"
  },
  {
   "id": "sim2-035",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "La Asociación Internacional de Evaluación Bibliotecaria tiene como objetivo certificar la calidad de los acervos bibliográficos de las bibliotecas más grandes del mundo. La Biblioteca de Ciencias Naturales del Museo de Historia Natural, de Viena, es una de las más grandes en su área, por lo tanto...",
   "opciones": {
    "A": "debe obtener la certificación",
@@ -11068,7 +11065,6 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 2, pregunta 35, pág. 73 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Perímetros y áreas de figuras planas",
   "explicacion_manual": true
  },
  {
@@ -11114,7 +11110,7 @@
   "id": "sim2-039",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Álgebra",
   "enunciado": "¿Cuál es el número que completa la serie? 1/8, 1/12, 1/18, ___, 2/81, 4/243",
   "opciones": {
    "A": "1/9",
@@ -11128,7 +11124,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Sucesiones numéricas y término general"
  },
  {
   "id": "sim2-040",
@@ -12938,7 +12934,7 @@
   "id": "paa-017",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría analítica y funciones",
+  "tema": "Aritmética",
   "enunciado": "El largo de un rectángulo se incrementa 15% y el ancho del rectángulo se incrementa por 20%. Determina el porcentaje en que el área se incrementa.",
   "opciones": {
    "A": "10%",
@@ -12953,7 +12949,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Plano cartesiano, pendiente y distancia"
+  "leccion": "Porcentajes y variaciones sucesivas"
  },
  {
   "id": "paa-019",
@@ -13271,7 +13267,7 @@
   "id": "paa-088",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Álgebra",
   "enunciado": "¿Cuál de las siguientes opciones representa en forma algebraica la siguiente expresión verbal? El doble de un número menos el cuadrado de otro.",
   "opciones": {
    "A": "2x - y²",
@@ -13286,7 +13282,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Perímetros y áreas de figuras planas"
+  "leccion": "Expresiones algebraicas y propiedad distributiva"
  },
  {
   "id": "paa-094",
@@ -13879,7 +13875,7 @@
   "id": "paa-034",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Conjuntos y conteo",
   "enunciado": "En una encuesta a 300 consumidores, 180 eligieron el producto tipo A, 130 el tipo B y 40 ambos. Si se elige un consumidor al azar, ¿cuál es el porcentaje de probabilidad de que haya preferido solamente el tipo B?",
   "opciones": {
    "A": "60%",
@@ -13894,7 +13890,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Unión, intersección, complemento y diagramas de Venn"
  },
  {
   "id": "paa-035",
@@ -14299,7 +14295,7 @@
   "id": "paa-062",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Aritmética",
   "enunciado": "En una encuesta a 1500 alumnos, 62 % prefiere futbol, 18 % basquetbol, 14 % atletismo y el resto otros deportes. ¿Cuántos alumnos prefieren otros?",
   "opciones": {
    "A": "930",
@@ -14314,7 +14310,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Porcentajes y variaciones sucesivas"
  },
  {
   "id": "paa-063",
@@ -14362,7 +14358,7 @@
   "id": "paa-065",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Aritmética",
   "enunciado": "En una encuesta a 600 clientes de una cafetería: capuchino 52 %, americano 20 %, moka 16 % y express 12 %. ¿Cuántos toman express?",
   "opciones": {
    "A": "52",
@@ -14377,7 +14373,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Porcentajes y variaciones sucesivas"
  },
  {
   "id": "paa-067",
@@ -14922,7 +14918,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
  },
  {
   "id": "sim3-004",
@@ -14969,7 +14965,7 @@
   "id": "sim3-008",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Álgebra",
   "enunciado": "Un juego de mesa da por cada círculo que avance 5 veces más los puntos anteriores, si el primer círculo me da 5 puntos y llegue a 125 puntos. ¿Cuántos círculos avancé?",
   "opciones": {
    "A": "1",
@@ -14984,7 +14980,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Circunferencia, círculo y sector circular"
+  "leccion": "Sucesiones numéricas y término general"
  },
  {
   "id": "sim3-009",
@@ -15457,7 +15453,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Sucesiones numéricas y término general"
  },
  {
   "id": "sim3-046",
@@ -15478,7 +15474,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Sucesiones numéricas y término general"
  },
  {
   "id": "sim3-047",
@@ -15602,7 +15598,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Ecuaciones cuadráticas y discriminante"
  },
  {
   "id": "sim3-055",
@@ -15629,7 +15625,7 @@
   "id": "sim3-057",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Probabilidad y estadística",
+  "tema": "Aritmética",
   "enunciado": "Un billete de $ 500 es equivalente a 100 monedas de:",
   "opciones": {
    "A": "$ 10",
@@ -15644,13 +15640,13 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Probabilidad clásica, complemento y unión"
+  "leccion": "Jerarquía de operaciones y números enteros"
  },
  {
   "id": "sim3-060",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Álgebra",
   "enunciado": "A una persona le pagan $40 por cada día que trabaja tiempo completo y $25 por cada día que trabaja medio tiempo. Después de 30 días esta persona recibe $1020. ¿Cuántos de estos 30 días trabajo tiempo completo?",
   "opciones": {
    "A": "12",
@@ -15665,7 +15661,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Sistemas de ecuaciones lineales 2×2"
  },
  {
   "id": "sim3-063",
@@ -15795,7 +15791,7 @@
   "id": "sim3-070",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Álgebra",
   "enunciado": "Unos microbios al reproducirse duplican su número cada minuto, y hay un vaso con microbios hasta la cuarta parte a los 10 minutos, por lo tanto el vaso se llenará al minuto:",
   "opciones": {
    "A": "12",
@@ -15810,7 +15806,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Fracciones: simplificar, sumar, restar, multiplicar y dividir"
+  "leccion": "Sucesiones numéricas y término general"
  },
  {
   "id": "sim3-072",
@@ -15851,13 +15847,13 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Jerarquía de operaciones y números enteros"
  },
  {
   "id": "sim3-074",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Cálculo",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "Si Darío mete la mano en un cajón donde hay igual cantidad de calcetines grises y cafés, el mínimo que debe sacar para completar con seguridad un par del mismo color es de:",
   "opciones": {
    "A": "2",
@@ -15871,8 +15867,7 @@
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 3, pregunta 74, pág. 128 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
-  "explicacion_manual": true,
-  "leccion": "Máximos, mínimos y puntos críticos"
+  "explicacion_manual": true
  },
  {
   "id": "sim3-075",
@@ -22004,7 +21999,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Ecuaciones lineales de una incógnita"
  },
  {
   "id": "bco-mat-08",
@@ -22088,7 +22083,7 @@
   "id": "bco-mat-14",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "Las caras opuestas de un dado suman 7. Se gira el dado tomando el eje x como eje de rotación. ¿En qué posición puede quedar?",
   "opciones": {
    "A": "Arriba 2, izquierda 6, derecha 3",
@@ -22101,8 +22096,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "figura": "Dado en una esquina: arriba se ve el 5, a la izquierda (cara del eje y) el 1 y a la derecha (cara del eje x) el 3.",
-  "leccion": "Volumen y área superficial de sólidos"
+  "figura": "Dado en una esquina: arriba se ve el 5, a la izquierda (cara del eje y) el 1 y a la derecha (cara del eje x) el 3."
  },
  {
   "id": "bco-mat-15",
@@ -22265,7 +22259,7 @@
   "id": "bco-mat-24",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Geometría",
+  "tema": "Práctica mixta (simulacro)",
   "enunciado": "Un libro con una tapa blanca y otra negra está en un sistema de coordenadas (x, y, z). Tomando el eje x como eje de rotación, con un giro de 90 grados, ¿cuál es su posición final?",
   "opciones": {
    "A": "De pie en el plano yz",
@@ -22278,8 +22272,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "figura": "El libro está acostado en el plano xy (lado positivo de x y de y), con la tapa negra hacia arriba y el lomo redondeado del lado de y.",
-  "leccion": "Volumen y área superficial de sólidos"
+  "figura": "El libro está acostado en el plano xy (lado positivo de x y de y), con la tapa negra hacia arriba y el lomo redondeado del lado de y."
  },
  {
   "id": "bco-mat-26",
@@ -22344,7 +22337,7 @@
   "id": "bco-mat-30",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Álgebra",
+  "tema": "Aritmética",
   "enunciado": "Un buzo registró la presión del agua a diferentes profundidades. ¿Cuál es el aumento de presión por cada metro de profundidad?",
   "opciones": {
    "A": "0.67 lb/in²",
@@ -22358,7 +22351,7 @@
   "dificultad": "intermedia",
   "explicacion_manual": true,
   "figura": "Tabla (m: lb/in²): 23 → 49.5; 6 → 24.0; 31 → 61.5; 11 → 31.5; 28 → 57.0.",
-  "leccion": "Ecuaciones lineales de una incógnita"
+  "leccion": "Razones, tasas y proporcionalidad"
  },
  {
   "id": "gen-met-001",
@@ -40277,7 +40270,7 @@
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+  "leccion": "Media, mediana, moda y rango"
  },
  {
   "id": "gen-mat-363",
@@ -40331,7 +40324,7 @@
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+  "leccion": "Media, mediana, moda y rango"
  },
  {
   "id": "gen-mat-366",
@@ -40385,7 +40378,7 @@
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Estadística: desviación estándar, cuartiles y diagrama de cajas"
+  "leccion": "Media, mediana, moda y rango"
  },
  {
   "id": "gen-mat-369",
@@ -46619,7 +46612,7 @@
   "id": "anki-076",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Álgebra",
+  "tema": "Aritmética",
   "enunciado": "¿Cuántos mililitros de sustancia pura hay en 60 mL de solución al 40 %?",
   "opciones": {
    "A": "36 mL",
@@ -46631,13 +46624,13 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sistemas de ecuaciones lineales 2×2"
+  "leccion": "Porcentajes y variaciones sucesivas"
  },
  {
   "id": "anki-077",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Álgebra",
+  "tema": "Aritmética",
   "enunciado": "Se mezclan 40 mL de solución al 20 % con 80 mL al 40 %. ¿Cuál es la concentración final aproximada?",
   "opciones": {
    "A": "60 %",
@@ -46649,7 +46642,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Sistemas de ecuaciones lineales 2×2"
+  "leccion": "Porcentajes y variaciones sucesivas"
  },
  {
   "id": "anki-078",
@@ -49187,7 +49180,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Ecuaciones cuadráticas y discriminante"
+  "leccion": "Ecuaciones lineales de una incógnita"
  },
  {
   "id": "anki-222",
@@ -49512,5 +49505,149 @@
   "origen": "material",
   "dificultad": "intermedia",
   "leccion": "Idea principal, tema y estructura del texto"
+ },
+ {
+  "id": "gen-mat-391",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuáles son las soluciones de 2x² − 7x + 3 = 0?",
+  "opciones": {
+   "A": "−1/2 y −3",
+   "B": "1/2 y 3",
+   "C": "1 y 3/2"
+  },
+  "clave": "B",
+  "explicacion": "Correcta B. El discriminante es 49 − 24 = 25, así que x = (7 ± 5)/4: x = 3 o x = 1/2. A toma b con el signo cambiado; C da el producto correcto pero sus valores no suman 7/2.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "gen-mat-392",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Para qué valores de k la ecuación x² − 2kx + 16 = 0 tiene una sola solución real (raíz doble)?",
+  "opciones": {
+   "A": "Solamente k = 4",
+   "B": "k = 8 o k = −8",
+   "C": "k = 4 o k = −4"
+  },
+  "clave": "C",
+  "explicacion": "Correcta C. Hay raíz doble cuando el discriminante es cero: 4k² − 64 = 0, por lo que k² = 16 y k puede ser 4 o −4. A olvida la raíz negativa y B sale de usar b = −k en lugar de −2k.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Ecuaciones cuadráticas y discriminante"
+ },
+ {
+  "id": "gen-mat-393",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un poste de 3 m proyecta una sombra de 2 m. A la misma hora, un edificio proyecta una sombra de 14 m. ¿Cuánto mide el edificio?",
+  "opciones": {
+   "A": "21 m",
+   "B": "15 m",
+   "C": "9.3 m"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A. Los triángulos son semejantes: altura/14 = 3/2, así que la altura es 21 m. B suma una diferencia en vez de usar la razón y C la usa al revés.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Semejanza de triángulos, escalas y proporciones"
+ },
+ {
+  "id": "gen-mat-394",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un trapecio isósceles tiene bases de 8 m y 14 m, y cada lado no paralelo mide 5 m. ¿Cuál es su área?",
+  "opciones": {
+   "A": "55 m²",
+   "B": "44 m²",
+   "C": "32 m²"
+  },
+  "clave": "B",
+  "explicacion": "Correcta B. A cada lado sobra (14 − 8)/2 = 3 m, así que la altura es √(25 − 9) = 4 m y el área (8 + 14)/2 · 4 = 44 m². A usa el lado inclinado como altura y C da el perímetro, no el área.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Perímetros y áreas de figuras planas"
+ },
+ {
+  "id": "gen-mat-395",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "El largo de un rectángulo es el triple de su ancho y su perímetro es de 48 cm. ¿Cuál es su área?",
+  "opciones": {
+   "A": "144 cm²",
+   "B": "432 cm²",
+   "C": "108 cm²"
+  },
+  "clave": "C",
+  "explicacion": "Correcta C. El perímetro es 2(3a + a) = 8a = 48, así que el ancho es 6 cm, el largo 18 cm y el área 108 cm². B olvida que el perímetro cuenta dos veces cada lado y A toma la figura como un cuadrado de lado 48/4.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Perímetros y áreas de figuras planas"
+ },
+ {
+  "id": "gen-mat-396",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "La rueda de una bicicleta tiene 70 cm de diámetro. ¿Qué distancia aproximada recorre en 100 vueltas? (π ≈ 3.14)",
+  "opciones": {
+   "A": "219.8 m",
+   "B": "439.6 m",
+   "C": "109.9 m"
+  },
+  "clave": "A",
+  "explicacion": "Correcta A. Cada vuelta avanza la circunferencia: 3.14 · 70 = 219.8 cm; en 100 vueltas son 219.8 m. B toma el diámetro como radio y C usa solo π · radio.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Circunferencia, círculo y sector circular"
+ },
+ {
+  "id": "gen-mat-397",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "En un círculo de 6 cm de radio, un sector tiene un arco de 4π cm. ¿Cuánto mide su ángulo central?",
+  "opciones": {
+   "A": "240°",
+   "B": "120°",
+   "C": "40°"
+  },
+  "clave": "B",
+  "explicacion": "Correcta B. La circunferencia completa mide 12π cm; el arco es 4π/12π = 1/3 de ella, así que el ángulo es 360°/3 = 120°. A sale de usar 6π como circunferencia y C de comparar el arco con el área (36π).",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Circunferencia, círculo y sector circular"
+ },
+ {
+  "id": "gen-mat-398",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "¿Cuáles son los puntos críticos de f(x) = x³ − 12x?",
+  "opciones": {
+   "A": "x = 0 y x = 12",
+   "B": "x = −4 y x = 4",
+   "C": "x = −2 y x = 2"
+  },
+  "clave": "C",
+  "explicacion": "Correcta C. Se iguala la derivada a cero: 3x² − 12 = 0, x² = 4, así que x = ±2. A usa los números de la función sin derivar y B no saca la raíz al resolver x² = 4.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Máximos, mínimos y puntos críticos"
  }
 ]
