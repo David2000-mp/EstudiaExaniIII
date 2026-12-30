@@ -607,7 +607,7 @@ test('formulas_muestra_solo_las_formulas_por_tema_y_el_buscador_las_filtra', asy
   const fichas = () => findAll(app, (x) => x.className === 'formula');
   assert.equal(fichas().length, A("A.tarjetas.filter((c) => c.tipo === 'formula').length"));
   assert.ok(textOf(app).includes('Generada · no oficial'));
-  const caja = findAll(app, (x) => x.tag === 'input' && x.attrs.type === 'search')[0];
+  const caja = findAll(app, (x) => x.tag === 'input' && x.attrs['aria-label'] === 'Buscar fórmula')[0];
   caja.listeners.input[0]({ target: { value: 'PITAGORAS' } });
   const visibles = fichas().filter((x) => !x.hidden);
   assert.ok(visibles.length > 0 && visibles.length < 10, 'quedaron ' + visibles.length);
@@ -1281,9 +1281,11 @@ test('mi_ruta_abre_y_cierra_con_la_flechita_y_lo_recuerda', async () => {
 
 test('el_buscador_encuentra_temas_y_subtemas_sin_acentos', async () => {
   const { app, render } = await boot();
-  for (const ruta of ['#/ruta', '#/aula']) {
+  for (const ruta of ['#/', '#/ruta', '#/aula', '#/mas']) {
     await render(ruta);
-    const caja = findAll(app, (x) => x.tag === 'input' && x.attrs.type === 'search')[0];
+    const cajas = findAll(app, (x) => x.tag === 'input' && x.attrs['aria-label'] === 'Buscar tema o subtema');
+    assert.equal(cajas.length, 1, 'un solo buscador en ' + ruta);
+    const caja = cajas[0];
     const enlaces = () => findAll(findAll(app, (x) => x.className === 'resultados')[0], (x) => x.tag === 'a');
     caja.listeners.input[0]({ target: { value: 'PORCENTAJE' } });
     assert.ok(enlaces().length && enlaces()[0].attrs.href.startsWith('#/aula/aprender/matematico/'), ruta);

@@ -207,7 +207,7 @@ async function viewRuta() {
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
         panel));
   };
-  page('#/ruta', h('h1', {}, 'Mi ruta de estudio'), buscadorTemas(),
+  page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
     h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
     h('section', { class: 'siguiente plan' }, h('div', {},

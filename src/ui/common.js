@@ -145,28 +145,31 @@ function viewMas() {
 const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const BUSCA_MAX = 20;
-// Busca temas y subtemas, sin importar acentos ni mayúsculas, y lleva a su lección. No cambia el progreso.
+// En el menú de arriba de todas las pantallas. Busca temas y subtemas, sin importar acentos ni mayúsculas, y lleva a su lección.
+// Las filas se arman al escribir: el menú se redibuja en cada pantalla.
 function buscadorTemas() {
-  const filas = temasDeRuta().flatMap(([a, t]) => [
+  let filas = null;
+  const arma = () => temasDeRuta().flatMap(([a, t]) => [
     { titulo: t, donde: AREA_NOMBRE[a], enlace: enlaceTema(a, t), extra: AREA_NOMBRE[a] },
     ...filasDeTema(a, t).map((f) => ({ titulo: f.titulo, donde: `${AREA_NOMBRE[a]} · ${t}`, enlace: `${enlaceTema(a, t)}/${encodeURIComponent(f.titulo)}`, extra: f.objetivo || '' }))]);
   const lista = h('ul', { class: 'resultados' }), aviso = h('p', { class: 'muted', role: 'status' });
   const busca = (e) => {
+    filas = filas || arma();
     const palabras = sinAcentos(e.target.value).split(/\s+/).filter(Boolean);
     const tiene = (texto) => palabras.every((p) => sinAcentos(texto).includes(p));
     // Primero lo que coincide en el nombre; después lo que solo coincide en la materia o el objetivo.
     const halladas = !palabras.length ? [] : filas.filter((f) => tiene(`${f.titulo} ${f.extra}`)).sort((a, b) => tiene(b.titulo) - tiene(a.titulo));
-    lista.replaceChildren(...halladas.slice(0, BUSCA_MAX).map((f) => h('li', {}, h('a', { href: f.enlace }, f.titulo, h('small', {}, f.donde)))));
+    lista.replaceChildren(...halladas.slice(0, BUSCA_MAX).map((f) => h('li', {}, h('a', { href: f.enlace, tabindex: '0', onclick: (ev) => ev.currentTarget.blur() }, f.titulo, h('small', {}, f.donde)))));
     aviso.replaceChildren(!palabras.length ? '' : !halladas.length ? 'Ningún tema coincide.'
       : halladas.length > BUSCA_MAX ? `Se muestran ${BUSCA_MAX} de ${halladas.length}: escribe algo más.` : '');
   };
-  return h('div', { class: 'buscador' },
-    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema: porcentajes, ensayo…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
-    lista, aviso);
+  return h('div', { class: 'buscador', role: 'search' },
+    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
+    h('div', { class: 'hallazgos' }, lista, aviso));
 }
 
 function page(active, ...body) {
-  mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+  mount(h('header', { class: 'barra' }, nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
 // Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
