@@ -132,15 +132,16 @@ function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
   const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+  // Cada subtema es un renglón; su lección, examen y video salen al abrirlo.
   const panel = h('div', { class: 'panel-ruta' },
-    h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', p.listo ? null : botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
-    videos.filter((v) => !v.leccion).map(enlaceVideo),
+    h('div', { class: 'acciones-tema' }, h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), p.listo ? null : botonCorregir(p, 'btn alt chico'), botonDiagTema(a, t),
+      videos.filter((v) => !v.leccion).map(enlaceVideo)),
     filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
-      return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
-        nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
-        botonSubtema(a, t, f, 'btn alt chico sub-examen'),
-        videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
-    videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null);
+      return h('details', { class: 'sub' },
+        h('summary', {}, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
+          nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
+        h('div', { class: 'sub-acciones' }, botonSubtema(a, t, f, 'btn alt chico'), h('a', { href: enlaceLecc(a, t, f.titulo) }, 'Ver la lección'),
+          videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo))); }));
   return h('li', {},
     h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
       p.listo ? [h('span', { class: 'chip dominado' }, '✓ Listo'), botonCorregir(p, 'btn alt chico')] : botonPaso(p, t, 'btn chico'),
@@ -215,10 +216,11 @@ async function viewRuta() {
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
-    ayuda('Cómo leer tu ruta',
+    h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Cómo leer tu ruta'),
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 10 preguntas: ',
-      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'))),
+      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
+    h('p', { class: 'muted' }, 'Toca un subtema para ver su examen, su lección y su video. Los videos son externos de YouTube, no oficiales, y necesitan internet.'))),
     h('div', { class: 'ruta-col' },
     h('ol', { class: 'ruta' },
       plan.areas.map(estacion),
