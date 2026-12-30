@@ -3930,10 +3930,10 @@
   "subtema": "Paradigma interpretativo",
   "enunciado": "El propósito central del paradigma interpretativo es",
   "opciones": {
-   "A": "predecir fenómenos con modelos matemáticos.",
-   "B": "probar hipótesis causales mediante experimentos.",
+   "A": "predecir los fenómenos sociales mediante modelos matemáticos y regularidades medibles.",
+   "B": "probar hipótesis causales mediante experimentos en los que se controlan las variables.",
    "C": "comprender el sentido que las personas atribuyen a sus acciones dentro de su contexto.",
-   "D": "emancipar a los grupos oprimidos mediante la acción política."
+   "D": "emancipar a los grupos oprimidos mediante la acción política y la reflexión colectiva."
   },
   "clave": "C",
   "explicacion": "Correcta C: el paradigma interpretativo busca comprender el sentido que las personas dan a sus acciones en su contexto. A: predecir con modelos matemáticos es propio del positivista. B: probar hipótesis causales con experimentos también es positivista. D: emancipar a grupos oprimidos es del sociocrítico.",
@@ -3951,9 +3951,9 @@
   "subtema": "Paradigma sociocrítico",
   "enunciado": "Un rasgo distintivo del paradigma sociocrítico es que",
   "opciones": {
-   "A": "exige que el investigador se mantenga neutral y ajeno al grupo estudiado.",
-   "B": "se limita a describir la cultura de un grupo sin intervenir.",
-   "C": "rechaza cualquier valoración ética o política en el estudio.",
+   "A": "exige que el investigador se mantenga neutral y distante respecto del grupo que estudia y de sus problemas.",
+   "B": "se limita a describir a detalle la cultura y las costumbres de un grupo, sin intervenir en su realidad.",
+   "C": "rechaza cualquier valoración ética o política, porque considera que compromete la objetividad del estudio.",
    "D": "vincula el conocimiento con la transformación de la realidad social y la participación de los implicados."
   },
   "clave": "D",
@@ -4056,9 +4056,9 @@
   "enunciado": "La epistemología es la rama de la filosofía que estudia",
   "opciones": {
    "A": "el origen, la naturaleza y los límites del conocimiento.",
-   "B": "la naturaleza de lo que existe.",
-   "C": "los valores y su papel en la investigación.",
-   "D": "las reglas del razonamiento correcto."
+   "B": "la naturaleza de la realidad y de todo lo que existe.",
+   "C": "los valores y el papel que desempeñan en la investigación.",
+   "D": "las reglas que permiten razonar de manera correcta."
   },
   "clave": "A",
   "explicacion": "Correcta A: la epistemología estudia el origen, la naturaleza y los límites del conocimiento. B: lo que existe es ontología. C: los valores son axiología. D: las reglas del razonamiento son lógica.",
@@ -4076,10 +4076,10 @@
   "subtema": "Definiciones de epistemología, ontología y axiología",
   "enunciado": "La ontología se ocupa de",
   "opciones": {
-   "A": "cómo se justifica el conocimiento.",
+   "A": "la forma en que se justifica y se valida el conocimiento obtenido.",
    "B": "la naturaleza de la realidad y de lo que se considera que existe.",
-   "C": "qué valores guían al investigador.",
-   "D": "cómo se recolectan los datos."
+   "C": "los valores que guían y condicionan las decisiones del investigador.",
+   "D": "las técnicas y los procedimientos con los que se recolectan los datos."
   },
   "clave": "B",
   "explicacion": "Correcta B: la ontología trata de la naturaleza de la realidad. A: justificar el conocimiento es epistemología. C: los valores son axiología. D: recolectar datos es método.",
@@ -4118,9 +4118,9 @@
   "subtema": "Tipos de conocimiento",
   "enunciado": "El conocimiento empírico se caracteriza por",
   "opciones": {
-   "A": "basarse en hipótesis contrastadas con datos controlados.",
-   "B": "ser producto exclusivo de la reflexión filosófica.",
-   "C": "organizarse en teorías verificables.",
+   "A": "basarse en hipótesis que se contrastan con datos obtenidos en condiciones controladas.",
+   "B": "ser producto exclusivo de la reflexión filosófica, sin relación con la experiencia.",
+   "C": "organizarse en teorías verificables que explican y predicen fenómenos generales.",
    "D": "obtenerse de la experiencia cotidiana, sin un método sistemático de comprobación."
   },
   "clave": "D",
@@ -4244,10 +4244,10 @@
   "subtema": "Tipos de investigación: básica y aplicada; inductiva, deductiva e hipotética-deductiva",
   "enunciado": "El método hipotético-deductivo se distingue porque",
   "opciones": {
-   "A": "solo describe casos sin plantear hipótesis.",
+   "A": "se limita a describir casos particulares con detalle, sin plantear ninguna hipótesis previa.",
    "B": "formula hipótesis a partir de una teoría y las contrasta con datos para aceptarlas o refutarlas.",
-   "C": "infiere teorías únicamente a partir de observaciones libres.",
-   "D": "prescinde de la contrastación empírica."
+   "C": "infiere teorías generales únicamente a partir de la acumulación de observaciones libres y sin guía.",
+   "D": "prescinde de la contrastación empírica y valida sus hipótesis solo mediante el razonamiento lógico."
   },
   "clave": "B",
   "explicacion": "Correcta B: formula hipótesis desde una teoría y las contrasta con datos para aceptarlas o refutarlas. A: describir sin hipótesis no es este método. C: inferir teorías de observaciones libres es inducción. D: sí exige contrastación empírica.",
@@ -4328,10 +4328,10 @@
   "subtema": "Etapas del proceso de la investigación científica",
   "enunciado": "En el proceso de investigación, la revisión de la literatura se realiza normalmente",
   "opciones": {
-   "A": "al terminar el análisis de resultados.",
+   "A": "al terminar el análisis de resultados, para explicar lo que se encontró.",
    "B": "después de plantear el problema y antes de formular las hipótesis.",
-   "C": "solo si el estudio es cualitativo.",
-   "D": "después de elaborar el informe final."
+   "C": "únicamente cuando el estudio es cualitativo y carece de hipótesis previas.",
+   "D": "después de elaborar el informe final, como respaldo de las conclusiones."
   },
   "clave": "B",
   "explicacion": "Correcta B: la revisión de la literatura se hace después de plantear el problema y antes de formular las hipótesis. A y D: es tarde, ya no orienta el diseño. C: se hace en cualquier enfoque.",
@@ -4370,9 +4370,9 @@
   "subtema": "Elementos del problema de investigación",
   "enunciado": "La justificación de una investigación explica",
   "opciones": {
-   "A": "qué método estadístico se usará.",
-   "B": "cuántos participantes habrá.",
-   "C": "qué resultados se esperan obtener.",
+   "A": "qué método estadístico se usará para analizar los datos.",
+   "B": "cuántos participantes habrá y de qué manera serán elegidos.",
+   "C": "qué resultados se espera obtener al terminar el trabajo.",
    "D": "por qué es importante y qué beneficios aporta realizarla."
   },
   "clave": "D",
@@ -4392,9 +4392,9 @@
   "enunciado": "La viabilidad de un estudio se refiere a",
   "opciones": {
    "A": "si es factible realizarlo con los recursos, el tiempo y el acceso disponibles.",
-   "B": "si los resultados serán estadísticamente significativos.",
-   "C": "si el tema es novedoso.",
-   "D": "si la hipótesis es verdadera."
+   "B": "si los resultados serán estadísticamente significativos al terminar el análisis.",
+   "C": "si el tema es novedoso y aporta algo que no se haya estudiado con anterioridad.",
+   "D": "si la hipótesis resultará verdadera una vez que se contraste con los datos."
   },
   "clave": "A",
   "explicacion": "Correcta A: la viabilidad valora recursos, tiempo y acceso. B: la significancia estadística es del análisis. C: la novedad es otro criterio. D: la verdad de la hipótesis se prueba después.",
@@ -4412,10 +4412,10 @@
   "subtema": "Elementos del problema de investigación",
   "enunciado": "Delimitar un problema de investigación implica precisar",
   "opciones": {
-   "A": "solo el título del trabajo.",
+   "A": "únicamente el título del trabajo y la línea en la que se inscribe.",
    "B": "la población, el lugar, el periodo y las variables que se estudiarán.",
-   "C": "únicamente el número de páginas del informe.",
-   "D": "las conclusiones esperadas."
+   "C": "la extensión del informe final y el formato en que habrá de presentarse.",
+   "D": "las conclusiones que se espera obtener una vez analizados los datos."
   },
   "clave": "B",
   "explicacion": "Correcta B: delimitar es precisar población, lugar, periodo y variables. A: no es solo el título. C: el número de páginas no delimita el problema. D: las conclusiones se obtienen después.",
@@ -4433,10 +4433,10 @@
   "subtema": "El objetivo de una investigación",
   "enunciado": "¿Cuál de los siguientes objetivos está mejor formulado?",
   "opciones": {
-   "A": "Mejorar el mundo mediante la educación.",
-   "B": "Hablar sobre las redes sociales.",
+   "A": "Mejorar la educación de todo el país mediante un mayor aprovechamiento de las tecnologías digitales por parte de todos los estudiantes.",
+   "B": "Hablar sobre las redes sociales, sus usos más comunes y la importancia que tienen actualmente en la vida de los jóvenes.",
    "C": "Analizar la relación entre el uso de redes sociales y el rendimiento académico de estudiantes de bachillerato de una escuela en 2025.",
-   "D": "Demostrar que las redes sociales son malas."
+   "D": "Demostrar que las redes sociales perjudican a los estudiantes y que las escuelas deben prohibirlas para elevar el rendimiento."
   },
   "clave": "C",
   "explicacion": "Correcta: usa un verbo en infinitivo, es concreto, delimitado y medible. Las demás son vagas o parten de una conclusión predeterminada.",
@@ -4453,9 +4453,9 @@
   "subtema": "El objetivo de una investigación",
   "enunciado": "Los objetivos específicos de una investigación sirven para",
   "opciones": {
-   "A": "sustituir a la hipótesis.",
-   "B": "resumir las conclusiones.",
-   "C": "justificar el presupuesto.",
+   "A": "sustituir a la hipótesis cuando el estudio no permite formular una respuesta tentativa.",
+   "B": "resumir por anticipado las conclusiones a las que se espera llegar con el estudio.",
+   "C": "justificar el presupuesto y los recursos que requiere cada actividad del proyecto.",
    "D": "desglosar las etapas o componentes necesarios para alcanzar el objetivo general."
   },
   "clave": "D",
@@ -4475,9 +4475,9 @@
   "enunciado": "Un objetivo como \"mejorar la sociedad\" es inadecuado porque",
   "opciones": {
    "A": "es demasiado amplio y no es medible ni está delimitado.",
-   "B": "usa un verbo en infinitivo.",
-   "C": "menciona una población.",
-   "D": "es demasiado específico."
+   "B": "usa un verbo en infinitivo en lugar de uno conjugado.",
+   "C": "menciona una población antes de haber definido la muestra.",
+   "D": "es demasiado específico y no permite generalizar nada."
   },
   "clave": "A",
   "explicacion": "Correcta A: «mejorar la sociedad» es demasiado amplio, no medible ni delimitado. B: usar el infinitivo es lo correcto. C: no menciona población, ese es otro fallo. D: no es específico, es lo contrario.",
@@ -4495,10 +4495,10 @@
   "subtema": "Elementos del problema de investigación",
   "enunciado": "¿Cuál es la pregunta de investigación mejor planteada?",
   "opciones": {
-   "A": "¿Cómo está la educación?",
+   "A": "¿Cómo está actualmente la educación y qué se podría hacer para que mejore en todos los niveles y en todas las regiones?",
    "B": "¿Existe relación entre las horas semanales de estudio y el promedio de los alumnos de primer semestre de la carrera X?",
-   "C": "¿Es bueno estudiar?",
-   "D": "¿Qué opina el mundo sobre las escuelas?"
+   "C": "¿Es bueno estudiar muchas horas, o resulta más importante que a las personas les guste aquello que estudian?",
+   "D": "¿Qué opina el mundo sobre las escuelas y cuál es el mejor sistema educativo que puede tener una sociedad?"
   },
   "clave": "B",
   "explicacion": "Correcta B: está delimitada, identifica variables (horas de estudio, promedio) y población y se responde con datos. A, C y D son demasiado vagas o amplias para investigarse.",
@@ -4516,10 +4516,10 @@
   "subtema": "Elementos del problema de investigación",
   "enunciado": "Plantear el problema de investigación requiere, entre otros aspectos,",
   "opciones": {
-   "A": "presentar ya los resultados definitivos.",
-   "B": "elegir el programa estadístico.",
+   "A": "presentar ya los resultados que se espera confirmar al final del estudio.",
+   "B": "elegir el programa estadístico con el que se procesarán las respuestas.",
    "C": "identificar lo que aún no se sabe o no se ha resuelto sobre el tema.",
-   "D": "redactar las recomendaciones."
+   "D": "redactar las recomendaciones dirigidas a quienes usarán los resultados."
   },
   "clave": "C",
   "explicacion": "Correcta C: plantear el problema exige identificar lo que aún no se sabe sobre el tema. A: los resultados vienen al final. B: elegir el programa estadístico es del análisis. D: las recomendaciones se redactan al cierre.",
@@ -4579,10 +4579,10 @@
   "subtema": "Variables dependientes e independientes",
   "enunciado": "Una variable extraña o de control es aquella que",
   "opciones": {
-   "A": "es el objetivo del estudio.",
+   "A": "representa el objetivo central del estudio y orienta el planteamiento de las hipótesis.",
    "B": "puede afectar la variable dependiente y se mantiene bajo control para no sesgar los resultados.",
-   "C": "se manipula siempre.",
-   "D": "se mide solo al final."
+   "C": "se manipula de manera deliberada en cada uno de los grupos para observar su efecto sobre la independiente.",
+   "D": "se mide únicamente al final del estudio, cuando los resultados ya no pueden modificarse."
   },
   "clave": "B",
   "explicacion": "Correcta B: la variable extraña puede afectar la dependiente y se controla para no sesgar. A: el objetivo es la relación entre independiente y dependiente. C: la que se manipula es la independiente. D: no se mide solo al final.",
@@ -4684,10 +4684,10 @@
   "subtema": "Enfoques de investigación",
   "enunciado": "El enfoque cuantitativo se caracteriza por",
   "opciones": {
-   "A": "analizar solo narraciones sin cuantificar.",
-   "B": "no plantear preguntas de investigación.",
+   "A": "analizar narraciones e imágenes sin recurrir a ninguna cuantificación.",
+   "B": "explorar el fenómeno sin plantear de antemano preguntas de investigación.",
    "C": "medir variables y analizar los datos con procedimientos estadísticos.",
-   "D": "estudiar un único caso sin generalizar nunca."
+   "D": "estudiar a fondo un caso único sin pretender generalizar sus resultados."
   },
   "clave": "C",
   "explicacion": "Correcta C: el cuantitativo mide variables y analiza con estadística. A: analizar narraciones es cualitativo. B: sí plantea preguntas. D: busca generalizar, no un solo caso sin generalizar.",
@@ -4705,9 +4705,9 @@
   "subtema": "Enfoques de investigación",
   "enunciado": "El enfoque cualitativo se orienta a",
   "opciones": {
-   "A": "probar hipótesis con muestras aleatorias grandes.",
-   "B": "obtener solo datos numéricos.",
-   "C": "controlar variables como en un experimento.",
+   "A": "probar hipótesis establecidas de antemano mediante muestras aleatorias grandes y análisis estadístico.",
+   "B": "obtener únicamente datos numéricos que permitan medir las variables y comparar grupos con precisión.",
+   "C": "controlar las variables como en un experimento para aislar el efecto que produce cada una de ellas.",
    "D": "comprender los fenómenos desde la perspectiva de los participantes, con datos como textos o imágenes."
   },
   "clave": "D",
@@ -4747,10 +4747,10 @@
   "subtema": "Componentes de la hipótesis",
   "enunciado": "Los componentes básicos de una hipótesis son",
   "opciones": {
-   "A": "el título, el autor y la fecha.",
+   "A": "el título del estudio, el nombre del autor y la fecha de elaboración.",
    "B": "las unidades de análisis, las variables y la relación entre ellas.",
-   "C": "el objetivo, la justificación y la bibliografía.",
-   "D": "el instrumento, la muestra y el presupuesto."
+   "C": "el objetivo general, la justificación y la bibliografía consultada.",
+   "D": "el instrumento de recolección, la muestra y el presupuesto asignado."
   },
   "clave": "B",
   "explicacion": "Correcta B: toda hipótesis tiene unidades de análisis, variables y la relación entre ellas. A: título, autor y fecha son datos del documento. C: objetivo, justificación y bibliografía son otros apartados. D: instrumento, muestra y presupuesto no la componen.",
@@ -4768,10 +4768,10 @@
   "subtema": "Componentes de la hipótesis",
   "enunciado": "La hipótesis nula afirma que",
   "opciones": {
-   "A": "la relación entre variables es perfecta.",
-   "B": "la muestra es perfecta.",
+   "A": "la relación entre las variables es perfecta y directa.",
+   "B": "la muestra representa perfectamente a la población.",
    "C": "no existe relación o diferencia entre las variables.",
-   "D": "el investigador tiene razón."
+   "D": "los resultados confirman la postura del investigador."
   },
   "clave": "C",
   "explicacion": "Correcta C: la hipótesis nula afirma que no hay relación o diferencia entre las variables. A: una relación perfecta no es la nula. B: no habla de la muestra. D: no se trata de quién tenga razón.",
@@ -4831,10 +4831,10 @@
   "subtema": "Alcances de la investigación cuantitativa",
   "enunciado": "Un estudio descriptivo tiene como propósito",
   "opciones": {
-   "A": "explicar sus causas.",
+   "A": "explicar las causas que originan un fenómeno y sus efectos.",
    "B": "especificar propiedades y características de un fenómeno.",
-   "C": "crear una teoría nueva sin datos.",
-   "D": "medir la relación causa-efecto."
+   "C": "crear una teoría nueva sin necesidad de recolectar datos.",
+   "D": "medir la relación de causa y efecto entre dos variables."
   },
   "clave": "B",
   "explicacion": "Correcta B: el descriptivo especifica propiedades y características de un fenómeno. A: explicar causas es el explicativo. C: no se crea teoría sin datos. D: medir causa-efecto es explicativo o experimental.",
@@ -4895,9 +4895,9 @@
   "enunciado": "El consentimiento informado implica que los participantes",
   "opciones": {
    "A": "conocen el propósito del estudio y aceptan voluntariamente participar.",
-   "B": "no necesitan saber para qué se usan sus datos.",
-   "C": "participan por obligación.",
-   "D": "reciben información falsa para no sesgar."
+   "B": "no necesitan saber con qué finalidad se usarán los datos que proporcionen.",
+   "C": "quedan obligados a participar una vez que la institución lo ha autorizado.",
+   "D": "reciben información distinta de la real para que no se sesguen sus respuestas."
   },
   "clave": "A",
   "explicacion": "Correcta A: el consentimiento informado implica conocer el propósito y aceptar voluntariamente. B: deben saber para qué se usan sus datos. C: la obligación lo contradice. D: dar información falsa lo invalida.",
@@ -4915,10 +4915,10 @@
   "subtema": "Principios éticos de la investigación en la recolección y el análisis de datos",
   "enunciado": "¿Cuál es una práctica éticamente adecuada en el análisis de datos?",
   "opciones": {
-   "A": "Eliminar los datos que no confirman la hipótesis.",
+   "A": "Eliminar sin reportarlo los datos que no confirman la hipótesis planteada al inicio.",
    "B": "Reportar los resultados tal como se obtuvieron, aunque contradigan la hipótesis.",
-   "C": "Inventar datos faltantes.",
-   "D": "Publicar los nombres de los participantes sin permiso."
+   "C": "Completar los datos faltantes con valores verosímiles para no reducir la muestra.",
+   "D": "Publicar los nombres de los participantes sin permiso para demostrar que existen."
   },
   "clave": "B",
   "explicacion": "Correcta B: reportar los resultados tal como salieron, aunque contradigan la hipótesis. A: eliminar datos que no confirman es manipulación. C: inventar datos es fabricación. D: publicar nombres sin permiso viola la confidencialidad.",
@@ -4936,10 +4936,10 @@
   "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
   "enunciado": "Un diseño experimental se caracteriza por",
   "opciones": {
-   "A": "observar sin intervenir.",
-   "B": "no usar grupos de comparación.",
+   "A": "observar los fenómenos en su contexto natural sin intervenir en ninguna variable.",
+   "B": "aplicar el tratamiento a un solo grupo, sin usar grupos de comparación.",
    "C": "manipular la variable independiente y asignar al azar a los participantes.",
-   "D": "trabajar siempre con grupos ya formados."
+   "D": "trabajar siempre con grupos ya formados, sin asignar al azar a sus integrantes."
   },
   "clave": "C",
   "explicacion": "Correcta C: el experimental manipula la variable independiente y asigna al azar. A: observar sin intervenir es no experimental. B: usa grupos de comparación. D: con grupos ya formados es cuasiexperimental.",
@@ -4957,9 +4957,9 @@
   "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
   "enunciado": "En un diseño cuasiexperimental",
   "opciones": {
-   "A": "no se manipula ninguna variable.",
-   "B": "todos los sujetos se asignan al azar.",
-   "C": "no hay variable dependiente.",
+   "A": "no se manipula ninguna variable, ya que solo se observan los grupos tal como se presentan en su contexto.",
+   "B": "todos los participantes se asignan al azar a los grupos, lo que permite controlar sus diferencias previas.",
+   "C": "no se define una variable dependiente, porque el propósito es aplicar el tratamiento y describir su desarrollo.",
    "D": "se manipula la variable independiente, pero los grupos ya estaban formados y no hay asignación aleatoria."
   },
   "clave": "D",
@@ -4979,9 +4979,9 @@
   "enunciado": "En un diseño no experimental",
   "opciones": {
    "A": "se observan los fenómenos tal como ocurren, sin manipular las variables.",
-   "B": "se asignan tratamientos al azar.",
-   "C": "se manipula la variable independiente.",
-   "D": "siempre existe un grupo de control."
+   "B": "se asignan los tratamientos al azar y se comparan los grupos resultantes.",
+   "C": "se manipula la variable independiente para medir su efecto sobre la otra.",
+   "D": "siempre se incluye un grupo de control que no recibe ninguna intervención."
   },
   "clave": "A",
   "explicacion": "Correcta A: el no experimental observa los fenómenos tal como ocurren, sin manipular. B: asignar al azar es experimental. C: manipular la independiente es experimental o cuasiexperimental. D: no siempre hay grupo de control.",
@@ -5041,9 +5041,9 @@
   "subtema": "Tipos de diseño de la investigación cuantitativa y cualitativa",
   "enunciado": "El diseño fenomenológico busca",
   "opciones": {
-   "A": "medir la relación causa-efecto.",
-   "B": "comparar medias entre grupos.",
-   "C": "generalizar a toda la población.",
+   "A": "medir la relación de causa y efecto que existe entre dos o más variables del estudio.",
+   "B": "comparar las medias de varios grupos para detectar diferencias reales.",
+   "C": "generalizar los hallazgos obtenidos en la muestra a toda la población.",
    "D": "comprender la experiencia vivida de las personas respecto a un fenómeno."
   },
   "clave": "D",
@@ -5063,9 +5063,9 @@
   "enunciado": "En el muestreo probabilístico",
   "opciones": {
    "A": "todos los elementos de la población tienen una probabilidad conocida de ser elegidos.",
-   "B": "se eligen los casos más convenientes.",
-   "C": "el investigador decide subjetivamente quién participa.",
-   "D": "se estudia únicamente a voluntarios."
+   "B": "se eligen los casos que resultan más convenientes o cercanos para el investigador.",
+   "C": "el investigador decide, según su propio criterio, quién participa y quién queda fuera.",
+   "D": "se estudia únicamente a las personas que se ofrecen voluntariamente a participar."
   },
   "clave": "A",
   "explicacion": "Correcta A: en el probabilístico todos tienen una probabilidad conocida de ser elegidos. B: elegir los casos convenientes es por conveniencia. C: la decisión subjetiva es no probabilística. D: solo voluntarios es autoselección.",
@@ -5083,10 +5083,10 @@
   "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
   "enunciado": "El muestreo estratificado consiste en",
   "opciones": {
-   "A": "elegir a las personas más accesibles.",
+   "A": "elegir a las personas más accesibles hasta completar el número previsto.",
    "B": "dividir la población en estratos y seleccionar casos de cada uno.",
-   "C": "tomar grupos naturales completos al azar.",
-   "D": "elegir a quienes se ofrezcan voluntariamente."
+   "C": "tomar al azar grupos naturales completos y estudiar a todos sus miembros.",
+   "D": "elegir a quienes se ofrezcan voluntariamente a responder el instrumento."
   },
   "clave": "B",
   "explicacion": "Correcta B: el estratificado divide la población en estratos y selecciona casos de cada uno. A: elegir a los más accesibles es por conveniencia. C: tomar grupos naturales completos es por conglomerados. D: voluntarios es autoselección.",
@@ -5104,10 +5104,10 @@
   "subtema": "Tipos de muestreo de la investigación cuantitativa y cualitativa",
   "enunciado": "En un muestreo por conglomerados se seleccionan al azar",
   "opciones": {
-   "A": "individuos uno por uno sin agrupar.",
-   "B": "solo a los casos accesibles.",
+   "A": "individuos uno por uno de la lista completa, sin agruparlos de ninguna forma.",
+   "B": "los casos más accesibles para el investigador, hasta completar la cuota fijada.",
    "C": "grupos naturales, como escuelas o colonias, y se estudia a sus integrantes.",
-   "D": "únicamente a expertos."
+   "D": "expertos en el tema, elegidos por sus conocimientos y su experiencia previa."
   },
   "clave": "C",
   "explicacion": "Correcta C: por conglomerados se eligen al azar grupos naturales como escuelas o colonias. A: individuos sin agrupar es aleatorio simple. B: casos accesibles es conveniencia. D: solo expertos es muestreo intencional.",
@@ -5147,9 +5147,9 @@
   "enunciado": "En investigación cualitativa es frecuente el muestreo intencional porque",
   "opciones": {
    "A": "se eligen casos ricos en información para profundizar en el fenómeno.",
-   "B": "busca que la muestra sea estadísticamente representativa.",
-   "C": "requiere sorteo de todos los habitantes.",
-   "D": "evita conocer a los participantes."
+   "B": "busca que la muestra sea estadísticamente representativa de la población.",
+   "C": "requiere sortear a los participantes entre todos los habitantes del lugar.",
+   "D": "evita que el investigador llegue a conocer a quienes participan en el estudio."
   },
   "clave": "A",
   "explicacion": "Correcta A: se eligen casos ricos en información para profundizar. B: la representatividad estadística no es su meta. C: el sorteo de todos es probabilístico. D: no se evita conocer a los participantes.",
@@ -5188,10 +5188,10 @@
   "subtema": "Técnicas de recolección de datos",
   "enunciado": "Una entrevista semiestructurada se basa en",
   "opciones": {
-   "A": "preguntas cerradas idénticas sin modificación.",
-   "B": "ninguna guía previa.",
+   "A": "preguntas cerradas idénticas para todos, sin posibilidad de modificarlas.",
+   "B": "una conversación libre, sin guía previa de temas ni objetivos definidos.",
    "C": "una guía de temas con flexibilidad para profundizar según las respuestas.",
-   "D": "solo escalas numéricas."
+   "D": "una escala numérica en la que el participante marca cada una de sus respuestas."
   },
   "clave": "C",
   "explicacion": "Correcta C: la entrevista semiestructurada tiene una guía de temas con flexibilidad. A: preguntas cerradas idénticas son de cuestionario o estructurada. B: sin guía es no estructurada. D: solo escalas numéricas no es entrevista.",
@@ -5251,10 +5251,10 @@
   "subtema": "Validez y confiabilidad en una investigación",
   "enunciado": "La confiabilidad de un instrumento se refiere a",
   "opciones": {
-   "A": "la capacidad de medir lo que se desea medir.",
+   "A": "la capacidad que tiene el instrumento de medir realmente lo que se propone.",
    "B": "la consistencia y estabilidad de los resultados al aplicarlo repetidamente.",
-   "C": "la cantidad de personas que lo responden.",
-   "D": "su costo de aplicación."
+   "C": "la cantidad de personas que logran responderlo en una sola aplicación.",
+   "D": "el costo y el tiempo que requiere aplicarlo a todos los participantes."
   },
   "clave": "B",
   "explicacion": "Correcta B: la confiabilidad es la consistencia y estabilidad de los resultados. A: medir lo que se desea es validez. C: no depende de cuántos responden. D: el costo es irrelevante.",
@@ -5293,9 +5293,9 @@
   "subtema": "Validez y confiabilidad en una investigación",
   "enunciado": "La validez de contenido se obtiene comúnmente",
   "opciones": {
-   "A": "calculando la media del grupo.",
-   "B": "aumentando el tamaño de muestra.",
-   "C": "repitiendo la medición.",
+   "A": "calculando la media de las puntuaciones que obtiene el grupo evaluado.",
+   "B": "aumentando el tamaño de la muestra hasta que los resultados no cambien.",
+   "C": "repitiendo la medición al mismo grupo después de un intervalo de tiempo.",
    "D": "mediante el juicio de expertos sobre si los ítems cubren el tema medido."
   },
   "clave": "D",
@@ -5315,9 +5315,9 @@
   "enunciado": "La triangulación en investigación cualitativa consiste en",
   "opciones": {
    "A": "usar varias fuentes, métodos o investigadores para contrastar los hallazgos.",
-   "B": "aplicar tres veces el mismo instrumento.",
-   "C": "seleccionar tres participantes.",
-   "D": "elaborar tres hipótesis."
+   "B": "aplicar tres veces el mismo instrumento al mismo grupo y promediar los puntajes.",
+   "C": "seleccionar tres participantes de cada grupo para entrevistarlos a profundidad.",
+   "D": "formular tres hipótesis alternativas y conservar la que mejor se ajuste a los datos."
   },
   "clave": "A",
   "explicacion": "Correcta A: triangular es usar varias fuentes, métodos o investigadores para contrastar. B: aplicar tres veces el mismo instrumento no triangula. C y D: tres participantes o tres hipótesis no es triangulación.",
@@ -5377,9 +5377,9 @@
   "subtema": "Técnicas de análisis de datos de la investigación cuantitativa",
   "enunciado": "El coeficiente de correlación de Pearson mide",
   "opciones": {
-   "A": "la diferencia entre dos grupos.",
-   "B": "el número de casos.",
-   "C": "la frecuencia de la moda.",
+   "A": "la magnitud de la diferencia entre las medias de dos grupos independientes.",
+   "B": "el número de casos que comparten los mismos valores en dos variables nominales.",
+   "C": "la frecuencia con que se repite la moda en dos distribuciones de datos distintas.",
    "D": "la intensidad y la dirección de la relación lineal entre dos variables numéricas."
   },
   "clave": "D",
@@ -5399,9 +5399,9 @@
   "enunciado": "En el análisis cualitativo, codificar consiste en",
   "opciones": {
    "A": "asignar etiquetas a fragmentos de los datos y agruparlas en categorías.",
-   "B": "calcular promedios.",
-   "C": "ordenar numéricamente a los participantes.",
-   "D": "eliminar los datos poco claros."
+   "B": "calcular el promedio de las respuestas que dio cada participante.",
+   "C": "ordenar numéricamente a los participantes según la extensión de sus respuestas.",
+   "D": "eliminar los datos poco claros para conservar solo las respuestas completas."
   },
   "clave": "A",
   "explicacion": "Correcta A: codificar es asignar etiquetas a fragmentos y agruparlas en categorías. B: calcular promedios es cuantitativo. C: ordenar numéricamente no es codificar. D: eliminar datos poco claros no es codificar.",
@@ -5483,9 +5483,9 @@
   "enunciado": "Dos grupos tienen la misma media pero uno tiene mayor desviación estándar. Eso significa que ese grupo es",
   "opciones": {
    "A": "más heterogéneo, con valores más alejados de la media.",
-   "B": "más homogéneo.",
-   "C": "de mayor tamaño.",
-   "D": "necesariamente mejor."
+   "B": "más homogéneo, con valores más cercanos a la media.",
+   "C": "de mayor tamaño, porque reúne un número más alto de casos.",
+   "D": "necesariamente mejor, porque sus puntajes son más altos."
   },
   "clave": "A",
   "explicacion": "Correcta A: mayor desviación estándar con la misma media indica un grupo más heterogéneo, valores más alejados de la media. B: sería más homogéneo con menor desviación. C: el tamaño no depende de la dispersión. D: mayor dispersión no significa mejor.",
@@ -5545,9 +5545,9 @@
   "subtema": "Caracterización de los resultados en la investigación cuantitativa y cualitativa",
   "enunciado": "En un estudio cuantitativo, un valor p menor que el nivel de significancia (por ejemplo 0.05) indica que",
   "opciones": {
-   "A": "la hipótesis nula es verdadera.",
-   "B": "el estudio no es válido.",
-   "C": "no hay diferencias de ningún tipo.",
+   "A": "queda demostrado que la hipótesis nula es verdadera y que debe conservarse.",
+   "B": "el estudio carece de validez y conviene repetirlo con una muestra distinta.",
+   "C": "no existe ninguna diferencia o relación entre las variables que se compararon.",
    "D": "el resultado es estadísticamente significativo y se rechaza la hipótesis nula."
   },
   "clave": "D",
@@ -5567,9 +5567,9 @@
   "enunciado": "En un estudio cualitativo, los resultados se presentan generalmente como",
   "opciones": {
    "A": "categorías y temas ilustrados con fragmentos de los datos (citas).",
-   "B": "solo tablas de estadística inferencial.",
-   "C": "un único coeficiente numérico.",
-   "D": "una prueba de hipótesis nula."
+   "B": "únicamente tablas de estadística inferencial con sus niveles de error.",
+   "C": "un solo coeficiente numérico que resume la relación entre variables.",
+   "D": "una prueba de hipótesis nula acompañada de su valor de significancia."
   },
   "clave": "A",
   "explicacion": "Correcta A: los resultados cualitativos se presentan como categorías y temas con citas. B, C y D (tablas inferenciales, un coeficiente o una prueba de hipótesis nula) son propios del enfoque cuantitativo.",
@@ -5665,8 +5665,8 @@
   "subtema": "Bloque 1",
   "enunciado": "El concepto de 'validez interna' en un estudio experimental se refiere a:",
   "opciones": {
-   "A": "La posibilidad de generalizar los resultados a otras poblaciones o contextos diferentes",
-   "B": "La consistencia de las mediciones repetidas del mismo instrumento en el tiempo",
+   "A": "La posibilidad de generalizar los resultados del experimento a otras poblaciones, contextos o momentos diferentes al estudiado",
+   "B": "La consistencia de las mediciones que obtiene el mismo instrumento cuando se aplica repetidamente a lo largo del tiempo",
    "C": "El grado en que la variación observada en la variable dependiente se atribuye causalmente a la variable independiente"
   },
   "clave": "C",
@@ -5783,8 +5783,8 @@
   "subtema": "Bloque 2",
   "enunciado": "En un diseño de investigación cuasiexperimental, ¿qué característica lo distingue del experimental puro?",
   "opciones": {
-   "A": "No incluye variable dependiente ni se realizan mediciones post-intervención",
-   "B": "Se basa exclusivamente en datos cualitativos obtenidos mediante entrevistas",
+   "A": "No incluye una variable dependiente ni se realizan mediciones después de la intervención para comparar sus efectos",
+   "B": "Se basa exclusivamente en datos cualitativos que se obtienen mediante entrevistas a profundidad y observación",
    "C": "Existe manipulación de la variable independiente pero NO aleatorización de los participantes"
   },
   "clave": "C",
@@ -5864,8 +5864,8 @@
   "enunciado": "La investigación de tipo 'no experimental' se caracteriza porque el investigador:",
   "opciones": {
    "A": "Observa los fenómenos tal como ocurren en su contexto natural, sin intervención ni manipulación",
-   "B": "Manipula la variable independiente y mide su efecto sobre la dependiente",
-   "C": "Asigna aleatoriamente a los participantes a grupos de tratamiento o control"
+   "B": "Manipula de manera deliberada la variable independiente y mide el efecto que produce sobre la dependiente en un ambiente controlado",
+   "C": "Asigna aleatoriamente a los participantes a grupos de tratamiento o de control y compara sus mediciones antes y después"
   },
   "clave": "A",
   "explicacion": "Correcta A: en lo no experimental se observa el fenómeno en su contexto natural sin manipular. B: manipular la independiente es experimental. C: asignar al azar también es experimental.",
@@ -5903,8 +5903,8 @@
   "subtema": "Bloque 2",
   "enunciado": "¿Cuál es la principal limitación del estudio transversal frente a los diseños longitudinales?",
   "opciones": {
-   "A": "No permite calcular la prevalencia de una condición en la población",
-   "B": "Requiere muestras excesivamente grandes, lo que lo hace inviable en la práctica",
+   "A": "No permite calcular la prevalencia de una condición, porque mide a cada participante de la población en un solo momento",
+   "B": "Requiere muestras excesivamente grandes y un seguimiento prolongado, lo que lo hace inviable o muy costoso en la práctica",
    "C": "No establece la secuencia temporal entre la exposición y el efecto, dificultando la inferencia causal"
   },
   "clave": "C",
@@ -6043,8 +6043,8 @@
   "enunciado": "La justificación de una investigación responde principalmente a las preguntas:",
   "opciones": {
    "A": "¿Por qué es importante el estudio? y ¿a quién beneficiará o qué problema resolverá?",
-   "B": "¿Cómo se analizarán los datos? y ¿qué instrumentos se utilizarán?",
-   "C": "¿Quiénes participarán? y ¿cuál será el tamaño de la muestra?"
+   "B": "¿Cómo se analizarán los datos del estudio? y ¿qué instrumentos se utilizarán para recolectarlos?",
+   "C": "¿Quiénes participarán en el estudio? y ¿cuál será el tamaño de la muestra que se necesita?"
   },
   "clave": "A",
   "explicacion": "Correcta A: la justificación responde por qué es importante y a quién beneficia o qué resuelve. B: cómo se analizan los datos y qué instrumentos se usan es del método. C: quiénes participan y el tamaño de muestra también es del método.",
@@ -6102,8 +6102,8 @@
   "enunciado": "¿Cuál de las siguientes afirmaciones sobre el muestreo 'bola de nieve' es correcta?",
   "opciones": {
    "A": "Es un muestreo no probabilístico donde los participantes reclutan a otros de su red social; útil en poblaciones ocultas o de difícil acceso",
-   "B": "Es un tipo de muestreo probabilístico adecuado para poblaciones de gran tamaño",
-   "C": "Garantiza la representatividad estadística de la muestra al seleccionar casos en cadena"
+   "B": "Es un muestreo probabilístico en el que cada integrante tiene la misma probabilidad de ser elegido; útil en poblaciones grandes y conocidas",
+   "C": "Es un muestreo en cadena que garantiza la representatividad estadística, porque cada participante selecciona al azar a quienes le siguen"
   },
   "clave": "A",
   "explicacion": "Correcta A: bola de nieve es no probabilístico, los participantes reclutan a otros, útil en poblaciones ocultas. B: no es probabilístico. C: no garantiza representatividad estadística.",
@@ -6162,8 +6162,8 @@
   "enunciado": "En un estudio con n=400 y nivel de confianza del 95%, ¿qué elemento del muestreo determina la precisión de las estimaciones?",
   "opciones": {
    "A": "El margen de error (e), que define qué tan cerca está el estadístico muestral del parámetro poblacional",
-   "B": "El tipo de instrumento utilizado para recolectar los datos",
-   "C": "El paradigma epistemológico adoptado por el investigador"
+   "B": "El tipo de instrumento, que define la calidad y el formato de los datos que se recogen de cada participante",
+   "C": "El paradigma epistemológico, que define la forma en que el investigador concibe la realidad estudiada"
   },
   "clave": "A",
   "explicacion": "Correcta A: la precisión depende del margen de error (e) y del nivel de confianza. B: el tipo de instrumento afecta la calidad del dato, no la precisión del muestreo. C: el paradigma no define el margen de error.",
@@ -6200,8 +6200,8 @@
   "subtema": "Bloque 5",
   "enunciado": "El coeficiente alfa de Cronbach mide:",
   "opciones": {
-   "A": "La validez de criterio concurrente de un cuestionario",
-   "B": "El nivel de acuerdo entre dos observadores independientes",
+   "A": "La validez de criterio concurrente, es decir, la relación del cuestionario con otra medida externa",
+   "B": "El grado de acuerdo entre dos observadores independientes al calificar las mismas respuestas",
    "C": "La consistencia interna de los ítems de un instrumento (si miden el mismo constructo)"
   },
   "clave": "C",
@@ -6221,8 +6221,8 @@
   "enunciado": "¿Cuál de las siguientes escalas de medición permite calcular la media aritmética y realizar pruebas paramétricas?",
   "opciones": {
    "A": "Escala de razón o de intervalo",
-   "B": "Escala nominal",
-   "C": "Escala ordinal"
+   "B": "Escala nominal o clasificatoria",
+   "C": "Escala ordinal o de rangos"
   },
   "clave": "A",
   "explicacion": "Correcta A: intervalo y razón tienen intervalos iguales y permiten calcular medias y pruebas paramétricas. B: la nominal solo clasifica. C: la ordinal ordena, pero sin intervalos iguales.",
@@ -6240,9 +6240,9 @@
   "subtema": "Bloque 5",
   "enunciado": "Un cuestionario tipo Likert mide las respuestas en escala:",
   "opciones": {
-   "A": "Nominal dicotómica (sí/no)",
+   "A": "Nominal dicotómica (dos categorías sin orden, del tipo sí o no)",
    "B": "Ordinal (grado de acuerdo o frecuencia en categorías ordenadas)",
-   "C": "De razón con cero absoluto"
+   "C": "De razón (distancias iguales entre categorías y un cero absoluto)"
   },
   "clave": "B",
   "explicacion": "Correcta B: Likert es ordinal, ordena las respuestas sin intervalos necesariamente iguales. A: la nominal dicotómica es de sí/no. C: razón exige cero absoluto.",
@@ -6260,8 +6260,8 @@
   "subtema": "Bloque 5",
   "enunciado": "La triangulación metodológica en investigación consiste en:",
   "opciones": {
-   "A": "Aplicar el mismo instrumento a tres grupos diferentes de participantes para comparar resultados",
-   "B": "Dividir la muestra en tercios para realizar análisis estadísticos por separado",
+   "A": "Aplicar el mismo instrumento en tres grupos diferentes de participantes para comparar sus resultados y promediar las puntuaciones",
+   "B": "Dividir la muestra en tres partes iguales para realizar los análisis estadísticos por separado y comprobar que coincidan entre sí",
    "C": "Combinar dos o más métodos, fuentes, investigadores o teorías para obtener una visión más completa y robusta del fenómeno"
   },
   "clave": "C",
@@ -6281,8 +6281,8 @@
   "enunciado": "¿Cuál es la diferencia principal entre una entrevista estructurada y una semiestructurada?",
   "opciones": {
    "A": "La entrevista estructurada sigue un guion fijo con preguntas predefinidas; la semiestructurada combina preguntas base con flexibilidad para explorar temas emergentes",
-   "B": "La entrevista estructurada usa preguntas abiertas; la semiestructurada usa preguntas cerradas con categorías fijas",
-   "C": "La entrevista semiestructurada solo se aplica en estudios cuantitativos de campo"
+   "B": "La entrevista estructurada usa preguntas abiertas que el entrevistador adapta a cada persona; la semiestructurada usa preguntas cerradas con categorías de respuesta fijas",
+   "C": "La entrevista estructurada se aplica en estudios cualitativos para explorar significados; la semiestructurada solo en estudios cuantitativos con muestras grandes"
   },
   "clave": "A",
   "explicacion": "Correcta A: la estructurada sigue un guion fijo y la semiestructurada combina preguntas base con flexibilidad. B: invierte tipos de pregunta, la estructurada suele ser cerrada. C: la semiestructurada es muy usada en cualitativo.",
@@ -6320,8 +6320,8 @@
   "subtema": "Bloque 5",
   "enunciado": "¿Cuál es la principal diferencia entre confiabilidad y validez de un instrumento de medición?",
   "opciones": {
-   "A": "La confiabilidad mide si el instrumento es adecuado para la población; la validez mide su costo-efectividad",
-   "B": "Ambos conceptos son sinónimos y se calculan con el mismo coeficiente estadístico",
+   "A": "La confiabilidad se refiere a si el instrumento es adecuado para la población estudiada; la validez se refiere a si su aplicación resulta rentable y sencilla",
+   "B": "Ambos términos son sinónimos: indican que el instrumento está bien construido y se calculan con el mismo coeficiente estadístico a partir de una sola aplicación",
    "C": "La confiabilidad se refiere a la consistencia o reproducibilidad de las mediciones; la validez se refiere a si el instrumento mide lo que pretende medir"
   },
   "clave": "C",
@@ -6360,9 +6360,9 @@
   "subtema": "Bloque 6",
   "enunciado": "La desviación estándar en estadística descriptiva representa:",
   "opciones": {
-   "A": "La diferencia entre el valor máximo y el mínimo del conjunto de datos (rango)",
+   "A": "La diferencia entre el valor máximo y el mínimo del conjunto de datos, expresada en las mismas unidades de la variable",
    "B": "El promedio de las distancias de cada dato respecto a la media, expresado en las mismas unidades de la variable",
-   "C": "La proporción de la varianza explicada por el modelo de regresión"
+   "C": "La proporción de la varianza de la variable dependiente que queda explicada por un modelo de regresión lineal"
   },
   "clave": "B",
   "explicacion": "Correcta B: la desviación estándar es la distancia promedio de los datos a la media en las unidades de la variable. A: eso es el rango. C: la proporción de varianza explicada es R².",
@@ -6400,8 +6400,8 @@
   "enunciado": "La prueba t de Student para muestras independientes se aplica para:",
   "opciones": {
    "A": "Comparar las medias de dos grupos distintos en una variable continua con distribución aproximadamente normal",
-   "B": "Comparar las medias de una misma muestra antes y después de una intervención",
-   "C": "Analizar diferencias entre tres o más grupos independientes en una variable continua"
+   "B": "Comparar las medias de una misma muestra en una variable continua, antes y después de aplicarle una intervención",
+   "C": "Analizar las diferencias entre las medias de tres o más grupos independientes en una variable continua con distribución normal"
   },
   "clave": "A",
   "explicacion": "t de Student para muestras independientes: compara medias de dos grupos distintos (no relacionados). La opción B es t para muestras relacionadas (pareada); la C es ANOVA de un factor.",
@@ -6418,9 +6418,9 @@
   "subtema": "Bloque 6",
   "enunciado": "El valor p en una prueba de hipótesis estadística representa:",
   "opciones": {
-   "A": "La probabilidad de que la hipótesis nula sea verdadera dado el resultado observado",
+   "A": "La probabilidad de que la hipótesis nula sea verdadera una vez que ya se conoce el resultado observado en el estudio",
    "B": "La probabilidad de obtener un resultado igual o más extremo que el observado, asumiendo que H0 es verdadera",
-   "C": "El tamaño del efecto de la intervención sobre la variable dependiente"
+   "C": "El tamaño del efecto que produce la intervención sobre la variable dependiente, comparado con el del grupo de control"
   },
   "clave": "B",
   "explicacion": "Correcta B: p es la probabilidad de un resultado igual o más extremo asumiendo que H0 es verdadera. A: es el error clásico, no es la probabilidad de que H0 sea verdadera. C: el tamaño del efecto es otra medida.",
@@ -6459,8 +6459,8 @@
   "enunciado": "El coeficiente de determinación R² en regresión lineal simple indica:",
   "opciones": {
    "A": "La proporción de la varianza de la variable dependiente que es explicada por la variable independiente",
-   "B": "La pendiente de la recta de regresión que relaciona X con Y",
-   "C": "El nivel de significancia estadística del modelo de regresión"
+   "B": "La pendiente de la recta de regresión, es decir, cuánto cambia Y por cada unidad que aumenta la variable X",
+   "C": "El nivel de significancia del modelo, es decir, la probabilidad de que el resultado se deba solo al azar"
   },
   "clave": "A",
   "explicacion": "Correcta A: R² es la proporción de la varianza de Y explicada por X. B: la pendiente es otro parámetro del modelo. C: la significancia es el valor p.",
@@ -6478,9 +6478,9 @@
   "subtema": "Bloque 6",
   "enunciado": "¿Cuál es la diferencia entre estadística descriptiva e inferencial?",
   "opciones": {
-   "A": "La descriptiva analiza datos cualitativos; la inferencial analiza solo datos cuantitativos",
+   "A": "La descriptiva se ocupa de datos cualitativos y los resume en categorías; la inferencial se ocupa solamente de datos cuantitativos y los resume en promedios",
    "B": "La descriptiva resume y organiza los datos de la muestra; la inferencial generaliza los hallazgos muestrales a la población mediante pruebas estadísticas",
-   "C": "Ambas son equivalentes; la diferencia es solo terminológica según la disciplina del investigador"
+   "C": "Ambas son equivalentes y usan las mismas pruebas; la diferencia es solo terminológica y depende de la disciplina o del estilo del investigador"
   },
   "clave": "B",
   "explicacion": "Correcta B: descriptiva resume los datos de la muestra e inferencial generaliza a la población. A: no se distinguen por tipo de datos. C: no son equivalentes.",
@@ -6498,8 +6498,8 @@
   "subtema": "Bloque 7",
   "enunciado": "El análisis de contenido en investigación cualitativa consiste en:",
   "opciones": {
-   "A": "Calcular la frecuencia de palabras en un texto mediante software estadístico cuantitativo",
-   "B": "Aplicar una escala Likert para cuantificar las respuestas de las entrevistas semiestructuradas",
+   "A": "Calcular la frecuencia con que aparece cada palabra en un texto mediante un software estadístico, sin interpretar su significado",
+   "B": "Aplicar una escala Likert para convertir en puntuaciones las respuestas de las entrevistas semiestructuradas y compararlas entre grupos",
    "C": "Identificar, codificar e interpretar categorías y temas significativos presentes en los datos textuales o audiovisuales"
   },
   "clave": "C",
@@ -6538,9 +6538,9 @@
   "subtema": "Bloque 7",
   "enunciado": "¿Cuál de los siguientes criterios de calidad es específico de la investigación cualitativa?",
   "opciones": {
-   "A": "Validez externa y tamaño del efecto estadístico",
+   "A": "Validez externa, tamaño del efecto estadístico y potencia de la prueba aplicada",
    "B": "Credibilidad, transferibilidad, dependabilidad y confirmabilidad (Lincoln y Guba)",
-   "C": "Alfa de Cronbach ≥ 0.80 y nivel de significancia p < 0.05"
+   "C": "Alfa de Cronbach ≥ 0.80, nivel de significancia p < 0.05 y margen de error reducido"
   },
   "clave": "B",
   "explicacion": "Correcta B: credibilidad, transferibilidad, dependabilidad y confirmabilidad son los criterios de rigor cualitativo. A y C (validez externa, tamaño del efecto, alfa y p) son criterios cuantitativos.",
@@ -6639,8 +6639,8 @@
   "enunciado": "Un comité de ética en investigación (CEI) tiene como función principal:",
   "opciones": {
    "A": "Evaluar los aspectos éticos del protocolo de investigación, protegiendo los derechos y bienestar de los participantes",
-   "B": "Revisar la metodología estadística del protocolo para garantizar la validez interna del estudio",
-   "C": "Financiar y gestionar los recursos económicos de los proyectos de investigación institucionales"
+   "B": "Revisar la metodología estadística de cada protocolo para garantizar la validez interna y la precisión de los resultados del estudio",
+   "C": "Financiar y administrar los recursos económicos de los proyectos de investigación de la institución y vigilar que se gasten según lo aprobado"
   },
   "clave": "A",
   "explicacion": "Correcta A: el comité de ética evalúa los aspectos éticos y protege los derechos y bienestar de los participantes. B: la revisión estadística no es su función principal. C: financiar proyectos no le corresponde.",
@@ -6658,9 +6658,9 @@
   "subtema": "Bloque 9",
   "enunciado": "¿Cuál es la diferencia entre un marco teórico y un estado del arte (revisión de literatura)?",
   "opciones": {
-   "A": "El estado del arte solo incluye fuentes nacionales; el marco teórico incluye fuentes internacionales",
+   "A": "El estado del arte solo incluye fuentes nacionales recientes sobre el tema; el marco teórico reúne las fuentes internacionales y clásicas que lo fundamentan",
    "B": "El estado del arte sistematiza lo que se ha investigado recientemente sobre el tema; el marco teórico expone las teorías y conceptos que fundamentan el estudio",
-   "C": "Ambos son lo mismo con nombres diferentes según la institución académica"
+   "C": "Ambos son lo mismo con nombres distintos según la institución: los dos reúnen antecedentes y teorías sin una función diferenciada dentro del proyecto de investigación"
   },
   "clave": "B",
   "explicacion": "Correcta B: el estado del arte sistematiza lo investigado recientemente y el marco teórico expone teorías y conceptos que fundamentan el estudio. A: no se distinguen por el origen nacional de las fuentes. C: no son lo mismo.",
@@ -6678,8 +6678,8 @@
   "subtema": "Bloque 9",
   "enunciado": "En una revisión sistemática de literatura, la característica que la distingue de una revisión narrativa es:",
   "opciones": {
-   "A": "La revisión sistemática analiza solo artículos de acceso abierto publicados en los últimos 5 años",
-   "B": "La revisión narrativa requiere registro previo en PROSPERO y extracción de datos con formatos estandarizados",
+   "A": "La revisión sistemática analiza solamente artículos de acceso abierto publicados en los últimos cinco años en revistas indexadas de su disciplina",
+   "B": "La revisión narrativa exige un registro previo en PROSPERO y la extracción de los datos mediante formatos estandarizados que aplican dos revisores",
    "C": "La revisión sistemática utiliza criterios explícitos, reproducibles y exhaustivos para identificar, seleccionar y sintetizar estudios"
   },
   "clave": "C",
@@ -6717,9 +6717,9 @@
   "subtema": "Bloque 9",
   "enunciado": "¿Qué es un metaanálisis y cuál es su principal aportación a la investigación?",
   "opciones": {
-   "A": "Es una revisión narrativa que resume cualitativamente los hallazgos de múltiples estudios sobre un tema",
+   "A": "Es una revisión narrativa que resume cualitativamente los hallazgos de múltiples estudios sobre un tema, según el criterio del autor que la escribe",
    "B": "Es una técnica estadística que combina cuantitativamente los resultados de varios estudios independientes para estimar el tamaño del efecto global",
-   "C": "Es un tipo de estudio experimental donde se analizan simultáneamente múltiples intervenciones en un solo grupo"
+   "C": "Es un estudio experimental que analiza simultáneamente varias intervenciones en una sola muestra para comparar el tamaño de sus efectos en las mismas condiciones"
   },
   "clave": "B",
   "explicacion": "Correcta B: el metaanálisis combina estadísticamente resultados de varios estudios independientes para estimar un efecto global. A: describe una revisión narrativa. C: no es un experimento, es una síntesis de estudios previos.",
@@ -6737,8 +6737,8 @@
   "subtema": "Bloque 10",
   "enunciado": "Un investigador reporta: 'Se encontró una correlación r=0.72 (p<0.001) entre las horas de estudio y el promedio escolar.' ¿Qué conclusión es metodológicamente correcta?",
   "opciones": {
-   "A": "Las horas de estudio causan directamente el aumento del promedio escolar en los estudiantes",
-   "B": "El resultado no es significativo porque r=0.72 no alcanza el valor mínimo de 0.80 exigido en ciencias sociales",
+   "A": "Las horas de estudio causan directamente el aumento del promedio escolar, puesto que la correlación es alta y la probabilidad de error es mínima",
+   "B": "El resultado no es significativo porque r=0.72 no alcanza el valor mínimo de 0.80 que se exige en ciencias sociales para aceptar una relación",
    "C": "Existe una correlación positiva moderada-alta y estadísticamente significativa, pero no se puede afirmar causalidad solo con este resultado"
   },
   "clave": "C",
@@ -6758,8 +6758,8 @@
   "enunciado": "En el reporte de un estudio con diseño mixto (cuantitativo + cualitativo), ¿cuál es la estrategia de integración más adecuada?",
   "opciones": {
    "A": "Integrar ambos tipos de datos en la discusión, usando los hallazgos cualitativos para explicar, contextualizar o profundizar los resultados cuantitativos (o viceversa)",
-   "B": "Presentar los resultados cualitativos primero y los cuantitativos al final, sin integrarlos en la discusión",
-   "C": "Elegir solo los resultados de una de las dos fases y descartar la otra para no generar contradicciones"
+   "B": "Presentar los resultados cualitativos en un capítulo y los cuantitativos en otro, sin relacionarlos en la discusión para respetar la lógica propia de cada paradigma de investigación",
+   "C": "Elegir para la discusión los resultados de la fase que haya sido más concluyente y dejar la otra como anexo, con el fin de evitar contradicciones entre ambas"
   },
   "clave": "A",
   "explicacion": "Correcta A: en el diseño mixto lo adecuado es integrar ambos tipos de datos en la discusión. B: presentarlos sin integrarlos desperdicia el diseño mixto. C: elegir solo uno anula el enfoque mixto.",
@@ -6874,8 +6874,8 @@
   "tema": "Interpretación",
   "enunciado": "Con base en la información del texto se puede concluir que…",
   "opciones": {
-   "A": "el empleo de métodos de observación de comportamiento en las pacientes con cáncer de mama permite identificar los factores moduladores de la resiliencia que tienen efectos positivos en el manejo y pronóstico de la enfermedad",
-   "B": "a partir de la muestra representativa de pacientes se encontró que, a pesar de la variabilidad en el nivel socioeconómico o la escolaridad, el apoyo social es uno de los factores que tiene mayor efecto en la mejora del estado de salud",
+   "A": "el empleo de métodos de observación directa del comportamiento en las pacientes con cáncer de mama permite identificar con precisión los factores moduladores de la resiliencia que tienen efectos positivos tanto en el manejo cotidiano como en el pronóstico de la enfermedad",
+   "B": "a partir de una muestra representativa de pacientes se encontró que, a pesar de la gran variabilidad en la edad, el nivel socioeconómico o la escolaridad, el apoyo social es el factor modulador de la resiliencia que tiene mayor efecto en la mejora del estado de salud",
    "C": "de acuerdo con la información de los auto-reportes aplicados a la muestra de pacientes, los factores moduladores de la resiliencia permiten sobrellevar la enfermedad, porque propician la adaptación a nuevas circunstancias y disminuyen las emociones catastróficas"
   },
   "clave": "C",
@@ -6932,8 +6932,8 @@
   "tema": "Interpretación",
   "enunciado": "El mensaje del ensayo es que…",
   "opciones": {
-   "A": "los sueños se cumplen por más portentosos que sean",
-   "B": "la creación de la biblioteca fue un acierto de Alejandro",
+   "A": "los grandes sueños se cumplen por más portentosos que puedan parecer",
+   "B": "la creación de la biblioteca fue un gran acierto del emperador Alejandro",
    "C": "la biblioteca es un territorio sin límites para el diálogo cultural"
   },
   "clave": "C",
@@ -7032,9 +7032,9 @@
   "tema": "Identificación de información",
   "enunciado": "Para la niña del relato, la mancha era su __________ para hacer __________ maravillosos.",
   "opciones": {
-   "A": "tesoro – paisajes",
+   "A": "tesoro privado – paisajes",
    "B": "regalo – descubrimientos",
-   "C": "muro – hallazgos"
+   "C": "muro de juegos – hallazgos"
   },
   "clave": "B",
   "explicacion": "Correcta B «regalo – descubrimientos»: las lluvias filtraron la mancha «para mi regalo» y ahí hacía «descubrimientos maravillosos». A «tesoro» es como la llama su madre y «paisajes» no es lo que dice. C «muro» no es lo que la mancha era para ella y «hallazgos» no aparece.",
@@ -11764,10 +11764,10 @@
   "tema": "Interpretación",
   "enunciado": "¿Cuál es la moraleja de la fábula? Un día, en un pueblo muy lejano, un hombre fue mordido fuertemente por un perro. Al ver que su herida no dejaba de sangrar, el hombre, asustado, corrió buscando ayuda. Finalmente, después de un largo y doloroso recorrido por el pueblo, encontró a un joven, quien le dijo que mojara un pedazo de pan con la sangre de su herida y se lo arrojase al perro que lo mordió. Ante tal sugerencia, el hombre herido respondió un tanto alarmado y sorprendido: ¡Si así premiara al perro, todos los perros del pueblo vendrían a morderme!",
   "opciones": {
-   "A": "Se le debe negar el pan a quien nos hace daño",
-   "B": "Cuando alguien hace mal, es mejor premiarlo",
+   "A": "Se le debe negar hasta el pan a quien nos ha causado una herida o un daño",
+   "B": "Cuando alguien nos hace un mal, lo más prudente es premiarlo para calmarlo",
    "C": "Es un error premiar la maldad, pues se incita a hacer más daño todavía",
-   "D": "Un bien neutraliza un mal"
+   "D": "Un bien que se hace a tiempo neutraliza el mal que otro nos ha causado"
   },
   "clave": "C",
   "explicacion": "Correcta C: el hombre rechaza premiar al perro porque los demás perros vendrían a morderlo: premiar la maldad incita a más daño. A: no se trata de negar el pan. B: dice lo contrario. D: un bien no neutraliza un mal en la fábula.",
@@ -17481,13 +17481,13 @@
   "tema": "Método",
   "enunciado": "¿Qué es la consistencia intraobservador?",
   "opciones": {
-   "A": "El grado de entrenamiento de observación que obtiene el observador.",
-   "B": "Las observaciones hechas sobre la constitución.",
-   "C": "El club de introvertidos y su estructura.",
+   "A": "El grado de entrenamiento en observación que ha obtenido el observador antes de iniciar el estudio",
+   "B": "El grado de coincidencia entre dos observadores distintos que registran la misma conducta",
+   "C": "La correspondencia entre lo que registra el cronograma y la conducta que se pretende estudiar",
    "D": "el grado de coherencia de la aplicación del cronograma de observación a lo largo del tiempo"
   },
   "clave": "D",
-  "explicacion": "Correcta D: la consistencia intraobservador es qué tan coherente aplica un mismo observador el horario de observación a lo largo del tiempo. A: no es el nivel de entrenamiento. B y C no tienen relación con el término.",
+  "explicacion": "Correcta D: la consistencia intraobservador es qué tan coherente aplica un mismo observador el cronograma de observación a lo largo del tiempo. A: no es su nivel de entrenamiento. B: el acuerdo entre observadores distintos es la consistencia interobservador. C: esa correspondencia es la validez, no la consistencia.",
   "fuente": "EXANI-III-2026simuladoryreactivos.pdf, práctica 4, pregunta 77, pág. 166 (estructura anterior del EXANI-III; no oficial vigente)",
   "origen": "material",
   "dificultad": "intermedia",
@@ -18661,10 +18661,10 @@
   "tema": "Identificación de información",
   "enunciado": "Un texto presenta tres causas de la deserción y luego propone medidas. ¿Qué estructura predomina?",
   "opciones": {
-   "A": "Comparación y contraste",
-   "B": "Orden cronológico",
+   "A": "Comparación y contraste entre dos casos",
+   "B": "Orden cronológico de los hechos narrados",
    "C": "Causa-problema y propuesta de solución",
-   "D": "Definición y ejemplificación"
+   "D": "Definición seguida de ejemplificación"
   },
   "clave": "C",
   "explicacion": "Correcta C: el texto expone causas del problema y luego soluciones. A compararía dos cosas. B seguiría una línea de tiempo. D partiría de una definición con ejemplos.",
@@ -18781,9 +18781,9 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "Un texto afirma que dos variables se relacionan, pero no demuestra cuál causa a cuál. ¿Qué conclusión es prudente?",
   "opciones": {
-   "A": "X causa Y",
-   "B": "Y causa X",
-   "C": "No existe relación alguna",
+   "A": "La primera variable es la causa de la segunda",
+   "B": "La segunda variable es la causa de la primera",
+   "C": "No existe relación alguna entre las dos variables",
    "D": "Existe asociación, no causalidad demostrada"
   },
   "clave": "D",
@@ -18941,9 +18941,9 @@
   "tema": "Construcción del conocimiento científico",
   "enunciado": "¿Qué vuelve científico un conocimiento?",
   "opciones": {
-   "A": "Que lo afirma una autoridad",
-   "B": "Que es popular o aceptado por muchos",
-   "C": "Que se transmite por tradición",
+   "A": "Que lo afirme una autoridad reconocida en la materia",
+   "B": "Que sea popular y lo acepte la mayoría de las personas",
+   "C": "Que se haya transmitido por tradición durante generaciones",
    "D": "Su sistematicidad, contrastación y apoyo en evidencia"
   },
   "clave": "D",
@@ -18962,9 +18962,9 @@
   "enunciado": "¿Qué diferencia una pregunta investigable de una pregunta de opinión?",
   "opciones": {
    "A": "La investigable puede abordarse con evidencia y procedimientos explícitos",
-   "B": "La investigable depende solo de la opinión del investigador",
-   "C": "La de opinión puede comprobarse con datos",
-   "D": "No hay diferencia entre ambas"
+   "B": "La investigable depende únicamente de lo que opine el investigador sobre el tema",
+   "C": "La de opinión puede comprobarse con datos, a diferencia de la investigable",
+   "D": "No hay diferencia, porque ambas se responden con los mismos argumentos"
   },
   "clave": "A",
   "explicacion": "Correcta A: la investigable puede abordarse con evidencia y procedimientos explícitos. B: no depende solo de la opinión. C: la de opinión no se comprueba con datos. D: sí hay diferencia.",
@@ -19001,9 +19001,9 @@
   "tema": "Paradigmas de la investigación",
   "enunciado": "¿Qué significa que una hipótesis sea falsable?",
   "opciones": {
-   "A": "Que es falsa",
-   "B": "Que nunca puede ser refutada",
-   "C": "Que ya fue demostrada",
+   "A": "Que ya se comprobó que es falsa con la evidencia disponible",
+   "B": "Que está formulada de modo que ningún dato pueda refutarla",
+   "C": "Que ya fue demostrada y ningún estudio nuevo puede cambiarla",
    "D": "Que se puede especificar evidencia posible que la contradiga"
   },
   "clave": "D",
@@ -19062,9 +19062,9 @@
   "enunciado": "En “a mayor conectividad, mayor frecuencia de uso”, ¿cuáles son las variables?",
   "opciones": {
    "A": "Conectividad y frecuencia de uso",
-   "B": "Mayor y menor",
-   "C": "Solo la conectividad",
-   "D": "Hipótesis y objetivo"
+   "B": "Los términos «mayor» y «menor»",
+   "C": "Únicamente el grado de conectividad",
+   "D": "La hipótesis y el objetivo del estudio"
   },
   "clave": "A",
   "explicacion": "Correcta A: las variables son conectividad y frecuencia de uso, que toman distintos valores. B: «mayor» y «menor» son cuantificadores. C: omite la segunda variable. D: hipótesis y objetivo son apartados, no variables.",
@@ -19441,10 +19441,10 @@
   "tema": "Método",
   "enunciado": "¿Qué busca la validez de contenido?",
   "opciones": {
-   "A": "Que las respuestas sean siempre iguales",
+   "A": "Que las respuestas se mantengan iguales cada vez que se aplica",
    "B": "Que los ítems representen adecuadamente el dominio del constructo",
-   "C": "Que el instrumento sea corto",
-   "D": "Que el resultado sea estadísticamente significativo"
+   "C": "Que el instrumento sea breve y fácil de responder para cualquier persona",
+   "D": "Que el resultado que produce sea estadísticamente significativo"
   },
   "clave": "B",
   "explicacion": "Correcta B: la validez de contenido busca que los ítems representen el dominio del constructo. A: que las respuestas sean siempre iguales es confiabilidad. C: la brevedad no la define. D: la significancia estadística es de las pruebas.",
@@ -19501,10 +19501,10 @@
   "tema": "Resultados",
   "enunciado": "Si r=0.7, ¿qué indica el signo y qué indica la magnitud?",
   "opciones": {
-   "A": "Signo positivo: asociación inversa; magnitud 0.7: asociación débil",
+   "A": "Signo positivo: asociación inversa; magnitud 0.7: asociación lineal relativamente débil.",
    "B": "Signo positivo: asociación directa; magnitud 0.7: asociación lineal relativamente fuerte.",
-   "C": "Signo negativo: asociación directa; magnitud 0.7: asociación nula",
-   "D": "El signo indica la fuerza y la magnitud el sentido"
+   "C": "Signo positivo: no indica dirección alguna; magnitud 0.7: asociación lineal prácticamente nula.",
+   "D": "El signo indica la fuerza de la asociación lineal y la magnitud 0.7 indica su sentido directo."
   },
   "clave": "B",
   "explicacion": "Correcta B: signo positivo es asociación directa y 0.7 es una asociación lineal relativamente fuerte. A: invierte el sentido y subestima la fuerza. C: confunde el signo y la fuerza. D: el signo sí indica la dirección.",
@@ -19521,10 +19521,10 @@
   "tema": "Resultados",
   "enunciado": "¿Es correcto afirmar que X causa Y porque r=0.9?",
   "opciones": {
-   "A": "Sí, porque r es muy alto.",
-   "B": "Sí, si la muestra es grande.",
+   "A": "Sí, porque r es muy cercano a uno.",
+   "B": "Sí, siempre que la muestra sea grande.",
    "C": "No. Correlación no implica causalidad.",
-   "D": "Solo si r es negativo."
+   "D": "Solo si el valor de r resulta negativo."
   },
   "clave": "C",
   "explicacion": "Correcta C: correlación no implica causalidad. A: un r alto no basta. B: una muestra grande no convierte correlación en causa. D: el signo no decide si hay causalidad.",
@@ -19541,10 +19541,10 @@
   "tema": "Resultados",
   "enunciado": "¿Qué es un código en análisis cualitativo?",
   "opciones": {
-   "A": "Un número de identificación del participante",
-   "B": "Una respuesta correcta del cuestionario",
+   "A": "Un número que identifica a cada participante en la base de datos",
+   "B": "La respuesta que se considera correcta en una pregunta del cuestionario",
    "C": "Una etiqueta analítica asignada a un fragmento relevante",
-   "D": "Un resumen de todo el estudio"
+   "D": "Un resumen de los hallazgos principales de todo el estudio"
   },
   "clave": "C",
   "explicacion": "Correcta C: un código es una etiqueta analítica asignada a un fragmento relevante. A: eso es un identificador. B: no hay «respuestas correctas» en lo cualitativo. D: un resumen no es un código.",
@@ -19561,9 +19561,9 @@
   "tema": "Resultados",
   "enunciado": "¿Por qué revisar casos negativos o excepciones?",
   "opciones": {
-   "A": "Para eliminar datos incómodos",
-   "B": "Para aumentar la muestra",
-   "C": "Para calcular la media",
+   "A": "Para localizar y eliminar los datos que contradicen el análisis",
+   "B": "Para aumentar la muestra hasta que sea representativa",
+   "C": "Para calcular la media y descartar los valores extremos",
    "D": "Para refinar categorías y evitar una explicación simplista"
   },
   "clave": "D",
@@ -19581,10 +19581,10 @@
   "tema": "Método",
   "enunciado": "¿Qué significa participación voluntaria?",
   "opciones": {
-   "A": "La persona debe terminar el estudio una vez iniciado",
+   "A": "La persona se compromete a terminar el estudio completo una vez que ha aceptado iniciarlo",
    "B": "La persona decide sin coerción y puede retirarse según las condiciones informadas",
-   "C": "El investigador decide quién participa",
-   "D": "Solo participan quienes reciben pago"
+   "C": "El investigador decide quién participa y comunica a cada persona las condiciones",
+   "D": "Solo participan quienes reciben un pago o beneficio acordado antes de comenzar"
   },
   "clave": "B",
   "explicacion": "Correcta B: participación voluntaria es decidir sin coerción y poder retirarse según las condiciones informadas. A: obliga a terminar. C: el investigador no decide por la persona. D: el pago no es requisito.",
@@ -20822,8 +20822,8 @@
   "tema": "Identificación de información",
   "enunciado": "El texto refiere que ___, la Ciudad de México y el Estado de México tendrán las mayores pérdidas económicas en términos absolutos, según ___",
   "opciones": {
-   "A": "Durante este siglo – el modelo Climrisk y la UNAM",
-   "B": "A finales del siglo – la UNAM y la Universidad de Ámsterdam",
+   "A": "Durante todo este siglo – el modelo Climrisk que desarrolló la propia UNAM",
+   "B": "A finales del siglo – la UNAM en colaboración con la Universidad Libre de Ámsterdam",
    "C": "En la segunda mitad del siglo - la Sexta Comunicación Nacional de México"
   },
   "clave": "C",
@@ -21242,7 +21242,7 @@
   "tema": "Interpretación",
   "enunciado": "¿Cuál es el motivo de que la convocatoria vaya dirigida únicamente a creadores guerrerenses o radicados en esta entidad?",
   "opciones": {
-   "A": "Salvaguardar y dar a conocer el patrimonio histórico que reúne el estado de Guerrero a lo largo de sus siete regiones y en la zona sierra.",
+   "A": "Salvaguardar y dar a conocer el patrimonio histórico y monumental que reúne el estado de Guerrero a lo largo de sus siete regiones y en la zona de la sierra.",
    "B": "Reunir expresiones diversas del arte y la cultura representativos del territorio guerrerense para preservar y difundir su patrimonio cultural inmaterial.",
    "C": "Aprovechar los recursos propios de las comunidades de Guerrero para fomentar la conformación de patios culturales en el resto del país."
   },
@@ -21343,8 +21343,8 @@
   "enunciado": "¿Qué aspecto es fundamental para un envejecimiento exitoso y saludable según los especialistas de la UNAM?",
   "opciones": {
    "A": "Mantener los derechos humanos y no permitir el abuso y maltrato.",
-   "B": "Utilizar medicamentos de la industria farmacéutica.",
-   "C": "Aceptar la vejez como una enfermedad."
+   "B": "Utilizar de forma constante los medicamentos de la industria farmacéutica.",
+   "C": "Aceptar la vejez como una enfermedad que debe tratarse cuanto antes."
   },
   "clave": "A",
   "explicacion": "Correcta A: los especialistas señalan como esencial mantener los derechos humanos y evitar abuso y maltrato. B es incorrecta: los medicamentos no se proponen; se menciona la industria farmacéutica como crítica. C es incorrecta: sostienen justamente que no es una enfermedad.",
@@ -21383,8 +21383,8 @@
   "enunciado": "¿Qué propuesta se aceptó en México respecto a la Clasificación Internacional de Enfermedades y Problemas Relacionados con la Salud (CIE-11)?",
   "opciones": {
    "A": "Cambiar el título del código MG2A de \"Vejez\" por \"Disminución de la capacidad intrínseca asociada al envejecimiento\".",
-   "B": "Eliminar la palabra \"vejez\" de la clasificación.",
-   "C": "Incluir la vejez como enfermedad crónica en la CIE-11."
+   "B": "Eliminar por completo la palabra \"vejez\" de la Clasificación Internacional de Enfermedades, sin sustituirla por ningún otro término.",
+   "C": "Incluir la vejez como una enfermedad crónica dentro de la CIE-11 para que reciba atención médica y tratamiento en México."
   },
   "clave": "A",
   "explicacion": "Correcta A: México aceptó cambiar el título del código MG2A a «Disminución de la capacidad intrínseca asociada al envejecimiento». B es incorrecta: la propuesta cambia el título, no borra la palabra de toda la clasificación. C es incorrecta: es lo contrario de lo que se aceptó.",
@@ -22853,12 +22853,12 @@
   "tema": "Construcción del conocimiento científico",
   "enunciado": "¿Cuándo se requiere, además del consentimiento de los padres, el asentimiento?",
   "opciones": {
-   "A": "Cuando el estudio usa solo datos publicados",
-   "B": "Cuando el adulto participante no sabe la hipótesis",
+   "A": "Cuando el estudio utiliza únicamente datos que ya habían sido publicados",
+   "B": "Cuando el participante adulto desconoce la hipótesis que se pone a prueba",
    "C": "Cuando participa un menor capaz de comprender en qué consiste"
   },
   "clave": "C",
-  "explicacion": "Correcta: el asentimiento respeta la voluntad del menor. Las otras opciones («Cuando el estudio usa solo datos publicados» y «Cuando el adulto participante no sabe la hipótesis») no cumplen con eso.",
+  "explicacion": "Correcta: el asentimiento respeta la voluntad del menor. Las otras opciones («Cuando el estudio utiliza únicamente datos que ya habían sido publicados» y «Cuando el participante adulto desconoce la hipótesis que se pone a prueba») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -23285,12 +23285,12 @@
   "tema": "Planteamiento del problema",
   "enunciado": "¿Cuál es la hipótesis nula de «quienes duermen ocho horas recuerdan más que quienes duermen cinco»?",
   "opciones": {
-   "A": "Quienes duermen cinco horas recuerdan más",
-   "B": "Dormir ocho horas causa mejor salud",
+   "A": "Quienes duermen cinco horas recuerdan más que quienes duermen ocho",
+   "B": "Dormir ocho horas produce un mejor estado de salud que dormir cinco",
    "C": "No hay diferencia en el recuerdo entre ambos grupos"
   },
   "clave": "C",
-  "explicacion": "Correcta: la nula niega la diferencia esperada. Las otras opciones («Quienes duermen cinco horas recuerdan más» y «Dormir ocho horas causa mejor salud») no cumplen con eso.",
+  "explicacion": "Correcta: la nula niega la diferencia esperada. Las otras opciones («Quienes duermen cinco horas recuerdan más que quienes duermen ocho» y «Dormir ocho horas produce un mejor estado de salud que dormir cinco») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -30274,12 +30274,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿Qué argumento apoya la propuesta?",
   "opciones": {
-   "A": "Las fugas superan el tercio del volumen que se bombea",
+   "A": "Las fugas superan el tercio del volumen que se bombea en las ciudades",
    "B": "Cada litro recuperado ahorra extraer, potabilizar y bombear otro",
-   "C": "Reparar tuberías es una obra costosa y poco visible"
+   "C": "Reparar las tuberías es una obra costosa, poco visible y que suele posponerse"
   },
   "clave": "B",
-  "explicacion": "Correcta: es la evidencia que da el texto. Las otras opciones («Las fugas superan el tercio del volumen que se bombea» y «Reparar tuberías es una obra costosa y poco visible») no cumplen con eso.",
+  "explicacion": "Correcta: es la evidencia que da el texto. Las otras opciones («Las fugas superan el tercio del volumen que se bombea en las ciudades» y «Reparar las tuberías es una obra costosa, poco visible y que suele posponerse») no cumplen con eso.",
   "contexto": "En muchas ciudades mexicanas el agua que se pierde por fugas en la red supera el tercio del volumen bombeado. Reparar tuberías es costoso y poco visible, por lo que suele posponerse en favor de obras que se inauguran con ceremonia. Sin embargo, cada litro recuperado evita extraer, potabilizar y bombear otro. Por ello, algunos especialistas sostienen que la mejor «nueva fuente» de agua es la que ya circula bajo las calles.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -30351,11 +30351,11 @@
   "enunciado": "¿Cuál es la idea principal?",
   "opciones": {
    "A": "El ajolote es valioso para la ciencia, pero está amenazado en libertad",
-   "B": "El ajolote se ha vuelto un modelo de laboratorio muy estudiado",
-   "C": "La regeneración del ajolote explica por qué está amenazado"
+   "B": "El ajolote se ha convertido en un modelo de laboratorio muy estudiado por la ciencia",
+   "C": "La capacidad de regeneración del ajolote explica por qué hoy está amenazado"
   },
   "clave": "A",
-  "explicacion": "Correcta: integra ambas partes. Las otras opciones («El ajolote se ha vuelto un modelo de laboratorio muy estudiado» y «La regeneración del ajolote explica por qué está amenazado») no cumplen con eso.",
+  "explicacion": "Correcta: integra ambas partes. Las otras opciones («El ajolote se ha convertido en un modelo de laboratorio muy estudiado por la ciencia» y «La capacidad de regeneración del ajolote explica por qué hoy está amenazado») no cumplen con eso.",
   "contexto": "El ajolote, anfibio propio de la zona de Xochimilco, puede regenerar extremidades e incluso partes del corazón. Esta capacidad lo ha convertido en un modelo de laboratorio muy estudiado y abundan los ejemplares en acuarios de investigación. Paradójicamente, en su hábitat natural se encuentra en peligro crítico por la contaminación, la urbanización y la introducción de peces que devoran sus crías.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -30407,12 +30407,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿Qué afirmación excede la información del texto?",
   "opciones": {
-   "A": "Los peces introducidos afectan la supervivencia de sus crías",
-   "B": "La abundancia en laboratorios no evita su riesgo en libertad",
+   "A": "Los peces introducidos en su hábitat afectan la supervivencia de las crías del ajolote",
+   "B": "Su abundancia en los laboratorios no evita que esté en riesgo cuando vive en libertad",
    "C": "La regeneración del ajolote curará pronto enfermedades cardiacas humanas"
   },
   "clave": "C",
-  "explicacion": "Correcta: nada dice sobre curas. Las otras opciones («Los peces introducidos afectan la supervivencia de sus crías» y «La abundancia en laboratorios no evita su riesgo en libertad») no cumplen con eso.",
+  "explicacion": "Correcta: nada dice sobre curas. Las otras opciones («Los peces introducidos en su hábitat afectan la supervivencia de las crías del ajolote» y «Su abundancia en los laboratorios no evita que esté en riesgo cuando vive en libertad») no cumplen con eso.",
   "contexto": "El ajolote, anfibio propio de la zona de Xochimilco, puede regenerar extremidades e incluso partes del corazón. Esta capacidad lo ha convertido en un modelo de laboratorio muy estudiado y abundan los ejemplares en acuarios de investigación. Paradójicamente, en su hábitat natural se encuentra en peligro crítico por la contaminación, la urbanización y la introducción de peces que devoran sus crías.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -30597,12 +30597,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿Qué dato fortalecería más su argumento?",
   "opciones": {
-   "A": "El número de concursos organizados cada enero",
-   "B": "La opinión de los alumnos sobre las campañas",
+   "A": "El número de concursos y maratones de lectura que se organizan cada enero",
+   "B": "La opinión de los alumnos sobre las campañas que más les entusiasman",
    "C": "La relación entre horario de biblioteca y préstamos de libros"
   },
   "clave": "C",
-  "explicacion": "Correcta: mediría el acceso y su efecto. Las otras opciones («El número de concursos organizados cada enero» y «La opinión de los alumnos sobre las campañas») no cumplen con eso.",
+  "explicacion": "Correcta: mediría el acceso y su efecto. Las otras opciones («El número de concursos y maratones de lectura que se organizan cada enero» y «La opinión de los alumnos sobre las campañas que más les entusiasman») no cumplen con eso.",
   "contexto": "Columna de opinión. Cada enero se anuncian programas para que los jóvenes lean más: maratones, retos y concursos. Son entusiastas y duran poco. Mientras tanto, numerosas escuelas siguen sin biblioteca abierta por las tardes. No me opongo a las campañas; pero celebrar la lectura sin ofrecer libros es como promover la natación sin agua.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -30845,11 +30845,11 @@
   "enunciado": "¿Cuál es la idea central?",
   "opciones": {
    "A": "El cerebro adulto cambia con la práctica, aunque de forma específica",
-   "B": "El cerebro adulto cambia tanto como el de un niño",
-   "C": "Practicar un instrumento mejora la inteligencia general"
+   "B": "El cerebro adulto cambia con la práctica tanto como el cerebro de un niño",
+   "C": "Practicar un instrumento mejora la inteligencia general de cualquier adulto"
   },
   "clave": "A",
-  "explicacion": "Correcta: integra el cambio y su límite. Las otras opciones («El cerebro adulto cambia tanto como el de un niño» y «Practicar un instrumento mejora la inteligencia general») no cumplen con eso.",
+  "explicacion": "Correcta: integra el cambio y su límite. Las otras opciones («El cerebro adulto cambia con la práctica tanto como el cerebro de un niño» y «Practicar un instrumento mejora la inteligencia general de cualquier adulto») no cumplen con eso.",
   "contexto": "Durante décadas se creyó que el cerebro adulto apenas cambiaba. Hoy se sabe que las conexiones entre neuronas se modifican con la práctica: quien aprende a tocar un instrumento refuerza ciertos circuitos. Esto no significa que cualquier ejercicio mental mejore toda la inteligencia; las ganancias suelen concentrarse en aquello que se practica.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31035,11 +31035,11 @@
   "enunciado": "La carta se organiza así:",
   "opciones": {
    "A": "Afirmación que se discute, experiencia propia y recomendación",
-   "B": "Tesis, datos de varios comercios y conclusión general",
-   "C": "Queja, exigencia de retirar la obra y despedida"
+   "B": "Tesis general, datos de varios comercios y conclusión estadística",
+   "C": "Queja contra las obras, exigencia de retirarlas y despedida formal"
   },
   "clave": "A",
-  "explicacion": "Correcta: sigue esa secuencia. Las otras opciones («Tesis, datos de varios comercios y conclusión general» y «Queja, exigencia de retirar la obra y despedida») no cumplen con eso.",
+  "explicacion": "Correcta: sigue esa secuencia. Las otras opciones («Tesis general, datos de varios comercios y conclusión estadística» y «Queja contra las obras, exigencia de retirarlas y despedida formal») no cumplen con eso.",
   "contexto": "Carta al editor. Señor director: su nota afirma que la nueva ciclovía «paralizó» el comercio de la avenida. Tengo una panadería ahí desde hace doce años. Las primeras semanas hubo menos clientes, sobre todo por las obras. Seis meses después, vendo lo mismo que antes y recibo más personas a pie y en bicicleta. Antes de generalizar, convendría preguntar a todos los comercios.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31111,11 +31111,11 @@
   "enunciado": "¿Cuál es la idea principal?",
   "opciones": {
    "A": "La polinización depende de varios animales, no solo de las abejas",
-   "B": "Las abejas son menos útiles que otros polinizadores",
-   "C": "Los agaves dependen de polinizadores nocturnos"
+   "B": "Las abejas son polinizadores menos útiles que las moscas y los murciélagos",
+   "C": "Los agaves dependen por completo de polinizadores que actúan de noche"
   },
   "clave": "A",
-  "explicacion": "Correcta: amplía la mirada. Las otras opciones («Las abejas son menos útiles que otros polinizadores» y «Los agaves dependen de polinizadores nocturnos») no cumplen con eso.",
+  "explicacion": "Correcta: amplía la mirada. Las otras opciones («Las abejas son polinizadores menos útiles que las moscas y los murciélagos» y «Los agaves dependen por completo de polinizadores que actúan de noche») no cumplen con eso.",
   "contexto": "Las abejas polinizan muchos cultivos, pero no son las únicas. Moscas, mariposas, murciélagos y aves también transportan polen. En el caso de ciertos agaves, los murciélagos desempeñan un papel central porque las flores se abren de noche. Proteger solo a las abejas, por tanto, dejaría desatendida buena parte del servicio de polinización.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31244,11 +31244,11 @@
   "enunciado": "¿Cuál es el mejor resumen?",
   "opciones": {
    "A": "La prueba tuvo buenos resultados, con reservas sobre las condiciones",
-   "B": "La prueba demostró que la jornada corta eleva la producción",
-   "C": "La prueba fue inválida y sus resultados no sirven"
+   "B": "La prueba demostró de forma definitiva que la jornada corta eleva la producción",
+   "C": "La prueba fue inválida por sus condiciones y sus resultados no sirven de nada"
   },
   "clave": "A",
-  "explicacion": "Correcta: incluye resultado y límites. Las otras opciones («La prueba demostró que la jornada corta eleva la producción» y «La prueba fue inválida y sus resultados no sirven») no cumplen con eso.",
+  "explicacion": "Correcta: incluye resultado y límites. Las otras opciones («La prueba demostró de forma definitiva que la jornada corta eleva la producción» y «La prueba fue inválida por sus condiciones y sus resultados no sirven de nada») no cumplen con eso.",
   "contexto": "Una empresa probó la semana laboral de cuatro días durante tres meses. La producción se mantuvo y las ausencias disminuyeron. La dirección celebró el resultado, aunque reconoció que el ensayo ocurrió en temporada de poca demanda y que los equipos sabían que estaban siendo observados.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31357,12 +31357,12 @@
   "tema": "Interpretación",
   "enunciado": "¿Cuál es la idea principal?",
   "opciones": {
-   "A": "El barro mejora el sabor y por eso debe conservarse",
+   "A": "El barro mejora de forma comprobada el sabor del café y por eso debe conservarse",
    "B": "El café de olla tiene valor de sabor discutido y valor cultural claro",
-   "C": "La tradición se mantiene solo por razones familiares"
+   "C": "La tradición del café de olla se mantiene solamente por razones familiares"
   },
   "clave": "B",
-  "explicacion": "Correcta: integra ambos aspectos. Las otras opciones («El barro mejora el sabor y por eso debe conservarse» y «La tradición se mantiene solo por razones familiares») no cumplen con eso.",
+  "explicacion": "Correcta: integra ambos aspectos. Las otras opciones («El barro mejora de forma comprobada el sabor del café y por eso debe conservarse» y «La tradición del café de olla se mantiene solamente por razones familiares») no cumplen con eso.",
   "contexto": "La tradición del café de olla combina café molido, piloncillo y canela en un recipiente de barro. Quienes la defienden aseguran que el barro aporta un sabor que el metal no da. No hay muchas pruebas controladas de ello, pero la preparación conserva un valor cultural que va más allá del sabor: reúne a la familia alrededor del fogón.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31699,12 +31699,12 @@
   "tema": "Interpretación",
   "enunciado": "El propósito del texto es:",
   "opciones": {
-   "A": "opinar sobre la lectura",
+   "A": "opinar sobre el valor de la lectura",
    "B": "normar el uso de los préstamos",
-   "C": "narrar una pérdida"
+   "C": "narrar la pérdida de un libro"
   },
   "clave": "B",
-  "explicacion": "Correcta: es un reglamento. Las otras opciones («opinar sobre la lectura» y «narrar una pérdida») no cumplen con eso.",
+  "explicacion": "Correcta: es un reglamento. Las otras opciones («opinar sobre el valor de la lectura» y «narrar la pérdida de un libro») no cumplen con eso.",
   "contexto": "Reglamento de la biblioteca (fragmento): los préstamos duran 14 días y pueden renovarse una vez, siempre que nadie haya reservado el ejemplar. Por cada día de retraso se suspende el préstamo dos días. Las obras de consulta solo se leen en sala. Quien pierda un libro deberá reponerlo con la misma edición o una posterior.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31738,11 +31738,11 @@
   "enunciado": "¿Qué caso no está previsto en el fragmento?",
   "opciones": {
    "A": "Un libro dañado pero no perdido",
-   "B": "La pérdida de un libro",
-   "C": "El retraso en la entrega"
+   "B": "La pérdida de un libro prestado",
+   "C": "El retraso al entregar un libro"
   },
   "clave": "A",
-  "explicacion": "Correcta: no se menciona el daño. Las otras opciones («La pérdida de un libro» y «El retraso en la entrega») no cumplen con eso.",
+  "explicacion": "Correcta: no se menciona el daño. Las otras opciones («La pérdida de un libro prestado» y «El retraso al entregar un libro») no cumplen con eso.",
   "contexto": "Reglamento de la biblioteca (fragmento): los préstamos duran 14 días y pueden renovarse una vez, siempre que nadie haya reservado el ejemplar. Por cada día de retraso se suspende el préstamo dos días. Las obras de consulta solo se leen en sala. Quien pierda un libro deberá reponerlo con la misma edición o una posterior.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -31966,11 +31966,11 @@
   "enunciado": "¿Qué aparece al ampliar el encuadre en el ejemplo?",
   "opciones": {
    "A": "La madre comprando",
-   "B": "Un policía",
-   "C": "Otro niño"
+   "B": "Un policía vigilando",
+   "C": "Otro niño jugando"
   },
   "clave": "A",
-  "explicacion": "Correcta: se menciona. Las otras opciones («Un policía» y «Otro niño») no cumplen con eso.",
+  "explicacion": "Correcta: se menciona. Las otras opciones («Un policía vigilando» y «Otro niño jugando») no cumplen con eso.",
   "contexto": "La fotografía de un niño solo en una calle puede sugerir abandono. Si el encuadre se amplía, quizá aparezca su madre comprando a unos pasos. La imagen no mintió sobre lo que captó, pero dejó fuera lo necesario para interpretarlo. Por eso, ante una foto impactante, conviene preguntar qué no estamos viendo.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32022,12 +32022,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Cuál es la idea central?",
   "opciones": {
-   "A": "La siesta mejora el descanso nocturno de todos",
-   "B": "Toda siesta prolongada causa insomnio",
+   "A": "La siesta mejora el descanso nocturno de todas las personas",
+   "B": "Toda siesta prolongada acaba por causar insomnio crónico",
    "C": "La siesta corta puede ayudar, aunque no conviene a todos"
   },
   "clave": "C",
-  "explicacion": "Correcta: reúne beneficio y reservas. Las otras opciones («La siesta mejora el descanso nocturno de todos» y «Toda siesta prolongada causa insomnio») no cumplen con eso.",
+  "explicacion": "Correcta: reúne beneficio y reservas. Las otras opciones («La siesta mejora el descanso nocturno de todas las personas» y «Toda siesta prolongada acaba por causar insomnio crónico») no cumplen con eso.",
   "contexto": "La siesta breve, de unos veinte minutos, puede mejorar el estado de alerta por la tarde. Si se prolonga, es más probable despertar durante una fase de sueño profundo y sentir pesadez. No todas las personas la necesitan y quienes tienen insomnio podrían empeorar su descanso nocturno.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32098,12 +32098,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Cuál es el tema del texto?",
   "opciones": {
-   "A": "Las técnicas para restaurar manglares rellenados",
-   "B": "El carbono almacenado en los suelos costeros",
+   "A": "Las técnicas para restaurar los manglares que fueron rellenados",
+   "B": "El carbono que se almacena en los suelos de las zonas costeras",
    "C": "Las funciones de los manglares y el costo de destruirlos"
   },
   "clave": "C",
-  "explicacion": "Correcta: abarca funciones y pérdida. Las otras opciones («Las técnicas para restaurar manglares rellenados» y «El carbono almacenado en los suelos costeros») no cumplen con eso.",
+  "explicacion": "Correcta: abarca funciones y pérdida. Las otras opciones («Las técnicas para restaurar los manglares que fueron rellenados» y «El carbono que se almacena en los suelos de las zonas costeras») no cumplen con eso.",
   "contexto": "Los manglares funcionan como barrera frente a marejadas, sirven de criadero a muchos peces y almacenan grandes cantidades de carbono en el suelo. Cuando se rellenan para construir, se pierden los tres servicios a la vez, y restaurarlos lleva años sin garantía de éxito.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32117,12 +32117,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Qué enunciado expresa la idea central?",
   "opciones": {
-   "A": "Los manglares son valiosos sobre todo para la pesca",
-   "B": "Restaurar manglares compensa lo que se pierde al rellenar",
+   "A": "Los manglares son valiosos sobre todo por su importancia para la pesca",
+   "B": "Restaurar los manglares compensa por completo lo que se pierde al rellenarlos",
    "C": "Destruir manglares causa pérdidas múltiples y difíciles de revertir"
   },
   "clave": "C",
-  "explicacion": "Correcta: resume el argumento. Las otras opciones («Los manglares son valiosos sobre todo para la pesca» y «Restaurar manglares compensa lo que se pierde al rellenar») no cumplen con eso.",
+  "explicacion": "Correcta: resume el argumento. Las otras opciones («Los manglares son valiosos sobre todo por su importancia para la pesca» y «Restaurar los manglares compensa por completo lo que se pierde al rellenarlos») no cumplen con eso.",
   "contexto": "Los manglares funcionan como barrera frente a marejadas, sirven de criadero a muchos peces y almacenan grandes cantidades de carbono en el suelo. Cuando se rellenan para construir, se pierden los tres servicios a la vez, y restaurarlos lleva años sin garantía de éxito.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32517,11 +32517,11 @@
   "enunciado": "¿Cuál es la idea principal?",
   "opciones": {
    "A": "El descubrimiento combinó azar, curiosidad y trabajo colectivo posterior",
-   "B": "El descubrimiento se debió sobre todo a la suerte",
-   "C": "Fleming convirtió por sí solo el hallazgo en medicamento"
+   "B": "El descubrimiento se debió sobre todo a la buena suerte de una placa olvidada",
+   "C": "Fleming logró convertir por sí solo su hallazgo casual en un medicamento eficaz"
   },
   "clave": "A",
-  "explicacion": "Correcta: integra los tres factores. Las otras opciones («El descubrimiento se debió sobre todo a la suerte» y «Fleming convirtió por sí solo el hallazgo en medicamento») no cumplen con eso.",
+  "explicacion": "Correcta: integra los tres factores. Las otras opciones («El descubrimiento se debió sobre todo a la buena suerte de una placa olvidada» y «Fleming logró convertir por sí solo su hallazgo casual en un medicamento eficaz») no cumplen con eso.",
   "contexto": "En 1928, Alexander Fleming observó que un moho había detenido el crecimiento de bacterias en una placa olvidada. El hallazgo suele contarse como pura suerte. Pero otros habían visto contaminaciones parecidas y las desecharon. Fleming se preguntó por qué ocurría. Aun así, convertir la penicilina en medicamento requirió, años después, el trabajo de un equipo mucho mayor.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32592,12 +32592,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "La última oración aporta:",
   "opciones": {
-   "A": "que la penicilina no funcionó",
+   "A": "que la penicilina al final no funcionó",
    "B": "que el mérito no fue de una sola persona",
-   "C": "una contradicción con las fechas"
+   "C": "una contradicción con las fechas del hallazgo"
   },
   "clave": "B",
-  "explicacion": "Correcta: amplía la autoría. Las otras opciones («que la penicilina no funcionó» y «una contradicción con las fechas») no cumplen con eso.",
+  "explicacion": "Correcta: amplía la autoría. Las otras opciones («que la penicilina al final no funcionó» y «una contradicción con las fechas del hallazgo») no cumplen con eso.",
   "contexto": "En 1928, Alexander Fleming observó que un moho había detenido el crecimiento de bacterias en una placa olvidada. El hallazgo suele contarse como pura suerte. Pero otros habían visto contaminaciones parecidas y las desecharon. Fleming se preguntó por qué ocurría. Aun así, convertir la penicilina en medicamento requirió, años después, el trabajo de un equipo mucho mayor.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -32915,12 +32915,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿Por qué el autorreporte es una limitación?",
   "opciones": {
-   "A": "Porque solo mide lo que comen fuera de la escuela",
+   "A": "Porque solo registra lo que los niños comen fuera de la escuela",
    "B": "Los niños pueden responder lo que se espera o recordar mal",
-   "C": "Porque los niños no saben qué es una verdura"
+   "C": "Porque los niños todavía no saben distinguir qué es una verdura"
   },
   "clave": "B",
-  "explicacion": "Correcta: afecta la precisión. Las otras opciones («Porque solo mide lo que comen fuera de la escuela» y «Porque los niños no saben qué es una verdura») no cumplen con eso.",
+  "explicacion": "Correcta: afecta la precisión. Las otras opciones («Porque solo registra lo que los niños comen fuera de la escuela» y «Porque los niños todavía no saben distinguir qué es una verdura») no cumplen con eso.",
   "contexto": "Un estudio comparó dos escuelas: en la que tenía huerto, los alumnos declararon comer más verduras. La noticia tituló: «El huerto cambia la dieta infantil». Las escuelas, sin embargo, estaban en zonas con ingresos distintos, y el consumo se midió con lo que los propios niños contestaron.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -33087,11 +33087,11 @@
   "enunciado": "¿Cuál es la idea principal?",
   "opciones": {
    "A": "Los sensores ahorran recorridos, pero requieren mantenimiento",
-   "B": "Los sensores reducen el gasto sin ningún costo",
-   "C": "El mantenimiento anula el ahorro de combustible"
+   "B": "Los sensores reducen el gasto de los camiones sin generar ningún costo",
+   "C": "El mantenimiento de los sensores anula el ahorro de combustible logrado"
   },
   "clave": "A",
-  "explicacion": "Correcta: une ventaja y condición. Las otras opciones («Los sensores reducen el gasto sin ningún costo» y «El mantenimiento anula el ahorro de combustible») no cumplen con eso.",
+  "explicacion": "Correcta: une ventaja y condición. Las otras opciones («Los sensores reducen el gasto de los camiones sin generar ningún costo» y «El mantenimiento de los sensores anula el ahorro de combustible logrado») no cumplen con eso.",
   "contexto": "Una ciudad instaló sensores en sus botes de basura para saber cuándo están llenos. Los camiones dejaron de recorrer calles con contenedores vacíos y gastaron menos combustible. El sistema, sin embargo, exige mantenimiento: un sensor descompuesto puede reportar vacío un bote que se desborda.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -33410,11 +33410,11 @@
   "enunciado": "¿Qué dato falta para poder asistir?",
   "opciones": {
    "A": "La dirección exacta o el lugar de inscripción",
-   "B": "La duración de cada sesión",
-   "C": "El número máximo de participantes"
+   "B": "La duración de cada una de las sesiones del taller",
+   "C": "El número máximo de participantes que se admiten"
   },
   "clave": "A",
-  "explicacion": "Correcta: no se indica cómo ni dónde inscribirse. Las otras opciones («La duración de cada sesión» y «El número máximo de participantes») no cumplen con eso.",
+  "explicacion": "Correcta: no se indica cómo ni dónde inscribirse. Las otras opciones («La duración de cada una de las sesiones del taller» y «El número máximo de participantes que se admiten») no cumplen con eso.",
   "contexto": "Convocatoria. La casa de cultura abre un taller gratuito de fotografía para jóvenes de 15 a 20 años. Las sesiones serán los sábados de 10 a 12, durante ocho semanas. No se requiere cámara profesional; basta un teléfono. Cupo limitado a 20 personas. Las inscripciones cierran el día 5 o cuando se llene el cupo.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -33543,11 +33543,11 @@
   "enunciado": "¿Qué falla señala el texto en el volante?",
   "opciones": {
    "A": "Generalizar a partir de un solo caso",
-   "B": "Usar demasiadas estadísticas",
-   "C": "No mencionar videojuegos"
+   "B": "Usar demasiadas cifras y estadísticas",
+   "C": "No mencionar de qué videojuegos habla"
   },
   "clave": "A",
-  "explicacion": "Correcta: un caso no prueba la causa. Las otras opciones («Usar demasiadas estadísticas» y «No mencionar videojuegos») no cumplen con eso.",
+  "explicacion": "Correcta: un caso no prueba la causa. Las otras opciones («Usar demasiadas cifras y estadísticas» y «No mencionar de qué videojuegos habla») no cumplen con eso.",
   "contexto": "«Los videojuegos vuelven violentos a los jóvenes», afirma un volante. Como apoyo cita que un agresor jugaba videojuegos. Pero millones de personas juegan sin agredir a nadie, y un solo caso no muestra qué habría pasado sin el juego.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -33580,12 +33580,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿Qué evidencia sería más pertinente?",
   "opciones": {
-   "A": "Un testimonio detallado del agresor",
-   "B": "La opinión de muchos padres preocupados",
+   "A": "Un testimonio muy detallado del agresor y de su familia",
+   "B": "La opinión de muchos padres preocupados por los videojuegos",
    "C": "Comparar muchos jugadores y no jugadores semejantes"
   },
   "clave": "C",
-  "explicacion": "Correcta: permite evaluar la relación. Las otras opciones («Un testimonio detallado del agresor» y «La opinión de muchos padres preocupados») no cumplen con eso.",
+  "explicacion": "Correcta: permite evaluar la relación. Las otras opciones («Un testimonio muy detallado del agresor y de su familia» y «La opinión de muchos padres preocupados por los videojuegos») no cumplen con eso.",
   "contexto": "«Los videojuegos vuelven violentos a los jóvenes», afirma un volante. Como apoyo cita que un agresor jugaba videojuegos. Pero millones de personas juegan sin agredir a nadie, y un solo caso no muestra qué habría pasado sin el juego.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -41187,11 +41187,11 @@
   "enunciado": "¿Qué significa un intervalo de confianza del 95 %?",
   "opciones": {
    "A": "El método produciría intervalos que contienen el parámetro en 95 % de las muestras",
-   "B": "El 95 % de los datos individuales queda dentro",
-   "C": "Hay 95 % de probabilidad de que el parámetro cambie dentro de él"
+   "B": "El 95 % de los datos individuales de la población queda dentro de los límites del intervalo",
+   "C": "Hay un 95 % de probabilidad de que el parámetro poblacional cambie de valor dentro del intervalo"
   },
   "clave": "A",
-  "explicacion": "Correcta: la confianza se refiere al procedimiento. Las otras opciones («El 95 % de los datos individuales queda dentro» y «Hay 95 % de probabilidad de que el parámetro cambie dentro de él») no cumplen con eso.",
+  "explicacion": "Correcta: la confianza se refiere al procedimiento. Las otras opciones («El 95 % de los datos individuales de la población queda dentro de los límites del intervalo» y «Hay un 95 % de probabilidad de que el parámetro poblacional cambie de valor dentro del intervalo») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41348,12 +41348,12 @@
   "tema": "Método",
   "enunciado": "La temperatura en kelvin es de razón porque:",
   "opciones": {
-   "A": "permite ordenar los valores",
+   "A": "permite ordenar los valores de menor a mayor",
    "B": "su cero indica ausencia de la magnitud",
-   "C": "sus intervalos son iguales"
+   "C": "sus intervalos son iguales en toda la escala"
   },
   "clave": "B",
-  "explicacion": "Correcta: los intervalos y el orden también existen en escalas sin cero absoluto. Las otras opciones («permite ordenar los valores» y «sus intervalos son iguales») no cumplen con eso.",
+  "explicacion": "Correcta: los intervalos y el orden también existen en escalas sin cero absoluto. Las otras opciones («permite ordenar los valores de menor a mayor» y «sus intervalos son iguales en toda la escala») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41546,12 +41546,12 @@
   "tema": "Método",
   "enunciado": "Disminuir alfa de 0.05 a 0.01, sin cambiar la muestra:",
   "opciones": {
-   "A": "reduce el error tipo II y aumenta el tipo I",
-   "B": "reduce ambos tipos de error",
+   "A": "reduce el riesgo del error tipo II y aumenta el del error tipo I",
+   "B": "reduce al mismo tiempo el riesgo de ambos tipos de error",
    "C": "reduce el error tipo I y aumenta el riesgo del tipo II"
   },
   "clave": "C",
-  "explicacion": "Correcta: hay un intercambio entre ambos. Las otras opciones («reduce el error tipo II y aumenta el tipo I» y «reduce ambos tipos de error») no cumplen con eso.",
+  "explicacion": "Correcta: hay un intercambio entre ambos. Las otras opciones («reduce el riesgo del error tipo II y aumenta el del error tipo I» y «reduce al mismo tiempo el riesgo de ambos tipos de error») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41600,12 +41600,12 @@
   "tema": "Método",
   "enunciado": "«No se rechaza la nula» significa que:",
   "opciones": {
-   "A": "la alternativa es imposible",
-   "B": "la nula quedó demostrada",
+   "A": "la hipótesis alternativa es imposible",
+   "B": "la hipótesis nula quedó demostrada",
    "C": "los datos no bastan para descartarla"
   },
   "clave": "C",
-  "explicacion": "Correcta: la ausencia de evidencia no es evidencia de ausencia. Las otras opciones («la alternativa es imposible» y «la nula quedó demostrada») no cumplen con eso.",
+  "explicacion": "Correcta: la ausencia de evidencia no es evidencia de ausencia. Las otras opciones («la hipótesis alternativa es imposible» y «la hipótesis nula quedó demostrada») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41781,11 +41781,11 @@
   "enunciado": "¿Cuándo es preferible la prueba exacta de Fisher?",
   "opciones": {
    "A": "Tabla 2×2 con frecuencias esperadas muy bajas",
-   "B": "Dos medias con muestras pequeñas",
-   "C": "Más de dos grupos con datos numéricos"
+   "B": "Dos medias con muestras muy pequeñas e independientes",
+   "C": "Comparación de más de dos grupos con datos numéricos"
   },
   "clave": "A",
-  "explicacion": "Correcta: la aproximación de ji cuadrada falla. Las otras opciones («Dos medias con muestras pequeñas» y «Más de dos grupos con datos numéricos») no cumplen con eso.",
+  "explicacion": "Correcta: la aproximación de ji cuadrada falla. Las otras opciones («Dos medias con muestras muy pequeñas e independientes» y «Comparación de más de dos grupos con datos numéricos») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41798,12 +41798,12 @@
   "tema": "Método",
   "enunciado": "Un analista agrupa los códigos «prisa», «sin descanso» y «turnos dobles» bajo «sobrecarga». Aún no los relaciona con causas. Está:",
   "opciones": {
-   "A": "construyendo el paradigma axial",
+   "A": "construyendo el paradigma de la codificación axial",
    "B": "categorizando dentro de la codificación abierta",
-   "C": "haciendo codificación selectiva"
+   "C": "integrando la teoría en la codificación selectiva"
   },
   "clave": "B",
-  "explicacion": "Correcta: todavía organiza conceptos en categorías. Las otras opciones («construyendo el paradigma axial» y «haciendo codificación selectiva») no cumplen con eso.",
+  "explicacion": "Correcta: todavía organiza conceptos en categorías. Las otras opciones («construyendo el paradigma de la codificación axial» y «integrando la teoría en la codificación selectiva») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41816,12 +41816,12 @@
   "tema": "Método",
   "enunciado": "El paradigma de codificación axial relaciona una categoría con:",
   "opciones": {
-   "A": "hipótesis, variables y nivel de medición",
+   "A": "hipótesis, variables, indicadores y el nivel de medición de cada una",
    "B": "condiciones, acciones e interacciones y consecuencias",
-   "C": "frecuencias, porcentajes y asociaciones"
+   "C": "frecuencias, porcentajes y medidas de asociación entre los códigos"
   },
   "clave": "B",
-  "explicacion": "Correcta: conecta el fenómeno con su contexto. Las otras opciones («hipótesis, variables y nivel de medición» y «frecuencias, porcentajes y asociaciones») no cumplen con eso.",
+  "explicacion": "Correcta: conecta el fenómeno con su contexto. Las otras opciones («hipótesis, variables, indicadores y el nivel de medición de cada una» y «frecuencias, porcentajes y medidas de asociación entre los códigos») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41852,12 +41852,12 @@
   "tema": "Método",
   "enunciado": "El método de comparación constante consiste en:",
   "opciones": {
-   "A": "comparar resultados con la media poblacional",
+   "A": "comparar los resultados de la muestra con la media de la población",
    "B": "contrastar datos, códigos y categorías a lo largo del análisis",
-   "C": "aplicar la misma guía sin modificarla"
+   "C": "aplicar la misma guía a todos los participantes sin modificarla"
   },
   "clave": "B",
-  "explicacion": "Correcta: es propio de la teoría fundamentada. Las otras opciones («comparar resultados con la media poblacional» y «aplicar la misma guía sin modificarla») no cumplen con eso.",
+  "explicacion": "Correcta: es propio de la teoría fundamentada. Las otras opciones («comparar los resultados de la muestra con la media de la población» y «aplicar la misma guía a todos los participantes sin modificarla») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41888,12 +41888,12 @@
   "tema": "Método",
   "enunciado": "En teoría fundamentada, el muestreo teórico elige nuevos casos:",
   "opciones": {
-   "A": "al azar para asegurar representatividad",
+   "A": "al azar, para asegurar que la muestra final sea representativa",
    "B": "según lo que las categorías aún necesitan aclarar",
-   "C": "según quienes estén disponibles primero"
+   "C": "según quiénes estén disponibles primero para ser entrevistados"
   },
   "clave": "B",
-  "explicacion": "Correcta: se guía por el análisis en curso. Las otras opciones («al azar para asegurar representatividad» y «según quienes estén disponibles primero») no cumplen con eso.",
+  "explicacion": "Correcta: se guía por el análisis en curso. Las otras opciones («al azar, para asegurar que la muestra final sea representativa» y «según quiénes estén disponibles primero para ser entrevistados») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41906,12 +41906,12 @@
   "tema": "Método",
   "enunciado": "¿Qué indica que una categoría es candidata a central?",
   "opciones": {
-   "A": "Tiene el mayor número de palabras",
+   "A": "Reúne el mayor número de palabras de las entrevistas",
    "B": "Se relaciona con la mayoría y explica la variación",
-   "C": "Es la que se mencionó primero"
+   "C": "Es la primera que mencionaron varios participantes"
   },
   "clave": "B",
-  "explicacion": "Correcta: la centralidad es explicativa. Las otras opciones («Tiene el mayor número de palabras» y «Es la que se mencionó primero») no cumplen con eso.",
+  "explicacion": "Correcta: la centralidad es explicativa. Las otras opciones («Reúne el mayor número de palabras de las entrevistas» y «Es la primera que mencionaron varios participantes») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41942,12 +41942,12 @@
   "tema": "Método",
   "enunciado": "¿Cuál es el producto esperado al terminar la codificación selectiva?",
   "opciones": {
-   "A": "Una tabla de frecuencias por participante",
-   "B": "Una lista exhaustiva de códigos sin relación",
+   "A": "Una tabla de frecuencias de los códigos que usó cada participante",
+   "B": "Una lista exhaustiva de códigos sin relación establecida entre ellos",
    "C": "Un relato teórico integrado en torno a una categoría central"
   },
   "clave": "C",
-  "explicacion": "Correcta: integra la teoría. Las otras opciones («Una tabla de frecuencias por participante» y «Una lista exhaustiva de códigos sin relación») no cumplen con eso.",
+  "explicacion": "Correcta: integra la teoría. Las otras opciones («Una tabla de frecuencias de los códigos que usó cada participante» y «Una lista exhaustiva de códigos sin relación establecida entre ellos») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -41997,11 +41997,11 @@
   "enunciado": "Un tema, a diferencia de un código, es:",
   "opciones": {
    "A": "un patrón más amplio que organiza varios códigos",
-   "B": "una etiqueta de un solo fragmento",
-   "C": "la pregunta de la guía de entrevista"
+   "B": "una etiqueta asignada a un solo fragmento del texto",
+   "C": "una pregunta incluida en la guía de la entrevista"
   },
   "clave": "A",
-  "explicacion": "Correcta: el tema interpreta un conjunto. Las otras opciones («una etiqueta de un solo fragmento» y «la pregunta de la guía de entrevista») no cumplen con eso.",
+  "explicacion": "Correcta: el tema interpreta un conjunto. Las otras opciones («una etiqueta asignada a un solo fragmento del texto» y «una pregunta incluida en la guía de la entrevista») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -42014,12 +42014,12 @@
   "tema": "Resultados",
   "enunciado": "El acuerdo entre dos codificadores se busca para:",
   "opciones": {
-   "A": "demostrar que las categorías son verdaderas",
+   "A": "demostrar que las categorías obtenidas son verdaderas",
    "B": "mostrar que las categorías se aplican de modo consistente",
-   "C": "aumentar el número de participantes"
+   "C": "aumentar el número de participantes que aportan información"
   },
   "clave": "B",
-  "explicacion": "Correcta: se refiere a fiabilidad. Las otras opciones («demostrar que las categorías son verdaderas» y «aumentar el número de participantes») no cumplen con eso.",
+  "explicacion": "Correcta: se refiere a fiabilidad. Las otras opciones («demostrar que las categorías obtenidas son verdaderas» y «aumentar el número de participantes que aportan información») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -42032,12 +42032,12 @@
   "tema": "Resultados",
   "enunciado": "Las categorías de un análisis de contenido deben ser:",
   "opciones": {
-   "A": "amplias y superpuestas",
-   "B": "tantas como unidades haya",
+   "A": "amplias y parcialmente superpuestas",
+   "B": "tantas como unidades haya en el texto",
    "C": "exhaustivas y mutuamente excluyentes"
   },
   "clave": "C",
-  "explicacion": "Correcta: cada unidad debe tener un lugar claro. Las otras opciones («amplias y superpuestas» y «tantas como unidades haya») no cumplen con eso.",
+  "explicacion": "Correcta: cada unidad debe tener un lugar claro. Las otras opciones («amplias y parcialmente superpuestas» y «tantas como unidades haya en el texto») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -42068,12 +42068,12 @@
   "tema": "Resultados",
   "enunciado": "Una revisión sistemática se distingue porque:",
   "opciones": {
-   "A": "incluye únicamente estudios con resultados positivos",
+   "A": "incluye únicamente los estudios que reportan resultados positivos o significativos",
    "B": "sigue criterios de búsqueda y selección explícitos y reproducibles",
-   "C": "reúne las fuentes que el autor conoce mejor"
+   "C": "reúne las fuentes que el autor conoce mejor y considera más relevantes"
   },
   "clave": "B",
-  "explicacion": "Correcta: su método puede replicarse. Las otras opciones («incluye únicamente estudios con resultados positivos» y «reúne las fuentes que el autor conoce mejor») no cumplen con eso.",
+  "explicacion": "Correcta: su método puede replicarse. Las otras opciones («incluye únicamente los estudios que reportan resultados positivos o significativos» y «reúne las fuentes que el autor conoce mejor y considera más relevantes») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -42104,12 +42104,12 @@
   "tema": "Resultados",
   "enunciado": "Citar un autor que solo se conoció a través de otro libro es una cita:",
   "opciones": {
-   "A": "textual sin número de página",
-   "B": "directa al autor original",
+   "A": "textual, aunque sin número de página que indicar",
+   "B": "directa y debe atribuirse solo al autor original",
    "C": "secundaria y debe indicarse «como se citó en»"
   },
   "clave": "C",
-  "explicacion": "Correcta: no se leyó la fuente original. Las otras opciones («textual sin número de página» y «directa al autor original») no cumplen con eso.",
+  "explicacion": "Correcta: no se leyó la fuente original. Las otras opciones («textual, aunque sin número de página que indicar» y «directa y debe atribuirse solo al autor original») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -42122,12 +42122,12 @@
   "tema": "Resultados",
   "enunciado": "El sesgo de publicación afecta una revisión porque:",
   "opciones": {
-   "A": "los artículos antiguos no se encuentran",
+   "A": "los artículos más antiguos no se encuentran en las bases",
    "B": "los resultados no significativos se publican menos",
-   "C": "los autores citan sus propios trabajos"
+   "C": "los autores tienden a citar con frecuencia sus propios trabajos"
   },
   "clave": "B",
-  "explicacion": "Correcta: puede inflar el efecto aparente. Las otras opciones («los artículos antiguos no se encuentran» y «los autores citan sus propios trabajos») no cumplen con eso.",
+  "explicacion": "Correcta: puede inflar el efecto aparente. Las otras opciones («los artículos más antiguos no se encuentran en las bases» y «los autores tienden a citar con frecuencia sus propios trabajos») no cumplen con eso.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
@@ -44319,12 +44319,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Cuál es la idea central?",
   "opciones": {
-   "A": "Los automovilistas causan las obras de ampliación",
-   "B": "Ninguna obra vial reduce jamás el tráfico",
+   "A": "Los automovilistas son la causa de que las ciudades tengan que ampliar sus avenidas",
+   "B": "Ninguna obra vial consigue reducir el tráfico de una ciudad, ni siquiera por poco tiempo",
    "C": "Ampliar avenidas sin alternativas suele aliviar el tráfico solo temporalmente"
   },
   "clave": "C",
-  "explicacion": "Correcta: incluye el matiz del texto. Las otras opciones («Los automovilistas causan las obras de ampliación» y «Ninguna obra vial reduce jamás el tráfico») no cumplen con eso.",
+  "explicacion": "Correcta: incluye el matiz del texto. Las otras opciones («Los automovilistas son la causa de que las ciudades tengan que ampliar sus avenidas» y «Ninguna obra vial consigue reducir el tráfico de una ciudad, ni siquiera por poco tiempo») no cumplen con eso.",
   "contexto": "Cuando una ciudad amplía una avenida para reducir el tráfico, el alivio suele durar poco. Al volverse más rápido el trayecto, más personas deciden usar el automóvil, y en unos años la congestión regresa. Esto no significa que ninguna obra sirva, sino que ampliar sin ofrecer alternativas rara vez basta.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44338,12 +44338,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Qué enunciado es un detalle y no la idea central?",
   "opciones": {
-   "A": "Ampliar sin alternativas rara vez basta",
-   "B": "El alivio de una ampliación suele ser pasajero",
+   "A": "Ampliar una avenida sin ofrecer alternativas rara vez es suficiente",
+   "B": "El alivio que produce la ampliación de una avenida suele ser pasajero",
    "C": "Más personas usan el auto cuando el trayecto se vuelve rápido"
   },
   "clave": "C",
-  "explicacion": "Correcta: explica el mecanismo. Las otras opciones («Ampliar sin alternativas rara vez basta» y «El alivio de una ampliación suele ser pasajero») no cumplen con eso.",
+  "explicacion": "Correcta: explica el mecanismo. Las otras opciones («Ampliar una avenida sin ofrecer alternativas rara vez es suficiente» y «El alivio que produce la ampliación de una avenida suele ser pasajero») no cumplen con eso.",
   "contexto": "Cuando una ciudad amplía una avenida para reducir el tráfico, el alivio suele durar poco. Al volverse más rápido el trayecto, más personas deciden usar el automóvil, y en unos años la congestión regresa. Esto no significa que ninguna obra sirva, sino que ampliar sin ofrecer alternativas rara vez basta.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44376,12 +44376,12 @@
   "tema": "Identificación de información",
   "enunciado": "La última oración cumple la función de:",
   "opciones": {
-   "A": "introducir un tema distinto",
+   "A": "introducir un tema distinto del anterior",
    "B": "matizar para evitar una generalización",
-   "C": "presentar un ejemplo concreto"
+   "C": "presentar un ejemplo concreto de la tesis"
   },
   "clave": "B",
-  "explicacion": "Correcta: precisa el alcance de la tesis. Las otras opciones («introducir un tema distinto» y «presentar un ejemplo concreto») no cumplen con eso.",
+  "explicacion": "Correcta: precisa el alcance de la tesis. Las otras opciones («introducir un tema distinto del anterior» y «presentar un ejemplo concreto de la tesis») no cumplen con eso.",
   "contexto": "Cuando una ciudad amplía una avenida para reducir el tráfico, el alivio suele durar poco. Al volverse más rápido el trayecto, más personas deciden usar el automóvil, y en unos años la congestión regresa. Esto no significa que ninguna obra sirva, sino que ampliar sin ofrecer alternativas rara vez basta.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44414,12 +44414,12 @@
   "tema": "Interpretación",
   "enunciado": "¿Qué conclusión es válida?",
   "opciones": {
-   "A": "La gente prefiere el tráfico",
+   "A": "La gente prefiere el tráfico a cualquier otra opción",
    "B": "El espacio vial adicional puede atraer nuevos viajes",
-   "C": "Toda ampliación empeora el tráfico inicial"
+   "C": "Toda ampliación empeora desde el principio el tráfico que había"
   },
   "clave": "B",
-  "explicacion": "Correcta: no excede lo dicho. Las otras opciones («La gente prefiere el tráfico» y «Toda ampliación empeora el tráfico inicial») no cumplen con eso.",
+  "explicacion": "Correcta: no excede lo dicho. Las otras opciones («La gente prefiere el tráfico a cualquier otra opción» y «Toda ampliación empeora desde el principio el tráfico que había») no cumplen con eso.",
   "contexto": "Cuando una ciudad amplía una avenida para reducir el tráfico, el alivio suele durar poco. Al volverse más rápido el trayecto, más personas deciden usar el automóvil, y en unos años la congestión regresa. Esto no significa que ninguna obra sirva, sino que ampliar sin ofrecer alternativas rara vez basta.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44433,12 +44433,12 @@
   "tema": "Interpretación",
   "enunciado": "¿Qué NO puede deducirse?",
   "opciones": {
-   "A": "Que un trayecto rápido atrae usuarios",
+   "A": "Que un trayecto más rápido puede atraer a nuevos automovilistas",
    "B": "Que la congestión regresa siempre en exactamente dos años",
-   "C": "Que las alternativas importan"
+   "C": "Que ofrecer alternativas importa al ampliar una avenida"
   },
   "clave": "B",
-  "explicacion": "Correcta: el texto no da plazo exacto. Las otras opciones («Que un trayecto rápido atrae usuarios» y «Que las alternativas importan») no cumplen con eso.",
+  "explicacion": "Correcta: el texto no da plazo exacto. Las otras opciones («Que un trayecto más rápido puede atraer a nuevos automovilistas» y «Que ofrecer alternativas importa al ampliar una avenida») no cumplen con eso.",
   "contexto": "Cuando una ciudad amplía una avenida para reducir el tráfico, el alivio suele durar poco. Al volverse más rápido el trayecto, más personas deciden usar el automóvil, y en unos años la congestión regresa. Esto no significa que ninguna obra sirva, sino que ampliar sin ofrecer alternativas rara vez basta.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44490,12 +44490,12 @@
   "tema": "Interpretación",
   "enunciado": "La conclusión más prudente es:",
   "opciones": {
-   "A": "la computadora debe prohibirse en las aulas",
-   "B": "escribir a mano mejora toda forma de aprendizaje",
+   "A": "la computadora debe prohibirse por completo dentro de las aulas",
+   "B": "escribir a mano mejora cualquier forma de aprendizaje a largo plazo",
    "C": "el apunte a mano podría favorecer la comprensión inmediata"
   },
   "clave": "C",
-  "explicacion": "Correcta: respeta los límites señalados. Las otras opciones («la computadora debe prohibirse en las aulas» y «escribir a mano mejora toda forma de aprendizaje») no cumplen con eso.",
+  "explicacion": "Correcta: respeta los límites señalados. Las otras opciones («la computadora debe prohibirse por completo dentro de las aulas» y «escribir a mano mejora cualquier forma de aprendizaje a largo plazo») no cumplen con eso.",
   "contexto": "Un grupo de investigadores pidió a estudiantes tomar apuntes a mano o en computadora. Quienes escribieron a mano anotaron menos palabras, pero respondieron mejor preguntas de comprensión. Los autores sugieren que escribir despacio obliga a resumir. Advierten, sin embargo, que la muestra fue pequeña y que las preguntas se aplicaron el mismo día.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44548,11 +44548,11 @@
   "enunciado": "Columna: «Los uniformes no borran las desigualdades; apenas las disimulan unas horas. Aun así, ahorran discusiones matutinas que tampoco son poca cosa». La postura es:",
   "opciones": {
    "A": "escéptica sobre la igualdad, pero reconoce una utilidad práctica",
-   "B": "favorable porque los uniformes eliminan desigualdades",
-   "C": "totalmente contraria a su uso"
+   "B": "favorable, porque considera que los uniformes eliminan las desigualdades",
+   "C": "totalmente contraria a su uso, porque no les encuentra ninguna utilidad"
   },
   "clave": "A",
-  "explicacion": "Correcta: combina crítica y concesión. Las otras opciones («favorable porque los uniformes eliminan desigualdades» y «totalmente contraria a su uso») no cumplen con eso.",
+  "explicacion": "Correcta: combina crítica y concesión. Las otras opciones («favorable, porque considera que los uniformes eliminan las desigualdades» y «totalmente contraria a su uso, porque no les encuentra ninguna utilidad») no cumplen con eso.",
   "contexto": "Un grupo de investigadores pidió a estudiantes tomar apuntes a mano o en computadora. Quienes escribieron a mano anotaron menos palabras, pero respondieron mejor preguntas de comprensión. Los autores sugieren que escribir despacio obliga a resumir. Advierten, sin embargo, que la muestra fue pequeña y que las preguntas se aplicaron el mismo día.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44661,12 +44661,12 @@
   "tema": "Interpretación",
   "enunciado": "«No diré que el plan es malo; diré que nadie ha explicado cómo se pagará». El autor:",
   "opciones": {
-   "A": "apoya el plan sin condiciones",
-   "B": "afirma que el plan es demasiado caro",
+   "A": "apoya el plan por completo, sin condiciones ni reservas",
+   "B": "afirma que el plan resulta demasiado caro para aplicarlo",
    "C": "cuestiona su viabilidad sin rechazarlo abiertamente"
   },
   "clave": "C",
-  "explicacion": "Correcta: señala un vacío. Las otras opciones («apoya el plan sin condiciones» y «afirma que el plan es demasiado caro») no cumplen con eso.",
+  "explicacion": "Correcta: señala un vacío. Las otras opciones («apoya el plan por completo, sin condiciones ni reservas» y «afirma que el plan resulta demasiado caro para aplicarlo») no cumplen con eso.",
   "contexto": "Un grupo de investigadores pidió a estudiantes tomar apuntes a mano o en computadora. Quienes escribieron a mano anotaron menos palabras, pero respondieron mejor preguntas de comprensión. Los autores sugieren que escribir despacio obliga a resumir. Advierten, sin embargo, que la muestra fue pequeña y que las preguntas se aplicaron el mismo día.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44699,12 +44699,12 @@
   "tema": "Evaluación de la forma y el contenido",
   "enunciado": "¿En qué coinciden?",
   "opciones": {
-   "A": "En que basta la voluntad política",
+   "A": "En que para lograr la transición basta la voluntad política",
    "B": "En que generar con fuentes renovables se ha abaratado",
-   "C": "En que las redes actuales son suficientes"
+   "C": "En que las redes eléctricas actuales ya son suficientes"
   },
   "clave": "B",
-  "explicacion": "Correcta: ambos admiten el menor costo de generación. Las otras opciones («En que basta la voluntad política» y «En que las redes actuales son suficientes») no cumplen con eso.",
+  "explicacion": "Correcta: ambos admiten el menor costo de generación. Las otras opciones («En que para lograr la transición basta la voluntad política» y «En que las redes eléctricas actuales ya son suficientes») no cumplen con eso.",
   "contexto": "Texto 1: «Las energías solar y eólica ya son más baratas que las fósiles; la transición depende solo de voluntad política». Texto 2: «Aunque generar con sol y viento cuesta cada vez menos, almacenar esa energía y ampliar las redes sigue exigiendo inversiones grandes».",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44776,11 +44776,11 @@
   "enunciado": "¿Qué dato apoyaría más al texto 2?",
   "opciones": {
    "A": "El costo de baterías y líneas de transmisión necesarias",
-   "B": "El precio de un panel solar hace diez años",
-   "C": "El número de discursos sobre energía"
+   "B": "El precio que tenía un panel solar hace apenas diez años",
+   "C": "El número de discursos oficiales sobre energía limpia"
   },
   "clave": "A",
-  "explicacion": "Correcta: se refiere a sus obstáculos. Las otras opciones («El precio de un panel solar hace diez años» y «El número de discursos sobre energía») no cumplen con eso.",
+  "explicacion": "Correcta: se refiere a sus obstáculos. Las otras opciones («El precio que tenía un panel solar hace apenas diez años» y «El número de discursos oficiales sobre energía limpia») no cumplen con eso.",
   "contexto": "Texto 1: «Las energías solar y eólica ya son más baratas que las fósiles; la transición depende solo de voluntad política». Texto 2: «Aunque generar con sol y viento cuesta cada vez menos, almacenar esa energía y ampliar las redes sigue exigiendo inversiones grandes».",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -44870,12 +44870,12 @@
   "tema": "Identificación de información",
   "enunciado": "¿Qué afirmación es falsa?",
   "opciones": {
-   "A": "El porcentaje de menores bajó cada mes",
+   "A": "El porcentaje de préstamos a menores bajó de un mes a otro",
    "B": "Los menores pidieron menos libros en marzo que en febrero",
-   "C": "El total de préstamos subió cada mes"
+   "C": "El número total de préstamos subió en cada uno de los meses"
   },
   "clave": "B",
-  "explicacion": "Correcta: en febrero fueron 50 y en marzo 60. Las otras opciones («El porcentaje de menores bajó cada mes» y «El total de préstamos subió cada mes») no cumplen con eso.",
+  "explicacion": "Correcta: en febrero fueron 50 y en marzo 60. Las otras opciones («El porcentaje de préstamos a menores bajó de un mes a otro» y «El número total de préstamos subió en cada uno de los meses») no cumplen con eso.",
   "contexto": "Tabla de una biblioteca (préstamos por mes): enero, 200 (30 % a menores); febrero, 250 (20 % a menores); marzo, 400 (15 % a menores).",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -45197,11 +45197,11 @@
   "enunciado": "¿Cuál es la idea central?",
   "opciones": {
    "A": "La edad modifica las ventajas al aprender un idioma sin impedirlo",
-   "B": "La pronunciación es lo único que importa al aprender",
-   "C": "Los adultos aprenden idiomas mejor que los niños en todo"
+   "B": "La pronunciación es lo único que de verdad importa al aprender un idioma",
+   "C": "Los adultos aprenden idiomas mejor que los niños en todos los aspectos"
   },
   "clave": "A",
-  "explicacion": "Correcta: integra ambas ventajas. Las otras opciones («La pronunciación es lo único que importa al aprender» y «Los adultos aprenden idiomas mejor que los niños en todo») no cumplen con eso.",
+  "explicacion": "Correcta: integra ambas ventajas. Las otras opciones («La pronunciación es lo único que de verdad importa al aprender un idioma» y «Los adultos aprenden idiomas mejor que los niños en todos los aspectos») no cumplen con eso.",
   "contexto": "Aprender un idioma de adulto suele presentarse como una carrera perdida frente a los niños. Los niños logran mejor pronunciación, pero los adultos avanzan más rápido al inicio porque saben estudiar y ya dominan una lengua. La edad cambia las ventajas, no cancela la posibilidad.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -45235,11 +45235,11 @@
   "enunciado": "La comparación con una «carrera perdida» se usa para:",
   "opciones": {
    "A": "presentar la creencia que el texto corrige",
-   "B": "resumir la conclusión del autor",
-   "C": "describir un estudio sobre niños"
+   "B": "resumir la conclusión a la que llega el autor",
+   "C": "describir un estudio realizado con niños"
   },
   "clave": "A",
-  "explicacion": "Correcta: es el punto de partida que se matiza. Las otras opciones («resumir la conclusión del autor» y «describir un estudio sobre niños») no cumplen con eso.",
+  "explicacion": "Correcta: es el punto de partida que se matiza. Las otras opciones («resumir la conclusión a la que llega el autor» y «describir un estudio realizado con niños») no cumplen con eso.",
   "contexto": "Aprender un idioma de adulto suele presentarse como una carrera perdida frente a los niños. Los niños logran mejor pronunciación, pero los adultos avanzan más rápido al inicio porque saben estudiar y ya dominan una lengua. La edad cambia las ventajas, no cancela la posibilidad.",
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
@@ -45253,9 +45253,9 @@
   "tema": "Identificación de información",
   "enunciado": "¿Qué oración resume mejor el texto?",
   "opciones": {
-   "A": "Los niños pronuncian mejor que los adultos",
+   "A": "Los niños logran mejor pronunciación que los adultos al aprender",
    "B": "Cada edad tiene ventajas distintas para aprender un idioma",
-   "C": "Conocer una lengua permite estudiar más rápido"
+   "C": "Dominar ya una lengua permite a los adultos avanzar más rápido"
   },
   "clave": "B",
   "explicacion": "Correcta: recoge la idea completa; las otras son detalles sueltos del texto.",
@@ -46982,12 +46982,12 @@
   "tema": "Planteamiento del problema",
   "enunciado": "¿Cuál es una variable cuantitativa continua?",
   "opciones": {
-   "A": "La nacionalidad",
+   "A": "La nacionalidad de los alumnos",
    "B": "La estatura de los alumnos",
-   "C": "El número de hijos"
+   "C": "El número de hijos por familia"
   },
   "clave": "B",
-  "explicacion": "Correcta: puede tomar cualquier valor dentro de un intervalo. Las otras opciones («El número de hijos» y «La nacionalidad») no cumplen con eso.",
+  "explicacion": "Correcta: puede tomar cualquier valor dentro de un intervalo. Las otras opciones («El número de hijos por familia» y «La nacionalidad de los alumnos») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -47036,12 +47036,12 @@
   "tema": "Planteamiento del problema",
   "enunciado": "¿Qué caracteriza a una variable?",
   "opciones": {
-   "A": "Se mantiene igual en todos los participantes",
-   "B": "Solo puede expresarse con números",
+   "A": "Se mantiene con el mismo valor en todos los participantes del estudio",
+   "B": "Solo puede expresarse mediante números que admiten operaciones",
    "C": "Puede tomar distintos valores entre los casos estudiados"
   },
   "clave": "C",
-  "explicacion": "Correcta: es la característica que varía y que interesa medir. Las otras opciones («Se mantiene igual en todos los participantes» y «Solo puede expresarse con números») no cumplen con eso.",
+  "explicacion": "Correcta: es la característica que varía y que interesa medir. Las otras opciones («Se mantiene con el mismo valor en todos los participantes del estudio» y «Solo puede expresarse mediante números que admiten operaciones») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -47108,12 +47108,12 @@
   "tema": "Método",
   "enunciado": "Si el valor p es mayor que α, ¿qué conclusión es correcta?",
   "opciones": {
-   "A": "H₁ quedó demostrada como verdadera",
-   "B": "H₀ quedó demostrada como verdadera",
+   "A": "La hipótesis alternativa H₁ quedó demostrada como verdadera",
+   "B": "La hipótesis nula H₀ quedó demostrada como verdadera",
    "C": "No hay evidencia suficiente para rechazar H₀"
   },
   "clave": "C",
-  "explicacion": "Correcta: no rechazar no equivale a probar que H₀ es cierta. Las otras opciones («H₀ quedó demostrada como verdadera» y «H₁ quedó demostrada como verdadera») no cumplen con eso.",
+  "explicacion": "Correcta: no rechazar no equivale a probar que H₀ es cierta. Las otras opciones («La hipótesis nula H₀ quedó demostrada como verdadera» y «La hipótesis alternativa H₁ quedó demostrada como verdadera») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -47343,11 +47343,11 @@
   "enunciado": "¿Para qué población es especialmente útil el muestreo de bola de nieve?",
   "opciones": {
    "A": "Personas difíciles de localizar, que se recomiendan entre sí",
-   "B": "Habitantes de colonias que pueden sortearse",
-   "C": "Alumnos inscritos en una lista oficial completa"
+   "B": "Habitantes de colonias que pueden sortearse a partir de un censo reciente",
+   "C": "Alumnos inscritos que aparecen en una lista oficial completa y actualizada"
   },
   "clave": "A",
-  "explicacion": "Correcta: la muestra crece con las recomendaciones de los participantes. Las otras opciones («Alumnos inscritos en una lista oficial completa» y «Habitantes de colonias que pueden sortearse») no cumplen con eso.",
+  "explicacion": "Correcta: la muestra crece con las recomendaciones de los participantes. Las otras opciones («Alumnos inscritos que aparecen en una lista oficial completa y actualizada» y «Habitantes de colonias que pueden sortearse a partir de un censo reciente») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48116,12 +48116,12 @@
   "tema": "Método",
   "enunciado": "¿Qué caracteriza al muestreo aleatorio simple?",
   "opciones": {
-   "A": "Cada participante recluta a la siguiente persona",
-   "B": "Se elige a quienes resultan más fáciles de contactar",
+   "A": "Cada participante recluta a la siguiente persona hasta completar la muestra",
+   "B": "Se elige a las personas que resultan más fáciles de contactar para el equipo",
    "C": "Todos los individuos tienen la misma probabilidad de salir elegidos"
   },
   "clave": "C",
-  "explicacion": "Correcta: es la base del muestreo probabilístico. Las otras opciones («Se elige a quienes resultan más fáciles de contactar» y «Cada participante recluta a la siguiente persona») no cumplen con eso.",
+  "explicacion": "Correcta: es la base del muestreo probabilístico. Las otras opciones («Se elige a las personas que resultan más fáciles de contactar para el equipo» y «Cada participante recluta a la siguiente persona hasta completar la muestra») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48170,12 +48170,12 @@
   "tema": "Método",
   "enunciado": "¿Qué compara la prueba chi cuadrada?",
   "opciones": {
-   "A": "Los promedios de dos grupos independientes",
+   "A": "Los promedios obtenidos por dos grupos independientes de participantes",
    "B": "Frecuencias observadas contra frecuencias esperadas",
-   "C": "Las varianzas de dos poblaciones normales"
+   "C": "Las varianzas de dos poblaciones que se distribuyen normalmente"
   },
   "clave": "B",
-  "explicacion": "Correcta: se usa con datos categóricos. Las otras opciones («Los promedios de dos grupos independientes» y «Las varianzas de dos poblaciones normales») no cumplen con eso.",
+  "explicacion": "Correcta: se usa con datos categóricos. Las otras opciones («Los promedios obtenidos por dos grupos independientes de participantes» y «Las varianzas de dos poblaciones que se distribuyen normalmente») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48332,12 +48332,12 @@
   "tema": "Construcción del conocimiento científico",
   "enunciado": "¿En qué consiste el método analítico-sintético?",
   "opciones": {
-   "A": "Partir de una teoría general para deducir un caso particular",
-   "B": "Comparar dos fenómenos para registrar sus diferencias",
+   "A": "Partir de una teoría general para deducir de ella las consecuencias de un caso particular",
+   "B": "Comparar dos fenómenos distintos para registrar sus semejanzas y sus diferencias principales",
    "C": "Descomponer el fenómeno en partes y luego integrarlas para explicar el todo"
   },
   "clave": "C",
-  "explicacion": "Correcta: combina análisis y síntesis. Las otras opciones («Partir de una teoría general para deducir un caso particular» y «Comparar dos fenómenos para registrar sus diferencias») no cumplen con eso.",
+  "explicacion": "Correcta: combina análisis y síntesis. Las otras opciones («Partir de una teoría general para deducir de ella las consecuencias de un caso particular» y «Comparar dos fenómenos distintos para registrar sus semejanzas y sus diferencias principales») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48386,12 +48386,12 @@
   "tema": "Construcción del conocimiento científico",
   "enunciado": "El método inductivo se caracteriza por ir...",
   "opciones": {
-   "A": "de principios generales a casos particulares",
-   "B": "de una hipótesis a un experimento de control",
+   "A": "de principios o leyes generales a casos particulares concretos",
+   "B": "de una hipótesis ya formulada a un experimento con grupo de control",
    "C": "de observaciones particulares a conclusiones generales"
   },
   "clave": "C",
-  "explicacion": "Correcta: el deductivo va en sentido contrario. Las otras opciones («de principios generales a casos particulares» y «de una hipótesis a un experimento de control») no cumplen con eso.",
+  "explicacion": "Correcta: el deductivo va en sentido contrario. Las otras opciones («de principios o leyes generales a casos particulares concretos» y «de una hipótesis ya formulada a un experimento con grupo de control») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48656,12 +48656,12 @@
   "tema": "Método",
   "enunciado": "Un estudio recoge todos sus datos en un solo momento. ¿Cómo se clasifica?",
   "opciones": {
-   "A": "Longitudinal",
+   "A": "Longitudinal o de tendencia",
    "B": "Transversal o transeccional",
-   "C": "De cohorte"
+   "C": "De cohorte, con seguimiento"
   },
   "clave": "B",
-  "explicacion": "Correcta: es como tomar una fotografía. Las otras opciones («Longitudinal» y «De cohorte») no cumplen con eso.",
+  "explicacion": "Correcta: es como tomar una fotografía. Las otras opciones («Longitudinal o de tendencia» y «De cohorte, con seguimiento») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
@@ -48674,12 +48674,12 @@
   "tema": "Método",
   "enunciado": "¿Qué hace un estudio de cohorte?",
   "opciones": {
-   "A": "Parte de quienes ya tienen el evento y busca sus antecedentes",
+   "A": "Parte de quienes ya presentan el evento y busca en su pasado los antecedentes o exposiciones",
    "B": "Sigue en el tiempo a grupos sin el evento para comparar quién lo desarrolla",
-   "C": "Mide exposición y evento en un solo momento"
+   "C": "Mide en un solo momento tanto la exposición como el evento, sin dar seguimiento posterior"
   },
   "clave": "B",
-  "explicacion": "Correcta: es observacional, analítico y longitudinal. Las otras opciones («Parte de quienes ya tienen el evento y busca sus antecedentes» y «Mide exposición y evento en un solo momento») no cumplen con eso.",
+  "explicacion": "Correcta: es observacional, analítico y longitudinal. Las otras opciones («Parte de quienes ya presentan el evento y busca en su pasado los antecedentes o exposiciones» y «Mide en un solo momento tanto la exposición como el evento, sin dar seguimiento posterior») no cumplen con eso.",
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
