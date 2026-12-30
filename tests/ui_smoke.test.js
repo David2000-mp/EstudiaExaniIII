@@ -1306,11 +1306,15 @@ test('al_terminar_un_examen_hay_reporte_de_los_subtemas_fallados', async () => {
   const { app, render, A } = await boot();
   await A("examenTema('matematico', 'Aritmética')"); await tick();
   await render('#/simulacro');
+  // La fallada es siempre una pregunta sin subtema: antes caía al azar y la prueba fallaba de vez en cuando.
+  A(`const sola = A.bank.find((q) => q.id === 'paep-III-07'), ps = EX.exam.secciones[0].preguntas, ya = ps.indexOf(sola);
+    if (ya > 0) ps[ya] = ps[0];
+    ps[0] = sola; EX.sess.tema.ids = ps.map((q) => q.id);`);
   A(`const qs = A.sesion.tema.ids.map((id) => A.bank.find((q) => q.id === id));
     qs.forEach((q, i) => { if (i === 1) return; A.sesion.resp[q.id] = i === 0 ? Object.keys(q.opciones).find((l) => l !== q.clave) : q.clave; });`);
   A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
   const reporte = () => findAll(app, (n) => n.className === 'informe')[0];
-  const fallados = A('A.sesion.tema.ids.slice(0, 2).map((id) => A.bank.find((q) => q.id === id).leccion)');
+  const fallados = A('A.sesion.tema.ids.slice(0, 2).map((id) => A.bank.find((q) => q.id === id)).map((q) => q.leccion || q.tema)');   // sin subtema, el reporte usa el tema
   assert.match(textOf(reporte()), /Reporte: qué repasar/);
   for (const nombre of fallados) assert.ok(textOf(reporte()).includes(nombre), 'la fallada y la que quedó en blanco: ' + nombre);
   assert.equal(findAll(reporte(), (n) => n.tag === 'details' && n.className === 'subtema').length, new Set(fallados).size);
