@@ -53,6 +53,8 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hero h1{margin:0 0 6px;font-size:1.9rem;color:#fff}
 .hero p{margin:6px 0 14px;opacity:.95}
 .hero p a{color:#fff}
+.cambia-fecha>summary{color:#fff;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px}
+.cambia-fecha>summary::before{content:'▸'}.cambia-fecha[open]>summary::before{content:'▾'}
 .hero .btn{background:#fff;color:var(--titulo);box-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}
 .tile{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);color:var(--muted);font-size:.93rem}
@@ -4015,7 +4017,7 @@ async function viewRuta() {
   const primero = (a) => Math.min(...rutaPlana(a).map((t) => puesto(a, t))), completa = (a) => !!paso(a, temasDe(a)[0]).listo;
   const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || completa(x) - completa(y) || primero(x) - primero(y));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: paso(a, t).listo ? 'dominado' : 'en-progreso' })) })), fecha, Date.now());
-  const inp = campoFecha(fecha, viewRuta);
+  const inp = campoFecha(fecha, viewRuta), porVenir = plan.dias !== null && plan.dias >= 0;
   // Donde vas en la materia: el primer tema pendiente (en el orden de la tarjeta) y el subtema en el que vas.
   const dondeVoy = (a) => {
     const t = temasDe(a)[0], f = leccionActual(a, t);
@@ -4024,7 +4026,6 @@ async function viewRuta() {
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     const panel = h('div', { class: 'panel-ruta' },
-      cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
       h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))));
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
@@ -4039,9 +4040,13 @@ async function viewRuta() {
     // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
     h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
     h('section', { class: 'siguiente plan' }, h('div', {},
-      h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
-    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
-      plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
+      h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
+    h('section', { class: 'hero' }, indicadorRitmo(ritmo),
+      porVenir ? h('p', {}, [ritmo.meta && ritmo.estado !== 'completado' ? `Meta: ${uno(ritmo.meta.subDia)} subtemas al día` : null,
+        `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}`].filter(Boolean).join(' · ')) : null,
+      // La fecha se toca pocas veces: ya puesta queda plegada; sin ella (o vencida) el campo está a la vista.
+      h('div', { class: 'hero-pie' }, h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')),
+        porVenir ? h('details', { class: 'cambia-fecha' }, h('summary', {}, 'Cambiar fecha'), inp) : h('div', {}, 'Fecha de tu examen: ', inp))),
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
     h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Cómo leer tu ruta'),
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
@@ -4052,7 +4057,6 @@ async function viewRuta() {
     h('ol', { class: 'ruta' },
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
-    h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
     h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'))));
 }
 
@@ -4977,7 +4981,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '372b87a440';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '964c0cab70';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
