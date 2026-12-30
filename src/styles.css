@@ -609,3 +609,4 @@ details.formulas>summary small{color:var(--muted);font-weight:400}
   nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:7px}
   nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{left:-4px}
 }
+.temas-ruta .btn.sub-examen{margin:2px 0 4px 34px}

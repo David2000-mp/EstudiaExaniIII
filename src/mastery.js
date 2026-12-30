@@ -38,10 +38,13 @@ export const SUBTEMA_MIN = 5, SUBTEMA_BIEN = 4;
 // Desde esta fecha solo el examen del tema aprobado y el diagnóstico del tema marcan subtemas como vistos. Lo demostrado antes (4 de 5) se conserva.
 export const UN_SOLO_EXAMEN = Date.UTC(2026, 11, 25);
 // Se mira el resultado de su área: inglés no suma al global.
-export function examenDeTemaAprobado(v) {
+const aprobo = (v) => {
   const r = v.tema && !v.tema.diag && !v.diag && v.resultado && ((v.resultado.porArea || {})[v.tema.area] || v.resultado.global);
   return !!(r && r.total && r.aciertos / r.total >= DOMINIO_UMBRAL);
-}
+};
+// El examen general marca todo el tema; el de un subtema (tema.leccion), solo ese subtema.
+export function examenDeTemaAprobado(v) { return aprobo(v) && !v.tema.leccion; }
+export function examenDeSubtemaAprobado(v) { return aprobo(v) && !!v.tema.leccion; }
 // Diagnóstico del tema: un subtema queda visto con 3 de 3, o con a lo más un fallo cuando ya van 5 preguntas o más.
 export const diagnosticoDomina = (aciertos, total) => total >= 3 && (aciertos === total || (total >= 5 && total - aciertos <= 1));
 export function subtemasVistos(hist, log, bank, lecciones = {}) {
@@ -70,6 +73,10 @@ export function subtemasVistos(hist, log, bank, lecciones = {}) {
       const k = v.tema.area + '|' + p.titulo;
       if (!(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
     }
+  }
+  for (const v of hist.filter(examenDeSubtemaAprobado)) {
+    const k = v.tema.area + '|' + v.tema.leccion;
+    if (!(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
   }
   return vistos;
 }
@@ -169,7 +176,7 @@ export function avanceSemanal(state, bank, now) {
 // Compara un examen guardado con el anterior del mismo tipo (mismo tema, sección, parte del diagnóstico, simulacro completo o final).
 // En el examen final, además, cada tema contra su último resultado en cualquier vuelta. temaDe: id de pregunta -> tema.
 export function comparaExamen(previos, actual, temaDe) {
-  const tipo = (v) => v.final ? (v.ronda === 1 ? 'final' : null) : v.tema ? (v.tema.diag ? 'dt:' : 't:') + v.tema.area + '|' + v.tema.tema
+  const tipo = (v) => v.final ? (v.ronda === 1 ? 'final' : null) : v.tema ? (v.tema.diag ? 'dt:' : 't:') + v.tema.area + '|' + v.tema.tema + (v.tema.leccion ? '|' + v.tema.leccion : '')
     : v.diag ? 'd:' + [...new Set(Object.values(v.diag).flat().map(temaDe))].sort().join() : v.solo ? 's:' + v.solo : 'global';
   const suma = (rs) => rs.reduce((s, r) => ({ aciertos: s.aciertos + r.aciertos, total: s.total + r.total }), { aciertos: 0, total: 0 });
   const marcador = (v) => {
@@ -255,15 +262,16 @@ export function resumenDiagnostico(qs, resp) {
 // Del último diagnóstico o examen de cada tema: los subtemas donde fallaste y que no has demostrado después. -> Map «área|lección» -> nivel.
 export function porRepasar(hist, log, bank, lecciones) {
   const byId = new Map(bank.map((q) => [q.id, q])), ultimo = new Map(), out = new Map();
-  for (const v of [...hist].sort((a, b) => a.fecha - b.fecha)) if (v.tema) ultimo.set(v.tema.area + '|' + v.tema.tema, v);
-  for (const v of ultimo.values()) {
+  for (const v of [...hist].sort((a, b) => a.fecha - b.fecha)) if (v.tema) ultimo.set(v.tema.area + '|' + v.tema.tema + '|' + (v.tema.leccion || ''), v);
+  // Del más viejo al más nuevo: lo último que contestaste de un subtema es lo que cuenta.
+  for (const v of [...ultimo.values()].sort((a, b) => a.fecha - b.fecha)) {
     // El examen del tema trae preguntas que apuntan a lecciones de otro: esas no dicen nada de sus subtemas.
     const suyas = new Set((((lecciones || {})[v.tema.area + '|' + v.tema.tema] || {}).profundizacion || []).map((p) => p.titulo));
     const qs = (v.tema.ids || []).map((id) => byId.get(id)).filter((q) => q && (v.tema.diag || suyas.has(q.leccion))).map((q) => ({ ...q, tema: q.leccion }));
     const despues = subtemasVistos(hist.filter((x) => x.fecha > v.fecha), log.filter((e) => e.now > v.fecha), bank, lecciones);
     for (const f of resumenDiagnostico(qs, v.resp || {})) {
       const k = f.area + '|' + f.tema;
-      if (f.nivel !== 'bien' && !despues.has(k)) out.set(k, f.nivel);
+      if (f.nivel !== 'bien' && !despues.has(k)) out.set(k, f.nivel); else out.delete(k);
     }
   }
   return out;

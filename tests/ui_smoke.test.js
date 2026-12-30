@@ -792,12 +792,37 @@ test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
   assert.match(fin(), /Tema listo/);
 });
 
-test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {
+test('a_lesson_is_not_marked_by_hand_and_offers_its_subtopic_exam_and_the_topic_exam', async () => {
   const { app, render } = await boot();
   await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método'));
   const botones = findAll(app, (n) => n.tag === 'button').map(textOf);
   assert.ok(!botones.includes('Marcar como leída'));
-  assert.deepEqual([...new Set(botones.filter((b) => /^(Examen|Mini)/.test(b)))], ['Examen del tema (20)']);
+  assert.deepEqual([...new Set(botones.filter((b) => /^(Examen|Mini)/.test(b)))], ['Examen de este subtema (10)', 'Examen del tema (20)']);
+});
+
+test('a_subtopic_exam_uses_only_its_questions_and_marks_only_that_subtopic', async () => {
+  const { app, render, A } = await boot();
+  const [uno, dos] = A("filasDeTema('matematico', 'Aritmética').map((f) => f.titulo)");
+  const boton = () => findAll(app, (n) => n.tag === 'button' && n.attrs['data-subexamen'] === dos);
+  const presenta = async (bien) => {
+    await render('#/ruta');
+    boton()[0].click(); await tick(); await tick();
+    await render('#/simulacro');
+    assert.equal(A('A.sesion.tema.ids.length'), 10);
+    assert.ok(A(`A.sesion.tema.ids.every((id) => A.bank.find((q) => q.id === id).leccion === ${JSON.stringify(dos)})`), 'puras preguntas del subtema');
+    assert.ok(textOf(app).includes('Examen del subtema: ' + dos));
+    A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = ${bien} ? q.clave : Object.keys(q.opciones).find((l) => l !== q.clave);`);
+    A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  };
+  const vistos = () => [A(`visto('matematico', ${JSON.stringify(uno)})`), A(`visto('matematico', ${JSON.stringify(dos)})`)];
+  await presenta(false);
+  assert.deepEqual(vistos(), [false, false]);
+  await presenta(true);
+  assert.ok(textOf(app).includes('el subtema queda como visto'));
+  assert.deepEqual(vistos(), [false, true]);
+  assert.ok(!A("A.aprobados.has('matematico|Aritmética')"), 'un subtema no aprueba el tema');
+  await render('#/ruta');
+  assert.equal(boton().length, 0, 'ya no lo pide');
 });
 
 test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {

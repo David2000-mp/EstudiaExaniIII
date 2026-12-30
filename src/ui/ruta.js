@@ -122,6 +122,7 @@ function temaDeRuta(a, t, p) {
       filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
         return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
           nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
+          botonSubtema(a, t, f, 'btn alt chico sub-examen'),
           videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
       videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
 }

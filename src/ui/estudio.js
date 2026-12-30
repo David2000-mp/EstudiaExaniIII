@@ -138,6 +138,11 @@ function botonDiagTema(area, t) {
   const n = idsDiagTema(area, t).length, parte = porVer(area, t).length < filasDeTema(area, t).length;
   return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico ${parte ? 'de lo que falta' : 'del tema'} · desde ${n} preguntas`) : null;
 }
+// Examen de un solo subtema: para los que te quedaron faltando.
+function botonSubtema(area, t, f, cls) {
+  const n = Math.min(SUBTEMA_EXAMEN, poolLeccion(area, t, f).length);
+  return n >= TEMA_MIN && !visto(area, f.titulo) ? h('button', { class: cls, 'data-subexamen': f.titulo, onclick: () => examenTema(area, t, SUBTEMA_EXAMEN, false, f.titulo) }, `Examen de este subtema (${n})`) : null;
+}
 const tarjetasLeccion = (area, t, f) => A.tarjetas.filter((c) => c.area === area && (f.prof ? (c.leccion || c.subtema) === f.titulo : c.tema === t));
 const etiquetaLeccion = (f) => !f.prof ? 'Esencial' : /Ceneval|Guía EXANI/i.test(f.fuente || '') ? 'Oficial Ceneval' : /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? 'Complementaria' : 'Refuerzo';
 const minutosDe = (secciones) => Math.max(1, Math.ceil(secciones.reduce((n, s) => n + [s.texto, ...(s.ejemplos || [])].join(' ').split(/\s+/).length, 0) / 150));
@@ -180,7 +185,9 @@ function viewAprender(areaPedida, tema, leccion) {
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
   const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
-  const examen = examenBoton('btn grande');
+  // Si este subtema te falta, su examen es el botón grande y el general queda al lado.
+  const propio = f ? botonSubtema(area, t, f, 'btn grande') : null;
+  const examen = examenBoton(propio ? 'btn alt' : 'btn grande');
 
   let articulo;
   if (!f) {
@@ -214,8 +221,9 @@ function viewAprender(areaPedida, tema, leccion) {
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
         fuentes.map((x) => h('div', { class: 'fuente' }, 'Fuente: ' + x)), h('a', { href: '#/biblioteca' }, 'Abrir Biblioteca')),
       h('div', { class: 'row' }, leida(t, f) ? h('span', { class: 'chip dominado' }, '✓ Subtema visto')
-        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar el examen del tema (80 %) o al dominarlo en su diagnóstico.')),
+        : h('small', { class: 'muted' }, 'Se marca como visto al aprobar (80 %) su examen o el general del tema, o al dominarlo en el diagnóstico.')),
       h('h3', {}, '¿Y ahora?'),
+      propio,
       examen,
       h('div', { class: 'row acciones' },
         pool.length ? h('button', { class: 'btn', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + (f.prof ? f.titulo : t), volver }) }, `Practicar ${Math.min(10, pool.length)} de lo que acabas de ver`)
