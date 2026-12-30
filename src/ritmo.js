@@ -6,7 +6,7 @@ export const ESCENARIOS = [['conservador', 0.7], ['realista', 1], ['optimista', 
 const diaTexto = (t) => new Date(t).toDateString();
 const unicos = (a) => new Set(a).size;
 const suma = (a) => a.reduce((s, x) => s + x, 0);
-const mediana = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+export const mediana = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const agrupa = (a, clave) => a.reduce((m, x) => { const k = clave(x); (m.get(k) || m.set(k, []).get(k)).push(x); return m; }, new Map());
 
 // Mínimos cuadrados con intercepto: una variable (regresión lineal) o varias (múltiple). X: una fila de variables por dato.
