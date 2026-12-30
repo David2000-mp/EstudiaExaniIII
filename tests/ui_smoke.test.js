@@ -663,8 +663,8 @@ test('support_videos_show_inside_their_lesson_and_never_count_for_mastery', asyn
   await render('#/aula/aprender/lectora');
   assert.deepEqual(enlaces().map((a) => a.attrs.href.slice(-11)), ['iR0-03DZJGI'], 'al entrar al área: el video del primer tema');
   await render('#/ruta');
-  assert.equal(enlaces().length, A("A.videos.filter((v) => v.area !== 'extra').length"), 'Mi ruta enlaza todos los videos de sus áreas');
-  assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 1, 'el curso completo, una sola vez');
+  assert.equal(enlaces().length, A("A.videos.filter((v) => v.area !== 'extra' && v.tema).length"), 'Mi ruta enlaza todos los videos de sus temas');
+  assert.equal(enlaces().filter((a) => a.attrs.href.endsWith('9CJ3NzV79eI')).length, 0, 'el curso general de la materia está en «Videos»');
   assert.equal(A('A.state.log.length'), 0);
 });
 
@@ -1446,4 +1446,35 @@ test('mi_ruta_no_repite_avisos_y_la_explicacion_empieza_plegada', async () => {
   const acciones = findAll(app, (n) => n.className === 'acciones-tema');
   assert.ok(acciones.length > 20);
   assert.ok(acciones.every((a) => findAll(a, (n) => textOf(n) === 'Abrir tema').length >= 1));
+});
+
+test('mi_ruta_resume_la_meta_en_una_linea_y_pliega_la_fecha_ya_puesta', async () => {
+  const { app, render, A } = await boot();
+  const fechas = () => findAll(app, (n) => n.tag === 'input' && n.attrs.type === 'date');
+  const plegada = () => findAll(app, (n) => n.tag === 'details' && textOf(n).startsWith('Cambiar fecha'))[0];
+  await render('#/ruta');
+  assert.equal(fechas().length, 1);
+  assert.ok(!plegada(), 'sin fecha, el campo está a la vista');
+  await A("A.store.put('config', 'fechaExamen', '2099-01-16')");
+  await A('viewRuta()'); await tick();
+  assert.ok(plegada() && !plegada().attrs.open, 'con fecha, el campo queda plegado');
+  assert.equal(findAll(plegada(), (n) => n.tag === 'input' && n.attrs.type === 'date').length, 1);
+  assert.equal(findAll(app, (n) => n.tag === 'table').length, 0, 'la tabla de la meta vive en Estadísticas');
+  assert.match(textOf(app), /Meta: [\d.]+ subtemas al día · Faltan \d+ días/);
+  assert.ok(!textOf(app).includes('Ver qué toca hoy'), '«Hoy te toca» ya está arriba');
+  assert.ok(!textOf(app).includes(A('accionHoy(Date.now()).motivo')), 'la explicación de lo de hoy se lee en Inicio');
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('Por semana'), 'en Ritmo sigue completa');
+});
+
+test('mi_ruta_deja_los_videos_dentro_de_cada_tema', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  assert.ok(!textOf(app).includes('Video de apoyo'), 'sin caja de video suelta en la materia');
+  const enlaces = () => findAll(app, (n) => n.tag === 'a' && n.className === 'video-link');
+  const dentro = findAll(app, (n) => n.className === 'temas-ruta').flatMap((l) => findAll(l, (n) => n.className === 'video-link'));
+  assert.ok(dentro.length > 0 && dentro.length === enlaces().length);
+  // El curso general de matemáticas no se pierde: sigue en «Videos».
+  await render('#/videos');
+  assert.ok(textOf(app).includes('curso completo de matemáticas'));
 });

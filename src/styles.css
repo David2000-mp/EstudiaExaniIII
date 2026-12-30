@@ -47,6 +47,8 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hero h1{margin:0 0 6px;font-size:1.9rem;color:#fff}
 .hero p{margin:6px 0 14px;opacity:.95}
 .hero p a{color:#fff}
+.cambia-fecha>summary{color:#fff;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px}
+.cambia-fecha>summary::before{content:'▸'}.cambia-fecha[open]>summary::before{content:'▾'}
 .hero .btn{background:#fff;color:var(--titulo);box-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}
 .tile{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);color:var(--muted);font-size:.93rem}
