@@ -3447,10 +3447,10 @@ function botonDiagTema(area, t) {
   const n = idsDiagTema(area, t).length, parte = porVer(area, t).length < filasDeTema(area, t).length;
   return n ? h('button', { class: 'btn alt chico', 'data-diagtema': t, onclick: () => examenTema(area, t, 0, true) }, `Diagnóstico ${parte ? 'de lo que falta' : 'del tema'} · desde ${n} preguntas`) : null;
 }
-// Examen de un solo subtema: para los que te quedaron faltando.
+// Examen de un solo subtema: siempre disponible, también si ya lo diste por visto.
 function botonSubtema(area, t, f, cls) {
   const n = Math.min(SUBTEMA_EXAMEN, poolLeccion(area, t, f).length);
-  return n >= TEMA_MIN && !visto(area, f.titulo) ? h('button', { class: cls, 'data-subexamen': f.titulo, onclick: () => examenTema(area, t, SUBTEMA_EXAMEN, false, f.titulo) }, `Examen de este subtema (${n})`) : null;
+  return n >= TEMA_MIN ? h('button', { class: cls, 'data-subexamen': f.titulo, onclick: () => examenTema(area, t, SUBTEMA_EXAMEN, false, f.titulo) }, `Examen de este subtema (${n})`) : null;
 }
 const tarjetasLeccion = (area, t, f) => A.tarjetas.filter((c) => c.area === area && (f.prof ? (c.leccion || c.subtema) === f.titulo : c.tema === t));
 const etiquetaLeccion = (f) => !f.prof ? 'Esencial' : /Ceneval|Guía EXANI/i.test(f.fuente || '') ? 'Oficial Ceneval' : /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? 'Complementaria' : 'Refuerzo';
@@ -3497,9 +3497,10 @@ function viewAprender(areaPedida, tema, leccion) {
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
   const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
-  // Si este subtema te falta, su examen es el botón grande y el general queda al lado.
-  const propio = f ? botonSubtema(area, t, f, 'btn grande') : null;
-  const examen = examenBoton(propio ? 'btn alt' : 'btn grande');
+  // Si este subtema te falta, su examen es el botón grande; si ya lo tienes, el grande es el del tema.
+  const falta = !!f && !visto(area, f.titulo);
+  const propio = f ? botonSubtema(area, t, f, falta ? 'btn grande' : 'btn alt') : null;
+  const examen = examenBoton(falta && propio ? 'btn alt' : 'btn grande');
 
   let articulo;
   if (!f) {
@@ -4950,7 +4951,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'c28ce162f5';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'bc647a326e';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

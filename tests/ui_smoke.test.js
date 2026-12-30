@@ -837,7 +837,7 @@ test('a_subtopic_exam_uses_only_its_questions_and_marks_only_that_subtopic', asy
   assert.deepEqual(vistos(), [false, true]);
   assert.ok(!A("A.aprobados.has('matematico|Aritmética')"), 'un subtema no aprueba el tema');
   await render('#/ruta');
-  assert.equal(boton().length, 0, 'ya no lo pide');
+  assert.equal(boton().length, 1, 'ya visto, se puede volver a presentar');
 });
 
 test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {
@@ -1386,4 +1386,18 @@ test('las_etiquetas_no_dicen_que_los_datos_de_examenes_son_solo_de_practica', as
   assert.ok(textOf(app).includes('en práctica y en exámenes, contra lo que te toca'), 'tiempo por pregunta');
   assert.ok(textOf(app).includes('Son aciertos en la app (práctica y exámenes)'), 'gráfica de aciertos');
   assert.doesNotMatch(textOf(app), /al practicar|preguntas de práctica en un área/);
+});
+
+test('todos_los_subtemas_tienen_su_examen_de_10_tambien_los_ya_vistos', async () => {
+  const { app, render, A } = await boot();
+  const total = A("temasDeRuta().flatMap(([a, t]) => filasDeTema(a, t)).length");
+  A("A.vistos = A.vistos || new Map(); temasDeRuta().forEach(([a, t]) => filasDeTema(a, t).forEach((f) => A.vistos.set(a + '|' + f.titulo, 1)))");
+  await render('#/ruta');
+  const botones = findAll(app, (n) => n.tag === 'button' && n.attrs['data-subexamen']);
+  assert.equal(botones.length, total);
+  assert.deepEqual([...new Set(botones.map(textOf))], ['Examen de este subtema (10)']);
+  // En la lección de un subtema ya visto sigue estando, pero el botón grande es el del tema.
+  await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método'));
+  const clases = findAll(app, (n) => n.tag === 'button' && /^Examen/.test(textOf(n))).map((n) => textOf(n) + ' · ' + n.className);
+  assert.deepEqual([...new Set(clases)], ['Examen de este subtema (10) · btn alt', 'Examen del tema (20) · btn grande']);
 });
