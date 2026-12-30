@@ -76,3 +76,9 @@ test('la velocidad se compara con tu propio tiempo tipico y calla si no hay dato
   assert.deepEqual(velocidad({ qs, resp, tiempos, log, bank, antes: 5 }), { comparadas: 2, lentasBien: [qs[0].id], rapidasMal: [qs[1].id] });
   assert.equal(velocidad({ qs, resp, tiempos, log: log.slice(0, 3), bank, antes: 5 }).comparadas, 0);
 });
+
+test('un subtema pequeño no queda fuera mientras otro grande recibe preguntas repetidas', () => {
+  const bank = [...banco(3, 30, 3), ...banco(6, 8, 6).filter((q) => Number(q.id.slice(1, q.id.indexOf('-'))) > 3)];   // S1–S3 grandes, S4–S6 pequeños
+  const r = arma(bank, 5);   // 6 subtemas y 5 lugares
+  assert.equal(Object.keys(porSub(r.ids.m)).length, 5, JSON.stringify(porSub(r.ids.m)));
+});

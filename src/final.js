@@ -80,8 +80,8 @@ export function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], p
       else novedad.nuevas += 1;
     };
     const peso = (u) => (u.sub ? 1 + 2 * (necesidad.get(u.k)?.necesidad ?? 0.5) : 0.5);
-    // Primero con reserva de sobra lo que más necesitas; sin ella, donde queden más.
-    const valor = (u) => (u.libres > RESERVA ? [0, -peso(u) / (u.toma + 1), 0] : [1, -u.libres, u.toma]);
+    // La primera pregunta de un subtema, y las extra con reserva de sobra, van a lo que más necesitas; sin reserva, donde queden más.
+    const valor = (u) => (!u.toma || u.libres > RESERVA ? [0, -peso(u) / (u.toma + 1), 0] : [1, -u.libres, u.toma]);
     for (const u of subs) if (omitidos.has(u.k) && lista.length < n) toma(u);
     if (subs.length <= n) for (const u of subs) if (!u.toma && lista.length < n) toma(u);   // si caben todos, ninguno queda fuera
     // Cada tema sale, y llega a 3 preguntas mientras le quede reserva. El tema es el de la pregunta: un subtema puede tocar varios.
