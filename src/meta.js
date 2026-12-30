@@ -1,0 +1,77 @@
+// Meta de ingreso (COLMEX, Sociología): con qué probabilidad caes en cada rango de aciertos.
+// Solo calcula lo que sale de tus respuestas. La admisión no se calcula: no hay corte, lugares ni resultados publicados.
+import { aciertosEstimados, primerasVeces } from './modelos.js';
+import { mediana } from './ritmo.js';
+import { OFFICIAL_BLUEPRINT } from './engine.js';
+
+// Objetivos internos de preparación (mínimo de aciertos de 120), no cortes oficiales.
+export const RANGOS_META = [[0, 'Sin rango'], [60, 'Bajo'], [72, 'Riesgoso'], [78, 'Moderado-bajo'], [84, 'Competitivo'], [90, 'Competitivo alto'], [96, 'Muy competitivo'], [102, 'Excelente'], [108, 'Sobresaliente']];
+const DE_META = 120, EXAMEN_GRANDE = 100;
+
+// Probabilidad de 0 a n aciertos cuando tu porcentaje real se conoce con la incertidumbre Beta(a, b).
+export function betaBinomial(n, a, b) {
+  let p = 1;
+  for (let i = 0; i < n; i++) p *= (b + i) / (a + b + i);
+  const out = [p];
+  for (let k = 0; k < n; k++) out.push(p *= (n - k) / (k + 1) * (a + k) / (b + n - k - 1));
+  return out;
+}
+
+const juntaAreas = (x, y) => {
+  const out = new Array(x.length + y.length - 1).fill(0);
+  x.forEach((p, i) => y.forEach((q, j) => { out[i + j] += p * q; }));
+  return out;
+};
+const sumaDe = (dist, desde, hasta) => dist.slice(desde, hasta + 1).reduce((s, p) => s + p, 0);
+const percentil = (dist, q) => { let s = 0; return dist.findIndex((p) => (s += p) >= q); };
+
+export function pronosticoMeta({ log, bank, now }) {
+  const estimacion = aciertosEstimados({ log, bank, now });
+  if (estimacion.esperados === null) return { estimacion, esperados: null, rangos: null, actual: null, siguiente: null, bajo: null, alto: null };
+  const dist = estimacion.areas.filter((f) => f.area !== 'ingles').map((f) => betaBinomial(f.de, f.bien + 1, f.n - f.bien + 1)).reduce(juntaAreas);
+  const rangos = RANGOS_META.map(([desde, nombre], i) => {
+    const hasta = i + 1 < RANGOS_META.length ? RANGOS_META[i + 1][0] - 1 : DE_META;
+    return { desde, hasta, nombre, caer: sumaDe(dist, desde, hasta), llegar: sumaDe(dist, desde, DE_META) };
+  });
+  const hoy = Math.round(estimacion.esperados), sig = rangos.find((r) => r.desde > hoy);
+  return { estimacion, esperados: estimacion.esperados, rangos, actual: rangos.find((r) => hoy >= r.desde && hoy <= r.hasta),
+    siguiente: sig ? { desde: sig.desde, nombre: sig.nombre, faltan: sig.desde - hoy } : null, bajo: percentil(dist, 0.1), alto: percentil(dist, 0.9) };
+}
+
+// El pronóstico de cada uno de tus últimos 14 días de estudio, calculado solo con lo contestado hasta ese día.
+export function historiaMeta({ log, bank, now }) {
+  const dias = [...new Set(log.filter((e) => e.now <= now).map((e) => new Date(e.now).setHours(23, 59, 59, 999)))].sort((a, b) => a - b).slice(-14);
+  return dias.flatMap((fin) => {
+    const t = Math.min(fin, now), e = aciertosEstimados({ log: log.filter((x) => x.now <= t), bank, now: t });
+    return e.esperados === null ? [] : [{ t, esperados: e.esperados }];
+  });
+}
+
+// Qué tan bien habría atinado: lo que se pronosticaba antes de cada examen grande contra lo que sacaste.
+// Las respuestas de un examen se guardan al terminarlo, así que se corta un minuto antes de su fecha.
+export function pruebaMeta({ examenes, log, bank }) {
+  const filas = examenes.flatMap((x) => {
+    const g = x.resultado && x.resultado.global;
+    if (!g || g.total < EXAMEN_GRANDE) return [];
+    const e = aciertosEstimados({ log: log.filter((r) => r.now < x.fecha - 60000), bank, now: x.fecha });
+    return e.esperados === null ? [] : [{ fecha: x.fecha, previsto: e.esperados, real: Math.round(g.aciertos / g.total * DE_META) }];
+  }).sort((a, b) => a.fecha - b.fecha);
+  return { filas, error: filas.length ? filas.reduce((s, f) => s + Math.abs(f.previsto - f.real), 0) / filas.length : null };
+}
+
+// Segundos por pregunta nueva contra los que da el examen en cada área.
+export function tiemposMeta({ log, bank, now }) {
+  const nuevas = primerasVeces(log, bank, now);
+  return OFFICIAL_BLUEPRINT.filter((s) => s.area !== 'ingles').flatMap(({ area, n, minutos }) => {
+    const ms = nuevas.filter((r) => r.q.area === area && r.ms !== null).map((r) => r.ms);
+    if (ms.length < 10) return [];
+    const segundos = Math.round(mediana(ms) / 1000), limite = minutos * 60 / n;
+    return [{ area, segundos, limite, lento: segundos > limite }];
+  });
+}
+
+// Nunca «alta»: todavía no hay ningún resultado real. «menos»: preguntas nuevas del área con menos datos.
+export function confianzaMeta(menos, { filas, error }) {
+  if (menos < 60) return 'muy baja';
+  return filas.length >= 2 && error <= 6 ? 'media' : 'baja';   // 6 = el ancho de un rango
+}

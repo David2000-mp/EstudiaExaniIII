@@ -233,13 +233,14 @@ function lineaCalificacion() {
   const e = estimaHoy();
   return h('p', {}, h('b', {}, 'Calificación estimada en la app: '),
     e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `,
-    h('a', { href: '#/estadisticas' }, 'Ver detalle'));
+    h('a', { href: '#/estadisticas' }, 'Ver detalle'), ' · ', h('a', { href: '#/estadisticas/colmex' }, 'Meta COLMEX'));
 }
 
 // La calificación y los aciertos que se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
 function cajaEstimado() {
   const e = estimaHoy();
   return h('div', { class: 'graf' }, h('h2', {}, 'Tu calificación estimada'),
+    h('p', {}, h('a', { class: 'btn', href: '#/estadisticas/colmex' }, 'Meta COLMEX: rangos y etapas')),
     e.calificacion === null ? h('p', {}, `Faltan datos para calcularla: contesta ${faltanTxt(e)}.`)
       : h('p', {}, h('b', {}, `Hoy: ${e.calificacion.toFixed(1)} de 10${provisional(e)}.`)),
     e.esperados !== null ? h('p', {}, `En un examen serían cerca de ${Math.round(e.esperados)} de ${e.de} aciertos (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)
@@ -381,6 +382,7 @@ const examenesGuardados = async () => Object.entries(await A.store.all('sesiones
 // Puras estadísticas, en cuatro pestañas cortas.
 const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
 async function viewEstadisticas(cual) {
+  if (cual === 'colmex') return viewMeta();
   const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
   let cuerpo;

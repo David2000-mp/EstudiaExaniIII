@@ -123,24 +123,32 @@ export function entrenaModelos({ log, bank, repasos, now }) {
   return { respuestas, tarjetas };
 }
 
+// La primera vez que contestaste cada pregunta del banco, de la más antigua a la más nueva.
+export function primerasVeces(log, bank, now) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set();
+  return limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t).flatMap((r) => {
+    const q = preg.get(r.id);
+    if (!q || vistas.has(r.id)) return [];
+    vistas.add(r.id);
+    return [{ id: r.id, correcta: r.correcta, ms: r.ms, now: r.t, q }];
+  });
+}
+
 export const MIN_ESTIMA = 20;   // preguntas nuevas contestadas de un área para estimarla
 const RECIENTES = 100, Z80 = 1.2816;
 
 // Aciertos que se esperan hoy en un examen con la forma del oficial. Solo cuenta la primera vez que contestaste cada pregunta:
 // repetirla con la clave vista no mide lo que sabes.
 export function aciertosEstimados({ log, bank, now }) {
-  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set(), porArea = new Map(), subtemas = new Set();
-  for (const r of limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t)) {
-    const q = preg.get(r.id);
-    if (!q || vistas.has(r.id)) continue;
-    vistas.add(r.id);
-    subtemas.add(q.area + '|' + q.leccion);
-    (porArea.get(q.area) || porArea.set(q.area, []).get(q.area)).push(r.correcta ? 1 : 0);
+  const porArea = new Map(), subtemas = new Set();
+  for (const r of primerasVeces(log, bank, now)) {
+    subtemas.add(r.q.area + '|' + r.q.leccion);
+    (porArea.get(r.q.area) || porArea.set(r.q.area, []).get(r.q.area)).push(r.correcta ? 1 : 0);
   }
   const filas = OFFICIAL_BLUEPRINT.map(({ area, n: de }) => {
     const todas = porArea.get(area) || [], ultimas = todas.slice(-RECIENTES), n = ultimas.length;
-    const p = (ultimas.reduce((s, x) => s + x, 0) + 1) / (n + 2);
-    return { area, de, n, p, esperados: n < MIN_ESTIMA ? null : de * p };
+    const bien = ultimas.reduce((s, x) => s + x, 0), p = (bien + 1) / (n + 2);
+    return { area, de, n, bien, p, esperados: n < MIN_ESTIMA ? null : de * p };
   });
   const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
   const de = suman.reduce((s, f) => s + f.de, 0);

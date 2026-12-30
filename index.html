@@ -1948,23 +1948,30 @@ const CANDIDATOS = { historial: (m) => m.x, sencillo: (m) => m.simple };functio
     if (vistas.length) tarjetas.recuerdo = vistas.reduce((s, c) => s + predice(rasgosTarjeta(c.intervalo, c.lapsos, diasEntre(c.t, now))), 0) / vistas.length;
   }
   return { respuestas, tarjetas };
+}
+
+// La primera vez que contestaste cada pregunta del banco, de la más antigua a la más nueva.function primerasVeces(log, bank, now) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set();
+  return limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t).flatMap((r) => {
+    const q = preg.get(r.id);
+    if (!q || vistas.has(r.id)) return [];
+    vistas.add(r.id);
+    return [{ id: r.id, correcta: r.correcta, ms: r.ms, now: r.t, q }];
+  });
 }const MIN_ESTIMA = 20;   // preguntas nuevas contestadas de un área para estimarla
 const RECIENTES = 100, Z80 = 1.2816;
 
 // Aciertos que se esperan hoy en un examen con la forma del oficial. Solo cuenta la primera vez que contestaste cada pregunta:
 // repetirla con la clave vista no mide lo que sabes.function aciertosEstimados({ log, bank, now }) {
-  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set(), porArea = new Map(), subtemas = new Set();
-  for (const r of limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t)) {
-    const q = preg.get(r.id);
-    if (!q || vistas.has(r.id)) continue;
-    vistas.add(r.id);
-    subtemas.add(q.area + '|' + q.leccion);
-    (porArea.get(q.area) || porArea.set(q.area, []).get(q.area)).push(r.correcta ? 1 : 0);
+  const porArea = new Map(), subtemas = new Set();
+  for (const r of primerasVeces(log, bank, now)) {
+    subtemas.add(r.q.area + '|' + r.q.leccion);
+    (porArea.get(r.q.area) || porArea.set(r.q.area, []).get(r.q.area)).push(r.correcta ? 1 : 0);
   }
   const filas = OFFICIAL_BLUEPRINT.map(({ area, n: de }) => {
     const todas = porArea.get(area) || [], ultimas = todas.slice(-RECIENTES), n = ultimas.length;
-    const p = (ultimas.reduce((s, x) => s + x, 0) + 1) / (n + 2);
-    return { area, de, n, p, esperados: n < MIN_ESTIMA ? null : de * p };
+    const bien = ultimas.reduce((s, x) => s + x, 0), p = (bien + 1) / (n + 2);
+    return { area, de, n, bien, p, esperados: n < MIN_ESTIMA ? null : de * p };
   });
   const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
   const de = suman.reduce((s, f) => s + f.de, 0);
@@ -1978,6 +1985,83 @@ const RECIENTES = 100, Z80 = 1.2816;
   // Margen de 8 de cada 10: la suerte de qué preguntas salen más lo poco que se sabe con pocas respuestas.
   const margen = Z80 * Math.sqrt(suman.reduce((s, f) => s + f.p * (1 - f.p) * (f.de + f.de * f.de / (f.n + 2)), 0));
   return { ...base, esperados, bajo: Math.max(0, esperados - margen), alto: Math.min(de, esperados + margen) };
+}
+
+;
+// Meta de ingreso (COLMEX, Sociología): con qué probabilidad caes en cada rango de aciertos.
+// Solo calcula lo que sale de tus respuestas. La admisión no se calcula: no hay corte, lugares ni resultados publicados.
+
+
+
+// Objetivos internos de preparación (mínimo de aciertos de 120), no cortes oficiales.
+const RANGOS_META = [[0, 'Sin rango'], [60, 'Bajo'], [72, 'Riesgoso'], [78, 'Moderado-bajo'], [84, 'Competitivo'], [90, 'Competitivo alto'], [96, 'Muy competitivo'], [102, 'Excelente'], [108, 'Sobresaliente']];
+const DE_META = 120, EXAMEN_GRANDE = 100;
+
+// Probabilidad de 0 a n aciertos cuando tu porcentaje real se conoce con la incertidumbre Beta(a, b).
+function betaBinomial(n, a, b) {
+  let p = 1;
+  for (let i = 0; i < n; i++) p *= (b + i) / (a + b + i);
+  const out = [p];
+  for (let k = 0; k < n; k++) out.push(p *= (n - k) / (k + 1) * (a + k) / (b + n - k - 1));
+  return out;
+}
+
+const juntaAreas = (x, y) => {
+  const out = new Array(x.length + y.length - 1).fill(0);
+  x.forEach((p, i) => y.forEach((q, j) => { out[i + j] += p * q; }));
+  return out;
+};
+const sumaDe = (dist, desde, hasta) => dist.slice(desde, hasta + 1).reduce((s, p) => s + p, 0);
+const percentil = (dist, q) => { let s = 0; return dist.findIndex((p) => (s += p) >= q); };
+function pronosticoMeta({ log, bank, now }) {
+  const estimacion = aciertosEstimados({ log, bank, now });
+  if (estimacion.esperados === null) return { estimacion, esperados: null, rangos: null, actual: null, siguiente: null, bajo: null, alto: null };
+  const dist = estimacion.areas.filter((f) => f.area !== 'ingles').map((f) => betaBinomial(f.de, f.bien + 1, f.n - f.bien + 1)).reduce(juntaAreas);
+  const rangos = RANGOS_META.map(([desde, nombre], i) => {
+    const hasta = i + 1 < RANGOS_META.length ? RANGOS_META[i + 1][0] - 1 : DE_META;
+    return { desde, hasta, nombre, caer: sumaDe(dist, desde, hasta), llegar: sumaDe(dist, desde, DE_META) };
+  });
+  const hoy = Math.round(estimacion.esperados), sig = rangos.find((r) => r.desde > hoy);
+  return { estimacion, esperados: estimacion.esperados, rangos, actual: rangos.find((r) => hoy >= r.desde && hoy <= r.hasta),
+    siguiente: sig ? { desde: sig.desde, nombre: sig.nombre, faltan: sig.desde - hoy } : null, bajo: percentil(dist, 0.1), alto: percentil(dist, 0.9) };
+}
+
+// El pronóstico de cada uno de tus últimos 14 días de estudio, calculado solo con lo contestado hasta ese día.
+function historiaMeta({ log, bank, now }) {
+  const dias = [...new Set(log.filter((e) => e.now <= now).map((e) => new Date(e.now).setHours(23, 59, 59, 999)))].sort((a, b) => a - b).slice(-14);
+  return dias.flatMap((fin) => {
+    const t = Math.min(fin, now), e = aciertosEstimados({ log: log.filter((x) => x.now <= t), bank, now: t });
+    return e.esperados === null ? [] : [{ t, esperados: e.esperados }];
+  });
+}
+
+// Qué tan bien habría atinado: lo que se pronosticaba antes de cada examen grande contra lo que sacaste.
+// Las respuestas de un examen se guardan al terminarlo, así que se corta un minuto antes de su fecha.
+function pruebaMeta({ examenes, log, bank }) {
+  const filas = examenes.flatMap((x) => {
+    const g = x.resultado && x.resultado.global;
+    if (!g || g.total < EXAMEN_GRANDE) return [];
+    const e = aciertosEstimados({ log: log.filter((r) => r.now < x.fecha - 60000), bank, now: x.fecha });
+    return e.esperados === null ? [] : [{ fecha: x.fecha, previsto: e.esperados, real: Math.round(g.aciertos / g.total * DE_META) }];
+  }).sort((a, b) => a.fecha - b.fecha);
+  return { filas, error: filas.length ? filas.reduce((s, f) => s + Math.abs(f.previsto - f.real), 0) / filas.length : null };
+}
+
+// Segundos por pregunta nueva contra los que da el examen en cada área.
+function tiemposMeta({ log, bank, now }) {
+  const nuevas = primerasVeces(log, bank, now);
+  return OFFICIAL_BLUEPRINT.filter((s) => s.area !== 'ingles').flatMap(({ area, n, minutos }) => {
+    const ms = nuevas.filter((r) => r.q.area === area && r.ms !== null).map((r) => r.ms);
+    if (ms.length < 10) return [];
+    const segundos = Math.round(mediana(ms) / 1000), limite = minutos * 60 / n;
+    return [{ area, segundos, limite, lento: segundos > limite }];
+  });
+}
+
+// Nunca «alta»: todavía no hay ningún resultado real. «menos»: preguntas nuevas del área con menos datos.
+function confianzaMeta(menos, { filas, error }) {
+  if (menos < 60) return 'muy baja';
+  return filas.length >= 2 && error <= 6 ? 'media' : 'baja';   // 6 = el ancho de un rango
 }
 
 ;
@@ -2829,13 +2913,14 @@ function lineaCalificacion() {
   const e = estimaHoy();
   return h('p', {}, h('b', {}, 'Calificación estimada en la app: '),
     e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `,
-    h('a', { href: '#/estadisticas' }, 'Ver detalle'));
+    h('a', { href: '#/estadisticas' }, 'Ver detalle'), ' · ', h('a', { href: '#/estadisticas/colmex' }, 'Meta COLMEX'));
 }
 
 // La calificación y los aciertos que se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
 function cajaEstimado() {
   const e = estimaHoy();
   return h('div', { class: 'graf' }, h('h2', {}, 'Tu calificación estimada'),
+    h('p', {}, h('a', { class: 'btn', href: '#/estadisticas/colmex' }, 'Meta COLMEX: rangos y etapas')),
     e.calificacion === null ? h('p', {}, `Faltan datos para calcularla: contesta ${faltanTxt(e)}.`)
       : h('p', {}, h('b', {}, `Hoy: ${e.calificacion.toFixed(1)} de 10${provisional(e)}.`)),
     e.esperados !== null ? h('p', {}, `En un examen serían cerca de ${Math.round(e.esperados)} de ${e.de} aciertos (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)
@@ -2977,6 +3062,7 @@ const examenesGuardados = async () => Object.entries(await A.store.all('sesiones
 // Puras estadísticas, en cuatro pestañas cortas.
 const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
 async function viewEstadisticas(cual) {
+  if (cual === 'colmex') return viewMeta();
   const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
   let cuerpo;
@@ -3022,6 +3108,73 @@ async function viewProgreso() {
       a.click();
     } }, 'Exportar respaldo (JSON)'), ' ', h('label', {}, 'Importar: ', fileIn), msg,
     h('p', { class: 'muted' }, 'Importar reemplaza todo el progreso actual. Guarda un respaldo antes.'));
+}
+
+;
+// Panel de la meta de ingreso. Datos de la convocatoria oficial del CES, consultada el 30/12/2026.
+const URL_META = 'https://ces.colmex.mx/convocatoria/posgrado/maestria-en-ciencia-social-con-especialidad-en-sociologia';
+const ETAPAS_META = [['1. Revisión de documentos y proyecto', 'al registrarte'], ['2. EXANI-III', '11 al 16 de enero de 2027'],
+  ['3. Examen interno de teoría social', '6 de febrero de 2027'], ['4. Entrevista', '29 de marzo al 2 de abril de 2027'], ['Resultado final', 'fines de abril de 2027']];
+// Nunca 0 ni 100: con estos datos no hay certezas.
+const probTexto = (p) => (p > 0.95 ? '>95 %' : p < 0.05 ? '<5 %' : Math.round(p * 100) + ' %');
+const chipRango = (r) => h('span', { class: 'chip ' + (r.desde >= 90 ? 'dominado' : r.desde >= 78 ? 'en-progreso' : 'por-reforzar') }, r.nombre);
+const fechaMeta = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+
+async function viewMeta() {
+  const now = Date.now(), datos = { log: A.state.log, bank: A.bank, now };
+  const m = pronosticoMeta(datos), e = m.estimacion;
+  const fecha = (await A.store.get('config', 'fechaExamen')) || '';
+  const prueba = pruebaMeta({ examenes: (await examenesGuardados()).map(([, v]) => v), log: A.state.log, bank: A.bank });
+  const historia = historiaMeta(datos), tiempos = tiemposMeta(datos).filter((t) => t.lento);
+  const tendencia = analizaRendimiento({ log: primerasVeces(A.state.log, A.bank, now).filter((r) => r.q.area !== 'ingles' && r.q.area !== 'extra'), bank: A.bank, fecha, now });
+  const g = tendencia.general, menos = Math.min(...e.areas.filter((f) => f.area !== 'ingles').map((f) => f.n));
+  const nivel = confianzaMeta(menos, prueba);
+  const flojas = e.areas.filter((f) => f.area !== 'ingles' && f.esperados !== null).sort((a, b) => a.esperados - b.esperados).slice(0, 2);
+  const enPct = (v) => v / 120 * 100;
+
+  page('#/estadisticas', h('h1', {}, 'Tu meta: COLMEX Sociología'),
+    h('p', {}, h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Volver a Estadísticas')),
+    h('p', { class: 'muted' }, 'Maestría en Ciencia Social con especialidad en Sociología, promoción 2027-2029. ', h('a', { href: URL_META, target: '_blank', rel: 'noopener' }, 'Convocatoria oficial'), ' (consultada el 30 de diciembre de 2026).'),
+
+    h('h2', {}, 'Tu rendimiento hoy'),
+    m.esperados === null
+      ? h('p', {}, `Faltan datos: contesta ${faltanTxt(e)}.`)
+      : h('div', {}, h('p', {}, h('b', {}, `Cerca de ${Math.round(m.esperados)} de 120 aciertos `), chipRango(m.actual)),
+        h('p', {}, `En 8 de cada 10 casos saldría entre ${m.bajo} y ${m.alto}.` + (m.siguiente ? ` Para «${m.siguiente.nombre}» (${m.siguiente.desde}) te faltan ${plural(m.siguiente.faltan, 'acierto', 'aciertos')}.` : ''))),
+
+    m.rangos ? h('div', { class: 'graf' }, h('h2', {}, 'Si presentaras hoy'),
+      h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Rango'), h('th', {}, 'Caer ahí'), h('th', {}, 'Llegar o pasar')),
+        m.rangos.map((r) => h('tr', {}, h('td', {}, chipRango(r), h('br'), h('small', { class: 'muted' }, `${r.desde}–${r.hasta} aciertos` + (r.desde > m.esperados ? ` · faltan ${Math.max(1, r.desde - Math.round(m.esperados))}` : ''))),
+          h('td', { style: 'white-space:nowrap' }, probTexto(r.caer)), h('td', { style: 'white-space:nowrap' }, r.desde ? probTexto(r.llegar) : '')))),
+      h('p', { class: 'muted' }, 'Los rangos son objetivos internos de preparación; no son cortes oficiales de COLMEX.')) : null,
+
+    h('h2', {}, 'Rumbo al examen'),
+    h('p', {}, g && g.fiable && tendencia.hayExamen
+      ? `Si sigues así, el día del examen rondarías entre ${Math.round(g.bajo * 1.2)} y ${Math.round(g.alto * 1.2)} aciertos.`
+      : 'Todavía no se puede proyectar con confianza hacia la fecha del examen.'),
+    historia.length > 1 ? h('p', { class: 'muted' }, 'Tu pronóstico día a día, en porcentaje de 120 aciertos:') : null,
+    historia.length > 1 ? graficaLineas({ ini: historia[0].t, fin: historia[historia.length - 1].t, tope: 100, hoy: historia[historia.length - 1].t,
+      series: [['real', historia.map((x) => [x.t, enPct(x.esperados)])]], puntos: historia.map((x) => [x.t, enPct(x.esperados)]), marcas: [],
+      pie: [fechaMeta(historia[0].t), fechaMeta(historia[historia.length - 1].t)],
+      aria: `Tu pronóstico pasó de ${Math.round(historia[0].esperados)} a ${Math.round(historia[historia.length - 1].esperados)} de 120` }) : null,
+
+    h('h2', {}, 'Lo que puede bajar tu resultado'),
+    h('ul', {}, flojas.map((f) => h('li', {}, `${AREA_NOMBRE[f.area]}: cerca de ${Math.round(f.esperados)} de 30.`)),
+      tiempos.map((t) => h('li', {}, `${AREA_NOMBRE[t.area]}: tardas ${t.segundos} s por pregunta y el examen da ${t.limite} s.`)),
+      h('li', {}, 'En el examen no se permite calculadora ni formulario: practica sin ellos.')),
+
+    h('h2', {}, 'Las etapas (todas eliminatorias)'),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Etapa'), h('th', {}, 'Fecha'), h('th', {}, 'Probabilidad de avanzar')),
+      ETAPAS_META.map(([etapa, cuando]) => h('tr', {}, h('td', {}, etapa), h('td', {}, cuando), h('td', {}, 'no calibrada')))),
+    h('p', {}, h('b', {}, 'Probabilidad de admisión no calibrada: faltan datos verificables.')),
+    h('p', { class: 'muted' }, 'La convocatoria no publica puntaje mínimo del EXANI-III, peso de cada etapa, número de lugares ni resultados anteriores. Aprobar el EXANI-III no es ser admitido.'),
+
+    h('h2', {}, 'Qué tan confiable es'),
+    h('p', {}, h('b', {}, `Confianza ${nivel}. `), m.esperados === null ? 'Faltan preguntas nuevas.' : `Tu área con menos datos tiene ${menos} preguntas nuevas.`),
+    h('p', {}, prueba.error === null ? 'Aún no hay un examen grande con pronóstico previo para comprobarlo: haz un examen final.'
+      : `En ${plural(prueba.filas.length, 'examen grande', 'exámenes grandes')}, el pronóstico previo falló en promedio por ${Math.round(prueba.error)} aciertos.`
+        + (prueba.error > 6 ? ' Es más de un rango: toma estas probabilidades con mucha cautela.' : '')),
+    h('p', { class: 'muted' }, 'La probabilidad de repetir tu nivel en el examen real no está calibrada: no hay ningún resultado real con qué compararla. El cálculo (beta-binomial por área, con tus últimas preguntas nuevas) supone que las preguntas reales son igual de difíciles que las de la app. No pondera dificultad, tiempo ni tendencia, porque no hay resultados reales para ajustar esos pesos.'));
 }
 
 ;
@@ -5569,7 +5722,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'e3decd9cd1';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'fea4f85a8c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
