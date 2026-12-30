@@ -66,10 +66,9 @@ function viewVideos() {
 }
 
 // Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
-// Los errores vencidos y los temas flojos se calculan una vez para toda la pantalla.
+// Los errores vencidos se calculan una vez para toda la pantalla.
 function pasosDeTema(volver = '#/ruta') {
   const vencidas = new Set(dueQuestions(A.state, Date.now(), A.bank));
-  const debiles = new Set(temasDebiles(A.state, A.bank).map((x) => x.area + '|' + x.tema));
   return (a, t) => {
     const filas = filasDeTema(a, t), faltan = filas.filter((f) => !visto(a, f.titulo)), estado = estadoTema(a, t).estado;
     const pool = A.bank.filter((q) => q.area === a && q.tema === t), errores = pool.filter((q) => vencidas.has(q.id));
@@ -83,30 +82,25 @@ function pasosDeTema(volver = '#/ruta') {
     const nuevo = estado === 'sin-iniciar' && faltan.length === filas.length;
     if (faltan.length || nuevo) return { ...extra, color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
       texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
-    if (n) return { ...extra, color: 'en-progreso', texto: 'Tienes ' + porCorregir, boton: 'Corregir', onclick: extra.corregir };
-    if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
-    if (debiles.has(a + '|' + t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
-      const r = aciertosRecientes(A.state, A.bank, a, t);
-      return { ...extra, color: 'en-progreso', texto: `Llevas ${r.aciertos} de ${r.n}; necesitas 4 de 5`, boton: BOTON_PRACTICA, onclick: practica('Práctica: ' + t, sample(pool, 10)) };
-    }
-    return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
+    if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: conErrores('Aprueba su examen con 80 %'), boton: 'Hacer examen', onclick: () => examenTema(a, t) };
+    // Los errores pendientes no quitan el «Listo»: salen como aviso, con su botón.
+    return { ...extra, color: 'dominado', texto: n ? `${plural(n, 'error', 'errores')} por repasar` : filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
 }
-const BOTON_PRACTICA = 'Practicar para completarlo';
-// Al terminar una práctica de tema: si ya quedó listo o cuánto le falta.
+// Al terminar una práctica de tema: si el tema está listo o qué le falta (practicar no lo marca).
 function finDeTema(a, t) {
-  const p = pasosDeTema()(a, t), r = aciertosRecientes(A.state, A.bank, a, t), llevas = `${r.aciertos} de ${r.n}`;
+  const p = pasosDeTema()(a, t);
   return h('p', { class: 'aviso ' + (p.listo ? 'listo' : 'falta'), role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
-    : r.n === DOMINIO_MIN_RESPUESTAS && r.aciertos >= 4 ? `Ya llevas ${llevas}. Para quedar listo: ${p.texto}.` : `Aún no: llevas ${llevas}; necesitas 4 de 5.`);
+    : `Aún no queda listo: ${p.texto}. Se marca con 80 % o más en su examen, o saliendo bien en su diagnóstico.`);
 }
 const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
 const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
-const LISTO_TXT = 'Un tema está listo cuando viste todos sus subtemas, aprobaste su examen (80 %), acertaste 4 de tus últimas 5 preguntas distintas y no tienes errores pendientes.';
+const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos. Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
-const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
+const botonCorregir = (p, cls) => p.corregir ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
 
 // Qué está abierto en Mi ruta: se recuerda en este dispositivo. Claves: «área» (sus temas) y «área|tema» (sus subtemas).
 const PLEGADO_LS = 'rutaPlegado';
@@ -136,7 +130,7 @@ function temaDeRuta(a, t, p) {
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
   const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
   const panel = h('div', { class: 'panel-ruta' },
-    h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
+    h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', p.listo ? null : botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
     videos.filter((v) => !v.leccion).map(enlaceVideo),
     filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
       return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
@@ -146,7 +140,7 @@ function temaDeRuta(a, t, p) {
     videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null);
   return h('li', {},
     h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
-      p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico'),
+      p.listo ? [h('span', { class: 'chip dominado' }, '✓ Listo'), botonCorregir(p, 'btn alt chico')] : botonPaso(p, t, 'btn chico'),
       flecha(a + '|' + t, false, panel, `${filas.length ? plural(filas.length, 'subtema', 'subtemas') : 'más opciones'} de ${t}`)),
     panel);
 }
