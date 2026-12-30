@@ -96,7 +96,7 @@ const BOTON_PRACTICA = 'Practicar para completarlo';
 // Al terminar una práctica de tema: si ya quedó listo o cuánto le falta.
 function finDeTema(a, t) {
   const p = pasosDeTema()(a, t), r = aciertosRecientes(A.state, A.bank, a, t), llevas = `${r.aciertos} de ${r.n}`;
-  return h('p', { class: 'aviso', role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
+  return h('p', { class: 'aviso ' + (p.listo ? 'listo' : 'falta'), role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
     : r.n === DOMINIO_MIN_RESPUESTAS && r.aciertos >= 4 ? `Ya llevas ${llevas}. Para quedar listo: ${p.texto}.` : `Aún no: llevas ${llevas}; necesitas 4 de 5.`);
 }
 const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
