@@ -149,15 +149,15 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y cómo vas en tus últimas 5 preguntas distintas de cada tema. La raya marca la meta: 4 de 5.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
       return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
-        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Últimas 5'), h('th', {}, 'Estado')),
-          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t));
+        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
+          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
               h('td', { 'data-l': 'Vistos' }, medidor(vistos, filas.length, filas.length, `${vistos} de ${filas.length}`)),
-              h('td', { 'data-l': 'Últimas 5', class: 'meta' }, medidor(r.aciertos, DOMINIO_MIN_RESPUESTAS, r.n, `${r.aciertos} de ${r.n}`)),
-              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
+              h('td', { 'data-l': 'Nota' }, nota === null ? h('small', { class: 'muted' }, r.n ? `faltan ${DOMINIO_MIN_RESPUESTAS - r.n}` : '—') : notaChip(nota)),
+              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
 async function viewProgreso() {

@@ -200,6 +200,13 @@ export function aciertosRecientes(state, bank, area, tema) {
   return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
 }
 
+// Calificación de la app (1 a 10) con las últimas 5 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.
+export function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
+  const ult = ultimasDistintas(logOf(state, bank, filtro));
+  return ult.length < minimo ? null : Math.max(1, Math.round(ult.filter((e) => e.correcta).length / ult.length * 10));
+}
+export const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
+
 // Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.
 export function porDia(log, now, n = 14) {
   const hoy = new Date(now);

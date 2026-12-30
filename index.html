@@ -82,7 +82,9 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
 .medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:.85rem;white-space:nowrap}
 table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
-td.meta .medidor .bar::after{content:'';position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--ink)}
+.nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
+.clave{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.85rem}
+.nota.bien,.clave.bien{background:#15803d;color:#fff}.nota.apenas,.clave.apenas{background:#f59e0b;color:#1f2340}.nota.mal,.clave.mal{background:#b91c1c;color:#fff}
 .bar{height:12px;background:#e9e7f6;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c,var(--primary));border-radius:999px;transition:width .4s}
 
@@ -390,6 +392,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}
 .temas-ruta details .btn{margin:6px 0}.temas-ruta .video-link{display:flex;align-items:center;min-height:44px;padding-left:34px;color:var(--primary-d);font-size:.9rem}.temas-ruta .lec-link{padding-left:14px}
 .temas-ruta .nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.temas-ruta small{display:block;color:var(--muted)}.temas-ruta summary{border-top:0;padding-left:20px;font-size:.85rem;color:var(--primary-d)}
+.fila-tema{flex-wrap:wrap}.temas-ruta .fila-tema .nm{flex-basis:120px}.fila-tema>.btn,.fila-tema>.chip{margin-left:auto}
 .punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
 .punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}.punto.por-reforzar{background:#dc2626}.punto.no-aprobado{background:#7f1d1d}
 @media(max-width:640px){
@@ -997,6 +1000,11 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
   const ult = ultimasDistintas(logOf(state, bank, (q) => q.area === area && q.tema === tema));
   return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
 }
+
+// Calificación de la app (1 a 10) con las últimas 5 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
+  const ult = ultimasDistintas(logOf(state, bank, filtro));
+  return ult.length < minimo ? null : Math.max(1, Math.round(ult.filter((e) => e.correcta).length / ult.length * 10));
+}const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
 
 // Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.function porDia(log, now, n = 14) {
   const hoy = new Date(now);
@@ -1772,15 +1780,15 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y cómo vas en tus últimas 5 preguntas distintas de cada tema. La raya marca la meta: 4 de 5.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
       return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
-        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Últimas 5'), h('th', {}, 'Estado')),
-          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t));
+        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
+          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
               h('td', { 'data-l': 'Vistos' }, medidor(vistos, filas.length, filas.length, `${vistos} de ${filas.length}`)),
-              h('td', { 'data-l': 'Últimas 5', class: 'meta' }, medidor(r.aciertos, DOMINIO_MIN_RESPUESTAS, r.n, `${r.aciertos} de ${r.n}`)),
-              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
+              h('td', { 'data-l': 'Nota' }, nota === null ? h('small', { class: 'muted' }, r.n ? `faltan ${DOMINIO_MIN_RESPUESTAS - r.n}` : '—') : notaChip(nota)),
+              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
 async function viewProgreso() {
@@ -2794,11 +2802,11 @@ function viewPracticarTemas(areaPedida) {
   const filas = rutaPlana(area).map((t) => {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t), p = paso(area, t);
     // El mismo estado y la misma acción principal que en Mi ruta; lo demás queda en «Más opciones».
-    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
+    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver, alTerminar: () => finDeTema(area, t) }) }, txt);
     const principal = !p.listo ? botonPaso(p, t, 'btn') : pool.length ? practicar('btn', 'Repasar: 10 preguntas', t) : null;
     const otras = [
       botonCorregir(p, 'btn alt'),
-      pool.length && !p.listo && p.boton !== 'Practicar' ? practicar('btn alt', 'Practicar 10') : null,
+      pool.length && !p.listo && p.boton !== BOTON_PRACTICA ? practicar('btn alt', 'Practicar 10') : null,
       pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema')
         : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
       h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];
@@ -3103,7 +3111,7 @@ function pasosDeTema(volver = '#/ruta') {
     const pool = A.bank.filter((q) => q.area === a && q.tema === t), errores = pool.filter((q) => vencidas.has(q.id));
     const flojo = faltan.find((f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo)) || faltan[0];
     const href = flojo ? enlaceLecc(a, t, flojo.titulo) : enlaceTema(a, t);
-    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver });
+    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver, alTerminar: () => finDeTema(a, t) });
     const n = errores.length, porCorregir = n ? `${plural(n, 'error', 'errores')} por corregir` : '';
     const extra = { errores: n, corregir: n ? practica('Reforzar: ' + t, errores) : null };
     const conErrores = (texto) => texto + (porCorregir ? ' · ' + porCorregir : '');
@@ -3114,11 +3122,21 @@ function pasosDeTema(volver = '#/ruta') {
     if (n) return { ...extra, color: 'en-progreso', texto: 'Tienes ' + porCorregir, boton: 'Corregir', onclick: extra.corregir };
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
     if (debiles.has(a + '|' + t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
-      return { ...extra, color: 'en-progreso', texto: 'Falta afianzar: acierta 4 de 5', boton: 'Practicar', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+      const r = aciertosRecientes(A.state, A.bank, a, t);
+      return { ...extra, color: 'en-progreso', texto: `Llevas ${r.aciertos} de ${r.n}; necesitas 4 de 5`, boton: BOTON_PRACTICA, onclick: practica('Práctica: ' + t, sample(pool, 10)) };
     }
     return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
 }
+const BOTON_PRACTICA = 'Practicar para completarlo';
+// Al terminar una práctica de tema: si ya quedó listo o cuánto le falta.
+function finDeTema(a, t) {
+  const p = pasosDeTema()(a, t), r = aciertosRecientes(A.state, A.bank, a, t), llevas = `${r.aciertos} de ${r.n}`;
+  return h('p', { class: 'aviso', role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
+    : r.n === DOMINIO_MIN_RESPUESTAS && r.aciertos >= 4 ? `Ya llevas ${llevas}. Para quedar listo: ${p.texto}.` : `Aún no: llevas ${llevas}; necesitas 4 de 5.`);
+}
+const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
+const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
 const LISTO_TXT = 'Un tema está listo cuando viste todos sus subtemas, aprobaste su examen (80 %), acertaste 4 de tus últimas 5 preguntas distintas y no tienes errores pendientes.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
@@ -3129,15 +3147,16 @@ const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('butt
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
+  const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
   return h('li', {},
-    h('div', { class: 'fila-tema' }, h('span', { class: 'punto ' + p.color }), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
+    h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
       p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
     h('details', {},
       h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
       h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
       videos.filter((v) => !v.leccion).map(enlaceVideo),
-      filas.map((f) => { const leida = visto(a, f.titulo);
-        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+      filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
+        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
           nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
           videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
       videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
@@ -3203,6 +3222,8 @@ async function viewRuta() {
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
+      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('ol', { class: 'ruta' },
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
@@ -4019,7 +4040,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'ccb9b9b2a1';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '3c99335afb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

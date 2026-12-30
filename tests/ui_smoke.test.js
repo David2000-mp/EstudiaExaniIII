@@ -628,7 +628,7 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   await render('#/ruta');
   assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
   A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
-  assert.equal(paso().split(' | ')[0], 'Practicar');
+  assert.equal(paso(), 'Practicar para completarlo | Llevas 0 de 0; necesitas 4 de 5');
   A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
      A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
   assert.ok(paso().startsWith('Corregir | Tienes 1 error'), paso());
@@ -636,6 +636,31 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   assert.equal(paso().split(' | ')[0], 'listo');
   const botones = findAll(app, (n) => n.attrs['data-paso']);
   assert.ok(botones.length > 20, 'cada tema pendiente tiene su botón a la vista, sin desplegar nada');
+});
+
+test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
+  const { app, render, A } = await boot();
+  const responde = (bien, mal) => A(`(() => { A.state = { intentos: {}, log: [] };
+    A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Álgebra').slice(0, ${bien + mal})
+      .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < ${bien}, ms: 0, now: i + 1 }); }); })()`);
+  const notas = () => findAll(app, (n) => n.tag === 'span' && /^nota /.test(n.className || '')).map((n) => n.className + ' ' + textOf(n));
+  const fin = () => textOf(A("finDeTema('matematico', 'Álgebra')"));
+  assert.deepEqual([...A('[1, 5.9, 6, 7, 8, 10].map(colorNota)')], ['mal', 'mal', 'apenas', 'apenas', 'bien', 'bien']);
+  responde(3, 1);
+  await render('#/ruta');
+  assert.ok(!notas().includes('nota bien 8'), 'con 4 preguntas el tema aún no se califica');
+  assert.match(fin(), /Aún no: llevas 3 de 4/);
+  responde(3, 2);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota apenas 6'), notas().join());
+  responde(0, 5);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota mal 1'), 'nunca menos de 1');
+  A(`filasDeTema('matematico', 'Álgebra').forEach((f) => A.vistos.set('matematico|' + f.titulo, 1)); A.aprobados.add('matematico|Álgebra'); fijaAprobados(A.aprobados)`);
+  responde(5, 0);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota bien 10'));
+  assert.match(fin(), /Tema listo/);
 });
 
 test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {

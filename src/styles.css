@@ -76,7 +76,9 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
 .medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:.85rem;white-space:nowrap}
 table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
-td.meta .medidor .bar::after{content:'';position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--ink)}
+.nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
+.clave{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.85rem}
+.nota.bien,.clave.bien{background:#15803d;color:#fff}.nota.apenas,.clave.apenas{background:#f59e0b;color:#1f2340}.nota.mal,.clave.mal{background:#b91c1c;color:#fff}
 .bar{height:12px;background:#e9e7f6;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c,var(--primary));border-radius:999px;transition:width .4s}
 
@@ -384,6 +386,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}
 .temas-ruta details .btn{margin:6px 0}.temas-ruta .video-link{display:flex;align-items:center;min-height:44px;padding-left:34px;color:var(--primary-d);font-size:.9rem}.temas-ruta .lec-link{padding-left:14px}
 .temas-ruta .nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.temas-ruta small{display:block;color:var(--muted)}.temas-ruta summary{border-top:0;padding-left:20px;font-size:.85rem;color:var(--primary-d)}
+.fila-tema{flex-wrap:wrap}.temas-ruta .fila-tema .nm{flex-basis:120px}.fila-tema>.btn,.fila-tema>.chip{margin-left:auto}
 .punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
 .punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}.punto.por-reforzar{background:#dc2626}.punto.no-aprobado{background:#7f1d1d}
 @media(max-width:640px){

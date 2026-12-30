@@ -246,11 +246,11 @@ function viewPracticarTemas(areaPedida) {
   const filas = rutaPlana(area).map((t) => {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t), p = paso(area, t);
     // El mismo estado y la misma acción principal que en Mi ruta; lo demás queda en «Más opciones».
-    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
+    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver, alTerminar: () => finDeTema(area, t) }) }, txt);
     const principal = !p.listo ? botonPaso(p, t, 'btn') : pool.length ? practicar('btn', 'Repasar: 10 preguntas', t) : null;
     const otras = [
       botonCorregir(p, 'btn alt'),
-      pool.length && !p.listo && p.boton !== 'Practicar' ? practicar('btn alt', 'Practicar 10') : null,
+      pool.length && !p.listo && p.boton !== BOTON_PRACTICA ? practicar('btn alt', 'Practicar 10') : null,
       pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema')
         : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
       h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];
