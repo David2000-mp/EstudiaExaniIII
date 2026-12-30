@@ -99,7 +99,8 @@ test('la_regresion_multiple_aparece_con_8_dias_variados', () => {
     respuesta(i % (2 + d % 3) === 0 ? i : nueva++, 9 - d, { correcta: (i + d) % 3 !== 0 })));
   const m = analizaRendimiento({ log, bank: banco, fecha: '2027-02-26', now });
   assert.equal(m.multiple.n, 10);
-  assert.ok([m.multiple.igual, m.multiple.doble].every((v) => v >= 0 && v <= 100));
+  assert.ok(Number.isFinite(m.multiple.porSemana));
+  assert.ok(!('igual' in m.multiple) && !('doble' in m.multiple), 'sin pronóstico que no se sostiene');
   assert.equal(analizaRendimiento({ log: log.slice(0, 40), bank: banco, fecha: '', now }).multiple, null);
 });
 
@@ -111,4 +112,46 @@ test('el_tiempo_de_un_examen_no_se_cuenta_dos_veces', () => {
     resp: { ['q' + i]: 'A' }, tiempos: { ['q' + i]: 60000, ['omitida' + i]: 30000 } }));
   const h = analizaRitmo({ temas: [], vistos: new Map(), abiertas: {}, log, examenes, bank: [], fecha: '', now }).habitos;
   assert.equal(h.minutosDia, 1.5);   // 1 min contestada (del registro) + 0.5 en blanco; no los 10 min de duración
+});
+
+// Azar con semilla: la simulación sale igual en cada corrida.
+const azarFijo = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const diasDe = (aciertos) => aciertos.flatMap((n, d) => Array.from({ length: 20 }, (_, i) => respuesta(i % 3, aciertos.length - 1 - d, { correcta: i < n })));
+
+test('el_rango_del_pronostico_contiene_el_nivel_real_tantas_veces_como_anuncia', () => {
+  // Alumno que no mejora ni empeora: 65 % siempre. El rango dice «8 de cada 10».
+  const r = azarFijo(7);
+  for (const dias of [6, 12, 20]) {
+    let dentro = 0, afirma = 0, anunciadas = 0, anunciadasDentro = 0;
+    for (let k = 0; k < 500; k++) {
+      const log = diasDe(Array.from({ length: dias }, () => Array.from({ length: 20 }, () => r() < 0.65).filter(Boolean).length));
+      const g = analizaRendimiento({ log, bank, fecha: '', now }).general, cae = g.bajo <= 65 && 65 <= g.alto;
+      dentro += cae; afirma += g.claro;
+      if (g.fiable) { anunciadas++; anunciadasDentro += cae; assert.ok(g.alto - g.bajo <= 30, 'solo se anuncia un rango útil'); }
+    }
+    // Con pocos días sale algo más ancho de lo anunciado (del lado prudente, y ahí casi nunca se muestra).
+    assert.ok(dentro / 500 > 0.74 && dentro / 500 < 0.9, `${dias} días: contiene el 65 % en ${dentro / 5} de cada 100`);
+    assert.ok(afirma / 500 < 0.09, `${dias} días: afirma que sube o baja en ${afirma / 5} de cada 100`);
+    if (anunciadas > 50) assert.ok(anunciadasDentro / anunciadas > 0.74, `${dias} días, anunciadas: ${anunciadasDentro} de ${anunciadas}`);
+  }
+});
+
+test('una_mejora_clara_y_sostenida_si_se_anuncia', () => {
+  const g = analizaRendimiento({ log: diasDe(Array.from({ length: 20 }, (_, d) => 6 + Math.floor(d * 0.4) + (d % 2))), bank, fecha: '', now }).general;
+  assert.ok(g.claro && g.fiable && g.porSemana > 0, JSON.stringify([g.claro, g.fiable, g.porSemana, g.bajo, g.alto]));
+});
+
+test('unos_dias_iguales_por_suerte_no_dan_un_margen_engañosamente_angosto', () => {
+  // Doce días perfectos: aun así, con 20 preguntas por día no se puede asegurar un 100 % sin margen.
+  const g = analizaRendimiento({ log: diasDe(Array(12).fill(20)), bank, fecha: '', now }).general;
+  assert.ok(g.bajo < 99.5, 'bajo = ' + g.bajo);
+  // Y entre lo que sí se muestra, con días desiguales, el rango debe cumplir lo que anuncia.
+  const r = azarFijo(11);
+  let anunciadas = 0, dentro = 0;
+  for (let k = 0; k < 4000; k++) {
+    const log = Array.from({ length: 12 }, (_, d) => Array.from({ length: 5 + Math.floor(r() * 41) }, (_, i) => respuesta(i % 3, 11 - d, { correcta: r() < 0.65 }))).flat();
+    const m = analizaRendimiento({ log, bank, fecha: '', now }).general;
+    if (m.fiable) { anunciadas++; dentro += m.bajo <= 65 && 65 <= m.alto; }
+  }
+  assert.ok(!anunciadas || dentro / anunciadas > 0.74, `anunciadas: ${dentro} de ${anunciadas}`);
 });

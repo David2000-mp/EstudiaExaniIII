@@ -579,7 +579,9 @@ test('reportar_una_pregunta_la_guarda_la_lista_no_muestra_la_clave_y_no_toca_el_
   await render('#/reportes');
   const q = A('A.bank.find((x) => x.id === Object.keys(A.reportes)[0])');
   assert.ok(textOf(app).includes(q.enunciado));
-  assert.ok(!textOf(app).includes(q.opciones[q.clave]), 'la lista no debe revelar la respuesta');
+  // La tarjeta solo lleva enunciado, motivo y «Quitar»: ni opciones ni clave. (Buscar el texto de la respuesta fallaba cuando ya venía en el enunciado.)
+  const tarjeta = findAll(app, (x) => x.className === 'reporte')[0];
+  assert.equal(textOf(tarjeta).replace(/\s+/g, ''), (q.enunciado + 'La respuesta está mal · ' + q.tema + ' · ' + A(`ORIGEN_ETIQUETA[${JSON.stringify(q.origen)}]`) + 'Quitar').replace(/\s+/g, ''), 'la lista no debe revelar la respuesta');
   findAll(app, (x) => x.tag === 'button' && textOf(x) === 'Quitar')[0].click();
   await tick();
   assert.equal(Object.keys(A('A.reportes')).length, 0);
@@ -1306,11 +1308,15 @@ test('al_terminar_un_examen_hay_reporte_de_los_subtemas_fallados', async () => {
   const { app, render, A } = await boot();
   await A("examenTema('matematico', 'Aritmética')"); await tick();
   await render('#/simulacro');
+  // La fallada es siempre una pregunta sin subtema: antes caía al azar y la prueba fallaba de vez en cuando.
+  A(`const sola = A.bank.find((q) => q.id === 'paep-III-07'), ps = EX.exam.secciones[0].preguntas, ya = ps.indexOf(sola);
+    if (ya > 0) ps[ya] = ps[0];
+    ps[0] = sola; EX.sess.tema.ids = ps.map((q) => q.id);`);
   A(`const qs = A.sesion.tema.ids.map((id) => A.bank.find((q) => q.id === id));
     qs.forEach((q, i) => { if (i === 1) return; A.sesion.resp[q.id] = i === 0 ? Object.keys(q.opciones).find((l) => l !== q.clave) : q.clave; });`);
   A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
   const reporte = () => findAll(app, (n) => n.className === 'informe')[0];
-  const fallados = A('A.sesion.tema.ids.slice(0, 2).map((id) => A.bank.find((q) => q.id === id).leccion)');
+  const fallados = A('A.sesion.tema.ids.slice(0, 2).map((id) => A.bank.find((q) => q.id === id)).map((q) => q.leccion || q.tema)');   // sin subtema, el reporte usa el tema
   assert.match(textOf(reporte()), /Reporte: qué repasar/);
   for (const nombre of fallados) assert.ok(textOf(reporte()).includes(nombre), 'la fallada y la que quedó en blanco: ' + nombre);
   assert.equal(findAll(reporte(), (n) => n.tag === 'details' && n.className === 'subtema').length, new Set(fallados).size);
@@ -1386,6 +1392,16 @@ test('las_etiquetas_no_dicen_que_los_datos_de_examenes_son_solo_de_practica', as
   assert.ok(textOf(app).includes('en práctica y en exámenes, contra lo que te toca'), 'tiempo por pregunta');
   assert.ok(textOf(app).includes('Son aciertos en la app (práctica y exámenes)'), 'gráfica de aciertos');
   assert.doesNotMatch(textOf(app), /al practicar|preguntas de práctica en un área/);
+});
+
+test('con_resultados_muy_cambiantes_no_se_anuncia_ningun_pronostico', async () => {
+  const { app, render, A } = await boot();
+  A(`const qs = A.bank.filter((q) => q.area === 'matematico');
+    A.state.log = [3, 9, 4, 8, 2, 9, 5, 7].flatMap((n, d) => Array.from({ length: 10 }, (_, i) => ({ id: qs[d * 10 + i].id, correcta: i < n, ms: 30000, now: Date.now() - (7 - d) * 86400000 })));`);
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('Todavía no se puede pronosticar'));
+  assert.ok(!textOf(app).includes('acertarías cerca de'), 'sin número inventado');
+  assert.ok(!/(suben|bajan) \d+ puntos por semana\./.test(textOf(app)), 'sin tendencia inventada');
 });
 
 test('todos_los_subtemas_tienen_su_examen_de_10_tambien_los_ya_vistos', async () => {
