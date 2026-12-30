@@ -263,7 +263,7 @@ function viewPracticarTemas(areaPedida) {
     const principal = !p.listo ? botonPaso(p, t, 'btn') : botonCorregir(p, 'btn') || (pool.length ? practicar('btn', 'Repasar: 10 preguntas', t) : null);
     const otras = [
       !p.listo ? botonCorregir(p, 'btn alt') : p.errores && pool.length ? practicar('btn alt', 'Repasar: 10 preguntas', t) : null,
-      pool.length && !p.listo ? practicar('btn alt', 'Practicar 10') : null,
+      pool.length && !p.listo && !p.baja ? practicar('btn alt', 'Practicar 10') : null,
       pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema')
         : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
       h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];

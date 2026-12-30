@@ -83,6 +83,9 @@ function pasosDeTema(volver = '#/ruta') {
     if (faltan.length || nuevo) return { ...extra, color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
       texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: conErrores('Aprueba su examen con 80 %'), boton: 'Hacer examen', onclick: () => examenTema(a, t) };
+    // La nota de color manda: con menos de 8 (4 de las últimas 5) no hay «Listo» aunque el examen esté aprobado.
+    const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+    if (nota !== null && nota < 8) return { ...extra, baja: true, color: 'en-progreso', texto: conErrores(`Tu nota es ${nota}; necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
     // Los errores pendientes no quitan el «Listo»: salen como aviso, con su botón.
     return { ...extra, color: 'dominado', texto: n ? `${plural(n, 'error', 'errores')} por repasar` : filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
@@ -91,12 +94,12 @@ function pasosDeTema(volver = '#/ruta') {
 function finDeTema(a, t) {
   const p = pasosDeTema()(a, t);
   return h('p', { class: 'aviso ' + (p.listo ? 'listo' : 'falta'), role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
-    : `Aún no queda listo: ${p.texto}. Se marca con 80 % o más en su examen, o saliendo bien en su diagnóstico.`);
+    : `Aún no queda listo: ${p.texto}.${p.baja ? '' : ' Se marca con 80 % o más en su examen, o saliendo bien en su diagnóstico.'}`);
 }
 const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
 const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
-const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos. Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
+const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos; y además su nota de color es 8 o más (4 de tus últimas 5 preguntas). Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
