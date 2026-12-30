@@ -523,6 +523,19 @@ test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
   assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
 });
 
+test('mi_ruta_siempre_en_orden_de_estudio', async () => {
+  const { app, render, A } = await boot();
+  A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < 3, ms: 0, now: Date.now() }); })`);
+  A("A.temaEnCurso = { k: 'matematico|Cálculo', t: 1 }");   // quedó guardado un tema del final
+  await render('#/ruta');
+  const estacion = findAll(app, (n) => n.attrs && n.attrs['data-area'] === 'matematico')[0];
+  const temas = findAll(estacion, (n) => n.attrs && n.attrs['data-paso'] !== undefined).map((n) => n.attrs['data-paso']);
+  assert.deepEqual(temas, [...A("rutaPlana('matematico')")]);
+  const hoy = A('accionHoy(Date.now())');
+  assert.equal(hoy.tema, A(`rutaPlana('${hoy.area}')[0]`), '«Hoy te toca» tampoco brinca temas anteriores');
+});
+
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
   const { app, render, A } = await boot();
   await A(`(async () => {

@@ -117,8 +117,8 @@ export const pesoTema = (area, tema, temasDelArea) => area === 'ingles' ? 0
   : area === 'metodologia' ? (FUNDAMENTOS.includes(tema) ? 10 / 2 : 20 / 3) : 30 / temasDelArea;
 
 // Orden de estudio de lo que falta dominar: peso × (lo que falta). Sin respuestas, falta = 0.5.
-// Las áreas se turnan según esos puntos; dentro de un área se respeta la ruta (primero lo flojo o sin medir, para no saltarse requisitos).
-// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no se mueve del primer lugar hasta dominarlo.
+// Las áreas se turnan según esos puntos; dentro de un área manda el orden de la ruta, para no saltarse requisitos.
+// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no cede el primer lugar a otra materia hasta dominarlo.
 export function ordenEstudio(state, bank, temas, enCurso) {
   const cuantos = {};
   temas.forEach(([a]) => { cuantos[a] = (cuantos[a] || 0) + 1; });
@@ -128,10 +128,10 @@ export function ordenEstudio(state, bank, temas, enCurso) {
     return { area, tema, i, aciertos, n: ult.length, falta, puntos: pesoTema(area, tema, cuantos[area]) * falta, ...topicMastery(state, bank, area, tema) };
   }).filter((f) => f.estado !== 'dominado');
   const porRuta = {};
-  [...filas].sort((x, y) => (x.falta < 0.5) - (y.falta < 0.5) || x.i - y.i).forEach((f) => (porRuta[f.area] ||= []).push(f));
+  filas.forEach((f) => (porRuta[f.area] ||= []).push(f));   // filas ya viene en el orden de la ruta
   const orden = [...filas].sort((x, y) => y.puntos - x.puntos || x.i - y.i).map((f) => porRuta[f.area].shift());
   const k = orden.findIndex((f) => f.area + '|' + f.tema === enCurso);
-  if (k > 0) orden.unshift(...orden.splice(k, 1));
+  if (k > 0 && !orden.slice(0, k).some((f) => f.area === orden[k].area)) orden.unshift(...orden.splice(k, 1));   // nunca brinca un tema anterior de su materia
   return orden;
 }
 
