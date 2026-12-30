@@ -595,6 +595,9 @@ details.reportar>summary::after{content:none}
 .pasos-hoy span{flex:none;font-size:.85rem}
 
 /* ---- fórmulas ---- */
+.buscador{margin:0 0 14px}.buscador .busca-formula{margin:0}.buscador p:empty,.resultados:empty{display:none}
+.resultados{list-style:none;padding:0;margin:8px 0 0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.resultados a{display:block;min-height:44px;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none}.resultados small{display:block;color:var(--muted)}
 .busca-formula{display:block;box-sizing:border-box;width:100%;max-width:480px;min-height:44px;margin:0 0 12px;padding:0 14px;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
 details.formulas>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 details.formulas>summary small{color:var(--muted);font-weight:400}
@@ -1853,6 +1856,29 @@ function viewMas() {
     h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href)).map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
       MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
+const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const BUSCA_MAX = 20;
+// Busca temas y subtemas, sin importar acentos ni mayúsculas, y lleva a su lección. No cambia el progreso.
+function buscadorTemas() {
+  const filas = temasDeRuta().flatMap(([a, t]) => [
+    { titulo: t, donde: AREA_NOMBRE[a], enlace: enlaceTema(a, t), extra: AREA_NOMBRE[a] },
+    ...filasDeTema(a, t).map((f) => ({ titulo: f.titulo, donde: `${AREA_NOMBRE[a]} · ${t}`, enlace: `${enlaceTema(a, t)}/${encodeURIComponent(f.titulo)}`, extra: f.objetivo || '' }))]);
+  const lista = h('ul', { class: 'resultados' }), aviso = h('p', { class: 'muted', role: 'status' });
+  const busca = (e) => {
+    const palabras = sinAcentos(e.target.value).split(/\s+/).filter(Boolean);
+    const tiene = (texto) => palabras.every((p) => sinAcentos(texto).includes(p));
+    // Primero lo que coincide en el nombre; después lo que solo coincide en la materia o el objetivo.
+    const halladas = !palabras.length ? [] : filas.filter((f) => tiene(`${f.titulo} ${f.extra}`)).sort((a, b) => tiene(b.titulo) - tiene(a.titulo));
+    lista.replaceChildren(...halladas.slice(0, BUSCA_MAX).map((f) => h('li', {}, h('a', { href: f.enlace }, f.titulo, h('small', {}, f.donde)))));
+    aviso.replaceChildren(!palabras.length ? '' : !halladas.length ? 'Ningún tema coincide.'
+      : halladas.length > BUSCA_MAX ? `Se muestran ${BUSCA_MAX} de ${halladas.length}: escribe algo más.` : '');
+  };
+  return h('div', { class: 'buscador' },
+    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema: porcentajes, ensayo…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
+    lista, aviso);
+}
+
 function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
@@ -2975,7 +3001,7 @@ function estadoVisible(a, t) {
 const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
-  page('#/aula', h('h1', {}, 'Aula de estudio'),
+  page('#/aula', h('h1', {}, 'Aula de estudio'), buscadorTemas(),
     h('div', { class: 'tabs bloques' }, BLOQUES.map(([k, href, txt]) => h('a', { class: 'btn' + (k === bloque ? '' : ' alt'), href }, txt))), ...cuerpo);
   const activa = document.querySelector && document.querySelector('.chips .btn:not(.alt)');   // que se vea en qué materia estás
   if (activa && activa.parentNode) activa.parentNode.scrollLeft = activa.offsetLeft - activa.parentNode.offsetLeft - 14;
@@ -3660,7 +3686,7 @@ async function viewRuta() {
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
         panel));
   };
-  page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
+  page('#/ruta', h('h1', {}, 'Mi ruta de estudio'), buscadorTemas(),
     // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
     h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
     h('section', { class: 'siguiente plan' }, h('div', {},
@@ -4542,7 +4568,6 @@ function viewSesion() {
 ;
 // Solo las fórmulas de las tarjetas, por tema y en el orden de la ruta. Consultarlas no cambia el progreso.
 const nombreFormula = (c) => c.frente.replace(/^Fórmula:\s*/, '').replace(/\.?\s*¿Cuál es y qué significa cada parte\?$/, '');
-const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function viewFormulas() {
   const lista = A.tarjetas.filter((c) => c.tipo === 'formula').map(conEdiciones)
@@ -4602,7 +4627,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'e064f443f0';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'fdf5d2584a';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

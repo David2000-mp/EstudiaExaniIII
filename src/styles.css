@@ -589,6 +589,9 @@ details.reportar>summary::after{content:none}
 .pasos-hoy span{flex:none;font-size:.85rem}
 
 /* ---- fórmulas ---- */
+.buscador{margin:0 0 14px}.buscador .busca-formula{margin:0}.buscador p:empty,.resultados:empty{display:none}
+.resultados{list-style:none;padding:0;margin:8px 0 0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.resultados a{display:block;min-height:44px;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none}.resultados small{display:block;color:var(--muted)}
 .busca-formula{display:block;box-sizing:border-box;width:100%;max-width:480px;min-height:44px;margin:0 0 12px;padding:0 14px;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
 details.formulas>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 details.formulas>summary small{color:var(--muted);font-weight:400}

@@ -15,7 +15,7 @@ function estadoVisible(a, t) {
 const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema || rutaPlana(a)[0];
 
 function paginaEstudio(bloque, ...cuerpo) {
-  page('#/aula', h('h1', {}, 'Aula de estudio'),
+  page('#/aula', h('h1', {}, 'Aula de estudio'), buscadorTemas(),
     h('div', { class: 'tabs bloques' }, BLOQUES.map(([k, href, txt]) => h('a', { class: 'btn' + (k === bloque ? '' : ' alt'), href }, txt))), ...cuerpo);
   const activa = document.querySelector && document.querySelector('.chips .btn:not(.alt)');   // que se vea en qué materia estás
   if (activa && activa.parentNode) activa.parentNode.scrollLeft = activa.offsetLeft - activa.parentNode.offsetLeft - 14;
