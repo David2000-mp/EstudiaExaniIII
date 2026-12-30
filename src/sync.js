@@ -64,8 +64,13 @@ export function unirSnapshots(a, b) {
   // Apuntes (notas y subrayados): por pantalla gana el cambio más reciente, así borrar también se propaga.
   const apuntes = { ...(b.apuntes || {}) };
   for (const [k, v] of Object.entries(a.apuntes || {})) if (!apuntes[k] || v.ts >= apuntes[k].ts) apuntes[k] = v;
-  return { ...(Object.keys(apuntes).length ? { apuntes } : {}), ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
-    fechaExamen, hist: { ...(b.hist || {}), ...(a.hist || {}) } };
+  // Preguntas vistas en exámenes sin terminar: se suman; las de un examen terminado ya están en el historial.
+  const hist = { ...(b.hist || {}), ...(a.hist || {}) }, expuestas = { ...(b.expuestas || {}) };
+  for (const [k, v] of Object.entries(a.expuestas || {})) expuestas[k] = { ...expuestas[k], ...v, ids: [...new Set([...((expuestas[k] || {}).ids || []), ...v.ids])] };
+  for (const k of Object.keys(expuestas)) if (hist['hist-' + k]) delete expuestas[k];
+  // ...b y ...a primero: lo que guarde una versión más nueva de la app no se pierde al unir desde esta.
+  return { ...b, ...a, expuestas, ...(Object.keys(apuntes).length ? { apuntes } : {}), ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+    fechaExamen, hist };
 }
 
 // shortcut: los dibujos viajan dentro del progreso sincronizado (el servidor rechaza más de 1 MB); si hacen falta más, guardarlos aparte.

@@ -236,6 +236,12 @@ function resumeExam(sess) {
   paintExam();
 }
 
+// Lo que ya se te mostró en un examen cuenta como visto aunque lo abandones. Se guarda aparte porque «actual» se sobrescribe.
+function anotaExpuesta(sess, id) {
+  const e = ((A.expuestas ||= {})[sess.id] ||= { ids: [], ...(sess.final ? { final: true } : {}) });
+  if (!e.ids.includes(id)) { e.ids.push(id); A.store.put('config', 'expuestas', A.expuestas); }
+}
+
 async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
 
 // Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
@@ -275,6 +281,7 @@ function paintExam() {
   if (!sec.preguntas.length) return nextSection();
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   mirando = { sess, id: q.id, desde: document.visibilityState === 'hidden' ? null : Date.now() };
+  anotaExpuesta(sess, q.id);
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
   page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
@@ -366,6 +373,7 @@ async function finishExam() {
   const registro = { ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
     solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc, tiempos };  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'hist-' + sess.id, registro);
+  if ((A.expuestas || {})[sess.id]) { delete A.expuestas[sess.id]; await A.store.put('config', 'expuestas', A.expuestas); }
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);

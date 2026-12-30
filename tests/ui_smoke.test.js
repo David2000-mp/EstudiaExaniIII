@@ -1478,3 +1478,19 @@ test('mi_ruta_deja_los_videos_dentro_de_cada_tema', async () => {
   await render('#/videos');
   assert.ok(textOf(app).includes('curso completo de matemáticas'));
 });
+
+test('lo_visto_en_un_examen_abandonado_queda_guardado_y_se_une_entre_equipos', async () => {
+  const { render, A } = await boot();
+  await A('examenFinal()'); await tick();
+  await render('#/simulacro');
+  const guardado = async () => JSON.parse(await A("A.store.get('config', 'expuestas').then((v) => JSON.stringify(v || {}))"));
+  const id = A('EX.exam.secciones[0].preguntas[0].id'), sesion = A('EX.sess.id');
+  assert.deepEqual(await guardado(), { [sesion]: { ids: [id], final: true } });
+  const u = JSON.parse(A(`JSON.stringify(unirSnapshots(
+    { expuestas: { 1: { ids: ['a'] }, 3: { ids: ['z'] } } },
+    { expuestas: { 1: { ids: ['b'], final: true }, 2: { ids: ['c'] } }, hist: { 'hist-3': {} }, algoNuevo: 7 }))`));
+  assert.deepEqual(u.expuestas, { 1: { ids: ['b', 'a'], final: true }, 2: { ids: ['c'] } }, 'se suman; lo ya terminado vive en el historial');
+  assert.equal(u.algoNuevo, 7, 'lo que esta versión no conoce no se borra');
+  A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  assert.deepEqual(await guardado(), {}, 'al terminar, sus preguntas ya están en el historial');
+});
