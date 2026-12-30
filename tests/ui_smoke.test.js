@@ -1375,3 +1375,15 @@ test('una_pantalla_olvidada_no_suma_horas_de_estudio_en_examen_ni_en_practica', 
   findAll(app, (n) => n.className === 'op')[0].click(); await tick();
   assert.equal(A('A.state.log').at(-1).ms, 300000, 'también en práctica');
 });
+
+test('las_etiquetas_no_dicen_que_los_datos_de_examenes_son_solo_de_practica', async () => {
+  const { app, render, A } = await boot();
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('10 preguntas con tiempo medido en un área'), 'sin datos');
+  A(`const qs = A.bank.filter((q) => q.area === 'matematico').slice(0, 80);
+    A.state.log = qs.map((q, i) => ({ id: q.id, correcta: i % 3 > 0, ms: 40000, now: Date.now() - (9 - Math.floor(i / 8)) * 86400000 }));`);
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('en práctica y en exámenes, contra lo que te toca'), 'tiempo por pregunta');
+  assert.ok(textOf(app).includes('Son aciertos en la app (práctica y exámenes)'), 'gráfica de aciertos');
+  assert.doesNotMatch(textOf(app), /al practicar|preguntas de práctica en un área/);
+});
