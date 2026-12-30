@@ -223,6 +223,37 @@ function cajaModelos(m) {
         h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
+// Modelos en la sombra: se entrenan y se examinan al abrir esta caja; solo predicen si le ganan a tu promedio reciente.
+function cajaAprendizaje() {
+  const cuerpo = h('div', {}, h('p', { class: 'muted' }, 'Calculando con tu estudio…'));
+  let hecho = false;
+  const abre = async (e) => {
+    if (!e.target.open || hecho) return;
+    hecho = true;
+    const repasos = await A.store.all('tarjetas');
+    await new Promise((r) => setTimeout(r));   // que se vea «Calculando…» antes de entrenar
+    const m = entrenaModelos({ log: A.state.log, bank: A.bank, repasos, now: Date.now() });
+    const flojos = m.respuestas.activo ? [...m.respuestas.subtemas].filter(([, s]) => s.n >= 5 && s.p < 0.8).sort((a, b) => a[1].p - b[1].p).slice(0, 5) : [];
+    cuerpo.replaceChildren(
+      h('h3', {}, 'Con tus preguntas'), h('p', {}, estadoModelo(m.respuestas, 'respuestas')),
+      flojos.length ? h('div', {}, h('p', {}, 'Donde es más probable que falles una pregunta nueva:'),
+        h('ol', {}, flojos.map(([k, s]) => h('li', {}, `${k.slice(k.indexOf('|') + 1)} · ${Math.round(s.p * 100)} % de acertar`))),
+        h('p', { class: 'muted' }, 'Si no coincide con la gráfica de «Ver más», este cálculo es el que mejor predijo tus respuestas.'))
+        : h('p', {}, m.respuestas.activo ? 'En los subtemas con 5 respuestas o más, ninguno baja de 80 %.' : ''),
+      h('h3', {}, 'Con tus tarjetas'), h('p', {}, estadoModelo(m.tarjetas, 'repasos de tarjetas ya vistas')),
+      h('p', {}, m.tarjetas.recuerdo === null ? '' : `Hoy recordarías cerca del ${Math.round(m.tarjetas.recuerdo * 100)} % de tus tarjetas repasadas.`),
+      h('p', { class: 'muted' }, 'Aprende de lo guardado en este dispositivo y se vuelve a examinar cada vez que lo abres. Si deja de acertar más que tu promedio, se apaga solo. No es una calificación de Ceneval.'));
+  };
+  return h('details', { class: 'temario', ontoggle: abre }, h('summary', {}, 'La app aprende de tu estudio'), cuerpo);
+}
+
+function estadoModelo(m, que) {
+  if (m.activo) return `Activo. Se puso a prueba con ${m.evaluadas} ${que} que no había visto y predijo mejor que tu promedio reciente.`;
+  if (m.perdida !== null) return `Aprendiendo. Con ${m.evaluadas} ${que} de prueba todavía no predice mejor que tu promedio reciente, así que no muestra nada.`;
+  if (m.faltan) return `Reuniendo datos: faltan ${m.faltan} ${que}, repartidos en varios días.`;
+  return `Reuniendo datos: faltan ${que} en más días distintos.`;
+}
+
 // Probabilidad de acertar una pregunta nueva de cada subtema (regresión logística), de la más baja a la más alta.
 function graficaProbabilidad(prob) {
   const titulo = h('h2', {}, 'Probabilidad de acertar, por subtema');
@@ -331,7 +362,7 @@ async function viewEstadisticas(cual) {
     cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaProyeccion(ritmo, fecha),
       h('details', { class: 'temario' }, h('summary', {}, 'Ver más: aciertos, tiempo, repasos y hábitos'), graficaAciertos(modelos, fecha),
         graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
-        graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo))];
+        graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo)), cajaAprendizaje()];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
   else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
