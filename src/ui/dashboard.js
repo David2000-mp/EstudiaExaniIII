@@ -24,6 +24,7 @@ async function viewDashboard() {
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
       h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'intento', 'intentos')}.` : 'Empecemos por saber dónde estás.'}`),
+      total ? lineaCalificacion() : null,
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('div', { class: 'acciones' },
         hoy.tipo === 'diagnostico' ? hoy.boton() : [h('a', { class: 'btn', href: '#/sesion' }, 'Sesión de hoy (≈20 min)'), h('span', { class: 'secundaria' }, hoy.boton())],
@@ -223,19 +224,32 @@ function cajaModelos(m) {
         h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
-// Cuántos aciertos se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
+const estimaHoy = () => aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now() });
+const faltanTxt = (e) => e.faltan.map((f) => `${f.faltan} preguntas nuevas de ${AREA_NOMBRE[f.area]}`).join(', ');
+const provisional = (e) => (e.faltan.length ? ` (provisional: con ${e.conDatos} de ${e.deAreas} áreas)` : '');
+
+// Renglón de Inicio: la calificación estimada a la vista.
+function lineaCalificacion() {
+  const e = estimaHoy();
+  return h('p', {}, h('b', {}, 'Calificación estimada en la app: '),
+    e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `,
+    h('a', { href: '#/estadisticas' }, 'Ver detalle'));
+}
+
+// La calificación y los aciertos que se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
 function cajaEstimado() {
-  const e = aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now() });
-  return h('div', { class: 'graf' }, h('h2', {}, 'Aciertos estimados en tu examen'),
-    e.esperados === null
-      ? h('p', {}, `Faltan datos para darte el total: contesta ${e.faltan.map((f) => `${f.faltan} preguntas nuevas de ${AREA_NOMBRE[f.area]}`).join(', ')}.`)
-      : h('p', {}, h('b', {}, `Si presentaras hoy: cerca de ${Math.round(e.esperados)} de ${e.de} (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)),
+  const e = estimaHoy();
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tu calificación estimada'),
+    e.calificacion === null ? h('p', {}, `Faltan datos para calcularla: contesta ${faltanTxt(e)}.`)
+      : h('p', {}, h('b', {}, `Hoy: ${e.calificacion.toFixed(1)} de 10${provisional(e)}.`)),
+    e.esperados !== null ? h('p', {}, `En un examen serían cerca de ${Math.round(e.esperados)} de ${e.de} aciertos (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)
+      : e.calificacion !== null ? h('p', {}, `Para la completa contesta ${faltanTxt(e)}.`) : null,
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       e.areas.map((f) => h('tr', {}, h('td', {}, AREA_NOMBRE[f.area] + (f.area === 'ingles' ? ' · no suma' : '')),
         h('td', { style: 'white-space:nowrap' }, f.esperados === null ? 'faltan datos' : `${Math.round(f.esperados)} de ${f.de}`)))),
-    h('p', { class: 'muted' }, 'Calculado con tus últimas preguntas nuevas de cada área.'
-      + (e.sinVer ? ` No has contestado nada de ${plural(e.sinVer, 'subtema', 'subtemas')}: al verlos, el número puede cambiar.` : '')
-      + ' Son preguntas de la app, no es una calificación de Ceneval.'));
+    h('p', { class: 'muted' }, 'Se actualiza con cada examen y práctica: cuenta las preguntas que contestas por primera vez. Las repetidas no, porque ya viste la respuesta; las tarjetas tampoco, porque te calificas tú.'
+      + (e.sinVer ? ` No has contestado nada de ${plural(e.sinVer, 'subtema', 'subtemas')}: al verlos, puede cambiar.` : '')
+      + ' Sale de preguntas de la app; no es una calificación de Ceneval.'));
 }
 
 // Modelos en la sombra: se entrenan y se examinan al abrir esta caja; solo predicen si le ganan a tu promedio reciente.

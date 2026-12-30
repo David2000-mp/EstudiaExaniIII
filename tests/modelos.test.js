@@ -91,3 +91,12 @@ test('si a un área le faltan preguntas no da un total, dice cuántas faltan', (
   assert.deepEqual(e.faltan, [{ area: 'matematico', faltan: 15 }]);
   assert.equal(Math.round(e.areas.find((a) => a.area === 'lectora').esperados), 23);
 });
+
+test('la calificación es de 0 a 10; con áreas sin datos sale provisional con las que sí hay', () => {
+  const completa = aciertosEstimados({ log: AREAS_EXAMEN.flatMap((a) => contesta(a, 40, 30)), bank: bancoExamen, now: AHORA });
+  assert.deepEqual([completa.calificacion.toFixed(1), completa.conDatos], ['7.4', 4]);
+  const parcial = aciertosEstimados({ log: [...contesta('metodologia', 40, 30), ...contesta('lectora', 40, 30)], bank: bancoExamen, now: AHORA });
+  assert.deepEqual([parcial.calificacion.toFixed(1), parcial.conDatos, parcial.esperados], ['7.4', 2, null]);
+  const nada = aciertosEstimados({ log: contesta('lectora', 5, 5), bank: bancoExamen, now: AHORA });
+  assert.deepEqual([nada.calificacion, nada.conDatos], [null, 0]);
+});
