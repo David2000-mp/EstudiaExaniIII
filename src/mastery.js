@@ -194,6 +194,21 @@ export function rachaDias(log, now) {
   return n;
 }
 
+// De las últimas 5 preguntas distintas del tema, cuántas acertaste (la ventana que decide el dominio).
+export function aciertosRecientes(state, bank, area, tema) {
+  const ult = ultimasDistintas(logOf(state, bank, (q) => q.area === area && q.tema === tema));
+  return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
+}
+
+// Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.
+export function porDia(log, now, n = 14) {
+  const hoy = new Date(now);
+  const dias = Array.from({ length: n }, (_, i) => ({ fecha: new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - (n - 1 - i), 12).getTime(), n: 0, ok: 0 }));
+  const por = new Map(dias.map((d) => [claveDia(d.fecha), d]));
+  for (const e of log) { const d = por.get(claveDia(e.now)); if (d) { d.n += 1; if (e.correcta) d.ok += 1; } }
+  return dias;
+}
+
 // Diagnóstico por temas: nivel según los aciertos del tema (los en blanco cuentan como fallo).
 export const nivelDiagnostico = (aciertos, total) => !total ? 'sin-datos' : aciertos / total < 0.5 ? 'estudiar' : aciertos / total < 0.8 ? 'reforzar' : 'bien';
 

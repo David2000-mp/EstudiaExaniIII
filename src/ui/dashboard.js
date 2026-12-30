@@ -98,9 +98,71 @@ function tuAvance() {
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
 }
 
+// Gráficas de Progreso: cuatro preguntas, cuatro dibujos. Son cajas de HTML, sin librerías.
+const ESTADOS_GRAF = [['listo', 'Listos'], ['progreso', 'En progreso'], ['corregir', 'Por corregir'], ['nuevo', 'Sin empezar']];
+const estadoGraf = (p) => p.listo ? 'listo' : p.errores || p.color === 'no-aprobado' ? 'corregir' : p.color === 'sin-iniciar' ? 'nuevo' : 'progreso';
+
+function graficaEstados(temas, paso) {
+  const cuantos = Object.fromEntries(ESTADOS_GRAF.map(([k]) => [k, 0]));
+  temas.forEach(([a, t]) => { cuantos[estadoGraf(paso(a, t))] += 1; });
+  const hay = ESTADOS_GRAF.filter(([k]) => cuantos[k]);
+  return h('div', { class: 'graf' }, h('h2', {}, `Cómo vas: ${cuantos.listo} de ${temas.length} temas listos`),
+    h('div', { class: 'pila', role: 'img', 'aria-label': hay.map(([k, t]) => `${t}: ${cuantos[k]}`).join(', ') }, hay.map(([k]) => h('span', { class: 'e-' + k, style: `flex:${cuantos[k]}` }, cuantos[k]))),
+    h('ul', { class: 'leyenda' }, hay.map(([k, t]) => h('li', {}, h('i', { class: 'e-' + k }), t))));
+}
+
+// Columnas de los últimos 14 días. valor(dia) -> número o null (no se dibuja); se rotulan hoy y el mayor.
+function columnas(dias, valor, tope, texto, meta) {
+  const vals = dias.map(valor), mayor = vals.indexOf(Math.max(...vals.filter((v) => v !== null)));
+  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
+    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos suficientes' : texto(vals[i])}` },
+      h('div', { class: 'pl' }, vals[i] && (i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
+      h('small', {}, new Date(d.fecha).getDate()))));
+}
+const diaCorto = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+const POCAS = 5;   // con menos respuestas, el porcentaje de un día engaña
+
+function graficaDias() {
+  if (!A.state.log.length) return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'), h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus gráficas cuando practiques.'));
+  const dias = porDia(A.state.log, Date.now()), tope = Math.max(1, ...dias.map((d) => d.n));
+  return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'),
+    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n, tope, (v) => String(v)),
+    h('h3', {}, 'Aciertos por día'), columnas(dias, (d) => d.n >= POCAS ? Math.round(d.ok / d.n * 100) : null, 100, (v) => v + ' %', true),
+    h('p', { class: 'muted' }, `Del ${diaCorto(dias[0].fecha)} al ${diaCorto(dias[dias.length - 1].fecha)}. La raya punteada es 80 %. Los días con menos de ${POCAS} respuestas no se pintan en aciertos.`),
+    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos')),
+      dias.filter((d) => d.n).map((d) => h('tr', {}, h('td', {}, diaCorto(d.fecha)), h('td', {}, d.n), h('td', {}, d.ok))))));
+}
+
+// Peso del tema en el examen × lo que fallarías hoy (sin datos, la mitad).
+function graficaPrioridad(temas, paso) {
+  const porArea = {}; temas.forEach(([a]) => { porArea[a] = (porArea[a] || 0) + 1; });
+  const filas = temas.filter(([a, t]) => !paso(a, t).listo).map(([a, t]) => { const r = aciertosRecientes(A.state, A.bank, a, t);
+    return { a, t, v: pesoTema(a, t, porArea[a]) * (1 - (r.aciertos + 1) / (r.n + 2)) }; }).filter((f) => f.v > 0).sort((x, y) => y.v - x.v).slice(0, 5);
+  if (!filas.length) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Dónde ganas más si estudias'),
+    h('p', { class: 'muted' }, 'Preguntas del examen que hoy tienes en riesgo, según lo que pesa cada tema y lo que fallas. Es una estimación de la app, no una calificación.'),
+    filas.map((f) => h('div', { class: 'hbar' }, h('a', { href: enlaceTema(f.a, f.t) }, f.t, h('small', {}, AREA_NOMBRE[f.a])),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f.v / filas[0].v * 100)}%` })), h('em', {}, '≈ ' + uno(f.v)))));
+}
+
+const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span', { class: 'bar' }, h('i', { style: `width:${total ? Math.round(v / total * 100) : 0}%` })), h('em', {}, de ? texto : '—'));
+function mapaTemas(paso) {
+  const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
+  return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y cómo vas en tus últimas 5 preguntas distintas de cada tema. La raya marca la meta: 4 de 5.'),
+    ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
+      return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
+        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Últimas 5'), h('th', {}, 'Estado')),
+          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t));
+            return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
+              h('td', { 'data-l': 'Vistos' }, medidor(vistos, filas.length, filas.length, `${vistos} de ${filas.length}`)),
+              h('td', { 'data-l': 'Últimas 5', class: 'meta' }, medidor(r.aciertos, DOMINIO_MIN_RESPUESTAS, r.n, `${r.aciertos} de ${r.n}`)),
+              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
+}
+
 async function viewProgreso() {
   const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
-  const stats = areaStats(A.state, A.bank);
+  const paso = pasosDeTema(), deRuta = temasDeRuta();
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
     if (!confirm('Importar reemplaza TODO el progreso de este dispositivo por el del archivo. ¿Continuar?')) { e.target.value = ''; return; }
@@ -111,13 +173,8 @@ async function viewProgreso() {
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), detalleRitmo(ritmo), tuAvance(),
-    h('h2', {}, 'Precisión por área'),
-    ORDEN_AREAS.map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
-    h('h2', {}, 'Temas'),
-    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Intentos'), h('th', {}, 'Precisión')),
-      temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + estadoVisible(a, t) }, ESTADO_TXT[estadoVisible(a, t)])), h('td', { 'data-l': 'Intentos' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
+  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo),
+    graficaEstados(deRuta, paso), graficaDias(), graficaPrioridad(deRuta, paso), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;

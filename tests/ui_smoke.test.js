@@ -484,6 +484,22 @@ test('revisar_un_diagnostico_general_vuelve_a_mostrar_que_estudiar', async () =>
   assert.ok(textOf(app).includes('Qué estudiar') && textOf(app).includes('Riesgo de fallo'));
 });
 
+test('progreso_dibuja_temas_dias_y_prioridades', async () => {
+  const { app, render, A } = await boot();
+  await render('#/progreso');
+  assert.ok(textOf(app).includes('Mapa de temas') && textOf(app).includes('Aún no hay respuestas'));
+  A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Álgebra').slice(0, 5)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < 4, ms: 0, now: Date.now() }); })`);
+  await render('#/progreso');
+  assert.deepEqual({ ...A("aciertosRecientes(A.state, A.bank, 'matematico', 'Álgebra')") }, { aciertos: 4, n: 5 });
+  const dias = A('porDia(A.state.log, Date.now())');
+  assert.deepEqual([dias.length, dias[13].n, dias[13].ok, dias[12].n], [14, 5, 4, 0]);
+  const tramos = findAll(app, (n) => n.tag === 'span' && /^e-/.test(n.className || ''));
+  assert.equal(tramos.reduce((s, n) => s + Number(textOf(n)), 0), A('temasDeRuta().length'), 'la barra reparte todos los temas');
+  assert.ok(['Dónde ganas más', 'Preguntas por día', 'Aciertos por día'].every((t) => textOf(app).includes(t)));
+  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(textOf(app)));
+});
+
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
   const { app, render, A } = await boot();
   await A(`(async () => {

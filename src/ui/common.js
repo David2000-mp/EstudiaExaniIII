@@ -193,7 +193,3 @@ function videosDe(area, tema, leccion) {
   return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, propios.length ? 4 : 2);
 }
 
-function barra(valor, etiqueta) {
-  return h('div', { class: 'barra' }, h('span', {}, etiqueta),
-    h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(valor * 100)}%` })), h('em', {}, pct(valor)));
-}
