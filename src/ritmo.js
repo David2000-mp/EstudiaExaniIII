@@ -97,5 +97,24 @@ export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fec
     tendencia: semana.estudiados > anterior.estudiados ? 'sube' : semana.estudiados < anterior.estudiados ? 'baja' : 'igual',
   };
   const ritmoTemas = temasHechos.filter((t) => t.cuando > now - ventana * DIA).length / ventana;
-  return { avance, hoy, semana, anterior, ritmo, ritmoTemas, ventana, dias, meta, escenarios, estado, habitos };
+  const logrados = dom.map(([, t]) => t).sort((a, b) => a - b);
+  return { avance, hoy, semana, anterior, ritmo, ritmoTemas, ventana, dias, meta, escenarios, estado, habitos, logrados };
+}
+
+// Puntos de la gráfica: lo dominado hasta hoy y, desde hoy, cada escenario hasta el examen (sin fecha: hasta terminar, máximo 120 días).
+export function curvaRitmo(r, fecha, now) {
+  const { total, dominados } = r.avance, examen = fecha ? new Date(fecha + 'T00:00:00').getTime() : 0, hayExamen = examen > now;
+  const termina = r.escenarios[1].termina;
+  const fin = hayExamen ? examen : Math.max(now + 7 * DIA, Math.min(termina || now + 30 * DIA, now + 120 * DIA));
+  const ini = Math.min(r.logrados.length ? r.logrados[0] - DIA : now, now - 7 * DIA);
+  const real = [];
+  for (let t = ini; t < now; t += DIA) real.push([t, r.logrados.filter((x) => x <= t).length]);
+  real.push([now, dominados]);
+  const escenarios = r.escenarios.map((e) => {
+    const porDia = e.porSemana / 7, lleno = porDia ? now + (total - dominados) / porDia * DIA : Infinity;
+    // Con fecha, el último punto es el mismo «Temario al examen» de la tabla.
+    const alFinal = hayExamen ? e.cubre * total : Math.min(total, dominados + porDia * (fin - now) / DIA);
+    return { nombre: e.nombre, puntos: lleno < fin ? [[now, dominados], [lleno, total], [fin, total]] : [[now, dominados], [fin, alFinal]] };
+  });
+  return { ini, fin, hayExamen, real, escenarios };
 }

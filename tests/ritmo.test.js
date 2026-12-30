@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analizaRitmo } from '../src/ritmo.js';
+import { analizaRitmo, curvaRitmo } from '../src/ritmo.js';
 
 const DIA = 86400000, now = new Date(2027, 0, 29, 12).getTime();
 const temas = [{ id: 't1', subtemas: ['a|1', 'a|2'] }, { id: 't2', subtemas: ['a|3', 'a|4', 'a|5', 'a|6', 'a|7', 'a|8', 'a|9', 'a|10'] }];
@@ -42,4 +42,16 @@ test('habits_come_from_sessions_exams_and_answer_times', () => {
   assert.equal(h.aprobados, 0.5);   // uno de 9/10 sí, el corto de 3/5 no; el diagnóstico no califica
   assert.equal(h.subtemasPorSesion, 5);
   assert.equal(Math.round(h.minutosDia * 3), 20 + 5 + 5);   // examen 20, diagnóstico topado a 5, cinco respuestas de 1 min
+});
+
+test('la_curva_sube_con_tu_ritmo_y_no_pasa_del_total', () => {
+  const vistos = new Map([['a|1', now - 6 * DIA], ['a|2', now - 3 * DIA], ['a|3', now - DIA]]);
+  const r = analizaRitmo({ ...base, vistos, log: [respuesta(0, 13)] }), c = curvaRitmo(r, base.fecha, now);
+  assert.deepEqual(c.real[c.real.length - 1], [now, 3]);
+  assert.equal(c.real[0][1], 0, 'empieza antes del primer subtema');
+  const medio = c.escenarios[1].puntos, final = medio[medio.length - 1];
+  assert.equal(final[0], c.fin);
+  assert.equal(final[1], r.escenarios[1].cubre * r.avance.total, 'coincide con la tabla');
+  assert.ok(c.escenarios.every((e) => e.puntos.every(([, n]) => n <= r.avance.total)));
+  assert.ok(curvaRitmo(r, '', now).fin > now, 'sin fecha también proyecta');
 });
