@@ -176,9 +176,12 @@ export function analizaRitmo({ temas, vistos, abiertas, log, examenes, bank, fec
   const calificables = evaluaciones.filter((e) => !e.diag && e.n);
   const alcance = Math.min(28, Math.max(7, antiguedad));
 
-  // Tiempo respondiendo: cada pregunta de práctica y la duración de cada examen (sin pasar de su límite).
+  // Tiempo respondiendo: cada pregunta del registro y, de cada examen, lo que no esté ya ahí.
+  // Con «tiempos» las contestadas ya cuentan en el registro y solo falta lo gastado en blanco; sin él, la duración del examen (sin pasar de su límite).
+  const delExamen = (v) => v.tiempos ? suma(Object.entries(v.tiempos).filter(([id]) => !(v.resp || {})[id]).map(([, ms]) => Math.min(ms, TOPE_PREGUNTA)))
+    : Math.max(0, Math.min(v.fecha - v.id, suma(Object.values(v.minutos)) * 60000));
   const tiempos = log.filter((e) => e.ms > 0).map((e) => ({ t: e.now, ms: Math.min(e.ms, TOPE_PREGUNTA) }))
-    .concat(examenes.filter((v) => v.id > 0 && v.minutos).map((v) => ({ t: v.fecha, ms: Math.max(0, Math.min(v.fecha - v.id, suma(Object.values(v.minutos)) * 60000)) })));
+    .concat(examenes.filter((v) => v.id > 0 && v.minutos).map((v) => ({ t: v.fecha, ms: delExamen(v) })));
   const diasConTiempo = unicos(tiempos.map((x) => diaTexto(x.t)));
 
   const habitos = {
