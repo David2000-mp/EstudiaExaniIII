@@ -569,3 +569,16 @@ details.ayuda>summary::after{content:none}
   details.menu-movil label{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line)}
   details.menu-movil input{width:22px;height:22px;flex:none}
 }
+
+/* ---- reportar preguntas y sesión de hoy ---- */
+.hero .acciones .secundaria .btn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+details.reportar{margin-top:10px;font-size:.88rem}
+details.reportar>summary{color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer}
+details.reportar>summary::before{content:"⚑"}
+details.reportar>summary::after{content:none}
+.reporte{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:10px 0}
+.pasos-hoy{list-style:none;padding:0;margin:14px 0 18px;max-width:560px}
+.pasos-hoy .paso{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.pasos-hoy .sigue{border-color:var(--primary);background:var(--primary-soft)}
+.pasos-hoy .hecho{opacity:.65}
+.pasos-hoy span{flex:none;font-size:.85rem}

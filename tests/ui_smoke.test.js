@@ -562,6 +562,45 @@ test('en_el_celular_puedes_elegir_los_botones_de_la_barra', async () => {
   assert.equal(ls.get('exani-menu'), JSON.stringify(['#/', '#/notas', '#/videos']));
 });
 
+test('reportar_una_pregunta_la_guarda_la_lista_no_muestra_la_clave_y_no_toca_el_progreso', async () => {
+  const { app, render, A } = await boot();
+  await render('#/practica');
+  findAll(app, (x) => x.tag === 'button' && textOf(x) === 'Empezar')[0].click();
+  await tick();
+  findAll(app, (x) => x.tag === 'button' && textOf(x) === 'La respuesta está mal')[0].click();
+  await tick();
+  assert.equal(Object.values(A('A.reportes')).map((r) => r.motivo).join(), 'La respuesta está mal');
+  assert.equal(A('A.state.log.length'), 0);
+  assert.equal(await A("A.store.get('config', 'reportes').then((r) => Object.keys(r).length)"), 1);
+  await render('#/reportes');
+  const q = A('A.bank.find((x) => x.id === Object.keys(A.reportes)[0])');
+  assert.ok(textOf(app).includes(q.enunciado));
+  assert.ok(!textOf(app).includes(q.opciones[q.clave]), 'la lista no debe revelar la respuesta');
+  findAll(app, (x) => x.tag === 'button' && textOf(x) === 'Quitar')[0].click();
+  await tick();
+  assert.equal(Object.keys(A('A.reportes')).length, 0);
+});
+
+test('la_sesion_de_hoy_encadena_errores_tarjetas_y_leccion_y_se_puede_seguir_despues', async () => {
+  const { app, render, A } = await boot();
+  A('A.state = A.bank.slice(0, 3).reduce((s, q) => recordAttempt(s, { preguntaId: q.id, correcta: false, ms: 1, now: Date.now() - 5 * DAY_MS }), A.state)');
+  await render('#/sesion');
+  const pasos = () => findAll(app, (x) => x.tag === 'li' && x.className.startsWith('paso')).map((x) => x.className);
+  assert.deepEqual(pasos(), ['paso sigue', 'paso', 'paso']);
+  assert.equal(A('A.sesionHoy.errores.length'), 3);
+  A('A.state = A.sesionHoy.errores.reduce((s, id) => recordAttempt(s, { preguntaId: id, correcta: true, ms: 1, now: Date.now() }), A.state)');
+  await render('#/sesion');
+  assert.deepEqual(pasos(), ['paso hecho', 'paso sigue', 'paso']);
+  A('A.sesionHoy.tarjetas.forEach((id) => { A.tarjetaSrs[id] = { proximo: Date.now() + DAY_MS }; })');
+  await render('#/sesion');
+  assert.deepEqual(pasos(), ['paso hecho', 'paso hecho', 'paso sigue']);
+  findAll(app, (x) => x.tag === 'button' && textOf(x) === 'Seguir')[0].click();
+  await tick();
+  await render('#/sesion');
+  assert.deepEqual(pasos(), ['paso hecho', 'paso hecho', 'paso hecho']);
+  assert.ok(textOf(app).includes('Listo por hoy'));
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)
