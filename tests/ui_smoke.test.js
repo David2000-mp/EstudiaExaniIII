@@ -1524,3 +1524,120 @@ test('diez_finales_seguidos_no_repiten_ni_dejan_un_subtema_fuera_dos_veces', asy
   const t = textOf(app);
   for (const parte of ['preguntas nuevas', 'Qué estudiar primero', 'Velocidad', 'Resultado por subtema']) assert.ok(t.includes(parte), parte);
 });
+
+// Reloj que la prueba adelanta a mano.
+const sesiones = async (A) => Object.entries(await A('A.store.all("sesiones")')).filter(([k]) => k.startsWith('act-')).map(([, v]) => v);
+
+test('cada_calificacion_de_tarjeta_queda_en_el_historial_una_sola_vez', async () => {
+  const { app, A } = await boot();
+  A('runRepaso(A.tarjetas.slice(0, 2), { titulo: "x" })');
+  boton(app, 'Mostrar respuesta').click();
+  const bien = boton(app, 'Bien');
+  bien.click(); bien.click();   // doble toque
+  await tick();
+  const h = Object.entries(await A('A.store.all("tarjetas")'));
+  assert.equal(h.length, 1);
+  assert.equal(h[0][0].split('|')[0], A('A.tarjetas[0].id'));
+  assert.equal(JSON.stringify(h[0][1]), '[3,null,1,0]');
+  assert.equal(A('A.tarjetaSrs[A.tarjetas[0].id].dias'), 1);
+  assert.equal(A('Object.keys(A.tarjetaSrs).length'), 1, 'el segundo toque no calificó la tarjeta siguiente');
+});
+
+test('una_sesion_terminada_cuenta_solo_el_tiempo_con_la_app_a_la_vista_y_en_uso', async () => {
+  const reloj = relojFalso();
+  const { app, A, pestana } = await boot({ globals: { Date: reloj.Date } });
+  A('runPractice(A.bank.slice(0, 2), { titulo: "x" })');
+  reloj.avanza(20000); pestana('hidden');
+  reloj.avanza(600000); A('latidoSesion()'); pestana('visible');
+  A('huboInteraccion()'); reloj.avanza(10000);
+  for (const sigue of ['Siguiente', 'Ver resultado']) {
+    findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+    boton(app, sigue).click(); await tick();
+  }
+  const s = await sesiones(A);
+  assert.equal(s.length, 1);
+  assert.deepEqual([s[0].tipo, s[0].estado, s[0].activoMs], ['practica', 'terminada', 30000]);
+  assert.ok(s[0].activoMs <= s[0].fin - s[0].ini);
+});
+
+test('tocar_la_pagina_vuelve_a_contar_aunque_no_llegue_el_aviso_de_foco', async () => {
+  const reloj = relojFalso();
+  const { A, render } = await boot({ globals: { Date: reloj.Date } });
+  A('runPractice(A.bank.slice(0, 2), { titulo: "x" })');
+  A('enFoco = false');   // así queda al recargar en algunos navegadores
+  reloj.avanza(20000); A('huboInteraccion()'); reloj.avanza(10000);
+  await render('#/mas');
+  assert.equal((await sesiones(A))[0].activoMs, 10000);
+});
+
+test('sin_tocar_nada_deja_de_contar_a_los_dos_minutos', async () => {
+  const reloj = relojFalso();
+  const { A, render } = await boot({ globals: { Date: reloj.Date } });
+  A('runPractice(A.bank.slice(0, 2), { titulo: "x" })');
+  for (let i = 0; i < 10; i++) { reloj.avanza(30000); A('latidoSesion()'); }
+  await render('#/mas');
+  const s = await sesiones(A);
+  assert.deepEqual([s[0].estado, s[0].activoMs], ['abandonada', 90000]);
+});
+
+test('una_leccion_queda_terminada_al_salir_y_un_vistazo_no_cuenta', async () => {
+  const reloj = relojFalso();
+  const { A, render } = await boot({ globals: { Date: reloj.Date } });
+  await render('#/aula/aprender/matematico');
+  reloj.avanza(1000);
+  await render('#/mas');
+  assert.equal((await sesiones(A)).length, 0, 'un segundo no es estudiar');
+  await render('#/aula/aprender/matematico');
+  reloj.avanza(30000); A('latidoSesion()');
+  await render('#/mas');
+  const s = await sesiones(A);
+  assert.equal(s.length, 1);
+  assert.deepEqual([s[0].tipo, s[0].area, s[0].estado], ['leccion', 'matematico', 'terminada']);
+  assert.ok(s[0].tema && s[0].sub);
+});
+
+test('el_examen_cuenta_como_una_sesion_y_no_guarda_nada_por_pregunta', async () => {
+  const reloj = relojFalso();
+  const { A } = await boot({ globals: { Date: reloj.Date } });
+  A('runPractice([], { titulo: "vacía" })');
+  await A('examenTema("metodologia", "Método")'); await A('viewSimulacro()'); await tick();
+  reloj.avanza(20000); A('latidoSesion()');
+  await A('finishExam()'); await tick();
+  const s = await sesiones(A);
+  assert.equal(s.length, 1);
+  assert.deepEqual([s[0].tipo, s[0].area, s[0].tema, s[0].estado, s[0].activoMs], ['examen', 'metodologia', 'Método', 'terminada', 20000]);
+  assert.deepEqual(Object.keys(s[0]).sort(), ['activoMs', 'area', 'estado', 'fin', 'id', 'ini', 'sub', 'tema', 'tipo', 'tz']);
+});
+
+test('una_sesion_que_quedo_abierta_al_cerrar_se_recupera_una_vez', async () => {
+  const t = Date.now(), ls = new Map();
+  const abierta = (id, extra) => ls.set('exani-act:ceneval-lab:' + id, JSON.stringify({ id, tipo: 'examen', area: null, tema: null, sub: null, ini: t - 900000, visto: t - 600000, activoMs: 60000, tz: 0, clave: 'examen|1', ...extra }));
+  abierta('a', {}); abierta('b', { cerrando: true, visto: t - 1000 });
+  abierta('c', { visto: t - 1000 });   // puede ser otra pestaña abierta: se deja
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } };
+  const { A } = await boot({ navigator: { userAgent: 'x' }, globals: { localStorage } });
+  const s = (await sesiones(A)).sort((x, y) => (x.id < y.id ? -1 : 1));
+  assert.deepEqual(s.map((x) => [x.id, x.estado, x.fin]), [['a', 'interrumpida', t - 600000], ['b', 'abandonada', t - 1000]]);
+  assert.deepEqual([...ls.keys()].filter((k) => k.startsWith('exani-act:')), ['exani-act:ceneval-lab:c']);
+  A('olvidaAbiertas()');   // «quitar mi avance de este equipo» tampoco deja las abiertas
+  assert.deepEqual([...ls.keys()].filter((k) => k.startsWith('exani-act:')), []);
+});
+
+test('la_sincronizacion_sube_el_historial_recortado_y_baja_el_de_otros_equipos', async () => {
+  const ls = new Map(), subidas = [];
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } };
+  const remoto = { actualizado: 'x', datos: { repasos: { 'otra|5': [3, null, 1, 0] }, actividad: { 'act-otra': { id: 'otra', ini: 5, fin: 6, activoMs: 1 } } } };
+  const fetch = async (url, o) => {
+    if (url.includes('exani_cuenta_put')) subidas.push(JSON.parse(o.body).p_datos);
+    return { ok: true, status: 200, json: async () => (url.includes('exani_cuenta_put') ? { ok: true } : url.includes('exani_cuenta_get') ? remoto : null) };
+  };
+  ls.set('exani-sync', JSON.stringify({ modo: 'cuenta', email: 'ana@x.mx', id: 'd', access: 't', expira: Date.now() + 3600000 }));
+  const { A } = await boot({ navigator: { userAgent: 'x' }, globals: { localStorage, fetch, setTimeout: (f, ms) => (ms < 1000 ? setTimeout(f, ms) : 0) } });
+  await A('(async () => { for (let i = 100; i < 5200; i++) await A.store.put("tarjetas", "c|" + i, [3, 1, 3, 0]); })()');
+  subidas.length = 0;
+  await A('sincronizar()');
+  assert.equal(Object.keys(subidas.at(-1).repasos).length, 5000);
+  assert.ok(!('otra|5' in subidas.at(-1).repasos), 'lo más viejo no sube');
+  assert.equal(Object.keys(await A('A.store.all("tarjetas")')).length, 5101, 'el equipo conserva todo, también lo que bajó');
+  assert.ok((await A('A.store.get("sesiones", "act-otra")')));
+});

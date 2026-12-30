@@ -54,8 +54,10 @@ async function tokenCuenta() {
 }
 // Lo asíncrono (IndexedDB) se lee antes; el resto se toma, se une y se asigna SIN esperas en medio, para que ninguna respuesta tuya se cuele y se pierda.
 async function leeExtras() {
-  const hist = Object.fromEntries(Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')));
-  return { hist, fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', fechaExamenTs: (await A.store.get('config', 'fechaExamenTs')) || 0 };
+  const guardadas = Object.entries(await A.store.all('sesiones'));
+  const hist = Object.fromEntries(guardadas.filter(([k]) => k.startsWith('hist-')));
+  const actividad = Object.fromEntries(guardadas.filter(([k]) => k.startsWith('act-')));
+  return { hist, actividad, repasos: await A.store.all('tarjetas'), fechaExamen: (await A.store.get('config', 'fechaExamen')) || '', fechaExamenTs: (await A.store.get('config', 'fechaExamenTs')) || 0 };
 }
 function uneYAsigna(extras, remoto) {
   const m = unirSnapshots({ state: A.state, leidos: A.leidos, leidosTs: A.leidosTs, tarjetaSrs: A.tarjetaSrs, ankiEdits: A.ankiEdits, diagPartes: A.diagPartes, temaEnCurso: A.temaEnCurso, apuntes: A.apuntes, expuestas: A.expuestas, ...extras }, remoto);
@@ -74,6 +76,10 @@ async function guardaLocal(m) {
     if (m.fechaExamen || m.fechaExamenTs) await A.store.put('config', 'fechaExamen', m.fechaExamen);
     if (m.fechaExamenTs) await A.store.put('config', 'fechaExamenTs', m.fechaExamenTs);
     for (const [k, v] of Object.entries(m.hist)) await A.store.put('sesiones', k, v);
+    for (const [almacen, todo] of [['tarjetas', m.repasos], ['sesiones', m.actividad]]) {   // solo lo que este equipo no tenía
+      const ya = await A.store.all(almacen);
+      for (const [k, v] of Object.entries(todo || {})) if (!ya[k]) await A.store.put(almacen, k, v);
+    }
     await cargaAprobados();
   } finally { A.sync.aplicando = false; }
 }
@@ -99,7 +105,10 @@ async function sincronizar() {
       const unido = uneYAsigna(extras, viejo && viejo.datos ? unirSnapshots(remoto && remoto.datos, viejo.datos) : remoto && remoto.datos);
       await guardaLocal(unido);
       if ((syncCfg() || {}).email !== cfg.email) return false;   // se cerró o cambió la sesión mientras tanto: no subir con la de otro
-      const r = await putRemoto(unido, remoto ? remoto.actualizado : null);
+      // shortcut: el límite de la copia es 2 MB con cuenta y 1 MB con código (si se pasa no sube nada); lo más viejo de los historiales
+      // queda solo en el equipo. Si alguien pasa de estos topes, pasar los historiales a tablas propias.
+      const sube = { ...unido, repasos: masRecientes(unido.repasos, cuenta ? 5000 : 2000, horaRepaso), actividad: masRecientes(unido.actividad, cuenta ? 1000 : 400, horaActividad) };
+      const r = await putRemoto(sube, remoto ? remoto.actualizado : null);
       if (r.ok) {
         const act = syncCfg();
         if (act) syncGuarda({ ...act, ultima: Date.now(), dispositivos: unido.dispositivos });
@@ -211,6 +220,7 @@ async function cerrarYQuitar(msg) {
   A.pausada = true; clearTimeout(A.sync.timer);   // que nada vuelva a escribir mientras se quita
   A.avisa({ pausa: true });   // las otras pestañas dejan de guardar; replaceAll las recarga al final
   cerrarSesion(false);
+  olvidaAbiertas();
   await A.store.replaceAll({});
   if (A.base === 'ceneval-lab') localStorage.removeItem('exani-dueno');
   location.reload();

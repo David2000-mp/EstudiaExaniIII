@@ -169,6 +169,7 @@ function buscadorTemas() {
 }
 
 function page(active, ...body) {
+  siguePantalla();
   mount(h('header', { class: 'barra' }, nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 

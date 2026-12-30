@@ -68,8 +68,11 @@ export function unirSnapshots(a, b) {
   const hist = { ...(b.hist || {}), ...(a.hist || {}) }, expuestas = { ...(b.expuestas || {}) };
   for (const [k, v] of Object.entries(a.expuestas || {})) expuestas[k] = { ...expuestas[k], ...v, ids: [...new Set([...((expuestas[k] || {}).ids || []), ...v.ids])] };
   for (const k of Object.keys(expuestas)) if (hist['hist-' + k]) delete expuestas[k];
+  // Historiales que solo crecen: repasos de tarjetas (clave «id|hora») y sesiones de estudio («act-id»); de una sesión gana la que llegó más lejos.
+  const repasos = { ...(b.repasos || {}), ...(a.repasos || {}) }, actividad = { ...(b.actividad || {}) };
+  for (const [k, v] of Object.entries(a.actividad || {})) if (!actividad[k] || v.fin >= actividad[k].fin) actividad[k] = v;
   // ...b y ...a primero: lo que guarde una versión más nueva de la app no se pierde al unir desde esta.
-  return { ...b, ...a, expuestas, ...(Object.keys(apuntes).length ? { apuntes } : {}), ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
+  return { ...b, ...a, repasos, actividad, expuestas, ...(Object.keys(apuntes).length ? { apuntes } : {}), ...(ta || tb ? { fechaExamenTs: Math.max(ta, tb) } : {}), diagPartes, temaEnCurso, dispositivos, state: { intentos, log }, leidos, leidosTs, tarjetaSrs, ankiEdits: { ...(b.ankiEdits || {}), ...(a.ankiEdits || {}) },
     fechaExamen, hist };
 }
 

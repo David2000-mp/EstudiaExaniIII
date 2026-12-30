@@ -119,6 +119,7 @@ async function boot() {
   window.addEventListener('hashchange', () => { if (location.hash !== '#/simulacro') pausaTiempo(true); });
   window.addEventListener('hashchange', render);
   registrarSw();
+  vigilaActividad();
   render();
   if (!A.pausada) popupCuenta();
 }
