@@ -7,6 +7,7 @@ const RUTAS = [
   [/^#\/aula$/, () => viewPlan()],
   [/^#\/practica$/, () => viewPractica()],
   [/^#\/sesion$/, () => viewSesion()],
+  [/^#\/formulas$/, () => viewFormulas()],
   [/^#\/reportes$/, () => viewReportes()],
   [/^#\/videos$/, () => viewVideos()],
   [/^#\/notas$/, () => viewNotas()],

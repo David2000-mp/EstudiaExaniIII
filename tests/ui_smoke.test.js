@@ -601,6 +601,21 @@ test('la_sesion_de_hoy_encadena_errores_tarjetas_y_leccion_y_se_puede_seguir_des
   assert.ok(textOf(app).includes('Listo por hoy'));
 });
 
+test('formulas_muestra_solo_las_formulas_por_tema_y_el_buscador_las_filtra', async () => {
+  const { app, render, A } = await boot();
+  await render('#/formulas');
+  const fichas = () => findAll(app, (x) => x.className === 'formula');
+  assert.equal(fichas().length, A("A.tarjetas.filter((c) => c.tipo === 'formula').length"));
+  assert.ok(textOf(app).includes('Generada · no oficial'));
+  const caja = findAll(app, (x) => x.tag === 'input' && x.attrs.type === 'search')[0];
+  caja.listeners.input[0]({ target: { value: 'PITAGORAS' } });
+  const visibles = fichas().filter((x) => !x.hidden);
+  assert.ok(visibles.length > 0 && visibles.length < 10, 'quedaron ' + visibles.length);
+  assert.ok(visibles.every((x) => /Pitágoras|pitagóric/i.test(textOf(x))));
+  caja.listeners.input[0]({ target: { value: 'zzzz' } });
+  assert.ok(textOf(app).includes('Ninguna fórmula coincide.'));
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)
@@ -777,12 +792,37 @@ test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
   assert.match(fin(), /Tema listo/);
 });
 
-test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {
+test('a_lesson_is_not_marked_by_hand_and_offers_its_subtopic_exam_and_the_topic_exam', async () => {
   const { app, render } = await boot();
   await render('#/aula/aprender/metodologia/' + encodeURIComponent('Método'));
   const botones = findAll(app, (n) => n.tag === 'button').map(textOf);
   assert.ok(!botones.includes('Marcar como leída'));
-  assert.deepEqual([...new Set(botones.filter((b) => /^(Examen|Mini)/.test(b)))], ['Examen del tema (20)']);
+  assert.deepEqual([...new Set(botones.filter((b) => /^(Examen|Mini)/.test(b)))], ['Examen de este subtema (10)', 'Examen del tema (20)']);
+});
+
+test('a_subtopic_exam_uses_only_its_questions_and_marks_only_that_subtopic', async () => {
+  const { app, render, A } = await boot();
+  const [uno, dos] = A("filasDeTema('matematico', 'Aritmética').map((f) => f.titulo)");
+  const boton = () => findAll(app, (n) => n.tag === 'button' && n.attrs['data-subexamen'] === dos);
+  const presenta = async (bien) => {
+    await render('#/ruta');
+    boton()[0].click(); await tick(); await tick();
+    await render('#/simulacro');
+    assert.equal(A('A.sesion.tema.ids.length'), 10);
+    assert.ok(A(`A.sesion.tema.ids.every((id) => A.bank.find((q) => q.id === id).leccion === ${JSON.stringify(dos)})`), 'puras preguntas del subtema');
+    assert.ok(textOf(app).includes('Examen del subtema: ' + dos));
+    A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = ${bien} ? q.clave : Object.keys(q.opciones).find((l) => l !== q.clave);`);
+    A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  };
+  const vistos = () => [A(`visto('matematico', ${JSON.stringify(uno)})`), A(`visto('matematico', ${JSON.stringify(dos)})`)];
+  await presenta(false);
+  assert.deepEqual(vistos(), [false, false]);
+  await presenta(true);
+  assert.ok(textOf(app).includes('el subtema queda como visto'));
+  assert.deepEqual(vistos(), [false, true]);
+  assert.ok(!A("A.aprobados.has('matematico|Aritmética')"), 'un subtema no aprueba el tema');
+  await render('#/ruta');
+  assert.equal(boton().length, 0, 'ya no lo pide');
 });
 
 test('final_exam_marks_failed_topics_and_the_second_round_uses_other_questions_of_only_those', async () => {

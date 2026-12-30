@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dueQuestions } from '../src/srs.js';
-import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos, UN_SOLO_EXAMEN } from '../src/mastery.js';
+import { queHacerHoy, avanceSemanal, comparaExamen, topicMastery, fijaAprobados, subtemasVistos, porRepasar, UN_SOLO_EXAMEN } from '../src/mastery.js';
 
 test('questions_removed_from_the_bank_never_block_today', () => {
   const state = { intentos: { retirada: { errores: 1, proximoRepaso: 1 } }, log: [] };
@@ -102,4 +102,14 @@ test('a_topic_diagnostic_marks_a_subtopic_with_3_of_3_or_at_most_one_miss_in_5',
   assert.deepEqual(vistos(diag(5, 1, false)), [], 'los diagnósticos anteriores no marcan');
   // Tampoco por la regla vieja de 4 de 5, aunque sea antes del cambio.
   assert.deepEqual(vistos({ ...diag(6, 2), fecha: 1 }), []);
+});
+
+test('a_later_subtopic_exam_updates_only_its_own_review_mark', () => {
+  const bank = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + i, area: 'a', tema: 't', leccion: i < 6 ? 'uno' : 'dos', clave: 'A' }));
+  const lecciones = { 'a|t': { profundizacion: [{ titulo: 'uno' }, { titulo: 'dos' }] } };
+  const examen = (fecha, ids, l, leccion) => ({ fecha: UN_SOLO_EXAMEN + fecha, tema: { area: 'a', tema: 't', ids, ...(leccion ? { leccion } : {}) },
+    resp: Object.fromEntries(ids.map((id) => [id, l])), resultado: { porArea: { a: { aciertos: l === 'A' ? ids.length : 0, total: ids.length } }, global: { aciertos: 0, total: 0 } } });
+  const general = examen(1, bank.map((q) => q.id), 'B'), propio = examen(2, bank.slice(0, 6).map((q) => q.id), 'A', 'uno');
+  assert.deepEqual([...porRepasar([general, propio], [], bank, lecciones).keys()], ['a|dos'], 'lo que fallaste en el general sigue ahí');
+  assert.deepEqual([...subtemasVistos([general, propio], [], bank, lecciones).keys()], ['a|uno']);
 });
