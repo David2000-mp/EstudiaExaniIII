@@ -81,7 +81,7 @@ function detalleRitmo(r) {
           h('td', { 'data-l': 'Margen' }, e.margen === null ? 'sin fecha' : e.margen < 0 ? `no alcanza (${-e.margen} días después)` : plural(e.margen, 'día', 'días')),
           h('td', { 'data-l': 'Al examen' }, e.cubre === null ? 'sin fecha' : pct(e.cubre)))))
         : h('p', { class: 'muted' }, 'Aún no puedo proyectar: en las últimas semanas no hay subtemas dominados. Se dominan al aprobar el examen de su tema o en su diagnóstico.'),
-      h('p', { class: 'muted' }, 'Conservador: 30 % menos que tu ritmo reciente. Optimista: 30 % más. Son proyecciones de tu plan de estudio, no una probabilidad de aprobar el examen.')) : null);
+      h('p', { class: 'muted' }, 'El ritmo sale de una regresión lineal de tus últimas semanas. Conservador: 30 % menos que ese ritmo. Optimista: 30 % más. Son proyecciones de tu plan de estudio, no una probabilidad de aprobar el examen.')) : null);
 }
 
 // Solo aciertos propios: nada de calificaciones estimadas.
@@ -159,13 +159,117 @@ function graficaExamenes(hist) {
     h('p', { class: 'muted' }, `Tus últimos ${ult.length}, del más viejo al más nuevo (abajo, el día). La raya punteada es 80 %. No todos son igual de largos ni de difíciles. `, h('a', { href: '#/progreso' }, 'Ver cuál fue cada uno')));
 }
 
-function graficaTiempo() {
+// Líneas en SVG: x entre ini y fin, y de 0 a tope (se rotula en %). Solo entran números calculados.
+function graficaLineas({ ini, fin, tope, hoy, series, puntos = [], marcas, pie, aria }) {
+  const x = (t) => ((t - ini) / (fin - ini) * 100).toFixed(2), y = (n) => (100 - n / tope * 100).toFixed(2);
+  const dibujo = h('div', { class: 'lienzo' });
+  dibujo.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+    + [0, 50, 100].map((g) => `<line class="guia" x1="0" x2="100" y1="${g}" y2="${g}"/>`).join('')
+    + `<line class="guia hoy" x1="${x(hoy)}" x2="${x(hoy)}" y1="0" y2="100"/>`
+    + puntos.map(([t, n]) => `<line class="punto" x1="${x(t)}" x2="${x(t)}" y1="${y(n)}" y2="${y(n)}"/>`).join('')
+    + series.map(([cls, p]) => `<polyline class="${cls}" points="${p.map(([t, n]) => `${x(t)},${y(n)}`).join(' ')}"/>`).join('') + '</svg>';
+  const etiqueta = (cls, left, top, texto) => h('span', { class: cls, style: `left:${left}%;top:${top}%` }, texto);
+  return h('div', { class: 'lineas', role: 'img', 'aria-label': aria },
+    h('div', { class: 'plano' }, dibujo, [100, 50, 0].map((n) => etiqueta('eje-y', 0, 100 - n, n + ' %')),
+      marcas.filter(Boolean).map(([cls, t, n, texto]) => etiqueta(cls, x(t), y(n), texto))),
+    h('div', { class: 'eje-x' }, pie.map((t) => h('span', {}, t))));
+}
+
+const puntosSem = (v) => Math.abs(v) < 1 ? 'se mantienen' : `${v > 0 ? 'suben' : 'bajan'} ${Math.round(Math.abs(v))} puntos por semana`;
+const conSigno = (v) => (Math.round(v) > 0 ? '+' : '') + Math.round(v) + (Math.abs(Math.round(v)) === 1 ? ' punto' : ' puntos');
+const FIABLE = 0.3;   // si la recta explica menos que esto de los altibajos, se avisa
+
+// Regresión lineal de tus aciertos de cada día, prolongada hasta el examen.
+function graficaAciertos(m, fecha) {
+  const titulo = h('h2', {}, 'Tus aciertos: a dónde van'), g = m.general;
+  if (!g) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, `Faltan datos: la predicción aparece con ${DIAS_MODELO} días en los que contestes 5 preguntas o más (llevas ${m.dias.length}).`));
+  const ahora = Date.now(), en = (dia) => ahora + dia * DAY_MS, primero = m.dias[0].x;
+  const acotado = (v) => Math.max(0, Math.min(100, v));
+  const linea = (desde, hasta, suma) => Array.from({ length: hasta - desde + 1 }, (_, i) => [en(desde + i), acotado(g.recta.predice([desde + i]) + suma)]);
+  const bajo = acotado(g.al - g.error), alto = acotado(g.al + g.error);
+  const cuando = m.hayExamen ? `El ${new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}, tu examen,` : `En ${m.hasta} días`;
+  const frase = `${cuando} acertarías cerca de ${Math.round(g.al)} % de las preguntas de la app (entre ${Math.round(bajo)} % y ${Math.round(alto)} %). Tus aciertos ${puntosSem(g.porSemana)}.`;
+  return h('div', { class: 'graf' }, titulo, h('p', {}, h('b', {}, frase)),
+    g.fiable ? null : h('p', {}, h('span', { class: 'chip en-progreso' }, 'Poco fiable'), ' Hay pocos días todavía, tus resultados cambian mucho o la recta se sale de la escala.'),
+    graficaLineas({ ini: en(primero), fin: en(m.hasta), tope: 100, hoy: en(0), aria: frase,
+      puntos: m.dias.map((d) => [en(d.x), d.pct]),
+      series: [['otro', linea(0, m.hasta, -g.error)], ['otro', linea(0, m.hasta, g.error)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]],
+      marcas: [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]],
+      pie: [diaCorto(en(primero)), (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta))] }),
+    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos al practicar en la app, no una calificación de Ceneval.`));
+}
+
+// Regresión lineal múltiple (qué acompaña a tus aciertos) y una recta por área.
+function cajaModelos(m) {
+  const f = m.multiple, areas = m.areas.filter((a) => a.area !== 'extra');
+  return h('details', { class: 'temario' }, h('summary', {}, 'Ver qué mueve tus aciertos y cada área'),
+    h('h3', {}, '¿Qué mueve tus aciertos?'),
+    !f ? h('p', { class: 'muted' }, `Faltan datos: la regresión múltiple necesita ${DIAS_MULTIPLE} días con 5 respuestas o más, y que no todos se parezcan.`) : h('div', {},
+      f.r2 < FIABLE ? h('p', {}, h('span', { class: 'chip en-progreso' }, 'Poco fiable'), ' Estos tres factores explican poco de tus altibajos.') : null,
+      h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Cuando…'), h('th', {}, 'Tus aciertos')),
+        [['pasa una semana', f.porSemana], ['contestas 10 preguntas más en el día', f.porDiez], ['hay 10 % más de preguntas nuevas', f.porNuevas]]
+          .map(([t, v]) => h('tr', {}, h('td', {}, t), h('td', {}, conSigno(v))))),
+      h('p', {}, `Practicando como en tus últimos días (unas ${Math.round(f.preguntas)} preguntas), al final acertarías cerca de ${Math.round(f.igual)} %; con el doble, cerca de ${Math.round(f.doble)} %.`),
+      h('p', { class: 'muted' }, `Regresión lineal múltiple con ${f.n} días; explica el ${Math.round(f.r2 * 100)} % de los altibajos. Muestra coincidencias en tus datos, no causas.`)),
+    h('h3', {}, 'Cada área'),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tendencia'), h('th', {}, m.hayExamen ? 'Al examen' : `En ${m.hasta} días`)),
+      areas.map((a) => h('tr', {}, h('td', {}, AREA_NOMBRE[a.area] || a.area),
+        h('td', {}, a.recta ? puntosSem(a.porSemana) + (a.fiable ? '' : ' (poco fiable)') : 'faltan datos'),
+        h('td', {}, a.recta ? Math.round(a.al) + ' %' : '—')))));
+}
+
+// Probabilidad de acertar una pregunta nueva de cada subtema (regresión logística), de la más baja a la más alta.
+function graficaProbabilidad(prob) {
+  const titulo = h('h2', {}, 'Probabilidad de acertar, por subtema');
+  if (!prob) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, `Faltan datos: aparece cuando lleves ${RESPUESTAS_PROB} respuestas.`));
+  const todos = temasDeRuta().flatMap(([a, t]) => filasDeTema(a, t).map((f) => ({ t, s: f.titulo, ...prob.subtemas.get(a + '|' + f.titulo) })));
+  const con = todos.filter((x) => x.n).sort((a, b) => a.p - b.p), sin = todos.length - con.length;
+  const fila = (x) => h('div', { class: 'hbar' }, h('span', {}, x.s, h('small', {}, `${x.t} · ${plural(x.n, 'respuesta', 'respuestas')}${x.n < 5 ? ' (pocas)' : ''}`)),
+    h('div', { class: 'bar' + (x.p < 0.6 ? ' lento' : '') }, h('i', { style: `width:${Math.round(x.p * 100)}%` })),
+    h('em', {}, Math.round(x.p * 100) + ' %'));
+  return h('div', { class: 'graf' }, titulo,
+    h('p', { class: 'muted' }, `Si hoy te saliera una pregunta nueva de ese subtema. Primero, donde es más probable que falles. Regresión logística con tus ${prob.n} respuestas; con pocas, el número se acerca a tu promedio. No es una calificación de Ceneval.`),
+    con.slice(0, 8).map(fila),
+    con.length > 8 ? h('details', {}, h('summary', {}, `Ver los otros ${con.length - 8} subtemas`), con.slice(8).map(fila)) : null,
+    sin ? h('p', { class: 'muted' }, `${plural(sin, 'subtema', 'subtemas')} aún sin respuestas.`) : null);
+}
+
+// Lo que llevas dominado y hacia dónde va si sigues así. Es avance del temario, no una calificación.
+function graficaProyeccion(r, fecha) {
+  const { total, dominados } = r.avance;
+  if (!total) return null;
+  const titulo = h('h2', {}, 'Tu predicción');
+  if (!dominados) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, 'Aquí verás la gráfica cuando domines tu primer subtema: aprueba un examen o haz un diagnóstico.'));
+  const c = curvaRitmo(r, fecha, Date.now()), [bajo, medio, alto] = c.escenarios, hoy = c.real[c.real.length - 1][0];
+  const por = (n) => Math.round(n / total * 100);
+  const final = (e) => e.puntos[e.puntos.length - 1][1];
+  const dia = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+  const cuando = c.hayExamen ? `El ${dia(c.fin)}, tu examen,` : `El ${dia(c.fin)}`;
+  const termina = r.escenarios[1].termina;
+  const frase = !r.ritmo ? `No has dominado subtemas en las últimas semanas: si sigues así te quedas en ${por(dominados)} %.`
+    : `${cuando} tendrás cerca de ${por(final(medio))} % del temario dominado (${Math.round(final(medio))} de ${total} subtemas) si sigues a tu ritmo.`
+      + (por(final(bajo)) === por(final(alto)) ? '' : ` Entre ${por(final(bajo))} % y ${por(final(alto))} % si bajas o subes 30 %.`)
+      + (c.hayExamen && termina && termina < c.fin ? ` Terminarías el ${dia(termina)}.` : '');
+  return h('div', { class: 'graf' }, titulo,
+    h('p', {}, h('b', {}, frase)),
+    graficaLineas({ ini: c.ini, fin: c.fin, tope: total, hoy, aria: `Hoy ${por(dominados)} % del temario dominado. ${frase}`,
+      series: [['otro', bajo.puntos], ['otro', alto.puntos], ['sigue', medio.puntos], ['real', c.real]],
+      marcas: [['marca', hoy, dominados, `Hoy ${por(dominados)} %`], r.ritmo ? ['marca fin', c.fin, final(medio), `${por(final(medio))} %`] : null],
+      pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)] }),
+    h('ul', { class: 'leyenda' }, [['real', 'Lo que llevas'], ['sigue', 'Si sigues a tu ritmo'], ['otro', 'Con 30 % menos o más']].map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
+    h('p', { class: 'muted' }, 'Es una estimación de la app sobre subtemas dominados. No es una calificación de Ceneval ni la probabilidad de aprobar.'),
+    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Hoy'), h('th', {}, diaCorto(c.fin))),
+      c.escenarios.map((e) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', {}, por(dominados) + ' %'), h('td', {}, por(final(e)) + ' %'))))));
+}
+
+function graficaTiempo(pred = {}) {
   const seg = segundosPorArea(A.state, A.bank);
   const filas = OFFICIAL_BLUEPRINT.filter((s) => seg[s.area] !== undefined).map((s) => ({ a: s.area, v: seg[s.area], limite: Math.round(s.minutos * 60 / s.n) }));
   const tope = Math.max(1, ...filas.map((f) => Math.max(f.v, f.limite)));
   return h('div', { class: 'graf' }, h('h2', {}, 'Tiempo por pregunta'),
     h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar al practicar, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando contestes 10 preguntas de práctica en un área.'),
-    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`)),
+    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`),
+        pred[f.a] ? h('small', {}, `Predicción al final: ${Math.round(pred[f.a].al)} s`) : null),
       h('div', { class: 'bar' + (f.v > f.limite ? ' lento' : '') }, h('i', { style: `width:${Math.round(f.v / tope * 100)}%` }), h('b', { style: `left:${Math.round(f.limite / tope * 100)}%` })),
       h('em', {}, f.v + ' s'))));
 }
@@ -217,8 +321,11 @@ async function viewEstadisticas(cual) {
   let cuerpo;
   if (tab === 'mejora') cuerpo = [graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
   else if (tab === 'ritmo') {
-    const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
-    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaTiempo(), graficaRepasos(),
+    const fecha = (await A.store.get('config', 'fechaExamen')) || '', ritmo = await miRitmo(fecha);
+    const modelos = analizaRendimiento({ log: A.state.log, bank: A.bank, fecha, now: Date.now() });
+    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaProyeccion(ritmo, fecha), graficaAciertos(modelos, fecha),
+      graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
+      graficaTiempo(modelos.tiempos), graficaRepasos(),
       h('details', { class: 'temario' }, h('summary', {}, 'Ver avance, hábitos y proyección'), detalleRitmo(ritmo))];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
   else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];

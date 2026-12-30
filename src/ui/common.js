@@ -142,6 +142,29 @@ function viewMas() {
     h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href)).map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
       MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
+const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const BUSCA_MAX = 20;
+// Busca temas y subtemas, sin importar acentos ni mayúsculas, y lleva a su lección. No cambia el progreso.
+function buscadorTemas() {
+  const filas = temasDeRuta().flatMap(([a, t]) => [
+    { titulo: t, donde: AREA_NOMBRE[a], enlace: enlaceTema(a, t), extra: AREA_NOMBRE[a] },
+    ...filasDeTema(a, t).map((f) => ({ titulo: f.titulo, donde: `${AREA_NOMBRE[a]} · ${t}`, enlace: `${enlaceTema(a, t)}/${encodeURIComponent(f.titulo)}`, extra: f.objetivo || '' }))]);
+  const lista = h('ul', { class: 'resultados' }), aviso = h('p', { class: 'muted', role: 'status' });
+  const busca = (e) => {
+    const palabras = sinAcentos(e.target.value).split(/\s+/).filter(Boolean);
+    const tiene = (texto) => palabras.every((p) => sinAcentos(texto).includes(p));
+    // Primero lo que coincide en el nombre; después lo que solo coincide en la materia o el objetivo.
+    const halladas = !palabras.length ? [] : filas.filter((f) => tiene(`${f.titulo} ${f.extra}`)).sort((a, b) => tiene(b.titulo) - tiene(a.titulo));
+    lista.replaceChildren(...halladas.slice(0, BUSCA_MAX).map((f) => h('li', {}, h('a', { href: f.enlace }, f.titulo, h('small', {}, f.donde)))));
+    aviso.replaceChildren(!palabras.length ? '' : !halladas.length ? 'Ningún tema coincide.'
+      : halladas.length > BUSCA_MAX ? `Se muestran ${BUSCA_MAX} de ${halladas.length}: escribe algo más.` : '');
+  };
+  return h('div', { class: 'buscador' },
+    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema: porcentajes, ensayo…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
+    lista, aviso);
+}
+
 function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }

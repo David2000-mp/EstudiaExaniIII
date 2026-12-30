@@ -1,6 +1,5 @@
 // Solo las fórmulas de las tarjetas, por tema y en el orden de la ruta. Consultarlas no cambia el progreso.
 const nombreFormula = (c) => c.frente.replace(/^Fórmula:\s*/, '').replace(/\.?\s*¿Cuál es y qué significa cada parte\?$/, '');
-const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function viewFormulas() {
   const lista = A.tarjetas.filter((c) => c.tipo === 'formula').map(conEdiciones)

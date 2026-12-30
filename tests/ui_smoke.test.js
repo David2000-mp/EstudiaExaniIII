@@ -1278,3 +1278,21 @@ test('mi_ruta_abre_y_cierra_con_la_flechita_y_lo_recuerda', async () => {
   await render('#/'); await render('#/ruta');
   assert.deepEqual([abierta('redaccion'), abierta('redaccion|Ortográfica')], ['false', 'true'], 'vuelve como lo dejaste');
 });
+
+test('el_buscador_encuentra_temas_y_subtemas_sin_acentos', async () => {
+  const { app, render } = await boot();
+  for (const ruta of ['#/ruta', '#/aula']) {
+    await render(ruta);
+    const caja = findAll(app, (x) => x.tag === 'input' && x.attrs.type === 'search')[0];
+    const enlaces = () => findAll(findAll(app, (x) => x.className === 'resultados')[0], (x) => x.tag === 'a');
+    caja.listeners.input[0]({ target: { value: 'PORCENTAJE' } });
+    assert.ok(enlaces().length && enlaces()[0].attrs.href.startsWith('#/aula/aprender/matematico/'), ruta);
+    assert.match(textOf(enlaces()[0]), /orcentaje/);
+    caja.listeners.input[0]({ target: { value: 'zzzz' } });
+    assert.equal(enlaces().length, 0);
+    assert.match(textOf(app), /Ningún tema coincide/);
+    caja.listeners.input[0]({ target: { value: '' } });
+    assert.doesNotMatch(textOf(app), /Ningún tema coincide/);
+  }
+});
+
