@@ -601,6 +601,21 @@ test('la_sesion_de_hoy_encadena_errores_tarjetas_y_leccion_y_se_puede_seguir_des
   assert.ok(textOf(app).includes('Listo por hoy'));
 });
 
+test('formulas_muestra_solo_las_formulas_por_tema_y_el_buscador_las_filtra', async () => {
+  const { app, render, A } = await boot();
+  await render('#/formulas');
+  const fichas = () => findAll(app, (x) => x.className === 'formula');
+  assert.equal(fichas().length, A("A.tarjetas.filter((c) => c.tipo === 'formula').length"));
+  assert.ok(textOf(app).includes('Generada · no oficial'));
+  const caja = findAll(app, (x) => x.tag === 'input' && x.attrs.type === 'search')[0];
+  caja.listeners.input[0]({ target: { value: 'PITAGORAS' } });
+  const visibles = fichas().filter((x) => !x.hidden);
+  assert.ok(visibles.length > 0 && visibles.length < 10, 'quedaron ' + visibles.length);
+  assert.ok(visibles.every((x) => /Pitágoras|pitagóric/i.test(textOf(x))));
+  caja.listeners.input[0]({ target: { value: 'zzzz' } });
+  assert.ok(textOf(app).includes('Ninguna fórmula coincide.'));
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)

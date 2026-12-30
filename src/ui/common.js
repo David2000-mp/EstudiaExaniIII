@@ -99,7 +99,7 @@ const MAS = [['#/reportes', 'Preguntas reportadas', 'Las que marcaste como malas
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Exámenes y respaldo', 'Simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 // En el celular la barra trae hasta cuatro accesos a tu elección y «Más»; lo demás se abre desde «Más». La elección es de cada dispositivo.
 const MENU = [['#/', 'Inicio', 'Tu preparación de hoy.'], ['#/aula', 'Estudiar', 'Plan, lecciones y práctica por tema.'], ['#/lectura', 'Lectura', 'Textos con sus preguntas.'],
-  ['#/ruta', 'Mi ruta', 'Qué temas te faltan y en qué orden.'], ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'],
+  ['#/ruta', 'Mi ruta', 'Qué temas te faltan y en qué orden.'], ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'], ['#/formulas', 'Fórmulas', 'Todas las fórmulas, por tema.'],
   ['#/notas', 'Mis notas', 'Tus notas, dudas y subrayados.'], ['#/practica', 'Práctica libre', 'Preguntas al azar o de tus fallos.'], ['#/simulacro', 'Simulacros', 'Exámenes completos o por sección.']];
 const MENU_LS = 'exani-menu', MENU_BASE = ['#/', '#/aula', '#/ruta', '#/simulacro'], MENU_MAX = 4;
 function miMenu() {
