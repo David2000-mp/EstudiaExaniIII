@@ -1417,3 +1417,33 @@ test('todos_los_subtemas_tienen_su_examen_de_10_tambien_los_ya_vistos', async ()
   const clases = findAll(app, (n) => n.tag === 'button' && /^Examen/.test(textOf(n))).map((n) => textOf(n) + ' · ' + n.className);
   assert.deepEqual([...new Set(clases)], ['Examen de este subtema (10) · btn alt', 'Examen del tema (20) · btn grande']);
 });
+
+test('mi_ruta_pone_cada_subtema_en_un_renglon_y_sus_opciones_al_abrirlo', async () => {
+  const { app, render, A } = await boot();
+  await render('#/ruta');
+  const subs = findAll(app, (n) => n.tag === 'details' && n.className === 'sub');
+  assert.equal(subs.length, A("temasDeRuta().flatMap(([a, t]) => filasDeTema(a, t)).length"), 'un renglón por subtema');
+  for (const s of subs) {
+    assert.ok(!s.attrs.open, 'empieza cerrado');
+    const renglon = findAll(s, (n) => n.tag === 'summary')[0];
+    assert.equal(findAll(renglon, (n) => n.tag === 'a' || n.tag === 'button').length, 0, 'cerrado no muestra botones ni enlaces');
+    assert.equal(findAll(s, (n) => n.tag === 'button' && n.attrs['data-subexamen']).length, 1, textOf(renglon));
+    const leccion = findAll(s, (n) => n.tag === 'a' && textOf(n) === 'Ver la lección');
+    assert.equal(leccion.length, 1);
+    assert.ok(leccion[0].attrs.href.startsWith('#/aula/aprender/'));
+  }
+});
+
+test('mi_ruta_no_repite_avisos_y_la_explicacion_empieza_plegada', async () => {
+  const { app, render } = await boot();
+  await render('#/ruta');
+  const listas = findAll(app, (n) => n.className === 'temas-ruta');
+  assert.ok(listas.length > 0 && !listas.map(textOf).join(' ').includes('Videos externos'), 'sin la nota repetida en cada tema');
+  const explica = findAll(app, (n) => n.tag === 'details' && textOf(n).startsWith('Cómo leer tu ruta'))[0];
+  assert.ok(!explica.attrs.open);
+  assert.match(textOf(explica), /videos son externos de YouTube, no oficiales/);
+  // Lo secundario de cada tema va junto, como enlaces, no como más botones grandes.
+  const acciones = findAll(app, (n) => n.className === 'acciones-tema');
+  assert.ok(acciones.length > 20);
+  assert.ok(acciones.every((a) => findAll(a, (n) => textOf(n) === 'Abrir tema').length >= 1));
+});
