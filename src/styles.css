@@ -602,9 +602,28 @@ details.reportar>summary::after{content:none}
 .pasos-hoy span{flex:none;font-size:.85rem}
 
 /* ---- fórmulas ---- */
-.buscador{margin:0 0 14px}.buscador .busca-formula{margin:0}.buscador p:empty,.resultados:empty{display:none}
-.resultados{list-style:none;padding:0;margin:8px 0 0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+/* buscador de temas, siempre en el menú de arriba */
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:var(--titulo)}
+.buscador{position:relative;flex:0 1 210px;min-width:130px;margin-right:12px}
+.buscador .busca-formula{margin:0;width:100%;box-sizing:border-box;min-height:38px;padding:6px 12px}
+.hallazgos{position:absolute;right:0;top:calc(100% + 8px);width:min(420px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(22,50,79,.25)}
+.buscador:not(:focus-within) .hallazgos{display:none}
+.hallazgos p{margin:0;padding:8px 14px}.hallazgos p:empty,.resultados:empty{display:none}
+.resultados{list-style:none;padding:0;margin:0}
 .resultados a{display:block;min-height:44px;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none}.resultados small{display:block;color:var(--muted)}
+@media(min-width:721px){.barra nav{position:static;flex:1;min-width:0}}
+@media(min-width:721px) and (max-width:1199px){.buscador{flex-basis:150px;min-width:0;margin-right:8px}}
+/* ventana angosta o tableta vertical: el buscador va en su propio renglón para no partir el menú */
+@media(min-width:721px) and (max-width:900px){
+  .barra{flex-wrap:wrap}.barra nav{flex-basis:100%}
+  .buscador{flex:1;margin:0 10px 8px}
+  .tabs{top:104px}.con-texto .texto-fijo{top:112px}
+}
+@media(max-width:720px){
+  .barra{padding:8px 10px}
+  .buscador{flex:1;margin:0}
+  .tabs,.examhead{top:54px}
+}
 .busca-formula{display:block;box-sizing:border-box;width:100%;max-width:480px;min-height:44px;margin:0 0 12px;padding:0 14px;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
 details.formulas>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 details.formulas>summary small{color:var(--muted);font-weight:400}
