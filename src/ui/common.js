@@ -86,15 +86,23 @@ function campoFecha(valor, alGuardar) {
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Exámenes y respaldo', 'Simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
+// En el celular la barra solo trae estos; lo demás se abre desde «Más».
+const EN_BARRA = ['#/', '#/aula', '#/ruta', '#/simulacro', '#/mas'];
+const FUERA_DE_BARRA = [['#/lectura', 'Lectura', 'Textos con sus preguntas.'], ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'],
+  ['#/notas', 'Mis notas', 'Tus notas, dudas y subrayados.'], ['#/practica', 'Práctica libre', 'Preguntas al azar o de tus fallos.']];
+// Explicación larga: en el celular queda plegada; en pantalla ancha se ve siempre.
+const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(window.matchMedia && window.matchMedia('(max-width:720px)').matches) }, h('summary', {}, titulo), ...cuerpo);
 function nav(active) {
   const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/estadisticas', 'Estadísticas'], ['#/videos', 'Videos'], ['#/notas', 'Mis notas'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
-    items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
+    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', EN_BARRA.includes(href) ? '' : 'solo-pc',
+      href === '#/mas' && FUERA_DE_BARRA.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
 }
 function viewMas() {
   page('#/mas', h('h1', {}, 'Más herramientas'),
-    h('div', { class: 'masgrid' }, MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
+    h('div', { class: 'masgrid' }, FUERA_DE_BARRA.map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
+      MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
 function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));

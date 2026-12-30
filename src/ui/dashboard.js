@@ -28,7 +28,7 @@ async function viewDashboard() {
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
       indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo de estudio'))),
-    h('div', { class: 'grid' },
+    h('div', { class: 'grid resumen' },
       h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
       h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),

@@ -523,6 +523,16 @@ test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
   assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
 });
 
+test('en_el_celular_la_barra_deja_cinco_y_mas_lleva_a_lo_demas', async () => {
+  const { app, render } = await boot();
+  await render('#/mas');
+  const enlaces = findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a');
+  const fuera = enlaces.filter((a) => a.className.includes('solo-pc'));
+  assert.deepEqual(enlaces.filter((a) => !fuera.includes(a)).map((a) => a.attrs.href), ['#/', '#/aula', '#/ruta', '#/simulacro', '#/mas']);
+  const tarjetas = findAll(app, (n) => n.tag === 'a' && String(n.className).includes('mascard')).map((a) => a.attrs.href);
+  for (const a of fuera) assert.ok(tarjetas.includes(a.attrs.href), 'en Más falta ' + a.attrs.href);
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)

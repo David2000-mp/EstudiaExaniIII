@@ -16,7 +16,9 @@ const primerPendiente = (a) => (miOrden().find((f) => f.area === a) || {}).tema 
 
 function paginaEstudio(bloque, ...cuerpo) {
   page('#/aula', h('h1', {}, 'Aula de estudio'),
-    h('div', { class: 'tabs' }, BLOQUES.map(([k, href, txt]) => h('a', { class: 'btn' + (k === bloque ? '' : ' alt'), href }, txt))), ...cuerpo);
+    h('div', { class: 'tabs bloques' }, BLOQUES.map(([k, href, txt]) => h('a', { class: 'btn' + (k === bloque ? '' : ' alt'), href }, txt))), ...cuerpo);
+  const activa = document.querySelector && document.querySelector('.chips .btn:not(.alt)');   // que se vea en qué materia estás
+  if (activa && activa.parentNode) activa.parentNode.scrollLeft = activa.offsetLeft - activa.parentNode.offsetLeft - 14;
 }
 
 function chipsArea(bloque, area) {
@@ -90,7 +92,7 @@ function viewPlan() {
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })),
       h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Por tema'));
   });
-  paginaEstudio('plan', bannerRepaso(null), h('p', { class: 'muted' }, LISTO_TXT),
+  paginaEstudio('plan', bannerRepaso(null), ayuda('¿Cuándo queda listo un tema?', h('p', { class: 'muted' }, LISTO_TXT)),
     tarjeta, temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
 }
 
@@ -262,7 +264,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT), ...filas);
+    ayuda('¿Cómo funciona?', h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT)), ...filas);
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.

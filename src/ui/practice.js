@@ -31,8 +31,8 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
         if (!sinAyuda) await registra(q);
         paint();
       } }),
-      sel !== null ? h('button', { class: 'btn', onclick: async () => { if (sinAyuda) await registra(q); i += 1; sel = null; t0 = Date.now(); paint(); } },
-        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado') : null));
+      sel !== null ? h('div', { class: 'pasar' }, h('button', { class: 'btn', onclick: async () => { if (sinAyuda) await registra(q); i += 1; sel = null; t0 = Date.now(); paint(); } },
+        i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null));
     if (caja) caja.scrollTop = pos;
   };
   paint();
