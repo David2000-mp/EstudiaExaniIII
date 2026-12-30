@@ -1706,3 +1706,20 @@ test('Ritmo: cuando el modelo gana su examen, se activa y dice dónde es más pr
   assert.ok(texto.indexOf(mal) > 0 && texto.includes('probable que falles'));
   assert.ok(!texto.includes(bien), 'un subtema que sale bien no va en la lista de fallos');
 });
+
+const cajaDeAciertos = (app) => findAll(app, (n) => n.className === 'graf' && /Aciertos estimados/.test(textOf(n.children[0])))[0];
+const respuestasNuevas = (A, porArea, bien) => ['metodologia', 'lectora', 'redaccion', 'matematico'].flatMap((area) =>
+  A('A.bank').filter((q) => q.area === area).slice(0, porArea).map((q, i) => ({ id: q.id, correcta: i % 4 < bien, ms: 30000, now: Date.now() - 86400000 + i })));
+
+test('Estadísticas muestra cuántos aciertos se estiman para el examen', async () => {
+  const { app, ctx, render, A } = await boot();
+  await render('#/estadisticas');
+  assert.match(textOf(cajaDeAciertos(app)), /Faltan datos/);
+  ctx.__log = respuestasNuevas(A, 40, 3);
+  A('A.state.log = __log');
+  await render('#/estadisticas');
+  const texto = textOf(cajaDeAciertos(app));
+  assert.match(texto, /cerca de 89 de 120/);
+  assert.match(texto, /no es una calificación de Ceneval/i);
+  assert.doesNotMatch(texto, /\(diagnóstico\)\s*\(diagnóstico/);
+});

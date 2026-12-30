@@ -223,6 +223,21 @@ function cajaModelos(m) {
         h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
+// Cuántos aciertos se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
+function cajaEstimado() {
+  const e = aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now() });
+  return h('div', { class: 'graf' }, h('h2', {}, 'Aciertos estimados en tu examen'),
+    e.esperados === null
+      ? h('p', {}, `Faltan datos para darte el total: contesta ${e.faltan.map((f) => `${f.faltan} preguntas nuevas de ${AREA_NOMBRE[f.area]}`).join(', ')}.`)
+      : h('p', {}, h('b', {}, `Si presentaras hoy: cerca de ${Math.round(e.esperados)} de ${e.de} (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
+      e.areas.map((f) => h('tr', {}, h('td', {}, AREA_NOMBRE[f.area] + (f.area === 'ingles' ? ' · no suma' : '')),
+        h('td', { style: 'white-space:nowrap' }, f.esperados === null ? 'faltan datos' : `${Math.round(f.esperados)} de ${f.de}`)))),
+    h('p', { class: 'muted' }, 'Calculado con tus últimas preguntas nuevas de cada área.'
+      + (e.sinVer ? ` No has contestado nada de ${plural(e.sinVer, 'subtema', 'subtemas')}: al verlos, el número puede cambiar.` : '')
+      + ' Son preguntas de la app, no es una calificación de Ceneval.'));
+}
+
 // Modelos en la sombra: se entrenan y se examinan al abrir esta caja; solo predicen si le ganan a tu promedio reciente.
 function cajaAprendizaje() {
   const cuerpo = h('div', {}, h('p', { class: 'muted' }, 'Calculando con tu estudio…'));
@@ -364,7 +379,7 @@ async function viewEstadisticas(cual) {
         graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
         graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo)), cajaAprendizaje()];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
-  else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
+  else cuerpo = [cajaEstimado(), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
     h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
 }

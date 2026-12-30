@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { muestrasRespuestas, entrenaModelos } from '../src/modelos.js';
+import { muestrasRespuestas, entrenaModelos, aciertosEstimados } from '../src/modelos.js';
 
 const DIA = 86400000, AHORA = new Date(2026, 11, 30, 18).getTime();
 const banco = ['facil', 'dificil'].flatMap((s) => Array.from({ length: 600 }, (_, i) => ({ id: s + i, area: 'matematico', leccion: s })));
@@ -61,4 +61,33 @@ test('el modelo de tarjetas aprende que las que llevan más sin verse se olvidan
 test('el cálculo sencillo mide el tiempo desde hoy, como la gráfica que ya existía', () => {
   const [a] = muestrasRespuestas([{ id: 'facil1', correcta: true, t: AHORA - 7 * DIA }], banco, AHORA);
   assert.equal(a.simple.semanas, -1);
+});
+
+const AREAS_EXAMEN = ['metodologia', 'lectora', 'redaccion', 'matematico'];
+const bancoExamen = [...AREAS_EXAMEN, 'ingles'].flatMap((area) => Array.from({ length: 80 }, (_, i) => ({ id: area + i, area, leccion: area + (i % 4) })));
+const contesta = (area, n, bien, desde = 0) => Array.from({ length: n }, (_, i) => ({ id: area + (desde + i), correcta: i < bien, ms: 30000, now: AHORA - DIA + i * 1000 + desde }));
+
+test('estima los aciertos del examen con las preguntas nuevas de cada área, con un margen', () => {
+  const log = AREAS_EXAMEN.flatMap((a) => contesta(a, 40, 30));
+  const e = aciertosEstimados({ log, bank: bancoExamen, now: AHORA });
+  assert.equal(e.de, 120);
+  assert.equal(Math.round(e.esperados), 89);   // 30 × 31/42 en cada área
+  assert.ok(e.bajo < e.esperados && e.esperados < e.alto && e.alto <= 120 && e.bajo >= 0);
+  assert.deepEqual(e.faltan, []);
+  assert.equal(e.sinVer, 4, 'los 4 subtemas de inglés siguen sin respuestas');
+});
+
+test('volver a contestar la misma pregunta no sube la estimación', () => {
+  const log = AREAS_EXAMEN.flatMap((a) => contesta(a, 40, 20));
+  const otraVez = log.map((x) => ({ ...x, correcta: true, now: x.now + 3600000 }));
+  const uno = aciertosEstimados({ log, bank: bancoExamen, now: AHORA });
+  assert.equal(aciertosEstimados({ log: [...log, ...otraVez], bank: bancoExamen, now: AHORA }).esperados, uno.esperados);
+});
+
+test('si a un área le faltan preguntas no da un total, dice cuántas faltan', () => {
+  const log = [...['metodologia', 'lectora', 'redaccion'].flatMap((a) => contesta(a, 25, 20)), ...contesta('matematico', 5, 5)];
+  const e = aciertosEstimados({ log, bank: bancoExamen, now: AHORA });
+  assert.equal(e.esperados, null);
+  assert.deepEqual(e.faltan, [{ area: 'matematico', faltan: 15 }]);
+  assert.equal(Math.round(e.areas.find((a) => a.area === 'lectora').esperados), 23);
 });
