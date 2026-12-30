@@ -523,6 +523,45 @@ test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
   assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
 });
 
+test('atajos_de_teclado_contestan_y_no_estorban_al_escribir', async () => {
+  const { A } = await boot();
+  const atajo = A('atajoDeTeclado'), clics = [];
+  const boton = (x, disabled) => ({ disabled, click: () => clics.push(x) });
+  const pregunta = { querySelectorAll: () => [boton('a'), boton('b')] };
+  const raiz = (preguntas) => ({ querySelectorAll: () => preguntas, querySelector: (s) => (s.includes('ArrowRight') ? boton('sigue') : s.includes('ArrowLeft') ? boton('atras', true) : null) });
+  const tecla = (key, mas = {}) => ({ key, target: { closest: () => null }, preventDefault() {}, ...mas });
+  atajo(tecla('B'), raiz([pregunta]));
+  atajo(tecla('ArrowRight'), raiz([pregunta]));
+  atajo(tecla('ArrowLeft'), raiz([pregunta]));                       // desactivado
+  atajo(tecla('a', { repeat: true }), raiz([pregunta]));             // tecla mantenida
+  atajo(tecla('a', { ctrlKey: true }), raiz([pregunta]));
+  atajo(tecla('a', { target: { closest: () => ({}) } }), raiz([pregunta]));   // escribiendo una nota
+  atajo(tecla('a'), raiz([pregunta, pregunta]));                     // repaso de varias preguntas
+  assert.deepEqual(clics, ['b', 'sigue']);
+});
+
+test('en_el_celular_la_barra_deja_cinco_y_mas_lleva_a_lo_demas', async () => {
+  const { app, render } = await boot();
+  await render('#/mas');
+  const enlaces = findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a');
+  const fuera = enlaces.filter((a) => a.className.includes('solo-pc'));
+  assert.deepEqual(enlaces.filter((a) => !fuera.includes(a)).map((a) => a.attrs.href), ['#/', '#/aula', '#/ruta', '#/simulacro', '#/mas']);
+  const tarjetas = findAll(app, (n) => n.tag === 'a' && String(n.className).includes('mascard')).map((a) => a.attrs.href);
+  for (const a of fuera) assert.ok(tarjetas.includes(a.attrs.href), 'en Más falta ' + a.attrs.href);
+});
+
+test('en_el_celular_puedes_elegir_los_botones_de_la_barra', async () => {
+  const ls = new Map([['exani-menu', JSON.stringify(['#/notas', '#/', '#/no-existe'])]]);
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
+  const { app, render } = await boot({ globals: { localStorage } });
+  await render('#/mas');
+  const barra = () => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a' && !n.className.includes('solo-pc')).map((a) => a.attrs.href);
+  assert.deepEqual(barra(), ['#/', '#/notas', '#/mas']);
+  findAll(app, (n) => n.tag === 'input' && n.attrs['data-menu'] === '#/videos')[0].listeners.change[0]({ target: { checked: true } });
+  assert.deepEqual(barra(), ['#/', '#/videos', '#/notas', '#/mas']);
+  assert.equal(ls.get('exani-menu'), JSON.stringify(['#/', '#/notas', '#/videos']));
+});
+
 test('mi_ruta_siempre_en_orden_de_estudio', async () => {
   const { app, render, A } = await boot();
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)

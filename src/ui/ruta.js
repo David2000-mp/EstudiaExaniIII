@@ -183,16 +183,21 @@ async function viewRuta() {
         h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t))))));
   };
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
+    // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
+    h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
     h('section', { class: 'siguiente plan' }, h('div', {},
       h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
+    tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
+    ayuda('Cómo leer tu ruta',
+    h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
-      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
+      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'))),
+    h('div', { class: 'ruta-col' },
     h('ol', { class: 'ruta' },
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
-    h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'));
+    h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'))));
 }

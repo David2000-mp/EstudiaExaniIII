@@ -45,6 +45,17 @@ function modal(capa, cierra) {
   const b = capa.querySelector && capa.querySelector('button');
   if (b) b.focus();
 }
+// Atajos en prácticas y exámenes: la letra contesta y ← → cambia de pregunta. Solo con una pregunta en pantalla.
+function atajoDeTeclado(e, raiz = document.getElementById('app')) {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.herramientas,[role=dialog]'))) return;
+  if (document.querySelector && document.querySelector('.popup-fondo')) return;
+  let boton = null;
+  if (/^[a-e]$/i.test(e.key)) {
+    const q = raiz.querySelectorAll('.q');
+    if (q.length === 1) boton = q[0].querySelectorAll('.op')[e.key.toLowerCase().charCodeAt(0) - 97];
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') boton = raiz.querySelector(`[data-tecla="${e.key}"]`);
+  if (boton && !boton.disabled) { e.preventDefault(); boton.click(); }
+}
 // Qué está aprobado, calculado siempre del historial (no se reescribe nada guardado).
 // Subtema visto: lo demuestran los exámenes. Tema aprobado: todos sus subtemas vistos y no reprobado en el examen final.
 // Un tema sin lecciones se aprueba con su examen (80 %).
@@ -86,15 +97,48 @@ function campoFecha(valor, alGuardar) {
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
   ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Exámenes y respaldo', 'Simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
+// En el celular la barra trae hasta cuatro accesos a tu elección y «Más»; lo demás se abre desde «Más». La elección es de cada dispositivo.
+const MENU = [['#/', 'Inicio', 'Tu preparación de hoy.'], ['#/aula', 'Estudiar', 'Plan, lecciones y práctica por tema.'], ['#/lectura', 'Lectura', 'Textos con sus preguntas.'],
+  ['#/ruta', 'Mi ruta', 'Qué temas te faltan y en qué orden.'], ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'],
+  ['#/notas', 'Mis notas', 'Tus notas, dudas y subrayados.'], ['#/practica', 'Práctica libre', 'Preguntas al azar o de tus fallos.'], ['#/simulacro', 'Simulacros', 'Exámenes completos o por sección.']];
+const MENU_LS = 'exani-menu', MENU_BASE = ['#/', '#/aula', '#/ruta', '#/simulacro'], MENU_MAX = 4;
+function miMenu() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(MENU_LS)), mio = MENU.map(([href]) => href).filter((href) => guardado.includes(href)).slice(0, MENU_MAX);
+    return mio.length ? mio : MENU_BASE;
+  } catch (e) { return MENU_BASE; }   // sin elección guardada o sin localStorage
+}
+function eligeMenu(lista, foco) {
+  try { localStorage.setItem(MENU_LS, JSON.stringify(lista)); } catch (e) { return; }
+  viewMas();
+  const casilla = foco && document.querySelector && document.querySelector(`[data-menu="${foco}"]`);
+  if (casilla) casilla.focus({ preventScroll: true });
+}
+function editorMenu() {
+  const mio = miMenu();
+  return h('details', { class: 'menu-movil solo-movil', open: A.menuAbierto ? true : null, ontoggle: (e) => { A.menuAbierto = e.target.open; } },
+    h('summary', {}, 'Cambiar mi menú de abajo'),
+    h('p', { class: 'muted' }, `Elige hasta ${MENU_MAX}; para agregar otro, quita uno primero. «Más» siempre está.`),
+    MENU.map(([href, t]) => h('label', {}, h('input', { type: 'checkbox', 'data-menu': href, checked: mio.includes(href) ? true : null,
+      disabled: (mio.includes(href) ? mio.length === 1 : mio.length >= MENU_MAX) ? true : null,
+      onchange: (e) => eligeMenu(e.target.checked ? [...mio, href] : mio.filter((x) => x !== href), href) }), t)),
+    h('button', { class: 'btn alt', onclick: () => eligeMenu(MENU_BASE) }, 'Volver al menú original'));
+}
+// Explicación larga: en el celular queda plegada; en pantalla ancha se ve siempre.
+const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(window.matchMedia && window.matchMedia('(max-width:720px)').matches) }, h('summary', {}, titulo), ...cuerpo);
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/estadisticas', 'Estadísticas'], ['#/videos', 'Videos'], ['#/notas', 'Mis notas'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
-    items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
+    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', href === '#/mas' || mio.includes(href) ? '' : 'solo-pc',
+      href === '#/mas' && !mio.includes(active) && MENU.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
 }
 function viewMas() {
+  const mio = miMenu();
   page('#/mas', h('h1', {}, 'Más herramientas'),
-    h('div', { class: 'masgrid' }, MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
+    editorMenu(),
+    h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href)).map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
+      MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
 function page(active, ...body) {
   mount(nav(active), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));

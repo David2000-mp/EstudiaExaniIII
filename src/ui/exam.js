@@ -205,8 +205,8 @@ async function viewSimulacro() {
   };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
-    h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
-      + 'Puedes presentar el examen global o una sola sección.'),
+    ayuda('¿Cómo es el simulacro?', h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
+      + 'Puedes presentar el examen global o una sola sección.')),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { 'aria-label': 'Minutos de ' + AREA_NOMBRE[s.area], type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
         return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', { 'data-l': 'Preguntas' }, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', { 'data-l': 'Minutos' }, inputs[s.area]),
@@ -261,11 +261,15 @@ function paintExam() {
       class: 'qn' + (sess.resp[x.id] ? ' done' : '') + (sess.marc[x.id] ? ' flag' : '') + (k === sess.qIdx ? ' cur' : ''),
       onclick: () => { sess.qIdx = k; saveSess(); paintExam(); } }, k + 1))),
     questionView(q, { seleccion: sess.resp[q.id], revelar: false, onSelect: (l) => { sess.resp[q.id] = l; saveSess(); paintExam(); } }),
+    h('div', { class: 'pasar' },
+      h('button', { class: 'btn alt', 'data-tecla': 'ArrowLeft', disabled: sess.qIdx === 0 ? true : null, onclick: () => { sess.qIdx -= 1; saveSess(); paintExam(); } }, 'Anterior'),
+      h('button', { class: 'btn alt', 'data-tecla': 'ArrowRight', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente')),
     h('div', { class: 'row' },
       h('button', { class: 'btn alt', onclick: () => { sess.marc[q.id] = !sess.marc[q.id]; saveSess(); paintExam(); } }, sess.marc[q.id] ? 'Quitar marca' : 'Marcar para revisar'),
-      h('button', { class: 'btn alt', disabled: sess.qIdx === 0 ? true : null, onclick: () => { sess.qIdx -= 1; saveSess(); paintExam(); } }, 'Anterior'),
-      h('button', { class: 'btn alt', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente'),
-      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')));
+      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')),
+    h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y ← → para cambiar de pregunta.'));
+  const actual = document.querySelector && document.querySelector('.qn.cur');   // en el celular la tira de números se desliza hasta la actual
+  if (actual && actual.parentNode) actual.parentNode.scrollLeft = actual.offsetLeft - actual.parentNode.offsetLeft - actual.parentNode.clientWidth / 2 + 22;
   EX.timer = setInterval(() => {
     const l = left();
     clock.textContent = fmtTime(l);

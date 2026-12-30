@@ -106,6 +106,7 @@ async function boot() {
   A.store.replaceAll = (d) => borra0(d).then(() => A.avisa({ recarga: true }));
   // Entrar con otra cuenta en una pestaña cambia la base de datos de todas.
   window.addEventListener('storage', (e) => { if (e.key === 'exani-sync' && !A.pausada && baseLocal() !== A.base) { A.pausada = true; location.reload(); } });
+  if (document.addEventListener) document.addEventListener('keydown', (e) => atajoDeTeclado(e));
   if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', render);
