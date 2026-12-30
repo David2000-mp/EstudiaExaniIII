@@ -77,6 +77,7 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .cols.meta .pl::after{content:'';position:absolute;left:-2px;right:-2px;bottom:64%;border-top:1.5px dashed var(--muted)}
 .hbar{display:grid;grid-template-columns:minmax(0,240px) 1fr 48px;gap:10px;align-items:center;margin:10px 0}
 .hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
+.hbar .bar{position:relative}.hbar .bar b{position:absolute;top:0;bottom:0;width:2px;margin-left:-2px;background:var(--titulo)}.hbar .bar.lento i{background:var(--bad)}
 .medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:.85rem;white-space:nowrap}
 table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
 .nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
@@ -87,7 +88,7 @@ table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa
 
 /* ---- Aula ---- */
 .aulagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
-@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr 48px}.hbar a{grid-column:1/-1}.cols{gap:2px;padding:10px 6px 6px}}
+@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr 48px}.hbar>:first-child{grid-column:1/-1}.cols{gap:2px;padding:10px 6px 6px}}
 .areabox{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
 .areabox header{display:flex;gap:12px;align-items:center;margin-bottom:6px}
 .areabox header .em{font-size:1.8rem}

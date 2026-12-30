@@ -194,6 +194,29 @@ export function rachaDias(log, now) {
   return n;
 }
 
+// Errores que toca repasar en los próximos n días; «hoy» incluye los atrasados.
+export function repasosPorDia(state, bank, now, n = 7) {
+  const hay = new Set(bank.map((q) => q.id)), hoy = new Date(now);
+  const dias = Array.from({ length: n }, (_, i) => ({ fecha: new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i, 12).getTime(), n: 0 }));
+  const pos = new Map(dias.map((d, i) => [claveDia(d.fecha), i]));
+  for (const [id, v] of Object.entries(state.intentos)) {
+    if (!hay.has(id) || !v.proximoRepaso) continue;
+    const i = v.proximoRepaso <= now ? 0 : pos.get(claveDia(v.proximoRepaso));
+    if (i !== undefined) dias[i].n += 1;
+  }
+  return dias;
+}
+
+// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes no guardan el tiempo por pregunta: solo práctica.
+export function segundosPorArea(state, bank, minimo = 10) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area])), tiempos = {};
+  for (const e of state.log) if (e.ms > 0 && areaDe.has(e.id)) (tiempos[areaDe.get(e.id)] ||= []).push(e.ms);
+  return Object.fromEntries(Object.entries(tiempos).filter(([, v]) => v.length >= minimo).map(([a, v]) => {
+    const r = v.slice(-50).sort((x, y) => x - y);
+    return [a, Math.round(r[Math.floor(r.length / 2)] / 1000)];
+  }));
+}
+
 // De las últimas 5 preguntas distintas del tema, cuántas acertaste (la ventana que decide el dominio).
 export function aciertosRecientes(state, bank, area, tema) {
   const ult = ultimasDistintas(logOf(state, bank, (q) => q.area === area && q.tema === tema));

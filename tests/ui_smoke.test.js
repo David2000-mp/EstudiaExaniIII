@@ -500,6 +500,22 @@ test('progreso_dibuja_temas_dias_y_prioridades', async () => {
   assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(textOf(app)));
 });
 
+test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
+  const { app, render, A } = await boot();
+  A(`A.bank.filter((q) => q.area === 'matematico').slice(0, 10)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i > 1, ms: 150000, now: Date.now() }); })`);
+  assert.equal(A('segundosPorArea(A.state, A.bank).matematico'), 150);
+  assert.equal(A('segundosPorArea(A.state, A.bank, 11).matematico'), undefined);
+  const repasos = A('repasosPorDia(A.state, A.bank, Date.now())');
+  assert.deepEqual([repasos.length, repasos[0].n, repasos[1].n], [7, 0, 2]);   // los dos fallos tocan mañana
+  for (const [id, hace, ok] of [[1, 2, 3], [2, 1, 9]]) await A(`A.store.put('sesiones', 'hist-${id}', { fecha: Date.now() - ${hace} * 864e5, tema: null, solo: null, diag: null, resultado: { global: { aciertos: ${ok}, total: 10 }, porArea: {} } })`);
+  A(`(() => { const [a, t] = temasDeRuta()[0]; A.vistos = new Map([[a + '|' + filasDeTema(a, t)[0].titulo, Date.now()]]); })()`);
+  await render('#/progreso');
+  const texto = textOf(app);
+  for (const s of ['Tu temario, semana a semana', 'Llevas 1 de', 'Tus exámenes', '90 %', 'Tiempo por pregunta', '150 s', 'vas lento', 'Repasos que vienen']) assert.ok(texto.includes(s), s);
+  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
+});
+
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
   const { app, render, A } = await boot();
   await A(`(async () => {

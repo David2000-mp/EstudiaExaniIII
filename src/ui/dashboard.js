@@ -98,7 +98,7 @@ function tuAvance() {
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
 }
 
-// Gráficas de Progreso: cuatro preguntas, cuatro dibujos. Son cajas de HTML, sin librerías.
+// Gráficas de Progreso: una pregunta por dibujo. Son cajas de HTML, sin librerías.
 const ESTADOS_GRAF = [['listo', 'Listos'], ['progreso', 'En progreso'], ['corregir', 'Por corregir'], ['nuevo', 'Sin empezar']];
 const estadoGraf = (p) => p.listo ? 'listo' : p.errores || p.color === 'no-aprobado' ? 'corregir' : p.color === 'sin-iniciar' ? 'nuevo' : 'progreso';
 
@@ -111,12 +111,12 @@ function graficaEstados(temas, paso) {
     h('ul', { class: 'leyenda' }, hay.map(([k, t]) => h('li', {}, h('i', { class: 'e-' + k }), t))));
 }
 
-// Columnas de los últimos 14 días. valor(dia) -> número o null (no se dibuja); se rotulan hoy y el mayor.
-function columnas(dias, valor, tope, texto, meta) {
+// Columnas con fecha. valor(dia) -> número o null (sin datos); se rotulan la última y la mayor, o todas.
+function columnas(dias, valor, tope, texto, meta, todas) {
   const vals = dias.map(valor), mayor = vals.indexOf(Math.max(...vals.filter((v) => v !== null)));
-  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
-    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos suficientes' : texto(vals[i])}` },
-      h('div', { class: 'pl' }, vals[i] && (i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
+  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] !== null ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
+    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos' : texto(vals[i])}` },
+      h('div', { class: 'pl' }, vals[i] !== null && (todas || i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
       h('small', {}, new Date(d.fecha).getDate()))));
 }
 const diaCorto = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
@@ -126,11 +126,54 @@ function graficaDias() {
   if (!A.state.log.length) return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'), h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus gráficas cuando practiques.'));
   const dias = porDia(A.state.log, Date.now()), tope = Math.max(1, ...dias.map((d) => d.n));
   return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'),
-    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n, tope, (v) => String(v)),
+    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n || null, tope, (v) => String(v)),
     h('h3', {}, 'Aciertos por día'), columnas(dias, (d) => d.n >= POCAS ? Math.round(d.ok / d.n * 100) : null, 100, (v) => v + ' %', true),
     h('p', { class: 'muted' }, `Del ${diaCorto(dias[0].fecha)} al ${diaCorto(dias[dias.length - 1].fecha)}. La raya punteada es 80 %. Los días con menos de ${POCAS} respuestas no se pintan en aciertos.`),
     h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos')),
       dias.filter((d) => d.n).map((d) => h('tr', {}, h('td', {}, diaCorto(d.fecha)), h('td', {}, d.n), h('td', {}, d.ok))))));
+}
+
+function graficaTemario(temas) {
+  const filas = temas.flatMap(([a, t]) => filasDeTema(a, t).map((f) => A.vistos && A.vistos.get(a + '|' + f.titulo)));
+  const cuando = filas.filter((x) => x !== undefined), ahora = Date.now();
+  if (!cuando.length) return null;
+  const semanas = Array.from({ length: 8 }, (_, i) => { const fecha = ahora - (7 - i) * 7 * DAY_MS; return { fecha, n: cuando.filter((x) => x <= fecha).length }; });
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tu temario, semana a semana'),
+    h('p', { class: 'muted' }, `Llevas ${cuando.length} de ${filas.length} subtemas vistos. Cada columna es una semana; abajo, el día en que termina.`),
+    columnas(semanas, (d) => d.n || null, cuando.length, (v) => String(v)));
+}
+
+// Aciertos de un examen guardado: los de su área si fue de una sola.
+function marcaDe(v) {
+  const area = v.solo || (v.tema && v.tema.area) || null;
+  return (area && v.resultado.porArea[area]) || v.resultado.global;
+}
+
+function graficaExamenes(hist) {
+  const ult = hist.map(([, v]) => ({ fecha: v.fecha, ...marcaDe(v) })).filter((e) => e.total).slice(0, 10).reverse();
+  if (ult.length < 2) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tus exámenes'),
+    columnas(ult, (e) => Math.round(e.aciertos / e.total * 100), 100, (v) => v + ' %', true),
+    h('p', { class: 'muted' }, `Tus últimos ${ult.length}, del más viejo al más nuevo (abajo, el día). La raya punteada es 80 %. No todos son igual de largos ni de difíciles; abajo ves cuál fue cada uno.`));
+}
+
+function graficaTiempo() {
+  const seg = segundosPorArea(A.state, A.bank);
+  const filas = OFFICIAL_BLUEPRINT.filter((s) => seg[s.area] !== undefined).map((s) => ({ a: s.area, v: seg[s.area], limite: Math.round(s.minutos * 60 / s.n) }));
+  const tope = Math.max(1, ...filas.map((f) => Math.max(f.v, f.limite)));
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tiempo por pregunta'),
+    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar al practicar, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando contestes 10 preguntas de práctica en un área.'),
+    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`)),
+      h('div', { class: 'bar' + (f.v > f.limite ? ' lento' : '') }, h('i', { style: `width:${Math.round(f.v / tope * 100)}%` }), h('b', { style: `left:${Math.round(f.limite / tope * 100)}%` })),
+      h('em', {}, f.v + ' s'))));
+}
+
+function graficaRepasos() {
+  const dias = repasosPorDia(A.state, A.bank, Date.now()), total = dias.reduce((s, d) => s + d.n, 0);
+  if (!total) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Repasos que vienen'),
+    h('p', { class: 'muted' }, `Preguntas falladas que te toca repetir en 7 días (hoy incluye las atrasadas). `, h('a', { href: '#/errores' }, 'Ir a corregir')),
+    columnas(dias, (d) => d.n || null, Math.max(...dias.map((d) => d.n)), (v) => String(v), false, true));
 }
 
 // Peso del tema en el examen × lo que fallarías hoy (sin datos, la mitad).
@@ -174,14 +217,12 @@ async function viewProgreso() {
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
   page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo),
-    graficaEstados(deRuta, paso), graficaDias(), graficaPrioridad(deRuta, paso), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
+    graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaDias(), graficaExamenes(hist), graficaPrioridad(deRuta, paso), graficaTiempo(), graficaRepasos(), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
-      const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
-      const area = v.solo || (v.tema && v.tema.area) || null, ra = area && v.resultado.porArea[area];
-      const pa = ra ? (ra.total ? ra.aciertos / ra.total : 0) : p;
+      const m = marcaDe(v), area = v.solo || (v.tema && v.tema.area) || null, pa = m.total ? m.aciertos / m.total : 0;
       return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, v.final ? `Examen final · vuelta ${v.ronda}` : v.diag ? 'Diagnóstico por temas' : v.tema ? (v.tema.diag ? 'Diagnóstico: ' : 'Tema: ') + v.tema.tema : area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
-        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, ra ? `${ra.aciertos}/${ra.total}` : `${g.aciertos}/${g.total}`),
+        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, `${m.aciertos}/${m.total}`),
         v.resp ? h('a', { class: 'btn alt', href: '#/simulacro/revision/' + k.slice(5) }, 'Revisar') : h('span', { class: 'muted' }, 'sin revisión'));
     })) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
     h('h2', {}, 'Respaldo'),
