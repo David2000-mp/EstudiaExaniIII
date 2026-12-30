@@ -2969,6 +2969,27 @@ function nextSection() {
   paintExam();
 }
 
+// Reporte de un examen: los subtemas donde fallaste (primero el peor), dónde repasarlos y cada pregunta con su explicación.
+// Lo que dejaste en blanco también sale: tampoco lo acertaste.
+function reporteFallos(qs, resp) {
+  const grupos = new Map();
+  for (const q of qs) {
+    const u = ubicarLeccion(q), nombre = (u && u.titulo) || q.tema, k = q.area + '|' + nombre;
+    if (!grupos.has(k)) grupos.set(k, { nombre, area: q.area, tema: u ? u.tema : q.tema, u, total: 0, mal: [] });
+    const g = grupos.get(k);
+    g.total += 1;
+    if (resp[q.id] !== q.clave) g.mal.push(q);
+  }
+  const flojos = [...grupos.values()].filter((g) => g.mal.length).sort((a, b) => b.mal.length - a.mal.length || b.mal.length / b.total - a.mal.length / a.total);
+  return h('div', { class: 'informe' }, h('h2', {}, 'Reporte: qué repasar'),
+    !flojos.length ? h('p', { class: 'aviso', role: 'status' }, 'Acertaste todas: de este examen no hay nada que repasar.')
+      : h('p', {}, flojos.length === 1 ? 'Fallaste en 1 subtema. Ábrelo para ver en qué.' : `Fallaste en ${flojos.length} subtemas. Busca primero los de arriba; abre cada uno para ver en qué fallaste.`),
+    flojos.map((g) => h('details', { class: 'subtema' },
+      h('summary', {}, h('span', { class: 'nm' }, g.nombre), h('span', { class: 'ct' }, `${g.mal.length} de ${g.total} sin acertar · ${AREA_NOMBRE[g.area]} · ${g.tema}`)),
+      g.u ? h('p', {}, h('a', { class: 'btn', href: `#/aula/aprender/${g.area}/${encodeURIComponent(g.tema)}` + (g.u.titulo ? '/' + encodeURIComponent(g.u.titulo) : '') }, 'Repasar este tema')) : null,
+      g.mal.map((q) => [resp[q.id] ? null : h('p', { class: 'muted' }, 'Esta la dejaste en blanco:'), questionView(q, { seleccion: resp[q.id], revelar: true })]))));
+}
+
 async function finishExam() {
   const { sess, exam } = EX;
   sess.fin = true;
@@ -3002,6 +3023,7 @@ async function finishExam() {
     sess.tema && sess.tema.diag ? tablaDiagnostico(exam.secciones[0].preguntas, sess.resp, sess.tema) : null,
     sess.tema && sess.tema.diag ? h('p', {}, h('a', { class: 'btn', href: '#/ruta' }, 'Volver a Mi ruta')) : null,
     sess.diag ? tablaDiagnostico(exam.secciones.flatMap((x) => x.preguntas), sess.resp) : null,
+    reporteFallos(exam.secciones.flatMap((s) => s.preguntas), sess.resp),
     h('p', { class: 'aviso' }, NO_OFICIAL),
     Object.keys(exam.faltantes).length ? h('p', { class: 'aviso' }, 'Este simulacro tuvo menos preguntas de las oficiales en: ' + Object.keys(exam.faltantes).join(', ')) : null,
     h('p', {}, `Falladas: ${falladas.length}. Ya están en tu laboratorio de errores.`),
@@ -3042,7 +3064,7 @@ function tablaDiagnostico(qs, resp, dentro = null) {
         h('td', {}, marca && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
 }
 
-const FILTROS_REV = [['todas', 'Todas'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
+const FILTROS_REV = [['todas', 'Todas'], ['reporte', 'Reporte por tema'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
 
 async function viewRevision(id, filtro = 'todas') {
   const reg = await A.store.get('sesiones', 'hist-' + id);
@@ -3053,7 +3075,7 @@ async function viewRevision(id, filtro = 'todas') {
   const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema, diag: reg.diag, final: reg.final, ids: reg.ids, resp: reg.resp, marc: reg.marc, soloTocadas: true });
   const pasa = (q) => {
     const r = reg.resp[q.id];
-    return filtro === 'falladas' ? !!r && r !== q.clave : filtro === 'blanco' ? !r : filtro === 'marcadas' ? !!(reg.marc && reg.marc[q.id]) : true;
+    return filtro === 'reporte' ? false : filtro === 'falladas' ? !!r && r !== q.clave : filtro === 'blanco' ? !r : filtro === 'marcadas' ? !!(reg.marc && reg.marc[q.id]) : true;
   };
   const tarjetas = [];
   for (const sec of exam.secciones) {
@@ -3070,12 +3092,13 @@ async function viewRevision(id, filtro = 'todas') {
   }
   const g = reg.resultado;
   page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
-    h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.diag ? ' · diagnóstico por temas' : reg.tema ? ` · ${reg.tema.diag ? 'diagnóstico del tema' : 'tema'}: ${reg.tema.tema} · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
+    h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.diag ? ' · diagnóstico por temas' : reg.tema ? (reg.tema.leccion ? ` · ${reg.tema.tema} · subtema: ${reg.tema.leccion}` : ` · ${reg.tema.diag ? 'diagnóstico del tema' : 'tema'}: ${reg.tema.tema}`) + ` · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
       : (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`)),
     (reg.diag || (reg.tema && reg.tema.diag)) && exam.secciones.length ? tablaDiagnostico(exam.secciones.flatMap((s) => s.preguntas), reg.resp, reg.tema) : null,
     exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
-    ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
+    ...(filtro === 'reporte' ? [reporteFallos(exam.secciones.flatMap((s) => s.preguntas), reg.resp)]
+      : tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
     h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Estadísticas')));
 }
 
@@ -4864,7 +4887,7 @@ const RUTAS = [
   [/^#\/notas$/, () => viewNotas()],
   [/^#\/lectura$/, () => viewLectura()],
   [/^#\/lectura\/(.+)$/, (m) => viewTexto(decodeURIComponent(m[1]))],
-  [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
+  [/^#\/simulacro\/revision\/(\d+)(?:\/(todas|reporte|falladas|blanco|marcadas))?$/, (m) => viewRevision(m[1], m[2])],
   [/^#\/simulacro$/, () => viewSimulacro()],
   [/^#\/ruta$/, () => viewRuta()],
   [/^#\/mas$/, () => viewMas()],
@@ -4879,7 +4902,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '1fcec62ba6';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'a835e2cd3c';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

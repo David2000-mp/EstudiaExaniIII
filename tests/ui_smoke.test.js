@@ -83,7 +83,8 @@ test('exam_flow_completes_and_never_shows_an_official_score', async () => {
   for (let i = 0; i < 5; i++) { findAll(app, (n) => n.tag === 'button' && textOf(n) === 'Terminar sección')[0]?.click(); await tick(); }
   assert.ok(textOf(app).includes('Resultado del simulacro'));
   assert.ok(textOf(app).includes('no es una calificación oficial'));
-  assert.ok(!/puntaje|escala/i.test(textOf(app)));
+  const sinReporte = textOf(app).replace(textOf(findAll(app, (n) => n.className === 'informe')[0]), '');
+  assert.ok(!/puntaje|escala/i.test(sinReporte));
   assert.equal(A('A.state.log.length') >= 1, true);
 });
 
@@ -1298,3 +1299,18 @@ test('el_buscador_encuentra_temas_y_subtemas_sin_acentos', async () => {
   }
 });
 
+test('al_terminar_un_examen_hay_reporte_de_los_subtemas_fallados', async () => {
+  const { app, render, A } = await boot();
+  await A("examenTema('matematico', 'Aritmética')"); await tick();
+  await render('#/simulacro');
+  A(`const qs = A.sesion.tema.ids.map((id) => A.bank.find((q) => q.id === id));
+    qs.forEach((q, i) => { if (i === 1) return; A.sesion.resp[q.id] = i === 0 ? Object.keys(q.opciones).find((l) => l !== q.clave) : q.clave; });`);
+  A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  const reporte = () => findAll(app, (n) => n.className === 'informe')[0];
+  const fallados = A('A.sesion.tema.ids.slice(0, 2).map((id) => A.bank.find((q) => q.id === id).leccion)');
+  assert.match(textOf(reporte()), /Reporte: qué repasar/);
+  for (const nombre of fallados) assert.ok(textOf(reporte()).includes(nombre), 'la fallada y la que quedó en blanco: ' + nombre);
+  assert.equal(findAll(reporte(), (n) => n.tag === 'details' && n.className === 'subtema').length, new Set(fallados).size);
+  await render('#/simulacro/revision/' + A('A.sesion.id') + '/reporte');
+  assert.ok(textOf(reporte()).includes(fallados[0]), 'se puede volver a ver');
+});
