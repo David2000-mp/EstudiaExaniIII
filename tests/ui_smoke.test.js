@@ -1641,3 +1641,34 @@ test('la_sincronizacion_sube_el_historial_recortado_y_baja_el_de_otros_equipos',
   assert.equal(Object.keys(await A('A.store.all("tarjetas")')).length, 5101, 'el equipo conserva todo, también lo que bajó');
   assert.ok((await A('A.store.get("sesiones", "act-otra")')));
 });
+
+test('los_errores_se_agrupan_por_tema_y_llegan_plegados', async () => {
+  const { app, render, A } = await boot();
+  A(`const mates = A.bank.filter((q) => q.area === 'matematico').slice(0, 1), tema = mates[0].tema;
+    const dos = A.bank.filter((q) => q.area === 'redaccion').slice(0, 2);
+    globalThis.__t = { a: tema, b: dos[0].tema };
+    A.state = { intentos: Object.fromEntries([...mates, ...dos].map((q) => [q.id, { errores: 2, aciertos: 0, proximoRepaso: 1, nivel: 0 }])), log: [] };`);
+  await render('#/errores');
+  const grupos = findAll(app, (n) => n.tag === 'details' && n.className === 'temario');
+  assert.ok(grupos.length >= 2, 'un grupo por tema');
+  assert.ok(grupos.every((g) => !('open' in g.attrs)), 'plegados');
+  const titulos = grupos.map((g) => textOf(g.children[0]));
+  assert.ok(titulos.some((t) => t.includes(A('__t.a')) && /4 errores|2 errores/.test(t)), titulos.join(' | '));
+  assert.equal(findAll(app, (n) => n.tag === 'tr' && findAll(n, (c) => c.tag === 'td').length).length, 3, 'no se pierde ningún error');
+});
+
+test('el_ritmo_deja_arriba_la_meta_y_pliega_las_demas_graficas', async () => {
+  const { app, render } = await boot();
+  await render('#/estadisticas/ritmo');
+  const plegado = findAll(app, (n) => n.tag === 'details' && /^Ver más/.test(textOf(n.children[0])))[0];
+  assert.ok(plegado && !('open' in plegado.attrs));
+  assert.ok(textOf(plegado).includes('Tiempo por pregunta'));
+  assert.ok(!textOf(plegado).includes('Tu meta para el examen'));
+});
+
+test('el_inicio_muestra_primero_los_cuatro_datos_que_importan', async () => {
+  const { app, render } = await boot();
+  await render('#/');
+  const datos = findAll(app, (n) => n.className === 'tile').slice(0, 4).map(textOf);
+  [/temas listos/, /aciertos/, /días para el examen/, /preguntas distintas/].forEach((r, i) => assert.match(datos[i], r));
+});

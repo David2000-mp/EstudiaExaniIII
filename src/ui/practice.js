@@ -161,6 +161,24 @@ function exportaErrores(errores) {
   } }, `Exportar a Anki (${plural(errores.length, 'error', 'errores')})`), aviso);
 }
 
+// Un grupo plegado por tema, el que más errores junta primero.
+function erroresPorTema(pend, byId) {
+  const grupos = new Map();
+  for (const [id, v] of pend) {
+    const q = byId.get(id), k = q.area + '|' + q.tema;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push([q, v]);
+  }
+  const suma = (filas) => filas.reduce((s, [, v]) => s + v.errores, 0);
+  return [...grupos.values()].sort((a, b) => suma(b) - suma(a)).map((filas) => {
+    const q0 = filas[0][0];
+    return h('details', { class: 'temario' }, h('summary', {}, q0.tema, h('small', { class: 'muted' }, `${AREA_NOMBRE[q0.area]} · ${plural(suma(filas), 'error', 'errores')}`)),
+      h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
+        filas.sort((a, b) => b[1].errores - a[1].errores).map(([q, v]) => h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)),
+          h('td', { 'data-l': 'Errores' }, v.errores), h('td', { 'data-l': 'Repaso' }, new Date(v.proximoRepaso).toLocaleDateString())))));
+  });
+}
+
 function viewErrores() {
   const ids = dueQuestions(A.state, Date.now(), A.bank);
   const byId = new Map(A.bank.map((q) => [q.id, q]));
@@ -171,9 +189,5 @@ function viewErrores() {
     ids.length ? h('button', { class: 'btn', onclick: () => runPractice(ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 20),
       { titulo: 'Repaso de errores', volver: '#/errores' }) }, 'Repasar ahora') : h('p', { class: 'muted' }, 'No tienes repasos vencidos.'),
     exportaErrores(pend.sort((a, b) => b[1].errores - a[1].errores).map(([id]) => byId.get(id))),
-    h('h2', {}, 'En seguimiento'),
-    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Pregunta'), h('th', {}, 'Tema'), h('th', {}, 'Errores'), h('th', {}, 'Próximo repaso')),
-      pend.sort((a, b) => b[1].errores - a[1].errores).map(([id, v]) => { const q = byId.get(id);
-        return h('tr', {}, h('td', {}, q.enunciado.slice(0, 70)), h('td', {}, q.tema), h('td', { 'data-l': 'Errores' }, v.errores),
-          h('td', { 'data-l': 'Repaso' }, new Date(v.proximoRepaso).toLocaleDateString())); })));
+    h('h2', {}, 'En seguimiento'), erroresPorTema(pend, byId));
 }

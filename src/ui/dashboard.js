@@ -32,11 +32,11 @@ async function viewDashboard() {
         h('p', {}, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())))),
     h('div', { class: 'grid resumen' },
       h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
-      h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
-      h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
       h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
-      h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo'),
-      h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp))),
+      h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp)),
+      h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
+      h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
+      h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo')),
     h('h2', {}, 'Tu avance por área'),
     h('div', { class: 'areas' }, ORDEN_AREAS.filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };
@@ -328,10 +328,10 @@ async function viewEstadisticas(cual) {
   else if (tab === 'ritmo') {
     const fecha = (await A.store.get('config', 'fechaExamen')) || '', ritmo = await miRitmo(fecha);
     const modelos = analizaRendimiento({ log: A.state.log, bank: A.bank, fecha, now: Date.now() });
-    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaProyeccion(ritmo, fecha), graficaAciertos(modelos, fecha),
-      graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
-      graficaTiempo(modelos.tiempos), graficaRepasos(),
-      h('details', { class: 'temario' }, h('summary', {}, 'Ver avance, hábitos y proyección'), detalleRitmo(ritmo))];
+    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaProyeccion(ritmo, fecha),
+      h('details', { class: 'temario' }, h('summary', {}, 'Ver más: aciertos, tiempo, repasos y hábitos'), graficaAciertos(modelos, fecha),
+        graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
+        graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo))];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
   else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
