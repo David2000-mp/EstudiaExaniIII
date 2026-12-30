@@ -185,18 +185,24 @@ function graficaAciertos(m, fecha) {
   if (!g) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, `Faltan datos: la predicción aparece con ${DIAS_MODELO} días en los que contestes 5 preguntas o más (llevas ${m.dias.length}).`));
   const ahora = Date.now(), en = (dia) => ahora + dia * DAY_MS, primero = m.dias[0].x;
   const acotado = (v) => Math.max(0, Math.min(100, v));
-  const linea = (desde, hasta, suma) => Array.from({ length: hasta - desde + 1 }, (_, i) => [en(desde + i), acotado(g.recta.predice([desde + i]) + suma)]);
-  const bajo = acotado(g.al - g.error), alto = acotado(g.al + g.error);
+  // lado: -1 borde bajo del margen, 1 borde alto, 0 la recta. El margen se abre al alejarse de los datos.
+  const linea = (desde, hasta, lado) => Array.from({ length: hasta - desde + 1 }, (_, i) => [en(desde + i), acotado(g.recta.predice([desde + i]) + lado * g.margen(desde + i))]);
   const cuando = m.hayExamen ? `El ${new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}, tu examen,` : `En ${m.hasta} días`;
-  const frase = `${cuando} acertarías cerca de ${Math.round(g.al)} % de las preguntas de la app (entre ${Math.round(bajo)} % y ${Math.round(alto)} %). Tus aciertos ${puntosSem(g.porSemana)}.`;
+  const cambio = g.claro ? `Tus aciertos ${puntosSem(g.porSemana)}.` : 'Aún no se ve si suben o bajan.';
+  const frase = g.fiable
+    ? `${cuando} acertarías cerca de ${Math.round(g.al)} % de las preguntas de la app (entre ${Math.round(g.bajo)} % y ${Math.round(g.alto)} %). ${cambio}`
+    : `Todavía no se puede pronosticar cuánto acertarás: con tus datos, cualquier número sería poco confiable. ${cambio}`;
+  // Sin pronóstico solo se ven tus días (y la recta si la tendencia es clara).
+  const series = g.fiable ? [['otro', linea(0, m.hasta, -1)], ['otro', linea(0, m.hasta, 1)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]]
+    : g.claro ? [['real', linea(primero, 0, 0)]] : [];
   return h('div', { class: 'graf' }, titulo, h('p', {}, h('b', {}, frase)),
-    g.fiable ? null : h('p', {}, h('span', { class: 'chip en-progreso' }, 'Poco fiable'), ' Hay pocos días todavía, tus resultados cambian mucho o la recta se sale de la escala.'),
-    graficaLineas({ ini: en(primero), fin: en(m.hasta), tope: 100, hoy: en(0), aria: frase,
+    graficaLineas({ ini: en(primero), fin: en(g.fiable ? m.hasta : 0), tope: 100, hoy: en(0), aria: frase, series,
       puntos: m.dias.map((d) => [en(d.x), d.pct]),
-      series: [['otro', linea(0, m.hasta, -g.error)], ['otro', linea(0, m.hasta, g.error)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]],
-      marcas: [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]],
-      pie: [diaCorto(en(primero)), (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta))] }),
-    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días; la recta explica el ${Math.round(g.r2 * 100)} % de los altibajos. Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.`));
+      marcas: g.fiable ? [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]] : [],
+      pie: [diaCorto(en(primero)), g.fiable ? (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta)) : 'Hoy'] }),
+    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días.`
+      + (g.fiable ? ' El rango supone que sigues al mismo ritmo y contiene tu nivel real unas 8 de cada 10 veces.' : '')
+      + ' Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.'));
 }
 
 // Regresión lineal múltiple (qué acompaña a tus aciertos) y una recta por área.
@@ -209,13 +215,12 @@ function cajaModelos(m) {
       h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Cuando…'), h('th', {}, 'Tus aciertos')),
         [['pasa una semana', f.porSemana], ['contestas 10 preguntas más en el día', f.porDiez], ['hay 10 % más de preguntas nuevas', f.porNuevas]]
           .map(([t, v]) => h('tr', {}, h('td', {}, t), h('td', {}, conSigno(v))))),
-      h('p', {}, `Practicando como en tus últimos días (unas ${Math.round(f.preguntas)} preguntas), al final acertarías cerca de ${Math.round(f.igual)} %; con el doble, cerca de ${Math.round(f.doble)} %.`),
       h('p', { class: 'muted' }, `Regresión lineal múltiple con ${f.n} días; explica el ${Math.round(f.r2 * 100)} % de los altibajos. Muestra coincidencias en tus datos, no causas.`)),
     h('h3', {}, 'Cada área'),
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tendencia'), h('th', {}, m.hayExamen ? 'Al examen' : `En ${m.hasta} días`)),
       areas.map((a) => h('tr', {}, h('td', {}, AREA_NOMBRE[a.area] || a.area),
-        h('td', {}, a.recta ? puntosSem(a.porSemana) + (a.fiable ? '' : ' (poco fiable)') : 'faltan datos'),
-        h('td', {}, a.recta ? Math.round(a.al) + ' %' : '—')))));
+        h('td', {}, !a.recta ? 'faltan datos' : a.claro ? puntosSem(a.porSemana) : 'sin cambio claro'),
+        h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
 // Probabilidad de acertar una pregunta nueva de cada subtema (regresión logística), de la más baja a la más alta.

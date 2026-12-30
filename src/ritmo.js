@@ -34,6 +34,9 @@ export function regresion(X, y) {
 }
 
 export const DIAS_MODELO = 5, DIAS_MULTIPLE = 8;
+const MARGEN_MAX = 15;   // con un margen mayor (±) el pronóstico no dice nada útil y no se muestra
+// t de Student (aproximación de Cornish-Fisher) para «gl» grados de libertad: con pocos días el margen es más ancho.
+const tStudent = (z, gl) => z + (z ** 3 + z) / (4 * gl) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * gl ** 2);
 const acota = (v) => Math.max(0, Math.min(100, v));
 // Días de calendario desde hoy: 0 = hoy, -1 = ayer.
 const diaRelativo = (t, now) => Math.round((new Date(t).setHours(12, 0, 0, 0) - new Date(now).setHours(12, 0, 0, 0)) / DIA);
@@ -50,19 +53,29 @@ export function analizaRendimiento({ log, bank, fecha, now }) {
     nuevas: es.filter((e) => e.nueva).length / es.length * 100 }));
   const tendencia = (dias, minimo) => {
     const recta = dias.length >= minimo && regresion(dias.map((d) => [d.x]), dias.map((d) => d.pct));
-    // Fiable: la recta explica algo de los altibajos, no se sale de 0 a 100 y no se prolonga más del doble de lo ya visto.
-    return recta ? { recta, porSemana: recta.coef[1] * 7, al: acota(recta.predice([hasta])), error: recta.error, r2: recta.r2,
-      fiable: recta.r2 >= 0.3 && hasta <= -2 * dias[0].x && acota(recta.predice([hasta])) === recta.predice([hasta]) } : null;
+    if (!recta) return null;
+    const n = dias.length, media = suma(dias.map((d) => d.x)) / n, sxx = suma(dias.map((d) => (d.x - media) ** 2));
+    // Contestar pocas preguntas al día ya trae azar. Si tus días salen parecidos por suerte, se promedia con ese azar y el margen no se encoge.
+    const p = (suma(dias.map((d) => d.pct * d.n / 100)) + 1) / (suma(dias.map((d) => d.n)) + 2);
+    const azar = 1e4 * p * (1 - p) * suma(dias.map((d) => 1 / d.n)) / n;
+    const ruido = Math.sqrt(Math.max(recta.error ** 2, (recta.error ** 2 + azar) / 2));
+    // Margen de la recta en el día x: en 8 de cada 10 casos el nivel real queda dentro, si el ritmo se mantiene.
+    const margen = (x) => tStudent(1.2816, n - 2) * ruido * Math.sqrt(1 / n + (x - media) ** 2 / sxx);
+    const al = recta.predice([hasta]);
+    return { recta, margen, porSemana: recta.coef[1] * 7, al: acota(al), bajo: acota(al - margen(hasta)), alto: acota(al + margen(hasta)),
+      // Claro: la pendiente supera el azar (95 %). Si no, no se dice que sube ni que baja.
+      claro: Math.abs(recta.coef[1]) > tStudent(1.96, n - 2) * ruido / Math.sqrt(sxx),
+      // Fiable: margen útil, dentro de 0 a 100 y sin prolongar más del doble de lo ya visto.
+      fiable: margen(hasta) <= MARGEN_MAX && hasta <= -2 * dias[0].x && acota(al) === al };
   };
 
   const dias = serie(filas, 5);
   let multiple = null;
   const modelo = dias.length >= DIAS_MULTIPLE && regresion(dias.map((d) => [d.x, d.n / 10, d.nuevas / 10]), dias.map((d) => d.pct));
   if (modelo) {
-    const ultimos = dias.slice(-5), media = (k) => suma(ultimos.map((d) => d[k])) / ultimos.length;
-    const n = media('n'), nuevas = media('nuevas') / 10, [, porDia, porDiez, porNuevas] = modelo.coef;
-    multiple = { r2: modelo.r2, n: modelo.n, porSemana: porDia * 7, porDiez, porNuevas, preguntas: n,
-      igual: acota(modelo.predice([hasta, n / 10, nuevas])), doble: acota(modelo.predice([hasta, n / 5, nuevas])) };
+    const [, porDia, porDiez, porNuevas] = modelo.coef;
+    // Sin pronóstico con estos tres factores: en simulaciones fallaba por 15 puntos o más la mayoría de las veces.
+    multiple = { r2: modelo.r2, n: modelo.n, porSemana: porDia * 7, porDiez, porNuevas };
   }
   const areas = [...porArea].map(([area, lista]) => ({ area, ...tendencia(serie(lista, 3), DIAS_MODELO) }));
   const tiempos = {};

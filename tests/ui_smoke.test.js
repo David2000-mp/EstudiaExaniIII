@@ -1393,3 +1393,13 @@ test('las_etiquetas_no_dicen_que_los_datos_de_examenes_son_solo_de_practica', as
   assert.ok(textOf(app).includes('Son aciertos en la app (práctica y exámenes)'), 'gráfica de aciertos');
   assert.doesNotMatch(textOf(app), /al practicar|preguntas de práctica en un área/);
 });
+
+test('con_resultados_muy_cambiantes_no_se_anuncia_ningun_pronostico', async () => {
+  const { app, render, A } = await boot();
+  A(`const qs = A.bank.filter((q) => q.area === 'matematico');
+    A.state.log = [3, 9, 4, 8, 2, 9, 5, 7].flatMap((n, d) => Array.from({ length: 10 }, (_, i) => ({ id: qs[d * 10 + i].id, correcta: i < n, ms: 30000, now: Date.now() - (7 - d) * 86400000 })));`);
+  await render('#/estadisticas/ritmo');
+  assert.ok(textOf(app).includes('Todavía no se puede pronosticar'));
+  assert.ok(!textOf(app).includes('acertarías cerca de'), 'sin número inventado');
+  assert.ok(!/(suben|bajan) \d+ puntos por semana\./.test(textOf(app)), 'sin tendencia inventada');
+});
