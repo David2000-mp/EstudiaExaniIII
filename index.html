@@ -64,13 +64,33 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .areacard .n{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
 .area-metodologia{--c:var(--metodologia)}.area-lectora{--c:var(--lectora)}.area-redaccion{--c:var(--redaccion)}
 .area-matematico{--c:var(--matematico)}.area-ingles{--c:var(--ingles)}.area-extra{--c:var(--extra)}
-.barra{display:grid;grid-template-columns:260px 1fr 60px;gap:10px;align-items:center;margin:8px 0}
+/* Gráficas de Progreso */
+.graf{margin:22px 0}
+.e-listo{background:#15803d;color:#fff}.e-progreso{background:#f59e0b;color:#1f2340}.e-corregir{background:#b91c1c;color:#fff}.e-nuevo{background:#dcdbe8;color:#1f2340}
+.pila{display:flex;gap:2px;height:28px}.pila span{min-width:26px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-weight:700;font-size:.9rem}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0}
+.leyenda i,.estado i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.estado{white-space:nowrap;font-size:.88rem}
+.cols{display:flex;gap:4px;height:140px;background:var(--card);border-radius:var(--r);padding:10px 10px 6px;box-shadow:var(--shadow)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;text-align:center}
+.col .pl{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line)}
+.col i{display:block;width:100%;max-width:24px;background:var(--primary);border-radius:4px 4px 0 0}
+.col em{font-style:normal;font-size:.72rem;font-weight:700;white-space:nowrap}
+.col small{color:var(--muted);font-size:.72rem}
+.cols.meta .pl::after{content:'';position:absolute;left:-2px;right:-2px;bottom:64%;border-top:1.5px dashed var(--muted)}
+.hbar{display:grid;grid-template-columns:minmax(0,240px) 1fr 48px;gap:10px;align-items:center;margin:10px 0}
+.hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
+.medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:.85rem;white-space:nowrap}
+table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
+.nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
+.clave{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.85rem}
+.nota.bien,.clave.bien{background:#15803d;color:#fff}.nota.apenas,.clave.apenas{background:#f59e0b;color:#1f2340}.nota.mal,.clave.mal{background:#b91c1c;color:#fff}
 .bar{height:12px;background:#e9e7f6;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c,var(--primary));border-radius:999px;transition:width .4s}
 
 /* ---- Aula ---- */
 .aulagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
-@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.barra{grid-template-columns:1fr}}
+@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr 48px}.hbar a{grid-column:1/-1}.cols{gap:2px;padding:10px 6px 6px}}
 .areabox{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
 .areabox header{display:flex;gap:12px;align-items:center;margin-bottom:6px}
 .areabox header .em{font-size:1.8rem}
@@ -282,6 +302,9 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   table.apila td:last-child{margin-left:auto}
   table.apila td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:500}
   table.apila input{width:90px}
+  table.apila.mapa td[data-l]{flex:0 0 100%;display:flex;align-items:center;gap:8px}
+  table.apila.mapa td[data-l]::before{width:74px}
+  .mapa .medidor{flex:1}.mapa .medidor .bar{flex:1;width:auto}.mapa .medidor em{width:44px}
   .examhead{position:sticky;top:50px;z-index:4;background:var(--bg);padding:8px 0;flex-wrap:wrap}
   .lib-search input{width:100%}
   .leccionhead{gap:10px}
@@ -369,6 +392,7 @@ main.entrar{max-width:520px;margin:5vh auto}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}
 .temas-ruta details .btn{margin:6px 0}.temas-ruta .video-link{display:flex;align-items:center;min-height:44px;padding-left:34px;color:var(--primary-d);font-size:.9rem}.temas-ruta .lec-link{padding-left:14px}
 .temas-ruta .nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.temas-ruta small{display:block;color:var(--muted)}.temas-ruta summary{border-top:0;padding-left:20px;font-size:.85rem;color:var(--primary-d)}
+.fila-tema{flex-wrap:wrap}.temas-ruta .fila-tema .nm{flex-basis:120px}.fila-tema>.btn,.fila-tema>.chip{margin-left:auto}
 .punto{width:12px;height:12px;flex:none;border-radius:50%;background:var(--line);display:inline-block}
 .punto.en-progreso{background:var(--warn)}.punto.dominado{background:var(--ok)}.punto.por-reforzar{background:#dc2626}.punto.no-aprobado{background:#7f1d1d}
 @media(max-width:640px){
@@ -970,6 +994,24 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
   let n = 0;
   while (dias.has(claveDia(d))) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
   return n;
+}
+
+// De las últimas 5 preguntas distintas del tema, cuántas acertaste (la ventana que decide el dominio).function aciertosRecientes(state, bank, area, tema) {
+  const ult = ultimasDistintas(logOf(state, bank, (q) => q.area === area && q.tema === tema));
+  return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
+}
+
+// Calificación de la app (1 a 10) con las últimas 5 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
+  const ult = ultimasDistintas(logOf(state, bank, filtro));
+  return ult.length < minimo ? null : Math.max(1, Math.round(ult.filter((e) => e.correcta).length / ult.length * 10));
+}const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
+
+// Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.function porDia(log, now, n = 14) {
+  const hoy = new Date(now);
+  const dias = Array.from({ length: n }, (_, i) => ({ fecha: new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - (n - 1 - i), 12).getTime(), n: 0, ok: 0 }));
+  const por = new Map(dias.map((d) => [claveDia(d.fecha), d]));
+  for (const e of log) { const d = por.get(claveDia(e.now)); if (d) { d.n += 1; if (e.correcta) d.ok += 1; } }
+  return dias;
 }
 
 // Diagnóstico por temas: nivel según los aciertos del tema (los en blanco cuentan como fallo).const nivelDiagnostico = (aciertos, total) => !total ? 'sin-datos' : aciertos / total < 0.5 ? 'estudiar' : aciertos / total < 0.8 ? 'reforzar' : 'bien';
@@ -1585,10 +1627,6 @@ function videosDe(area, tema, leccion) {
   return (propios.length ? propios : leccion.prof ? delTema.filter((v) => !v.leccion) : delTema).filter((v, i, l) => l.findIndex((o) => o.id === v.id && o.t === v.t) === i).slice(0, propios.length ? 4 : 2);
 }
 
-function barra(valor, etiqueta) {
-  return h('div', { class: 'barra' }, h('span', {}, etiqueta),
-    h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(valor * 100)}%` })), h('em', {}, pct(valor)));
-}
 
 ;
 function temasConPreguntas(conExtra = false) {  // Práctica extra no puntúa: solo entra en la tabla de Progreso
@@ -1691,9 +1729,71 @@ function tuAvance() {
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
 }
 
+// Gráficas de Progreso: cuatro preguntas, cuatro dibujos. Son cajas de HTML, sin librerías.
+const ESTADOS_GRAF = [['listo', 'Listos'], ['progreso', 'En progreso'], ['corregir', 'Por corregir'], ['nuevo', 'Sin empezar']];
+const estadoGraf = (p) => p.listo ? 'listo' : p.errores || p.color === 'no-aprobado' ? 'corregir' : p.color === 'sin-iniciar' ? 'nuevo' : 'progreso';
+
+function graficaEstados(temas, paso) {
+  const cuantos = Object.fromEntries(ESTADOS_GRAF.map(([k]) => [k, 0]));
+  temas.forEach(([a, t]) => { cuantos[estadoGraf(paso(a, t))] += 1; });
+  const hay = ESTADOS_GRAF.filter(([k]) => cuantos[k]);
+  return h('div', { class: 'graf' }, h('h2', {}, `Cómo vas: ${cuantos.listo} de ${temas.length} temas listos`),
+    h('div', { class: 'pila', role: 'img', 'aria-label': hay.map(([k, t]) => `${t}: ${cuantos[k]}`).join(', ') }, hay.map(([k]) => h('span', { class: 'e-' + k, style: `flex:${cuantos[k]}` }, cuantos[k]))),
+    h('ul', { class: 'leyenda' }, hay.map(([k, t]) => h('li', {}, h('i', { class: 'e-' + k }), t))));
+}
+
+// Columnas de los últimos 14 días. valor(dia) -> número o null (no se dibuja); se rotulan hoy y el mayor.
+function columnas(dias, valor, tope, texto, meta) {
+  const vals = dias.map(valor), mayor = vals.indexOf(Math.max(...vals.filter((v) => v !== null)));
+  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
+    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos suficientes' : texto(vals[i])}` },
+      h('div', { class: 'pl' }, vals[i] && (i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
+      h('small', {}, new Date(d.fecha).getDate()))));
+}
+const diaCorto = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+const POCAS = 5;   // con menos respuestas, el porcentaje de un día engaña
+
+function graficaDias() {
+  if (!A.state.log.length) return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'), h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus gráficas cuando practiques.'));
+  const dias = porDia(A.state.log, Date.now()), tope = Math.max(1, ...dias.map((d) => d.n));
+  return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'),
+    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n, tope, (v) => String(v)),
+    h('h3', {}, 'Aciertos por día'), columnas(dias, (d) => d.n >= POCAS ? Math.round(d.ok / d.n * 100) : null, 100, (v) => v + ' %', true),
+    h('p', { class: 'muted' }, `Del ${diaCorto(dias[0].fecha)} al ${diaCorto(dias[dias.length - 1].fecha)}. La raya punteada es 80 %. Los días con menos de ${POCAS} respuestas no se pintan en aciertos.`),
+    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos')),
+      dias.filter((d) => d.n).map((d) => h('tr', {}, h('td', {}, diaCorto(d.fecha)), h('td', {}, d.n), h('td', {}, d.ok))))));
+}
+
+// Peso del tema en el examen × lo que fallarías hoy (sin datos, la mitad).
+function graficaPrioridad(temas, paso) {
+  const porArea = {}; temas.forEach(([a]) => { porArea[a] = (porArea[a] || 0) + 1; });
+  const filas = temas.filter(([a, t]) => !paso(a, t).listo).map(([a, t]) => { const r = aciertosRecientes(A.state, A.bank, a, t);
+    return { a, t, v: pesoTema(a, t, porArea[a]) * (1 - (r.aciertos + 1) / (r.n + 2)) }; }).filter((f) => f.v > 0).sort((x, y) => y.v - x.v).slice(0, 5);
+  if (!filas.length) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Dónde ganas más si estudias'),
+    h('p', { class: 'muted' }, 'Preguntas del examen que hoy tienes en riesgo, según lo que pesa cada tema y lo que fallas. Es una estimación de la app, no una calificación.'),
+    filas.map((f) => h('div', { class: 'hbar' }, h('a', { href: enlaceTema(f.a, f.t) }, f.t, h('small', {}, AREA_NOMBRE[f.a])),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f.v / filas[0].v * 100)}%` })), h('em', {}, '≈ ' + uno(f.v)))));
+}
+
+const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span', { class: 'bar' }, h('i', { style: `width:${total ? Math.round(v / total * 100) : 0}%` })), h('em', {}, de ? texto : '—'));
+function mapaTemas(paso) {
+  const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
+  return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
+    ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
+      return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
+        h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
+          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+            return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
+              h('td', { 'data-l': 'Vistos' }, medidor(vistos, filas.length, filas.length, `${vistos} de ${filas.length}`)),
+              h('td', { 'data-l': 'Nota' }, nota === null ? h('small', { class: 'muted' }, r.n ? `faltan ${DOMINIO_MIN_RESPUESTAS - r.n}` : '—') : notaChip(nota)),
+              h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
+}
+
 async function viewProgreso() {
   const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
-  const stats = areaStats(A.state, A.bank);
+  const paso = pasosDeTema(), deRuta = temasDeRuta();
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
     if (!confirm('Importar reemplaza TODO el progreso de este dispositivo por el del archivo. ¿Continuar?')) { e.target.value = ''; return; }
@@ -1704,13 +1804,8 @@ async function viewProgreso() {
   } });
   const msg = h('p', {}, '');
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), detalleRitmo(ritmo), tuAvance(),
-    h('h2', {}, 'Precisión por área'),
-    ORDEN_AREAS.map((a) => barra(stats[a] ? stats[a].precision : 0, `${AREA_NOMBRE[a]} (${stats[a] ? stats[a].respondidas : 0})`)),
-    h('h2', {}, 'Temas'),
-    h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Tema'), h('th', {}, 'Estado'), h('th', {}, 'Intentos'), h('th', {}, 'Precisión')),
-      temasConPreguntas(true).map(([a, t]) => { const m = topicMastery(A.state, A.bank, a, t);
-        return h('tr', {}, h('td', {}, AREA_NOMBRE[a]), h('td', {}, rutaPlana(a).includes(t) ? t : 'Transversal · ' + t), h('td', {}, h('span', { class: 'chip ' + estadoVisible(a, t) }, ESTADO_TXT[estadoVisible(a, t)])), h('td', { 'data-l': 'Intentos' }, m.respondidas ? m.respondidas : '—'), h('td', { 'data-l': 'Precisión' }, m.respondidas ? pct(m.precision) : '—')); })),
+  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo),
+    graficaEstados(deRuta, paso), graficaDias(), graficaPrioridad(deRuta, paso), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
     h('h2', {}, 'Simulacros presentados'),
     hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
       const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
@@ -2251,9 +2346,10 @@ function tablaDiagnostico(qs, resp, dentro = null) {
   const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
   const que = dentro ? 'subtema' : 'tema';
   const filas = resumenDiagnostico(dentro ? qs.map((q) => ({ ...q, tema: q.leccion })) : qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
-  const marcados = dentro ? filas.filter((f) => diagnosticoDomina(f.aciertos, f.total)).length : 0;
+  const marca = dentro && dentro.marca;   // los diagnósticos anteriores a la regla nueva no marcaron subtemas
+  const marcados = marca ? filas.filter((f) => diagnosticoDomina(f.aciertos, f.total)).length : 0;
   return h('div', {}, h('h2', {}, dentro ? 'Qué repasar' : 'Qué estudiar'),
-    dentro ? h('p', { class: 'aviso', role: 'status' }, A.aprobados.has(dentro.area + '|' + dentro.tema) ? 'El tema queda marcado como visto: no necesitas hacer su examen.'
+    marca ? h('p', { class: 'aviso', role: 'status' }, A.aprobados.has(dentro.area + '|' + dentro.tema) ? 'El tema queda marcado como visto: no necesitas hacer su examen.'
       : `${marcados} de ${filas.length} subtemas quedan marcados como vistos en tu ruta (3 de 3, o un fallo en 5 o más).`) : null,
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} ${que}s ${aEstudiar.length === 1 ? 'necesita' : 'necesitan'} trabajo. Empieza por los primeros.` : `Todos los ${que}s salieron bien. Sigue practicando para afianzarlos.`),
     qs.some((q) => !resp[q.id]) ? h('p', { class: 'aviso' }, `${qs.filter((q) => !resp[q.id]).length} en blanco: aquí cuentan como fallo, pero no cuentan para tu ruta.`) : null,
@@ -2261,7 +2357,7 @@ function tablaDiagnostico(qs, resp, dentro = null) {
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, dentro ? 'Subtema' : 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Riesgo de fallo'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, dentro ? f.tema : `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`), h('td', {}, pct(riesgoFallo(f.aciertos, f.total)) + ' de riesgo'),
         h('td', {}, h('span', { class: 'chip ' + (f.nivel === 'bien' ? 'dominado' : f.nivel === 'reforzar' ? 'en-progreso' : '') }, NIVEL_TXT[f.nivel])),
-        h('td', {}, dentro && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
+        h('td', {}, marca && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
 }
 
 const FILTROS_REV = [['todas', 'Todas'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
@@ -2294,6 +2390,7 @@ async function viewRevision(id, filtro = 'todas') {
   page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
     h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.diag ? ' · diagnóstico por temas' : reg.tema ? ` · ${reg.tema.diag ? 'diagnóstico del tema' : 'tema'}: ${reg.tema.tema} · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
       : (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`)),
+    (reg.diag || (reg.tema && reg.tema.diag)) && exam.secciones.length ? tablaDiagnostico(exam.secciones.flatMap((s) => s.preguntas), reg.resp, reg.tema) : null,
     exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
@@ -2705,11 +2802,11 @@ function viewPracticarTemas(areaPedida) {
   const filas = rutaPlana(area).map((t) => {
     const pool = A.bank.filter((q) => q.area === area && q.tema === t), m = estadoTema(area, t), p = paso(area, t);
     // El mismo estado y la misma acción principal que en Mi ruta; lo demás queda en «Más opciones».
-    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, txt);
+    const practicar = (cls, txt, marca) => h('button', { class: cls, 'data-paso': marca, onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver, alTerminar: () => finDeTema(area, t) }) }, txt);
     const principal = !p.listo ? botonPaso(p, t, 'btn') : pool.length ? practicar('btn', 'Repasar: 10 preguntas', t) : null;
     const otras = [
       botonCorregir(p, 'btn alt'),
-      pool.length && !p.listo && p.boton !== 'Practicar' ? practicar('btn alt', 'Practicar 10') : null,
+      pool.length && !p.listo && p.boton !== BOTON_PRACTICA ? practicar('btn alt', 'Practicar 10') : null,
       pool.length < TEMA_MIN ? h('span', { class: 'muted' }, 'faltan preguntas para el examen del tema')
         : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
       h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];
@@ -3014,7 +3111,7 @@ function pasosDeTema(volver = '#/ruta') {
     const pool = A.bank.filter((q) => q.area === a && q.tema === t), errores = pool.filter((q) => vencidas.has(q.id));
     const flojo = faltan.find((f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo)) || faltan[0];
     const href = flojo ? enlaceLecc(a, t, flojo.titulo) : enlaceTema(a, t);
-    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver });
+    const practica = (titulo, qs) => () => runPractice(qs, { titulo, volver, alTerminar: () => finDeTema(a, t) });
     const n = errores.length, porCorregir = n ? `${plural(n, 'error', 'errores')} por corregir` : '';
     const extra = { errores: n, corregir: n ? practica('Reforzar: ' + t, errores) : null };
     const conErrores = (texto) => texto + (porCorregir ? ' · ' + porCorregir : '');
@@ -3025,11 +3122,21 @@ function pasosDeTema(volver = '#/ruta') {
     if (n) return { ...extra, color: 'en-progreso', texto: 'Tienes ' + porCorregir, boton: 'Corregir', onclick: extra.corregir };
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: 'Aprueba su examen con 80 %', boton: 'Hacer examen', onclick: () => examenTema(a, t) };
     if (debiles.has(a + '|' + t) || (pool.length >= DOMINIO_MIN_RESPUESTAS && estado !== 'dominado')) {
-      return { ...extra, color: 'en-progreso', texto: 'Falta afianzar: acierta 4 de 5', boton: 'Practicar', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+      const r = aciertosRecientes(A.state, A.bank, a, t);
+      return { ...extra, color: 'en-progreso', texto: `Llevas ${r.aciertos} de ${r.n}; necesitas 4 de 5`, boton: BOTON_PRACTICA, onclick: practica('Práctica: ' + t, sample(pool, 10)) };
     }
     return { ...extra, color: 'dominado', texto: filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
 }
+const BOTON_PRACTICA = 'Practicar para completarlo';
+// Al terminar una práctica de tema: si ya quedó listo o cuánto le falta.
+function finDeTema(a, t) {
+  const p = pasosDeTema()(a, t), r = aciertosRecientes(A.state, A.bank, a, t), llevas = `${r.aciertos} de ${r.n}`;
+  return h('p', { class: 'aviso', role: 'status' }, p.listo ? '✓ Tema listo. Si fallaste alguna, mañana te pedirá corregirla.'
+    : r.n === DOMINIO_MIN_RESPUESTAS && r.aciertos >= 4 ? `Ya llevas ${llevas}. Para quedar listo: ${p.texto}.` : `Aún no: llevas ${llevas}; necesitas 4 de 5.`);
+}
+const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
+const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
 const LISTO_TXT = 'Un tema está listo cuando viste todos sus subtemas, aprobaste su examen (80 %), acertaste 4 de tus últimas 5 preguntas distintas y no tienes errores pendientes.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
@@ -3040,15 +3147,16 @@ const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('butt
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
+  const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
   return h('li', {},
-    h('div', { class: 'fila-tema' }, h('span', { class: 'punto ' + p.color }), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
+    h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
       p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
     h('details', {},
       h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
       h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
       videos.filter((v) => !v.leccion).map(enlaceVideo),
-      filas.map((f) => { const leida = visto(a, f.titulo);
-        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, h('span', { class: 'ok' }, leida ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
+      filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
+        return [h('a', { class: 'lec-link', href: enlaceLecc(a, t, f.titulo) }, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
           nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
           videos.filter((v) => v.leccion === f.titulo).map(enlaceVideo)]; }),
       videos.length ? h('p', { class: 'muted' }, 'Videos externos · no oficiales. Necesitan internet.') : null));
@@ -3114,6 +3222,8 @@ async function viewRuta() {
     h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
+      h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('ol', { class: 'ruta' },
       plan.areas.map(estacion),
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
@@ -3930,7 +4040,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '6a7e3b6546';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '3c99335afb';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

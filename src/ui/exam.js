@@ -355,9 +355,10 @@ function tablaDiagnostico(qs, resp, dentro = null) {
   const orden = miOrden(), pos = (f) => { const i = orden.findIndex((o) => o.area === f.area && o.tema === f.tema); return i < 0 ? orden.length : i; };
   const que = dentro ? 'subtema' : 'tema';
   const filas = resumenDiagnostico(dentro ? qs.map((q) => ({ ...q, tema: q.leccion })) : qs, resp).sort((a, b) => (a.nivel === 'bien') - (b.nivel === 'bien') || pos(a) - pos(b)), aEstudiar = filas.filter((f) => f.nivel !== 'bien');
-  const marcados = dentro ? filas.filter((f) => diagnosticoDomina(f.aciertos, f.total)).length : 0;
+  const marca = dentro && dentro.marca;   // los diagnósticos anteriores a la regla nueva no marcaron subtemas
+  const marcados = marca ? filas.filter((f) => diagnosticoDomina(f.aciertos, f.total)).length : 0;
   return h('div', {}, h('h2', {}, dentro ? 'Qué repasar' : 'Qué estudiar'),
-    dentro ? h('p', { class: 'aviso', role: 'status' }, A.aprobados.has(dentro.area + '|' + dentro.tema) ? 'El tema queda marcado como visto: no necesitas hacer su examen.'
+    marca ? h('p', { class: 'aviso', role: 'status' }, A.aprobados.has(dentro.area + '|' + dentro.tema) ? 'El tema queda marcado como visto: no necesitas hacer su examen.'
       : `${marcados} de ${filas.length} subtemas quedan marcados como vistos en tu ruta (3 de 3, o un fallo en 5 o más).`) : null,
     h('p', {}, aEstudiar.length ? `${aEstudiar.length} de ${filas.length} ${que}s ${aEstudiar.length === 1 ? 'necesita' : 'necesitan'} trabajo. Empieza por los primeros.` : `Todos los ${que}s salieron bien. Sigue practicando para afianzarlos.`),
     qs.some((q) => !resp[q.id]) ? h('p', { class: 'aviso' }, `${qs.filter((q) => !resp[q.id]).length} en blanco: aquí cuentan como fallo, pero no cuentan para tu ruta.`) : null,
@@ -365,7 +366,7 @@ function tablaDiagnostico(qs, resp, dentro = null) {
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, dentro ? 'Subtema' : 'Tema'), h('th', {}, 'Aciertos'), h('th', {}, 'Riesgo de fallo'), h('th', {}, 'Nivel'), h('th', {}, '')),
       filas.map((f) => h('tr', {}, h('td', {}, dentro ? f.tema : `${AREA_NOMBRE[f.area]} · ${f.tema}`), h('td', {}, `${f.aciertos} / ${f.total}`), h('td', {}, pct(riesgoFallo(f.aciertos, f.total)) + ' de riesgo'),
         h('td', {}, h('span', { class: 'chip ' + (f.nivel === 'bien' ? 'dominado' : f.nivel === 'reforzar' ? 'en-progreso' : '') }, NIVEL_TXT[f.nivel])),
-        h('td', {}, dentro && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
+        h('td', {}, marca && diagnosticoDomina(f.aciertos, f.total) ? '✓ visto' : f.nivel === 'bien' ? '' : h('a', { class: 'btn alt', href: dentro ? enlaceLecc(f.area, dentro.tema, f.tema) : enlaceTema(f.area, f.tema) }, 'Estudiar'))))));
 }
 
 const FILTROS_REV = [['todas', 'Todas'], ['falladas', 'Falladas'], ['blanco', 'En blanco'], ['marcadas', 'Marcadas']];
@@ -398,6 +399,7 @@ async function viewRevision(id, filtro = 'todas') {
   page('#/simulacro', h('h1', {}, 'Revisión del simulacro'),
     h('p', { class: 'muted' }, new Date(reg.fecha).toLocaleString() + (reg.diag ? ' · diagnóstico por temas' : reg.tema ? ` · ${reg.tema.diag ? 'diagnóstico del tema' : 'tema'}: ${reg.tema.tema} · ${g.porArea[reg.tema.area].aciertos} de ${g.porArea[reg.tema.area].total} aciertos`
       : (reg.solo ? ' · solo ' + AREA_NOMBRE[reg.solo] : ' · examen global') + ` · ${g.global.aciertos} de ${g.global.total} aciertos en las 4 áreas que puntúan`)),
+    (reg.diag || (reg.tema && reg.tema.diag)) && exam.secciones.length ? tablaDiagnostico(exam.secciones.flatMap((s) => s.preguntas), reg.resp, reg.tema) : null,
     exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),

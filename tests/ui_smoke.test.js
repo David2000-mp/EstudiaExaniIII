@@ -476,6 +476,30 @@ test('the_diagnostic_never_breaks_in_areas_without_parts_nor_resets_progress', a
   assert.equal(A('Object.keys(A.diagPartes).join()'), 'lectora,redaccion');
 });
 
+test('revisar_un_diagnostico_general_vuelve_a_mostrar_que_estudiar', async () => {
+  const { app, render, A } = await boot();
+  const ids = A("A.bank.filter((q) => q.area === 'lectora').slice(0, 4).map((q) => q.id)");
+  await A(`A.store.put('sesiones', 'hist-7', { fecha: 7, seed: 1, minutos: { lectora: 9 }, solo: null, tema: null, diag: { lectora: ${JSON.stringify([...ids])} }, ids: null, resp: {}, marc: {}, resultado: { global: { aciertos: 0, total: 4 }, porArea: { lectora: { aciertos: 0, total: 4 } } } })`);
+  await render('#/simulacro/revision/7');
+  assert.ok(textOf(app).includes('Qué estudiar') && textOf(app).includes('Riesgo de fallo'));
+});
+
+test('progreso_dibuja_temas_dias_y_prioridades', async () => {
+  const { app, render, A } = await boot();
+  await render('#/progreso');
+  assert.ok(textOf(app).includes('Mapa de temas') && textOf(app).includes('Aún no hay respuestas'));
+  A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Álgebra').slice(0, 5)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < 4, ms: 0, now: Date.now() }); })`);
+  await render('#/progreso');
+  assert.deepEqual({ ...A("aciertosRecientes(A.state, A.bank, 'matematico', 'Álgebra')") }, { aciertos: 4, n: 5 });
+  const dias = A('porDia(A.state.log, Date.now())');
+  assert.deepEqual([dias.length, dias[13].n, dias[13].ok, dias[12].n], [14, 5, 4, 0]);
+  const tramos = findAll(app, (n) => n.tag === 'span' && /^e-/.test(n.className || ''));
+  assert.equal(tramos.reduce((s, n) => s + Number(textOf(n)), 0), A('temasDeRuta().length'), 'la barra reparte todos los temas');
+  assert.ok(['Dónde ganas más', 'Preguntas por día', 'Aciertos por día'].every((t) => textOf(app).includes(t)));
+  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(textOf(app)));
+});
+
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
   const { app, render, A } = await boot();
   await A(`(async () => {
@@ -604,7 +628,7 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   await render('#/ruta');
   assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
   A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
-  assert.equal(paso().split(' | ')[0], 'Practicar');
+  assert.equal(paso(), 'Practicar para completarlo | Llevas 0 de 0; necesitas 4 de 5');
   A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
      A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
   assert.ok(paso().startsWith('Corregir | Tienes 1 error'), paso());
@@ -612,6 +636,31 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   assert.equal(paso().split(' | ')[0], 'listo');
   const botones = findAll(app, (n) => n.attrs['data-paso']);
   assert.ok(botones.length > 20, 'cada tema pendiente tiene su botón a la vista, sin desplegar nada');
+});
+
+test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
+  const { app, render, A } = await boot();
+  const responde = (bien, mal) => A(`(() => { A.state = { intentos: {}, log: [] };
+    A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Álgebra').slice(0, ${bien + mal})
+      .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < ${bien}, ms: 0, now: i + 1 }); }); })()`);
+  const notas = () => findAll(app, (n) => n.tag === 'span' && /^nota /.test(n.className || '')).map((n) => n.className + ' ' + textOf(n));
+  const fin = () => textOf(A("finDeTema('matematico', 'Álgebra')"));
+  assert.deepEqual([...A('[1, 5.9, 6, 7, 8, 10].map(colorNota)')], ['mal', 'mal', 'apenas', 'apenas', 'bien', 'bien']);
+  responde(3, 1);
+  await render('#/ruta');
+  assert.ok(!notas().includes('nota bien 8'), 'con 4 preguntas el tema aún no se califica');
+  assert.match(fin(), /Aún no: llevas 3 de 4/);
+  responde(3, 2);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota apenas 6'), notas().join());
+  responde(0, 5);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota mal 1'), 'nunca menos de 1');
+  A(`filasDeTema('matematico', 'Álgebra').forEach((f) => A.vistos.set('matematico|' + f.titulo, 1)); A.aprobados.add('matematico|Álgebra'); fijaAprobados(A.aprobados)`);
+  responde(5, 0);
+  await render('#/ruta');
+  assert.ok(notas().includes('nota bien 10'));
+  assert.match(fin(), /Tema listo/);
 });
 
 test('a_lesson_is_not_marked_by_hand_and_offers_only_the_topic_exam', async () => {
@@ -946,6 +995,16 @@ test('diagnostico_del_tema_marca_lo_que_dominas_y_deja_por_repasar_lo_demas', as
   assert.deepEqual([...A('A.porRepasar.keys()')], ['matematico|' + subtemas[0]]);
   assert.equal(A(`filasDeTema('matematico', 'Álgebra').filter((f) => visto('matematico', f.titulo)).length`), subtemas.length - 1, '4 de 5 y 3 de 3 quedan vistos');
   assert.ok(!A("A.aprobados.has('matematico|Álgebra')"));
+  // Si te sales, «Revisar» vuelve a mostrar la tabla por subtema.
+  const id = A('A.sesion.id');
+  await render('#/simulacro/revision/' + id);
+  assert.ok(['Qué repasar', 'Riesgo de fallo', '✓ visto', 'quedan marcados como vistos'].every((t) => textOf(app).includes(t)));
+  // Uno guardado antes de la regla nueva no marcó nada: la tabla no lo afirma.
+  const guardado = await A(`A.store.get('sesiones', 'hist-${id}')`);
+  await A(`A.store.put('sesiones', 'hist-${id}', ${JSON.stringify({ ...guardado, tema: { ...guardado.tema, marca: false } })})`);
+  await render('#/simulacro/revision/' + id);
+  assert.ok(textOf(app).includes('Qué repasar') && !textOf(app).includes('✓ visto') && !textOf(app).includes('marcados como vistos'));
+  await A(`A.store.put('sesiones', 'hist-${id}', ${JSON.stringify(guardado)})`);
   // Al repetirlo solo pregunta lo que falta; con 3 de 3 el tema queda marcado sin hacer su examen.
   await render('#/ruta');
   assert.match(textOf(boton()), /^Diagnóstico de lo que falta/);
