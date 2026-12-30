@@ -756,14 +756,20 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   await render('#/ruta');
   assert.ok(paso().startsWith('Estudiar | Te faltan 2 de 2'), paso());
   A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
-  assert.equal(paso(), 'Practicar para completarlo | Llevas 0 de 0; necesitas 4 de 5');
+  // Aprobado y sin una sola práctica: ya está listo (no pide además 4 de 5).
+  assert.equal(paso(), 'listo | Todos sus subtemas vistos');
   A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
      A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
-  assert.ok(paso().startsWith('Corregir | Tienes 1 error'), paso());
-  A(`A.state = { intentos: {}, log: __qs.map((q, i) => ({ id: q.id, correcta: true, now: i })) }`);
-  assert.equal(paso().split(' | ')[0], 'listo');
+  // Un error pendiente no quita el «Listo»: sale como aviso, con su botón.
+  assert.equal(paso(), 'listo | 1 error por repasar');
   const botones = findAll(app, (n) => n.attrs['data-paso']);
   assert.ok(botones.length > 20, 'cada tema pendiente tiene su botón a la vista, sin desplegar nada');
+  await render('#/ruta');
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  A('viewRuta()'); await tick();
+  const fila = findAll(app, (n) => n.className === 'fila-tema' && textOf(n).includes('Ortográfica'))[0];
+  assert.match(textOf(fila), /✓ Listo/);
+  assert.ok(findAll(fila, (n) => n.tag === 'button' && textOf(n) === 'Corregir 1 error').length, 'en la fila del tema, sin abrirlo');
 });
 
 test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
@@ -777,7 +783,7 @@ test('la_calificacion_usa_las_ultimas_5_y_se_pinta_por_colores', async () => {
   responde(3, 1);
   await render('#/ruta');
   assert.ok(!notas().includes('nota bien 8'), 'con 4 preguntas el tema aún no se califica');
-  assert.match(fin(), /Aún no: llevas 3 de 4/);
+  assert.match(fin(), /Aún no queda listo/, 'practicar no marca el tema');
   responde(3, 2);
   await render('#/ruta');
   assert.ok(notas().includes('nota apenas 6'), notas().join());
