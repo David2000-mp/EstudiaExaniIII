@@ -2525,7 +2525,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
   const aciertos = [], elegidas = [], intento = Date.now();
   const registra = async (q) => {
-    const elegida = sel, ms = relojVisible() - t0, fecha = await A.store.get('config', 'fechaExamen');
+    const elegida = sel, ms = Math.min(relojVisible() - t0, TOPE_PREGUNTA), fecha = await A.store.get('config', 'fechaExamen');
     A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: elegida === q.clave, ms, now: Date.now(), ex: sinAyuda && intento, fecha });
     aciertos.push(elegida === q.clave); elegidas.push(elegida);
     await persist();
@@ -2929,11 +2929,12 @@ function resumeExam(sess) {
 async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
 
 // Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
+// Como en Mi ritmo, una pregunta no suma más de TOPE_PREGUNTA: una pantalla olvidada no es estudio.
 let mirando = null;
 function anotaTiempo() {
   if (!mirando || !mirando.desde) return;
   const { sess, id, desde } = mirando, now = Date.now();
-  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = (sess.tiempos[id] || 0) + now - desde; mirando.desde = now; }
+  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = Math.min(TOPE_PREGUNTA, (sess.tiempos[id] || 0) + now - desde); mirando.desde = now; }
 }
 // Al esconder la pestaña o salir del examen se guarda lo medido y el reloj de la pregunta se detiene.
 function pausaTiempo(salir) {
@@ -4949,7 +4950,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '89ef69f409';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'a423e00fcf';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

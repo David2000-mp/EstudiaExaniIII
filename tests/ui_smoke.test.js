@@ -1353,3 +1353,25 @@ test('la_practica_no_cuenta_el_tiempo_con_la_pestana_oculta', async () => {
   findAll(app, (n) => n.className === 'op')[0].click(); await tick();
   assert.equal(A('A.state.log[0].ms'), 30000);
 });
+
+test('una_pantalla_olvidada_no_suma_horas_de_estudio_en_examen_ni_en_practica', async () => {
+  const reloj = relojFalso();
+  const { app, render, A, pestana } = await boot({ globals: { Date: reloj.Date } });
+  await A("examenTema('matematico', 'Aritmética')"); await tick();
+  await render('#/simulacro');
+  const ids = A('A.sesion.tema.ids.slice()');
+  A(`EX.sess.resp[${JSON.stringify(ids[0])}] = 'A'; EX.sess.resp[${JSON.stringify(ids[1])}] = 'A'`);
+  reloj.avanza(60000); pestana('hidden'); reloj.avanza(3600000); pestana('visible'); reloj.avanza(30000);
+  boton(app, 'Siguiente').click(); await tick();
+  assert.equal(A('A.sesion.tiempos')[ids[0]], 90000, 'lo oculto no cuenta');
+  reloj.avanza(8 * 3600000);   // abierta toda la noche
+  A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
+  assert.equal(A('A.sesion.tiempos')[ids[1]], 300000, 'como mucho 5 minutos por pregunta');
+  assert.equal(A('A.state.log').find((e) => e.id === ids[1]).ms, 300000);
+
+  await render('#/practica');
+  boton(app, 'Empezar').click(); await tick();
+  reloj.avanza(8 * 3600000);
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  assert.equal(A('A.state.log').at(-1).ms, 300000, 'también en práctica');
+});

@@ -239,11 +239,12 @@ function resumeExam(sess) {
 async function saveSess() { anotaTiempo(); await A.store.put('sesiones', 'actual', EX.sess); }
 
 // Tiempo real por pregunta: solo cuenta mientras está a la vista. desde = null es en pausa (pestaña oculta).
+// Como en Mi ritmo, una pregunta no suma más de TOPE_PREGUNTA: una pantalla olvidada no es estudio.
 let mirando = null;
 function anotaTiempo() {
   if (!mirando || !mirando.desde) return;
   const { sess, id, desde } = mirando, now = Date.now();
-  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = (sess.tiempos[id] || 0) + now - desde; mirando.desde = now; }
+  if (now > desde) { sess.tiempos = sess.tiempos || {}; sess.tiempos[id] = Math.min(TOPE_PREGUNTA, (sess.tiempos[id] || 0) + now - desde); mirando.desde = now; }
 }
 // Al esconder la pestaña o salir del examen se guarda lo medido y el reloj de la pregunta se detiene.
 function pausaTiempo(salir) {

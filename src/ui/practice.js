@@ -15,7 +15,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
   let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
   const aciertos = [], elegidas = [], intento = Date.now();
   const registra = async (q) => {
-    const elegida = sel, ms = relojVisible() - t0, fecha = await A.store.get('config', 'fechaExamen');
+    const elegida = sel, ms = Math.min(relojVisible() - t0, TOPE_PREGUNTA), fecha = await A.store.get('config', 'fechaExamen');
     A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: elegida === q.clave, ms, now: Date.now(), ex: sinAyuda && intento, fecha });
     aciertos.push(elegida === q.clave); elegidas.push(elegida);
     await persist();
