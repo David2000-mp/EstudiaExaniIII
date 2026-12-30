@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { UNIDOS, unirSubtemas } from '../src/unidos.js';
 import { subtemasVistos, UN_SOLO_EXAMEN } from '../src/mastery.js';
+import { molde, variadas } from '../src/engine.js';
 
 const rd = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const carga = () => {
@@ -35,4 +36,17 @@ test('lo_que_ya_tenias_visto_sigue_visto_con_los_subtemas_unidos', () => {
   const qs = D.preguntas.filter((q) => q.antes === 'Inferencia y conclusión').slice(0, 5);
   const log = qs.map((q, i) => ({ id: q.id, correcta: true, ex: true, now: UN_SOLO_EXAMEN - 100 + i }));
   assert.ok([...subtemasVistos([], log, D.preguntas, D.lecciones).keys()].includes('lectora|Información explícita, inferencias y conclusiones'));
+});
+
+test('un_examen_no_repite_el_mismo_ejercicio_mientras_haya_otros_tipos', () => {
+  const D = carga();
+  const flojos = lecciones(D).filter((p) => p.area === 'matematico').filter((p) => {
+    const qs = D.preguntas.filter((q) => q.area === 'matematico' && q.leccion === p.titulo);
+    return new Set(qs.map(molde)).size < 10;   // el examen de un subtema son 10
+  });
+  assert.deepEqual(flojos.map((p) => p.titulo), []);
+  const q = (id, enunciado, a = '1') => ({ id, enunciado, opciones: { A: a } });
+  const lista = [q(1, '¿2 + 3?'), q(2, '¿4 + 5?'), q(3, '¿Cuál es correcta?', 'haya'), q(4, '¿Cuál es correcta?', 'halla')];
+  assert.deepEqual(variadas(lista).map((x) => x.id), [1, 3, 4, 2]);
+  assert.deepEqual(variadas(lista, [lista[2]]).map((x) => x.id), [1, 4, 2, 3]);
 });

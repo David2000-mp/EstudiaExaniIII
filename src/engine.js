@@ -28,12 +28,14 @@ function shuffle(arr, rand) {
 }
 
 // vistas: ids que ya salieron; solo se repiten cuando no quedan preguntas nuevas en el área.
-export function buildExam(bank, blueprint, seed, vistas = new Set()) {
+// unoPorTipo: solo al crear un examen; los guardados sin ids se reconstruyen como antes.
+export function buildExam(bank, blueprint, seed, vistas = new Set(), unoPorTipo = false) {
   const rand = rng(seed);
   const faltantes = {};
   const secciones = blueprint.map(({ area, n, minutos }) => {
     const mezclado = shuffle(bank.filter((q) => q.area === area), rand);
-    const pool = [...mezclado.filter((q) => !vistas.has(q.id)), ...mezclado.filter((q) => vistas.has(q.id))];
+    const nuevas = mezclado.filter((q) => !vistas.has(q.id)), ya = mezclado.filter((q) => vistas.has(q.id));
+    const pool = unoPorTipo ? [...variadas(nuevas), ...variadas(ya, nuevas)] : [...nuevas, ...ya];
     const preguntas = pool.slice(0, n);
     if (preguntas.length < n) faltantes[area] = n - preguntas.length;
     return { area, preguntas, minutos };
@@ -45,6 +47,17 @@ export function buildExam(bank, blueprint, seed, vistas = new Set()) {
 
 // Diagnóstico por temas: n preguntas de CADA tema (sin la práctica extra ni temas de una sola pregunta), prefiriendo las que aún no has respondido.
 // Devuelve ids por área (misma semilla = mismo examen). intentos: { [preguntaId]: … } del estado del alumno.
+// «Molde»: el mismo ejercicio con otros números. Sin números en el enunciado, las opciones distinguen («¿Cuál es correcta?»).
+export const molde = (q) => {
+  const t = (q.contexto || '') + '|' + q.enunciado;
+  return (/\d/.test(q.enunciado) ? t : t + '|' + Object.values(q.opciones || {}).sort().join('|')).toLowerCase().replace(/\d+([.,]\d+)?/g, '#');
+};
+// Deja al final los que repiten un molde ya puesto (o de «ya»), sin cambiar el orden entre los demás.
+export function variadas(lista, ya = []) {
+  const n = new Map(), cuenta = (q) => { const k = molde(q), v = n.get(k) || 0; n.set(k, v + 1); return v; };
+  ya.forEach(cuenta);
+  return lista.map((q) => [cuenta(q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+}
 export function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null) {
   const rand = rng(seed), porTema = new Map();
   for (const q of bank) if (q.area !== 'extra' && !/^Práctica mixta/.test(q.tema) && (!soloArea || q.area === soloArea)) { const k = q.area + '\u0000' + q.tema; (porTema.get(k) || porTema.set(k, []).get(k)).push(q); }
@@ -52,7 +65,7 @@ export function armaDiagnostico(bank, intentos, n = 3, seed = 1, soloArea = null
   for (const qs of porTema.values()) {
     if (qs.length < 2) continue;   // shortcut: un tema con una sola pregunta no diagnostica nada; se omite
     const mezcla = shuffle(qs, rand), sin = mezcla.filter((q) => !(intentos || {})[q.id]);
-    const toma = sin.concat(mezcla.filter((q) => (intentos || {})[q.id])).slice(0, n);
+    const toma = variadas(sin.concat(mezcla.filter((q) => (intentos || {})[q.id]))).slice(0, n);
     (ids[qs[0].area] ||= []).push(...toma.map((q) => q.id)); total += toma.length;
   }
   return { ids, total };
@@ -65,7 +78,7 @@ export function seguimiento(bank, hechas, resp, intentos, grupo, seed = 1, n = 2
   return [...grupos].flatMap(([k, qs]) => {
     if (!qs.some((q) => resp[q.id]) || qs.every((q) => resp[q.id] === q.clave)) return [];
     const libres = shuffle(bank.filter((q) => !ya.has(q.id) && clave(q) === k), rand);
-    return libres.filter((q) => !(intentos || {})[q.id]).concat(libres.filter((q) => (intentos || {})[q.id])).slice(0, n);
+    return variadas(libres.filter((q) => !(intentos || {})[q.id]).concat(libres.filter((q) => (intentos || {})[q.id])), qs).slice(0, n);
   });
 }
 // Riesgo estimado de fallar (regla de sucesión de Laplace): con pocas preguntas nunca da 0 % ni 100 %.

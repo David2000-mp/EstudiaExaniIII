@@ -41,10 +41,12 @@ function buildFromSess(sess) {
 const TEMA_MIN = 5, TEMA_MAX = 20;  // un examen de tema necesita al menos 5 preguntas; con más se toman hasta 20 al azar
 const SUBTEMA_EXAMEN = 10;          // el de un solo subtema (con leccion) es más corto
 
+// En un examen no se repite el mismo ejercicio con otros números mientras queden tipos distintos («ya»: los que ya lleva).
+const deExamen = (lista, n, ya) => variadas(sample(lista, lista.length), ya).slice(0, n);
 // Por turnos entre las lecciones del tema (en cada una, lo menos contestado primero): aprobar el examen las marca todas.
 function repartido(pool, n) {
   const turno = {}, suyas = new Set(pool.length ? filasDeTema(pool[0].area, pool[0].tema).map((f) => f.titulo) : []);
-  return sample(pool, pool.length).map((q) => { const k = suyas.has(q.leccion) ? q.leccion : ''; return [(turno[k] = (turno[k] || 0) + 1), q]; }).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  return deExamen(pool, pool.length).map((q) => { const k = suyas.has(q.leccion) ? q.leccion : ''; return [(turno[k] = (turno[k] || 0) + 1), q]; }).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
 }
 
 // Examen cronometrado de un solo tema: sin ayuda hasta el final, con resultado, revisión e historial como el simulacro.
@@ -59,7 +61,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false, leccion = null
     if (diag && t && t.diag && t.area === area && t.tema === tema) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
     if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
   }
-  const ids = diag ? idsDiagTema(area, tema) : (leccion ? sample(pool, n) : repartido(pool, n)).map((q) => q.id);
+  const ids = diag ? idsDiagTema(area, tema) : (leccion ? deExamen(pool, n) : repartido(pool, n)).map((q) => q.id);
   if (!ids.length) return;
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
@@ -120,8 +122,8 @@ function armaFinal(usados = new Set(), soloTemas = null) {
     for (let n = 0, i = 0; n < b.n && pools.some(([, p], k) => cuota[k] < p.length); i = (i + 1) % pools.length) if (cuota[i] < pools[i][1].length) { cuota[i]++; n++; }
     const ids = pools.flatMap(([t, p], k) => {
       if (soloTemas && !soloTemas.has(b.area + '|' + t)) return [];
-      const nuevas = sample(p.filter((q) => !usados.has(q.id)), cuota[k]);
-      return [...nuevas, ...sample(p.filter((q) => usados.has(q.id)), cuota[k] - nuevas.length)].map((q) => q.id);
+      const nuevas = deExamen(p.filter((q) => !usados.has(q.id)), cuota[k]);
+      return [...nuevas, ...deExamen(p.filter((q) => usados.has(q.id)), cuota[k] - nuevas.length, nuevas)].map((q) => q.id);
     });
     if (ids.length) out[b.area] = ids;
   }
@@ -199,7 +201,7 @@ async function viewSimulacro() {
     // Primero las preguntas que no has contestado ni te han salido en un examen anterior; los ids quedan fijos en la sesión.
     const vistas = new Set(Object.keys(A.state.intentos));
     for (const [k, v] of Object.entries(await A.store.all('sesiones'))) if (k.startsWith('hist-')) Object.values(v.ids || v.final || v.diag || {}).forEach((ids) => ids.forEach((id) => vistas.add(id)));
-    const nuevo = buildExam(A.bank, OFFICIAL_BLUEPRINT.filter((b) => !solo || b.area === solo), sess.seed, vistas);
+    const nuevo = buildExam(A.bank, OFFICIAL_BLUEPRINT.filter((b) => !solo || b.area === solo), sess.seed, vistas, true);
     sess.ids = Object.fromEntries(nuevo.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)]));
     A.sesion = sess;
     await A.store.put('sesiones', 'actual', sess);
