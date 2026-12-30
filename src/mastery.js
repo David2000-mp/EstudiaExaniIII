@@ -117,8 +117,8 @@ export const pesoTema = (area, tema, temasDelArea) => area === 'ingles' ? 0
   : area === 'metodologia' ? (FUNDAMENTOS.includes(tema) ? 10 / 2 : 20 / 3) : 30 / temasDelArea;
 
 // Orden de estudio de lo que falta dominar: peso × (lo que falta). Sin respuestas, falta = 0.5.
-// Las áreas se turnan según esos puntos; dentro de un área se respeta la ruta (primero lo flojo o sin medir, para no saltarse requisitos).
-// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no se mueve del primer lugar hasta dominarlo.
+// Las áreas se turnan según esos puntos; dentro de un área manda el orden de la ruta, para no saltarse requisitos.
+// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no cede el primer lugar a otra materia hasta dominarlo.
 export function ordenEstudio(state, bank, temas, enCurso) {
   const cuantos = {};
   temas.forEach(([a]) => { cuantos[a] = (cuantos[a] || 0) + 1; });
@@ -128,10 +128,10 @@ export function ordenEstudio(state, bank, temas, enCurso) {
     return { area, tema, i, aciertos, n: ult.length, falta, puntos: pesoTema(area, tema, cuantos[area]) * falta, ...topicMastery(state, bank, area, tema) };
   }).filter((f) => f.estado !== 'dominado');
   const porRuta = {};
-  [...filas].sort((x, y) => (x.falta < 0.5) - (y.falta < 0.5) || x.i - y.i).forEach((f) => (porRuta[f.area] ||= []).push(f));
+  filas.forEach((f) => (porRuta[f.area] ||= []).push(f));   // filas ya viene en el orden de la ruta
   const orden = [...filas].sort((x, y) => y.puntos - x.puntos || x.i - y.i).map((f) => porRuta[f.area].shift());
   const k = orden.findIndex((f) => f.area + '|' + f.tema === enCurso);
-  if (k > 0) orden.unshift(...orden.splice(k, 1));
+  if (k > 0 && !orden.slice(0, k).some((f) => f.area === orden[k].area)) orden.unshift(...orden.splice(k, 1));   // nunca brinca un tema anterior de su materia
   return orden;
 }
 
@@ -192,6 +192,29 @@ export function rachaDias(log, now) {
   let n = 0;
   while (dias.has(claveDia(d))) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
   return n;
+}
+
+// Errores que toca repasar en los próximos n días; «hoy» incluye los atrasados.
+export function repasosPorDia(state, bank, now, n = 7) {
+  const hay = new Set(bank.map((q) => q.id)), hoy = new Date(now);
+  const dias = Array.from({ length: n }, (_, i) => ({ fecha: new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i, 12).getTime(), n: 0 }));
+  const pos = new Map(dias.map((d, i) => [claveDia(d.fecha), i]));
+  for (const [id, v] of Object.entries(state.intentos)) {
+    if (!hay.has(id) || !v.proximoRepaso) continue;
+    const i = v.proximoRepaso <= now ? 0 : pos.get(claveDia(v.proximoRepaso));
+    if (i !== undefined) dias[i].n += 1;
+  }
+  return dias;
+}
+
+// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes no guardan el tiempo por pregunta: solo práctica.
+export function segundosPorArea(state, bank, minimo = 10) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area])), tiempos = {};
+  for (const e of state.log) if (e.ms > 0 && areaDe.has(e.id)) (tiempos[areaDe.get(e.id)] ||= []).push(e.ms);
+  return Object.fromEntries(Object.entries(tiempos).filter(([, v]) => v.length >= minimo).map(([a, v]) => {
+    const r = v.slice(-50).sort((x, y) => x - y);
+    return [a, Math.round(r[Math.floor(r.length / 2)] / 1000)];
+  }));
 }
 
 // De las últimas 5 preguntas distintas del tema, cuántas acertaste (la ventana que decide el dominio).

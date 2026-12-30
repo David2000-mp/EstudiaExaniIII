@@ -375,7 +375,7 @@ async function viewRevision(id, filtro = 'todas') {
   const reg = await A.store.get('sesiones', 'hist-' + id);
   if (!reg || !reg.resp) {
     return page('#/simulacro', h('h1', {}, 'Revisión del simulacro'), h('p', { class: 'aviso' }, 'Este simulacro se presentó antes de que se guardaran las respuestas para revisarlas.'),
-      h('a', { class: 'btn', href: '#/progreso' }, 'Volver a Progreso'));
+      h('a', { class: 'btn', href: '#/progreso' }, 'Volver a mis exámenes'));
   }
   const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema, diag: reg.diag, final: reg.final, ids: reg.ids, resp: reg.resp, marc: reg.marc, soloTocadas: true });
   const pasa = (q) => {
@@ -403,5 +403,5 @@ async function viewRevision(id, filtro = 'todas') {
     exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
-    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Progreso')));
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Estadísticas')));
 }

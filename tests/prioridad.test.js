@@ -19,8 +19,15 @@ test('inside_an_area_the_weak_prerequisite_keeps_its_place_in_the_route', () => 
   assert.ok(o.indexOf('Aritmética') < o.indexOf('Álgebra'));
 });
 
+test('a_half_learned_prerequisite_is_not_pushed_behind_untouched_topics', () => {
+  const o = nombres(state({ 'Aritmética': '11100' }));
+  assert.ok(o.indexOf('Aritmética') < o.indexOf('Álgebra'), o.join());
+});
+
 test('the_topic_in_progress_stays_first_until_mastered', () => {
-  assert.equal(nombres(state({ Comunicativa: '000' }), 'matematico|Álgebra')[0], 'Álgebra');
+  assert.equal(nombres(state({ Comunicativa: '000' }), 'matematico|Aritmética')[0], 'Aritmética');
+  assert.notEqual(nombres(state({ Comunicativa: '000' }), 'matematico|Álgebra')[0], 'Álgebra', 'no brinca Aritmética, que va antes');
+  assert.equal(nombres(state({ 'Aritmética': '11111', Comunicativa: '000' }), 'matematico|Álgebra')[0], 'Álgebra');
   assert.notEqual(nombres(state({ 'Álgebra': '11111', Comunicativa: '000' }), 'matematico|Álgebra')[0], 'Álgebra');
 });
 

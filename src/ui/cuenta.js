@@ -52,7 +52,7 @@ async function viewCuenta() {
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
       cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
       cuenta ? botonQuitar(msg) : '',
-      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema'),
+      h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Mis estadísticas'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Exámenes y respaldo'),
       cuenta ? h('button', { class: 'btn alt', onclick: borrarDatosNube }, 'Borrar mis datos de la nube') : ''),
     h('p', { class: 'muted' }, 'Versión de la app: ' + BUILD_ID + ' · ', h('button', { class: 'btn alt', onclick: actualizaApp }, 'Actualizar la app ahora')),
   ];

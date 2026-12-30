@@ -159,9 +159,11 @@ async function viewRuta() {
   const calcula1 = pasosDeTema(), pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, calcula1(a, t)])));
   const paso = (a, t) => pasos.get(a + '|' + t);
   const hoy = accionHoy(Date.now());   // lo mismo que Inicio y Plan
-  // El tema de hoy primero, luego lo pendiente y lo listo al final.
-  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => (y === hoy.tema) - (x === hoy.tema) || !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));
-  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
+  // Dentro de cada materia, siempre el orden de estudio (lo básico primero); lo listo, al final.
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => !!paso(a, x).listo - !!paso(a, y).listo);
+  // Las materias: la de hoy, luego por prioridad; las completas al final.
+  const primero = (a) => Math.min(...rutaPlana(a).map((t) => puesto(a, t))), completa = (a) => !!paso(a, temasDe(a)[0]).listo;
+  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || completa(x) - completa(y) || primero(x) - primero(y));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: paso(a, t).listo ? 'dominado' : 'en-progreso' })) })), fecha, Date.now());
   const inp = campoFecha(fecha, viewRuta);
   // Donde vas en la materia: el primer tema pendiente (en el orden de la tarjeta) y el subtema en el que vas.
@@ -183,9 +185,9 @@ async function viewRuta() {
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'siguiente plan' }, h('div', {},
       h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
-    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
+    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('ol', { class: 'ruta' },

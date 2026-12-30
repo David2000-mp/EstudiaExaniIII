@@ -83,6 +83,9 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .cols.meta .pl::after{content:'';position:absolute;left:-2px;right:-2px;bottom:64%;border-top:1.5px dashed var(--muted)}
 .hbar{display:grid;grid-template-columns:minmax(0,240px) 1fr 48px;gap:10px;align-items:center;margin:10px 0}
 .hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
+.hbar .bar{position:relative}.hbar .bar b{position:absolute;top:0;bottom:0;width:2px;margin-left:-2px;background:var(--titulo)}.hbar .bar.lento i{background:var(--bad)}
+details.temario>summary small{display:block;font-weight:500}
+.tabs.cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabs.cuatro .btn{justify-content:center;padding-left:4px;padding-right:4px}
 .medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:.85rem;white-space:nowrap}
 table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
 .nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
@@ -93,7 +96,7 @@ table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa
 
 /* ---- Aula ---- */
 .aulagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:18px}
-@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr 48px}.hbar a{grid-column:1/-1}.cols{gap:2px;padding:10px 6px 6px}}
+@media(max-width:560px){.aulagrid{grid-template-columns:1fr}.hbar{grid-template-columns:1fr 48px}.hbar>:first-child{grid-column:1/-1}.cols{gap:2px;padding:10px 6px 6px}}
 .areabox{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);}
 .areabox header{display:flex;gap:12px;align-items:center;margin-bottom:6px}
 .areabox header .em{font-size:1.8rem}
@@ -336,9 +339,9 @@ h4.grupo-prof{margin:14px 0 4px;font-size:.85rem;text-transform:uppercase;letter
 a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 /* móvil: la navegación va abajo, al alcance del pulgar */
 @media(max-width:720px){
-  nav{position:fixed;top:auto;bottom:0;left:0;right:0;overflow:visible;justify-content:space-around;gap:0;padding:6px 6px max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--titulo);border-bottom:0;box-shadow:0 -4px 16px rgba(22,50,79,.18)}
-  nav a{flex:1;text-align:center;padding:10px 2px;font-size:.8rem;scroll-snap-align:none}
-  main{padding-bottom:96px}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;overflow:visible;flex-wrap:wrap;justify-content:space-around;gap:0;padding:6px 6px max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--titulo);border-bottom:0;box-shadow:0 -4px 16px rgba(22,50,79,.18)}
+  nav a{flex:1 0 20%;display:flex;align-items:center;justify-content:center;min-height:40px;text-align:center;padding:4px 2px;font-size:.8rem;scroll-snap-align:none}
+  main{padding-bottom:136px}
   .tabs{top:0}
 }
 @media(max-width:720px){.grid .tile:last-child{grid-column:1/-1}}
@@ -463,12 +466,12 @@ mark.nota{background:#bae6fd}mark.duda{background:#fecaca}
 .apunte{border-top:1px solid var(--line);padding:8px 0}.apunte blockquote{margin:4px 0;padding-left:8px;border-left:3px solid var(--primary)}
 .herramientas .panel.grande{width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 16px)}
 @media(max-width:720px){
-  .herramientas .abrir{bottom:70px;right:10px;min-width:44px;min-height:44px;padding:8px 12px;justify-content:center}
+  .herramientas .abrir{bottom:104px;right:10px;min-width:44px;min-height:44px;padding:8px 12px;justify-content:center}
   .herramientas .abrir .texto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .herramientas.abierta .abrir{display:none}
-  .herramientas .subrayar{bottom:122px;z-index:32}
-  .herramientas .panel{left:6px;right:6px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom));max-height:65vh;padding:8px 10px}
-  .herramientas .panel.grande{width:auto;max-height:calc(100vh - 140px);max-height:calc(100dvh - 76px - env(safe-area-inset-bottom))}
+  .herramientas .subrayar{bottom:156px;z-index:32}
+  .herramientas .panel{left:6px;right:6px;width:auto;bottom:calc(98px + env(safe-area-inset-bottom));max-height:65vh;padding:8px 10px}
+  .herramientas .panel.grande{width:auto;max-height:calc(100vh - 140px);max-height:calc(100dvh - 110px - env(safe-area-inset-bottom))}
   .herramientas .asa{display:none}.herramientas .pestanas .btn{min-height:36px;padding:6px 8px}
   .herramientas .calc input{margin:4px 0;padding:6px 8px}.calc output{font-size:1.05rem;min-height:1.4em}
   .teclas{gap:4px;margin:4px 0}.teclas button{min-height:38px}
@@ -930,8 +933,8 @@ const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conoc
   : area === 'metodologia' ? (FUNDAMENTOS.includes(tema) ? 10 / 2 : 20 / 3) : 30 / temasDelArea;
 
 // Orden de estudio de lo que falta dominar: peso × (lo que falta). Sin respuestas, falta = 0.5.
-// Las áreas se turnan según esos puntos; dentro de un área se respeta la ruta (primero lo flojo o sin medir, para no saltarse requisitos).
-// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no se mueve del primer lugar hasta dominarlo.function ordenEstudio(state, bank, temas, enCurso) {
+// Las áreas se turnan según esos puntos; dentro de un área manda el orden de la ruta, para no saltarse requisitos.
+// temas: [[area, tema]] en el orden de la ruta. enCurso: 'area|tema' que no cede el primer lugar a otra materia hasta dominarlo.function ordenEstudio(state, bank, temas, enCurso) {
   const cuantos = {};
   temas.forEach(([a]) => { cuantos[a] = (cuantos[a] || 0) + 1; });
   const filas = temas.map(([area, tema], i) => {
@@ -940,10 +943,10 @@ const FUNDAMENTOS = ['Paradigmas de la investigación', 'Construcción del conoc
     return { area, tema, i, aciertos, n: ult.length, falta, puntos: pesoTema(area, tema, cuantos[area]) * falta, ...topicMastery(state, bank, area, tema) };
   }).filter((f) => f.estado !== 'dominado');
   const porRuta = {};
-  [...filas].sort((x, y) => (x.falta < 0.5) - (y.falta < 0.5) || x.i - y.i).forEach((f) => (porRuta[f.area] ||= []).push(f));
+  filas.forEach((f) => (porRuta[f.area] ||= []).push(f));   // filas ya viene en el orden de la ruta
   const orden = [...filas].sort((x, y) => y.puntos - x.puntos || x.i - y.i).map((f) => porRuta[f.area].shift());
   const k = orden.findIndex((f) => f.area + '|' + f.tema === enCurso);
-  if (k > 0) orden.unshift(...orden.splice(k, 1));
+  if (k > 0 && !orden.slice(0, k).some((f) => f.area === orden[k].area)) orden.unshift(...orden.splice(k, 1));   // nunca brinca un tema anterior de su materia
   return orden;
 }
 
@@ -998,6 +1001,27 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
   let n = 0;
   while (dias.has(claveDia(d))) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
   return n;
+}
+
+// Errores que toca repasar en los próximos n días; «hoy» incluye los atrasados.function repasosPorDia(state, bank, now, n = 7) {
+  const hay = new Set(bank.map((q) => q.id)), hoy = new Date(now);
+  const dias = Array.from({ length: n }, (_, i) => ({ fecha: new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i, 12).getTime(), n: 0 }));
+  const pos = new Map(dias.map((d, i) => [claveDia(d.fecha), i]));
+  for (const [id, v] of Object.entries(state.intentos)) {
+    if (!hay.has(id) || !v.proximoRepaso) continue;
+    const i = v.proximoRepaso <= now ? 0 : pos.get(claveDia(v.proximoRepaso));
+    if (i !== undefined) dias[i].n += 1;
+  }
+  return dias;
+}
+
+// Mediana de segundos por pregunta (las 50 más recientes) en cada área. Los exámenes no guardan el tiempo por pregunta: solo práctica.function segundosPorArea(state, bank, minimo = 10) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area])), tiempos = {};
+  for (const e of state.log) if (e.ms > 0 && areaDe.has(e.id)) (tiempos[areaDe.get(e.id)] ||= []).push(e.ms);
+  return Object.fromEntries(Object.entries(tiempos).filter(([, v]) => v.length >= minimo).map(([a, v]) => {
+    const r = v.slice(-50).sort((x, y) => x - y);
+    return [a, Math.round(r[Math.floor(r.length / 2)] / 1000)];
+  }));
 }
 
 // De las últimas 5 preguntas distintas del tema, cuántas acertaste (la ventana que decide el dominio).function aciertosRecientes(state, bank, area, tema) {
@@ -1523,9 +1547,9 @@ function campoFecha(valor, alGuardar) {
 }
 
 const MAS = [['#/cuenta', 'Mi cuenta', 'Tu sesión, tus estadísticas y tus ajustes.'], ['#/errores', 'Errores', 'Repasa lo que fallaste, con repetición espaciada.'], ['#/anki', 'Anki', 'Exporta tarjetas por tema, con teoría, tips, problemas y fórmulas.'],
-  ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Progreso y respaldo', 'Estadísticas, simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
+  ['#/biblioteca', 'Biblioteca', 'Tus materiales y la guía, en texto.'], ['#/progreso', 'Exámenes y respaldo', 'Simulacros presentados y copia de seguridad.'], ['#/sync', 'Sincronizar', 'Une tu progreso entre el celular y la computadora.']];
 function nav(active) {
-  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/videos', 'Videos'], ['#/notas', 'Mis notas'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
+  const items = [['#/', 'Inicio'], ['#/aula', 'Estudiar'], ['#/lectura', 'Lectura'], ['#/ruta', 'Mi ruta'], ['#/estadisticas', 'Estadísticas'], ['#/videos', 'Videos'], ['#/notas', 'Mis notas'], ['#/practica', 'Práctica libre'], ['#/simulacro', 'Simulacros'], ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   return h('nav', {}, h('b', {}, 'Estudia Exani III'),
     items.map(([href, t]) => h('a', { href, class: (href === '#/mas' ? enMas : active === href) ? 'on' : '' }, t)));
@@ -1662,7 +1686,7 @@ async function viewDashboard() {
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
-      indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo de estudio'))),
+      indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo de estudio'))),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
@@ -1733,7 +1757,7 @@ function tuAvance() {
       : h('p', { class: 'muted' }, 'Ningún tema con 3 o más respuestas va por debajo de 60 %.'));
 }
 
-// Gráficas de Progreso: cuatro preguntas, cuatro dibujos. Son cajas de HTML, sin librerías.
+// Gráficas de Progreso: una pregunta por dibujo. Son cajas de HTML, sin librerías.
 const ESTADOS_GRAF = [['listo', 'Listos'], ['progreso', 'En progreso'], ['corregir', 'Por corregir'], ['nuevo', 'Sin empezar']];
 const estadoGraf = (p) => p.listo ? 'listo' : p.errores || p.color === 'no-aprobado' ? 'corregir' : p.color === 'sin-iniciar' ? 'nuevo' : 'progreso';
 
@@ -1746,12 +1770,12 @@ function graficaEstados(temas, paso) {
     h('ul', { class: 'leyenda' }, hay.map(([k, t]) => h('li', {}, h('i', { class: 'e-' + k }), t))));
 }
 
-// Columnas de los últimos 14 días. valor(dia) -> número o null (no se dibuja); se rotulan hoy y el mayor.
-function columnas(dias, valor, tope, texto, meta) {
+// Columnas con fecha. valor(dia) -> número o null (sin datos); se rotulan la última y la mayor, o todas.
+function columnas(dias, valor, tope, texto, meta, todas) {
   const vals = dias.map(valor), mayor = vals.indexOf(Math.max(...vals.filter((v) => v !== null)));
-  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
-    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos suficientes' : texto(vals[i])}` },
-      h('div', { class: 'pl' }, vals[i] && (i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
+  return h('div', { class: 'cols' + (meta ? ' meta' : ''), role: 'img', 'aria-label': dias.map((d, i) => vals[i] !== null ? `${diaCorto(d.fecha)}: ${texto(vals[i])}` : '').filter(Boolean).join(', ') },
+    dias.map((d, i) => h('div', { class: 'col', title: `${diaCorto(d.fecha)}: ${vals[i] === null ? 'sin datos' : texto(vals[i])}` },
+      h('div', { class: 'pl' }, vals[i] !== null && (todas || i === mayor || i === dias.length - 1) ? h('em', {}, texto(vals[i])) : null, vals[i] ? h('i', { style: `height:${Math.round(vals[i] / tope * 80)}%` }) : null),
       h('small', {}, new Date(d.fecha).getDate()))));
 }
 const diaCorto = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
@@ -1761,11 +1785,54 @@ function graficaDias() {
   if (!A.state.log.length) return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'), h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus gráficas cuando practiques.'));
   const dias = porDia(A.state.log, Date.now()), tope = Math.max(1, ...dias.map((d) => d.n));
   return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'),
-    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n, tope, (v) => String(v)),
+    h('h3', {}, 'Preguntas por día'), columnas(dias, (d) => d.n || null, tope, (v) => String(v)),
     h('h3', {}, 'Aciertos por día'), columnas(dias, (d) => d.n >= POCAS ? Math.round(d.ok / d.n * 100) : null, 100, (v) => v + ' %', true),
     h('p', { class: 'muted' }, `Del ${diaCorto(dias[0].fecha)} al ${diaCorto(dias[dias.length - 1].fecha)}. La raya punteada es 80 %. Los días con menos de ${POCAS} respuestas no se pintan en aciertos.`),
     h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos')),
       dias.filter((d) => d.n).map((d) => h('tr', {}, h('td', {}, diaCorto(d.fecha)), h('td', {}, d.n), h('td', {}, d.ok))))));
+}
+
+function graficaTemario(temas) {
+  const filas = temas.flatMap(([a, t]) => filasDeTema(a, t).map((f) => A.vistos && A.vistos.get(a + '|' + f.titulo)));
+  const cuando = filas.filter((x) => x !== undefined), ahora = Date.now();
+  if (!cuando.length) return null;
+  const semanas = Array.from({ length: 8 }, (_, i) => { const fecha = ahora - (7 - i) * 7 * DAY_MS; return { fecha, n: cuando.filter((x) => x <= fecha).length }; });
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tu temario, semana a semana'),
+    h('p', { class: 'muted' }, `Llevas ${cuando.length} de ${filas.length} subtemas vistos. Cada columna es una semana; abajo, el día en que termina.`),
+    columnas(semanas, (d) => d.n || null, cuando.length, (v) => String(v)));
+}
+
+// Aciertos de un examen guardado: los de su área si fue de una sola.
+function marcaDe(v) {
+  const area = v.solo || (v.tema && v.tema.area) || null;
+  return (area && v.resultado.porArea[area]) || v.resultado.global;
+}
+
+function graficaExamenes(hist) {
+  const ult = hist.map(([, v]) => ({ fecha: v.fecha, ...marcaDe(v) })).filter((e) => e.total).slice(0, 10).reverse();
+  if (ult.length < 2) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tus exámenes'),
+    columnas(ult, (e) => Math.round(e.aciertos / e.total * 100), 100, (v) => v + ' %', true),
+    h('p', { class: 'muted' }, `Tus últimos ${ult.length}, del más viejo al más nuevo (abajo, el día). La raya punteada es 80 %. No todos son igual de largos ni de difíciles. `, h('a', { href: '#/progreso' }, 'Ver cuál fue cada uno')));
+}
+
+function graficaTiempo() {
+  const seg = segundosPorArea(A.state, A.bank);
+  const filas = OFFICIAL_BLUEPRINT.filter((s) => seg[s.area] !== undefined).map((s) => ({ a: s.area, v: seg[s.area], limite: Math.round(s.minutos * 60 / s.n) }));
+  const tope = Math.max(1, ...filas.map((f) => Math.max(f.v, f.limite)));
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tiempo por pregunta'),
+    h('p', { class: 'muted' }, filas.length ? 'Lo que sueles tardar al practicar, contra lo que te toca en el simulacro. La raya es tu límite.' : 'Aparece cuando contestes 10 preguntas de práctica en un área.'),
+    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, AREA_NOMBRE[f.a], h('small', {}, `Tienes ${f.limite} s · ${f.v > f.limite ? 'vas lento' : 'vas bien'}`)),
+      h('div', { class: 'bar' + (f.v > f.limite ? ' lento' : '') }, h('i', { style: `width:${Math.round(f.v / tope * 100)}%` }), h('b', { style: `left:${Math.round(f.limite / tope * 100)}%` })),
+      h('em', {}, f.v + ' s'))));
+}
+
+function graficaRepasos() {
+  const dias = repasosPorDia(A.state, A.bank, Date.now()), total = dias.reduce((s, d) => s + d.n, 0);
+  if (!total) return null;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Repasos que vienen'),
+    h('p', { class: 'muted' }, `Preguntas falladas que te toca repetir en 7 días (hoy incluye las atrasadas). `, h('a', { href: '#/errores' }, 'Ir a corregir')),
+    columnas(dias, (d) => d.n || null, Math.max(...dias.map((d) => d.n)), (v) => String(v), false, true));
 }
 
 // Peso del tema en el examen × lo que fallarías hoy (sin datos, la mitad).
@@ -1786,7 +1853,8 @@ function mapaTemas(paso) {
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
     h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
-      return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
+      const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
+      return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
         h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
           suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
@@ -1795,9 +1863,27 @@ function mapaTemas(paso) {
               h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
-async function viewProgreso() {
-  const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
+// Lo guardado de cada examen presentado, del más nuevo al más viejo.
+const examenesGuardados = async () => Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
+
+// Puras estadísticas, en cuatro pestañas cortas.
+const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
+async function viewEstadisticas(cual) {
+  const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
+  let cuerpo;
+  if (tab === 'mejora') cuerpo = [graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
+  else if (tab === 'ritmo') {
+    const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
+    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaTiempo(), graficaRepasos(),
+      h('details', { class: 'temario' }, h('summary', {}, 'Ver avance, hábitos y proyección'), detalleRitmo(ritmo))];
+  } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
+  else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
+  page('#/estadisticas', h('h1', {}, 'Estadísticas'),
+    h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
+}
+
+async function viewProgreso() {
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
     if (!confirm('Importar reemplaza TODO el progreso de este dispositivo por el del archivo. ¿Continuar?')) { e.target.value = ''; return; }
@@ -1807,18 +1893,17 @@ async function viewProgreso() {
     location.reload();   // la memoria (lecciones leídas, tarjetas, ediciones) debe volver a leerse del disco
   } });
   const msg = h('p', {}, '');
-  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo),
-    graficaEstados(deRuta, paso), graficaDias(), graficaPrioridad(deRuta, paso), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
-    h('h2', {}, 'Simulacros presentados'),
-    hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
-      const g = v.resultado.global, p = g.total ? g.aciertos / g.total : 0;
-      const area = v.solo || (v.tema && v.tema.area) || null, ra = area && v.resultado.porArea[area];
-      const pa = ra ? (ra.total ? ra.aciertos / ra.total : 0) : p;
+  const hist = await examenesGuardados();
+  const fila = ([k, v]) => {
+      const m = marcaDe(v), area = v.solo || (v.tema && v.tema.area) || null, pa = m.total ? m.aciertos / m.total : 0;
       return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, v.final ? `Examen final · vuelta ${v.ronda}` : v.diag ? 'Diagnóstico por temas' : v.tema ? (v.tema.diag ? 'Diagnóstico: ' : 'Tema: ') + v.tema.tema : area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
-        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, ra ? `${ra.aciertos}/${ra.total}` : `${g.aciertos}/${g.total}`),
+        h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, `${m.aciertos}/${m.total}`),
         v.resp ? h('a', { class: 'btn alt', href: '#/simulacro/revision/' + k.slice(5) }, 'Revisar') : h('span', { class: 'muted' }, 'sin revisión'));
-    })) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
+  };
+  page('#/progreso', h('h1', {}, 'Exámenes y respaldo'), h('p', {}, h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Ver mis estadísticas')),
+    h('h2', {}, 'Simulacros presentados'),
+    hist.length ? h('div', { class: 'simhist' }, hist.slice(0, 10).map(fila)) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
+    hist.length > 10 ? h('details', {}, h('summary', {}, `Ver ${hist.length - 10} más antiguos`), h('div', { class: 'simhist' }, hist.slice(10).map(fila))) : null,
     h('h2', {}, 'Respaldo'),
     h('button', { class: 'btn', onclick: async () => {
       const blob = new Blob([await exportBackup(A.store)], { type: 'application/json' });
@@ -2370,7 +2455,7 @@ async function viewRevision(id, filtro = 'todas') {
   const reg = await A.store.get('sesiones', 'hist-' + id);
   if (!reg || !reg.resp) {
     return page('#/simulacro', h('h1', {}, 'Revisión del simulacro'), h('p', { class: 'aviso' }, 'Este simulacro se presentó antes de que se guardaran las respuestas para revisarlas.'),
-      h('a', { class: 'btn', href: '#/progreso' }, 'Volver a Progreso'));
+      h('a', { class: 'btn', href: '#/progreso' }, 'Volver a mis exámenes'));
   }
   const exam = buildFromSess({ seed: reg.seed, minutos: reg.minutos, solo: reg.solo, tema: reg.tema, diag: reg.diag, final: reg.final, ids: reg.ids, resp: reg.resp, marc: reg.marc, soloTocadas: true });
   const pasa = (q) => {
@@ -2398,7 +2483,7 @@ async function viewRevision(id, filtro = 'todas') {
     exam.parcial ? h('p', { class: 'aviso' }, 'El banco cambió desde este simulacro: solo se muestran las preguntas que contestaste o marcaste.') : null,
     h('div', { class: 'row chips' }, FILTROS_REV.map(([k, t]) => h('a', { class: 'btn' + (k === filtro ? '' : ' alt'), href: `#/simulacro/revision/${id}/${k}` }, t))),
     ...(tarjetas.length ? tarjetas : [h('p', { class: 'muted' }, 'No hay preguntas con este filtro.')]),
-    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Progreso')));
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/errores' }, 'Ir al laboratorio de errores'), h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Estadísticas')));
 }
 
 ;
@@ -3199,9 +3284,11 @@ async function viewRuta() {
   const calcula1 = pasosDeTema(), pasos = new Map(AREAS_RUTA.flatMap((a) => rutaPlana(a).map((t) => [a + '|' + t, calcula1(a, t)])));
   const paso = (a, t) => pasos.get(a + '|' + t);
   const hoy = accionHoy(Date.now());   // lo mismo que Inicio y Plan
-  // El tema de hoy primero, luego lo pendiente y lo listo al final.
-  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => (y === hoy.tema) - (x === hoy.tema) || !!paso(a, x).listo - !!paso(a, y).listo || puesto(a, x) - puesto(a, y));
-  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || puesto(x, temasDe(x)[0]) - puesto(y, temasDe(y)[0]));
+  // Dentro de cada materia, siempre el orden de estudio (lo básico primero); lo listo, al final.
+  const temasDe = (a) => [...rutaPlana(a)].sort((x, y) => !!paso(a, x).listo - !!paso(a, y).listo);
+  // Las materias: la de hoy, luego por prioridad; las completas al final.
+  const primero = (a) => Math.min(...rutaPlana(a).map((t) => puesto(a, t))), completa = (a) => !!paso(a, temasDe(a)[0]).listo;
+  const areas = AREAS_RUTA.filter((a) => rutaPlana(a).length).sort((x, y) => (y === hoy.area) - (x === hoy.area) || completa(x) - completa(y) || primero(x) - primero(y));
   const plan = planRuta(areas.map((a) => ({ area: a, temas: temasDe(a).map((t) => ({ tema: t, estado: paso(a, t).listo ? 'dominado' : 'en-progreso' })) })), fecha, Date.now());
   const inp = campoFecha(fecha, viewRuta);
   // Donde vas en la materia: el primer tema pendiente (en el orden de la tarjeta) y el subtema en el que vas.
@@ -3223,9 +3310,9 @@ async function viewRuta() {
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'siguiente plan' }, h('div', {},
       h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
-    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
+    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
-    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
+    h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('ol', { class: 'ruta' },
@@ -3607,7 +3694,7 @@ async function viewCuenta() {
       cfg ? h('button', { class: 'btn', onclick: async () => { msg.textContent = 'Sincronizando…'; await sincronizar(); viewCuenta(); } }, 'Sincronizar ahora') : '',
       cfg ? h('button', { class: 'btn alt', onclick: () => { if (cerrarSesion()) render(); } }, cuenta ? 'Cerrar sesión en este dispositivo' : 'Desconectar este dispositivo') : '',
       cuenta ? botonQuitar(msg) : '',
-      h('a', { class: 'btn alt', href: '#/progreso' }, 'Respaldo y estadísticas por tema'),
+      h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Mis estadísticas'), h('a', { class: 'btn alt', href: '#/progreso' }, 'Exámenes y respaldo'),
       cuenta ? h('button', { class: 'btn alt', onclick: borrarDatosNube }, 'Borrar mis datos de la nube') : ''),
     h('p', { class: 'muted' }, 'Versión de la app: ' + BUILD_ID + ' · ', h('button', { class: 'btn alt', onclick: actualizaApp }, 'Actualizar la app ahora')),
   ];
@@ -4041,10 +4128,11 @@ const RUTAS = [
   [/^#\/sync$/, () => viewSync()],
   [/^#\/cuenta$/, () => viewCuenta()],
   [/^#\/progreso$/, () => viewProgreso()],
+  [/^#\/estadisticas(?:\/([a-z]+))?$/, (m) => viewEstadisticas(m[1])],
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'eac16c6b2d';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '2c033f1895';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

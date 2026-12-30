@@ -50,7 +50,7 @@ test('every_route_renders_with_its_heading', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""'); // en un navegador con IndexedDB no hay aviso: ahí `null` llegaba como texto a la pantalla
   const rutas = [['#/', 'Tu preparación'], ['#/aula', 'Aula de estudio'], ['#/practica', 'Práctica libre'], ['#/lectura', 'Comprensión lectora'], ['#/simulacro', 'Simulacro EXANI-III'],
-    ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Estadísticas y respaldo'], ['#/ruta', 'Mi ruta de estudio'],
+    ['#/mas', 'Más herramientas'], ['#/errores', 'Laboratorio de errores'], ['#/anki', 'Exportar a Anki'], ['#/biblioteca', 'Biblioteca'], ['#/progreso', 'Exámenes y respaldo'], ['#/estadisticas', 'Estadísticas'], ['#/ruta', 'Mi ruta de estudio'],
     ['#/aula/aprender', 'Aula de estudio'], ['#/aula/aprender/matematico', 'Aritmética'], ['#/aula/practicar', 'Aula de estudio'],
     ['#/aula/practicar/lectora', 'Interpretación'], ['#/aula/metodologia/' + encodeURIComponent('Método'), 'Método']];
   for (const [h, titulo] of rutas) {
@@ -189,7 +189,7 @@ test('the_mini_exam_gives_no_feedback_until_the_end', async () => {
 test('progress_table_lists_every_topic_including_practica_extra_in_study_order', async () => {
   const { app, render, A } = await boot();
   A('A.aviso = ""');
-  await render('#/progreso');
+  await render('#/estadisticas/temas');
   const filas = findAll(app, (n) => n.tag === 'tr').map(textOf);
   const idx = (t) => filas.findIndex((f) => f.includes(t));
   assert.ok(idx('Vocabulario') > 0 && idx('Pensamiento analítico') > 0, 'Práctica extra debe aparecer en Progreso');
@@ -484,20 +484,56 @@ test('revisar_un_diagnostico_general_vuelve_a_mostrar_que_estudiar', async () =>
   assert.ok(textOf(app).includes('Qué estudiar') && textOf(app).includes('Riesgo de fallo'));
 });
 
+// Junta el texto de las cuatro pestañas de Estadísticas.
+async function todasLasPestanas(app, render) {
+  let texto = '';
+  for (const k of ['resumen', 'mejora', 'ritmo', 'temas']) { await render('#/estadisticas/' + k); await tick(); texto += ' ' + textOf(app); }
+  return texto;
+}
+
 test('progreso_dibuja_temas_dias_y_prioridades', async () => {
   const { app, render, A } = await boot();
-  await render('#/progreso');
-  assert.ok(textOf(app).includes('Mapa de temas') && textOf(app).includes('Aún no hay respuestas'));
+  const vacio = await todasLasPestanas(app, render);
+  assert.ok(vacio.includes('Mapa de temas') && vacio.includes('Aún no hay respuestas'));
   A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Álgebra').slice(0, 5)
     .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < 4, ms: 0, now: Date.now() }); })`);
-  await render('#/progreso');
+  await render('#/estadisticas');
   assert.deepEqual({ ...A("aciertosRecientes(A.state, A.bank, 'matematico', 'Álgebra')") }, { aciertos: 4, n: 5 });
   const dias = A('porDia(A.state.log, Date.now())');
   assert.deepEqual([dias.length, dias[13].n, dias[13].ok, dias[12].n], [14, 5, 4, 0]);
   const tramos = findAll(app, (n) => n.tag === 'span' && /^e-/.test(n.className || ''));
   assert.equal(tramos.reduce((s, n) => s + Number(textOf(n)), 0), A('temasDeRuta().length'), 'la barra reparte todos los temas');
-  assert.ok(['Dónde ganas más', 'Preguntas por día', 'Aciertos por día'].every((t) => textOf(app).includes(t)));
-  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(textOf(app)));
+  const lleno = await todasLasPestanas(app, render);
+  assert.ok(['Dónde ganas más', 'Preguntas por día', 'Aciertos por día'].every((t) => lleno.includes(t)));
+  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(lleno));
+});
+
+test('progreso_agrega_temario_examenes_tiempo_y_repasos', async () => {
+  const { app, render, A } = await boot();
+  A(`A.bank.filter((q) => q.area === 'matematico').slice(0, 10)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i > 1, ms: 150000, now: Date.now() }); })`);
+  assert.equal(A('segundosPorArea(A.state, A.bank).matematico'), 150);
+  assert.equal(A('segundosPorArea(A.state, A.bank, 11).matematico'), undefined);
+  const repasos = A('repasosPorDia(A.state, A.bank, Date.now())');
+  assert.deepEqual([repasos.length, repasos[0].n, repasos[1].n], [7, 0, 2]);   // los dos fallos tocan mañana
+  for (const [id, hace, ok] of [[1, 2, 3], [2, 1, 9]]) await A(`A.store.put('sesiones', 'hist-${id}', { fecha: Date.now() - ${hace} * 864e5, tema: null, solo: null, diag: null, resultado: { global: { aciertos: ${ok}, total: 10 }, porArea: {} } })`);
+  A(`(() => { const [a, t] = temasDeRuta()[0]; A.vistos = new Map([[a + '|' + filasDeTema(a, t)[0].titulo, Date.now()]]); })()`);
+  const texto = await todasLasPestanas(app, render);
+  for (const s of ['Tu temario, semana a semana', 'Llevas 1 de', 'Tus exámenes', '90 %', 'Tiempo por pregunta', '150 s', 'vas lento', 'Repasos que vienen']) assert.ok(texto.includes(s), s);
+  assert.ok(!/\bnull\b|\bundefined\b|NaN|\[object/.test(texto));
+});
+
+test('mi_ruta_siempre_en_orden_de_estudio', async () => {
+  const { app, render, A } = await boot();
+  A(`A.bank.filter((q) => q.area === 'matematico' && q.tema === 'Aritmética').slice(0, 5)
+    .forEach((q, i) => { A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: i < 3, ms: 0, now: Date.now() }); })`);
+  A("A.temaEnCurso = { k: 'matematico|Cálculo', t: 1 }");   // quedó guardado un tema del final
+  await render('#/ruta');
+  const estacion = findAll(app, (n) => n.attrs && n.attrs['data-area'] === 'matematico')[0];
+  const temas = findAll(estacion, (n) => n.attrs && n.attrs['data-paso'] !== undefined).map((n) => n.attrs['data-paso']);
+  assert.deepEqual(temas, [...A("rutaPlana('matematico')")]);
+  const hoy = A('accionHoy(Date.now())');
+  assert.equal(hoy.tema, A(`rutaPlana('${hoy.area}')[0]`), '«Hoy te toca» tampoco brinca temas anteriores');
 });
 
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
@@ -509,7 +545,7 @@ test('progress_saved_by_the_previous_version_still_renders_and_resumes', async (
     A.sesion = { id: 1, seed: 1, minutos: { lectora: 14 }, solo: null, diag: { lectora: q.map((x) => x.id) }, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
     await A.store.put('sesiones', 'actual', A.sesion);
   })()`);
-  for (const h of ['#/', '#/aula', '#/ruta', '#/progreso', '#/simulacro']) {
+  for (const h of ['#/', '#/aula', '#/ruta', '#/progreso', '#/estadisticas', '#/simulacro']) {
     await render(h);
     assert.ok(!/\bnull\b|\bundefined\b|\[object/.test(textOf(app)), h);
   }
