@@ -359,7 +359,7 @@ function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
     if (!q.length) {
       page('#/aula', h('h1', {}, titulo), h('h2', {}, cola0.length ? `Sesión terminada: ${plural(cola0.length, 'tarjeta', 'tarjetas')}` : 'No hay tarjetas para repasar ahora'),
         h('p', {}, cola0.length ? `Marcaste «Otra vez» ${again} vez/veces. Esas volverán pronto; el resto, cada vez más espaciadas.` : 'Vuelve mañana o estudia lecciones nuevas para desbloquear tarjetas.'),
-        h('a', { class: 'btn', href: volver }, 'Volver'));
+        h('a', { class: 'btn', href: volver, onclick: () => { if (location.hash === volver) render(); } }, 'Volver'));
       return;
     }
     const c = q[0], srs = A.tarjetaSrs, now = Date.now();
