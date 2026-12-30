@@ -476,6 +476,14 @@ test('the_diagnostic_never_breaks_in_areas_without_parts_nor_resets_progress', a
   assert.equal(A('Object.keys(A.diagPartes).join()'), 'lectora,redaccion');
 });
 
+test('revisar_un_diagnostico_general_vuelve_a_mostrar_que_estudiar', async () => {
+  const { app, render, A } = await boot();
+  const ids = A("A.bank.filter((q) => q.area === 'lectora').slice(0, 4).map((q) => q.id)");
+  await A(`A.store.put('sesiones', 'hist-7', { fecha: 7, seed: 1, minutos: { lectora: 9 }, solo: null, tema: null, diag: { lectora: ${JSON.stringify([...ids])} }, ids: null, resp: {}, marc: {}, resultado: { global: { aciertos: 0, total: 4 }, porArea: { lectora: { aciertos: 0, total: 4 } } } })`);
+  await render('#/simulacro/revision/7');
+  assert.ok(textOf(app).includes('Qué estudiar') && textOf(app).includes('Riesgo de fallo'));
+});
+
 test('progress_saved_by_the_previous_version_still_renders_and_resumes', async () => {
   const { app, render, A } = await boot();
   await A(`(async () => {
@@ -946,6 +954,16 @@ test('diagnostico_del_tema_marca_lo_que_dominas_y_deja_por_repasar_lo_demas', as
   assert.deepEqual([...A('A.porRepasar.keys()')], ['matematico|' + subtemas[0]]);
   assert.equal(A(`filasDeTema('matematico', 'Álgebra').filter((f) => visto('matematico', f.titulo)).length`), subtemas.length - 1, '4 de 5 y 3 de 3 quedan vistos');
   assert.ok(!A("A.aprobados.has('matematico|Álgebra')"));
+  // Si te sales, «Revisar» vuelve a mostrar la tabla por subtema.
+  const id = A('A.sesion.id');
+  await render('#/simulacro/revision/' + id);
+  assert.ok(['Qué repasar', 'Riesgo de fallo', '✓ visto', 'quedan marcados como vistos'].every((t) => textOf(app).includes(t)));
+  // Uno guardado antes de la regla nueva no marcó nada: la tabla no lo afirma.
+  const guardado = await A(`A.store.get('sesiones', 'hist-${id}')`);
+  await A(`A.store.put('sesiones', 'hist-${id}', ${JSON.stringify({ ...guardado, tema: { ...guardado.tema, marca: false } })})`);
+  await render('#/simulacro/revision/' + id);
+  assert.ok(textOf(app).includes('Qué repasar') && !textOf(app).includes('✓ visto') && !textOf(app).includes('marcados como vistos'));
+  await A(`A.store.put('sesiones', 'hist-${id}', ${JSON.stringify(guardado)})`);
   // Al repetirlo solo pregunta lo que falta; con 3 de 3 el tema queda marcado sin hacer su examen.
   await render('#/ruta');
   assert.match(textOf(boton()), /^Diagnóstico de lo que falta/);
