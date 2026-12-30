@@ -892,11 +892,14 @@ function revisaRespaldo(d) {
 ;
 const DAY_MS = 86400000;const INTERVALOS_DIAS = [1, 3, 7, 14];const INTERVALOS_EXAMEN = [1, 2, 3, 4, 5];   // cuando los de arriba (25 días) ya no caben antes del examen
 
+const inicioExamen = (fecha) => (fecha ? new Date(fecha + 'T00:00:00').getTime() : 0);
+// ¿Los intervalos normales ya no caben antes del examen?
+const examenCerca = (now, fecha) => inicioExamen(fecha) > now && inicioExamen(fecha) - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+
 // Cuándo toca repasar: con el examen cerca se usa la tabla corta y nada queda para después de la víspera.
 // fecha: 'AAAA-MM-DD' o vacía. Devuelve null si con este nivel la pregunta ya está dominada.
 function fechaRepaso(nivel, now, fecha) {
-  const examen = fecha ? new Date(fecha + 'T00:00:00').getTime() : 0;
-  const cerca = examen > now && examen - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+  const examen = inicioExamen(fecha), cerca = examenCerca(now, fecha);
   const tabla = cerca ? INTERVALOS_EXAMEN : INTERVALOS_DIAS;
   if (nivel >= tabla.length) return null;
   const toca = now + tabla[nivel] * DAY_MS, vispera = examen - DAY_MS;
@@ -904,7 +907,8 @@ function fechaRepaso(nivel, now, fecha) {
 }function emptyState() { return { intentos: {}, log: [] }; }
 
 // Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube de nivel; al terminar la tabla queda graduada.
-// ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha }) {
+// ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).
+// fx (en el registro): fecha de examen con la que se usó la tabla corta; unir copias repite con ella y no recalcula lo ya contestado.function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
   if (correcta) cur.aciertos += 1; else cur.errores += 1;
@@ -917,7 +921,7 @@ function fechaRepaso(nivel, now, fecha) {
   }
   return {
     intentos: { ...state.intentos, [preguntaId]: cur },
-    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}) }],   // null = no se midió
+    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}), ...(examenCerca(now, fecha) ? { fx: fecha } : {}) }],   // null = no se midió
   };
 }
 
@@ -976,9 +980,6 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
 // Une dos copias del progreso sin perder nada de ninguna. `a` es la local (gana los empates) y `b` la remota.
 // Forma: {state:{intentos,log}, leidos, leidosTs, tarjetaSrs, ankiEdits, fechaExamen, hist}function unirSnapshots(a, b) {
   a = a || {}; b = b || {};
-  // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
-  const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
-  const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
   // 1) El registro de respuestas se une sin duplicar; 2) los intentos de cada pregunta se recalculan repitiendo ese registro,
   //    así lo contestado en dos dispositivos suma en vez de pisarse.
   const vistos = new Set(), log = [];
@@ -990,7 +991,7 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
   for (const e of log) (porId[e.id] ||= []).push(e);
   for (const [id, es] of Object.entries(porId)) {
     let st = { intentos: {}, log: [] };
-    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex, fecha: fechaExamen });
+    for (const e of es) st = recordAttempt(st, { preguntaId: id, correcta: e.correcta, ms: e.ms, now: e.now, ex: e.ex, fecha: e.fx });
     intentos[id] = st.intentos[id];
   }
   const tarjetaSrs = { ...(b.tarjetaSrs || {}) };
@@ -1010,6 +1011,9 @@ const ultimoRepaso = (s) => s.proximo - (s.dias ? s.dias * DAY : 600000);
   for (const [k, t] of Object.entries(a.diagPartes || {})) diagPartes[k] = Math.max(t, diagPartes[k] || 0);
   for (const [k, t] of Object.entries(diagPartes)) if (k !== '_reinicio' && t <= (diagPartes._reinicio || 0)) delete diagPartes[k];
   const temaEnCurso = [a.temaEnCurso, b.temaEnCurso].filter(Boolean).sort((x, y) => y.t - x.t)[0] || null;   // gana el cambio más reciente
+  // Fecha del examen: gana el cambio más reciente (también si se borró); sin hora, como antes: la local.
+  const ta = a.fechaExamenTs || 0, tb = b.fechaExamenTs || 0;
+  const fechaExamen = (ta > tb ? a.fechaExamen : tb > ta ? b.fechaExamen : a.fechaExamen || b.fechaExamen) || '';
   // Apuntes (notas y subrayados): por pantalla gana el cambio más reciente, así borrar también se propaga.
   const apuntes = { ...(b.apuntes || {}) };
   for (const [k, v] of Object.entries(a.apuntes || {})) if (!apuntes[k] || v.ts >= apuntes[k].ts) apuntes[k] = v;
@@ -4937,7 +4941,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '26de529c32';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'b699963de2';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

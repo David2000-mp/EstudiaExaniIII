@@ -2,11 +2,14 @@ export const DAY_MS = 86400000;
 export const INTERVALOS_DIAS = [1, 3, 7, 14];
 export const INTERVALOS_EXAMEN = [1, 2, 3, 4, 5];   // cuando los de arriba (25 días) ya no caben antes del examen
 
+const inicioExamen = (fecha) => (fecha ? new Date(fecha + 'T00:00:00').getTime() : 0);
+// ¿Los intervalos normales ya no caben antes del examen?
+const examenCerca = (now, fecha) => inicioExamen(fecha) > now && inicioExamen(fecha) - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+
 // Cuándo toca repasar: con el examen cerca se usa la tabla corta y nada queda para después de la víspera.
 // fecha: 'AAAA-MM-DD' o vacía. Devuelve null si con este nivel la pregunta ya está dominada.
 function fechaRepaso(nivel, now, fecha) {
-  const examen = fecha ? new Date(fecha + 'T00:00:00').getTime() : 0;
-  const cerca = examen > now && examen - now < INTERVALOS_DIAS.reduce((a, b) => a + b) * DAY_MS;
+  const examen = inicioExamen(fecha), cerca = examenCerca(now, fecha);
   const tabla = cerca ? INTERVALOS_EXAMEN : INTERVALOS_DIAS;
   if (nivel >= tabla.length) return null;
   const toca = now + tabla[nivel] * DAY_MS, vispera = examen - DAY_MS;
@@ -17,6 +20,7 @@ export function emptyState() { return { intentos: {}, log: [] }; }
 
 // Fallar -> nivel 0 (repaso en 1 día). Acertar una pregunta cuyo repaso ya venció -> sube de nivel; al terminar la tabla queda graduada.
 // ex: número del examen sin ayuda en que se contestó (cuenta como evidencia del subtema).
+// fx (en el registro): fecha de examen con la que se usó la tabla corta; unir copias repite con ella y no recalcula lo ya contestado.
 export function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha }) {
   const prev = state.intentos[preguntaId] || { aciertos: 0, errores: 0, nivel: null, proximoRepaso: null, tiempoTotal: 0 };
   const cur = { ...prev, tiempoTotal: prev.tiempoTotal + (ms || 0), ultimo: now };
@@ -30,7 +34,7 @@ export function recordAttempt(state, { preguntaId, correcta, ms, now, ex, fecha 
   }
   return {
     intentos: { ...state.intentos, [preguntaId]: cur },
-    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}) }],   // null = no se midió
+    log: [...state.log, { id: preguntaId, correcta, ms: ms > 0 ? ms : null, now, ...(ex ? { ex } : {}), ...(examenCerca(now, fecha) ? { fx: fecha } : {}) }],   // null = no se midió
   };
 }
 
