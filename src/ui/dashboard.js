@@ -194,7 +194,7 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 10 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
       const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
       return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),

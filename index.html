@@ -1074,9 +1074,9 @@ function logOf(state, bank, filtro) {
 }
 
 // Las respuestas más recientes a preguntas distintas (las que cuentan para el dominio y la prioridad).
-function ultimasDistintas(log) {
+function ultimasDistintas(log, n = DOMINIO_MIN_RESPUESTAS) {
   const vistos = new Set(), out = [];
-  for (let i = log.length - 1; i >= 0 && out.length < DOMINIO_MIN_RESPUESTAS; i--) {
+  for (let i = log.length - 1; i >= 0 && out.length < n; i--) {
     if (vistos.has(log[i].id)) continue;
     vistos.add(log[i].id);
     out.push(log[i]);
@@ -1280,9 +1280,10 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
   return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
 }
 
-// Calificación de la app (1 a 10) con las últimas 5 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
-  const ult = ultimasDistintas(logOf(state, bank, filtro));
-  return ult.length < minimo ? null : Math.max(1, Math.round(ult.filter((e) => e.correcta).length / ult.length * 10));
+// Calificación de la app (1 a 10) con las últimas 10 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.
+// Se redondea hacia abajo: un 8 siempre es al menos 80 %.const NOTA_VENTANA = 10;function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
+  const ult = ultimasDistintas(logOf(state, bank, filtro), NOTA_VENTANA);
+  return ult.length < minimo ? null : Math.max(1, Math.floor(ult.filter((e) => e.correcta).length * 10 / ult.length));
 }const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
 
 // Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.function porDia(log, now, n = 14) {
@@ -2148,7 +2149,7 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 10 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
       const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
       return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
@@ -3535,9 +3536,9 @@ function pasosDeTema(volver = '#/ruta') {
     if (faltan.length || nuevo) return { ...extra, color: nuevo ? 'sin-iniciar' : 'en-progreso', boton: 'Estudiar', href,
       texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: conErrores('Aprueba su examen con 80 %'), boton: 'Hacer examen', onclick: () => examenTema(a, t) };
-    // La nota de color manda: con menos de 8 (4 de las últimas 5) no hay «Listo» aunque el examen esté aprobado.
+    // La nota de color manda: con menos de 8 no hay «Listo» aunque el examen esté aprobado.
     const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
-    if (nota !== null && nota < 8) return { ...extra, baja: true, color: 'en-progreso', texto: conErrores(`Tu nota es ${nota}; necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+    if (nota !== null && nota < 8) return { ...extra, baja: true, color: 'en-progreso', texto: conErrores(`Examen aprobado · tu nota es ${nota}, necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
     // Los errores pendientes no quitan el «Listo»: salen como aviso, con su botón.
     return { ...extra, color: 'dominado', texto: n ? `${plural(n, 'error', 'errores')} por repasar` : filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
@@ -3551,7 +3552,7 @@ function finDeTema(a, t) {
 const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
 const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
-const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos; y además su nota de color es 8 o más (4 de tus últimas 5 preguntas). Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
+const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos; y además su nota de color es 8 o más (con tus últimas 10 preguntas). Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
@@ -3669,7 +3670,7 @@ async function viewRuta() {
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
     ayuda('Cómo leer tu ruta',
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
-    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 10 preguntas: ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'))),
     h('div', { class: 'ruta-col' },
     h('ol', { class: 'ruta' },
@@ -4601,7 +4602,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '20d4629b18';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'e064f443f0';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
