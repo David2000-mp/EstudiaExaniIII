@@ -1672,3 +1672,37 @@ test('el_inicio_muestra_primero_los_cuatro_datos_que_importan', async () => {
   const datos = findAll(app, (n) => n.className === 'tile').slice(0, 4).map(textOf);
   [/temas listos/, /aciertos/, /días para el examen/, /preguntas distintas/].forEach((r, i) => assert.match(datos[i], r));
 });
+
+const abreAprendizaje = async (app) => {
+  const caja = findAll(app, (n) => n.tag === 'details' && /aprende de tu estudio/.test(textOf(n.children[0])))[0];
+  caja.listeners.toggle.forEach((f) => f({ target: { open: true } }));
+  await new Promise((r) => setTimeout(r, 400));
+  return textOf(caja);
+};
+
+test('Ritmo: mientras reúne datos, el modelo lo dice y no predice nada', async () => {
+  const { app, render } = await boot();
+  await render('#/estadisticas/ritmo');
+  const texto = await abreAprendizaje(app);
+  assert.match(texto, /faltan 300 respuestas/);
+  assert.doesNotMatch(texto, /probable que falles/);
+});
+
+test('Ritmo: cuando el modelo gana su examen, se activa y dice dónde es más probable que falles', async () => {
+  const { app, ctx, render, A } = await boot();
+  const [bien, mal] = A('[...new Set(A.bank.map((q) => q.leccion))].slice(0, 2)');
+  const ids = (l) => A('A.bank').filter((q) => q.leccion === l).map((q) => q.id);
+  const de = [ids(bien), ids(mal)], hoy = Date.now();
+  let n = 7;
+  ctx.__log = Array.from({ length: 800 }, (_, i) => {
+    const d = Math.floor(i / 40), s = i % 2;
+    n = (n * 48271) % 2147483647;
+    return { id: de[s][Math.floor(i / 2) % de[s].length], correcta: n / 2147483647 < (s ? 0.15 : 0.9), ms: 30000, now: hoy - (20 - d) * 86400000 + (i % 40) * 60000 };
+  });
+  A('A.state.log = __log');
+  await render('#/estadisticas/ritmo');
+  const texto = await abreAprendizaje(app);
+  assert.match(texto, /Activo/);
+  assert.ok(texto.indexOf(mal) > 0 && texto.includes('probable que falles'));
+  assert.ok(!texto.includes(bien), 'un subtema que sale bien no va en la lista de fallos');
+});
