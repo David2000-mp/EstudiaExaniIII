@@ -387,6 +387,8 @@ main.entrar{max-width:520px;margin:5vh auto}
 .subtemas{grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box}.subtemas .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.subtemas .lec-link .nm{flex:1;min-width:0;overflow-wrap:anywhere}.subtemas .lec-link.actual{font-weight:700;color:var(--primary-d)}
 .videos{padding:0 14px 8px}.videos .video-link{display:flex;align-items:center;min-height:44px;color:var(--primary-d)}
 .temas-ruta{list-style:none;margin:8px 0 0;padding:0}
+.ruta-niveles{justify-content:center;align-items:center}.ruta-niveles .btn{min-height:44px}
+details.materia>summary{display:flex;align-items:center;gap:8px;min-height:44px}details.materia>summary::after{content:'▸';color:var(--muted)}details.materia[open]>summary::after{content:'▾';transform:none}
 .temas-ruta li{border-top:1px solid var(--line)}.fila-tema{display:flex;align-items:center;gap:8px;padding-top:8px}.fila-tema .btn{min-height:44px;display:inline-flex;align-items:center}
 .temas-ruta summary,.temas-ruta .lec-link{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;border-top:1px solid var(--line);cursor:pointer}
 .temas-ruta summary::after{content:'▸';color:var(--muted)}.temas-ruta details[open]>summary::after{content:'▾'}

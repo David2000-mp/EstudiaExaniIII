@@ -108,6 +108,23 @@ const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'da
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
 const botonCorregir = (p, cls) => p.corregir && p.boton !== 'Corregir' ? h('button', { class: cls, onclick: p.corregir }, `Corregir ${plural(p.errores, 'error', 'errores')}`) : null;
 
+// Qué está abierto en Mi ruta: se recuerda en este dispositivo. Claves: «área» (sus temas) y «área|tema» (sus subtemas).
+const PLEGADO_LS = 'rutaPlegado';
+function plegado() {
+  if (!A.plegado) { try { A.plegado = JSON.parse(localStorage.getItem(PLEGADO_LS)) || {}; } catch (e) { A.plegado = {}; } }
+  return A.plegado;
+}
+function anotaPlegado(clave, abierto) {
+  plegado()[clave] = abierto;
+  try { localStorage.setItem(PLEGADO_LS, JSON.stringify(A.plegado)); } catch (e) { /* sin almacenamiento: dura hasta recargar */ }
+}
+function plegable(clave, porDefecto, clase, ...kids) {
+  const d = h('details', { class: clase, 'data-plegar': clave, open: plegado()[clave] ?? porDefecto, ontoggle: () => anotaPlegado(clave, !!d.open) }, ...kids);
+  return d;
+}
+// Los tres niveles de vista: [nombre, ¿temas a la vista?, ¿subtemas a la vista?]
+const NIVELES = [['Materias', false, false], ['Temas', true, false], ['Subtemas', true, true]];
+
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
@@ -115,7 +132,7 @@ function temaDeRuta(a, t, p) {
   return h('li', {},
     h('div', { class: 'fila-tema' }, nota === null ? h('span', { class: 'punto ' + p.color }) : notaChip(nota), h('span', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
       p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : botonPaso(p, t, 'btn chico')),
-    h('details', {},
+    plegable(a + '|' + t, false, 'subs',
       h('summary', {}, filas.length ? `Ver ${plural(filas.length, 'subtema', 'subtemas')}` : 'Más opciones'),
       h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), ' ', botonCorregir(p, 'btn alt chico'), ' ', botonDiagTema(a, t),
       videos.filter((v) => !v.leccion).map(enlaceVideo),
@@ -172,6 +189,12 @@ async function viewRuta() {
     const t = temasDe(a)[0], f = leccionActual(a, t);
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
+  const plegables = [];
+  const nivelVista = (temas, subtemas) => plegables.forEach((d) => {
+    const clave = d.getAttribute('data-plegar');
+    d.open = clave.includes('|') ? subtemas : temas;
+    anotaPlegado(clave, d.open);
+  });
   const estacion = (a, i) => {
     const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
@@ -181,8 +204,13 @@ async function viewRuta() {
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
         h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
         cajaVideos((A.videos || []).filter((v) => v.area === a.area && !v.tema)),
-        h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t))))));
+        plegable(a.area, true, 'materia', h('summary', {}, plural(a.total, 'tema', 'temas')),
+          h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))))));
   };
+  const estaciones = plan.areas.map(estacion);
+  // Los botones de arriba actúan sobre estos mismos elementos, sin volver a armar la página.
+  const junta = (n) => { if (n.nodeType !== 1) return; if (n.getAttribute('data-plegar')) plegables.push(n); [...n.children].forEach(junta); };
+  estaciones.forEach(junta);
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     // En pantalla ancha: la ruta a la izquierda y lo de hoy al lado. En las demás, uno bajo el otro.
     h('div', { class: 'ruta-dos' }, h('div', { class: 'ruta-lado' },
@@ -196,8 +224,10 @@ async function viewRuta() {
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'))),
     h('div', { class: 'ruta-col' },
+    h('div', { class: 'row ruta-niveles', role: 'group', 'aria-label': 'Cuánto ver de la ruta' }, h('span', { class: 'muted' }, 'Ver:'),
+      NIVELES.map(([nombre, temas, subtemas]) => h('button', { class: 'btn alt chico', 'data-nivel': nombre, onclick: () => nivelVista(temas, subtemas) }, nombre))),
     h('ol', { class: 'ruta' },
-      plan.areas.map(estacion),
+      estaciones,
       h('li', { class: 'estacion meta' }, h('span', { class: 'nodo' }, '⚑'), h('div', { class: 'tarjeta-ruta' }, h('b', {}, 'Examen EXANI-III'), h('div', { class: 'muted' }, fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Sin fecha')))),
     h('p', {}, h('a', { class: 'btn alt', href: '#/' }, 'Ver qué toca hoy')),
     h('p', { class: 'muted' }, 'El avance sale de tus respuestas; no es una calificación oficial de Ceneval.'))));
