@@ -1055,7 +1055,7 @@
   "dificultad": "intermedia",
   "contexto": "Instrucciones: A continuación se presenta un pasaje seguido por\npreguntas basadas en su contenido. Después de leer el pasaje,\nelija la mejor respuesta a cada pregunta, basándose en lo que el\npasaje afirma o implica. Seleccione el encasillado\ncorrespondiente en la hoja de respuestas.\n(El pasaje para esta prueba ha sido tomado de material impreso\nque presenta contenidos propios para el análisis o la evaluación.\nLas ideas que se incluyen en el pasaje son responsabilidad\nexclusiva de su autor).\n  1  A comienzos de diciembre de 1990 -es importante\n  2  destacar el año- asistí a un coloquio sobre\n  3  comunicación titulado pomposa y amenazadoramente\n  4  ‘Hacia el Tercer Milenio’. No voy a hacer la síntesis\n  5  de lo que se dijo -ya lo hizo con su previsible\n  6  deficiencia la prensa más seria- pero sí quiero destacar\n  7  que la imagen -nefasta- de cómo sería la\n  8  comunicación a partir del Siglo XXI, y quizás por un\n  9  período de mil años, recorría, solapadamente, muchas\n 10  intervenciones.\n 11  Pese a la olímpica serenidad de varios\n 12  conferenciantes, se hablaba de eso, la predictibilidad\n 13  sentaba sus reales y alteraba los discursos, ya sea\n 14  porque emergía, ya porque se evitaba, ya porque\n 15  algunos la exigían; de a ratos, los discursos se\n 16  enardecían o se hacían pesarosos -como glosas\n 17  apagadas de lo que hace algunas décadas previeron\n 18  Kafka y Aldous Huxley- al imaginar un futuro regido\n 19  por la tecnología de la comunicación social; otras\n 20  veces se desmayaban en la descripción de la crisis\n 21  que, también como idea central, guía todo\n 22  análisis de un presente difícil de definir, aturdidos,\n 23  tanto el presente como los analistas, por el estrépito de\n 24  la caída de varios sistemas políticos y sociales.\n 25  En tal atmósfera se me ocurrió que aunque hay\n 26  razones para temer por el futuro y estar a disgusto en\n 27  el presente, era una palabra, milenio, la que llevaba o\n 28  arrastraba a ese funesto estado de ánimo que se podría\n 29  describir como desgarrado por una fuerte indecisión\n 30  acerca de lo que es el mundo actual y una temblorosa\n 31  tendencia a predecir que el que nos espera será mucho\n 32  peor. Esa palabra -milenio-, que a causa del título del\n 33  coloquio se puso en circulación, se impuso y llevó a\n 34  pensar con matices catastróficos: la inminencia del\n 35  número redondo, 2000, hizo sentir que algo terrible va\n 36  a pasar.\n 37  De más está decir que ese sentimiento goza de cierta\n 38  popularidad -peligro nuclear, SIDA, etcétera- así\n 39  como la tuvo, según lo informan algunas crónicas, en\n 40  los albores del año 1000. Entonces la palabra milenio\n 41  coaguló ese sentimiento de fin de mundo y le dio\n 42  forma, fue el vehículo de múltiples e indefinidos\n 43  temores; y aunque ya en el 1001 regresó la calma,\n 44  quedó arraigada en la memoria occidental: milenio\n 45  indica catástrofe generalizada, seguramente castigo,\n 46  culpabiliza y desmoraliza y, lo que es todavía peor,\n 47  conduce a la solemnidad. Quiero decir simplemente\n 48  que ahora reaparece.\n 49  Arrastrado por estas asociaciones me ví, en pleno\n 50  coloquio, soñando con que hace exactamente 1000\n 51  años, o sea en el 990 de nuestra era, podía haberse\n 52  realizado un análogo coloquio de especialistas; su\n 53  mejor fruto pudo haber sido, justamente, acuñar la\n 54  palabra en cuestión, como una buena manera de dar\n 55  cauce y salida a la angustia de una crisis cuyos\n 56  términos podemos imaginar muy bien. Pero, de\n 57  inmediato, me surgió otra posibilidad: ¿qué tal si\n 58  algo semejante se hizo 1000 años antes todavía, en el\n 59  año 10 A.C.? ¿Se reunirán cada 1000 años los\n 60  comunicólogos para reflexionar sobre el futuro de la\n 61  comunicación, que es lo mismo que reflexionar sobre\n 62  el futuro de la humanidad?\n 63  Mi idea no me pareció descabellada: en ambas\n 64  ocasiones había sobrados motivos para examinar un\n 65  perturbado presente. En el año 10 A.C., por ejemplo,\n 66  el latín se había impuesto como la lengua universal de\n 67  la comunicación; ahora desempeña esa función el\n 68  lenguaje de la televisión; en el 990, por el contrario, la\n 69  atomización del latín en infinitas jergas locales\n 70  implicaba un problema específico de comunicación\n 71  que los analistas responsables tenían que estar\n 72  examinando, seguramente en la sombra de los\n 73  conventos, lo más parecido que hay a los hoteles en\n 74  donde funcionamos.",
   "explicacion_manual": true,
-  "leccion": "Información explícita, inferencias y conclusiones"
+  "leccion": "Idea principal, tema y estructura del texto"
  },
  {
   "id": "paep-II-14",
@@ -3310,7 +3310,7 @@
   "origen": "adaptada",
   "dificultad": "intermedia",
   "contexto": "Instrucciones: En esta sección se presentan preguntas sobre oraciones correctas e incorrectas con el fin de ver su capacidad para reconocer si todas las palabras están bien utilizadas o si alguna o algunas NO corresponden al uso académico del español. Ejemplos:\nIncorrecta: «Vi a mi amigo bajando del avión.» Correctas: «Al bajar yo del avión vi a mi amigo.» / «Vi a mi amigo cuando él bajaba del avión.» La oración es incorrecta porque el uso de la palabra ‘bajando’ NO da información suficiente para saber quién ejecuta la acción de bajar.\nIncorrecta: «Asistieron al evento veintiún personas.» Correcta: «Asistieron al evento veintiuna personas.» Esta oración tiene un error en la palabra ‘veintiún’ que está en número singular, porque no concuerda con la palabra personas que tiene número plural.\nIncorrecta: «La base fundamental de mi hipótesis es El Contrato Social.» Correcta: «La base de mi hipótesis es El Contrato Social.» La palabra ‘base’ ya encierra el significado de algo fundamental, así que la oración es incorrecta porque el uso de la palabra ‘fundamental’ es redundante.\nIncorrecta: «Se presentaron ante la médico para que les diera el diagnóstico.» Correcta: «Se presentaron ante la médica para que les diera el diagnóstico.» La palabra ‘médica’ debe utilizarse en género femenino para referirse a una mujer profesionista de la medicina.\nIncorrecta: «Todos coincidieron de que la situación era crítica.» Correcta: «Todos coincidieron en que la situación era crítica.» Después del verbo ‘coincidir’ debe ir siempre la preposición ‘en’. Se trata de un uso indiscutible de régimen gramatical que exige la norma académica del español.",
-  "leccion": "Concordancia, categorías gramaticales y estructura oracional"
+  "leccion": "Gerundio y gerundio de posterioridad"
  },
  {
   "id": "paep-VII-01",
@@ -4610,7 +4610,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investigacion2.pdf págs. 35, 37",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "leccion": "Niveles de medición",
   "explicacion_manual": true
  },
  {
@@ -4631,7 +4631,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf pág. 27; investigacion2.pdf pág. 37",
   "origen": "generada",
   "dificultad": "basica",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "leccion": "Niveles de medición",
   "explicacion_manual": true
  },
  {
@@ -4652,7 +4652,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 26-28",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "leccion": "Niveles de medición",
   "explicacion_manual": true
  },
  {
@@ -4673,7 +4673,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial · investgacion1.pdf págs. 26-28; investigacion2.pdf pág. 38",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Marco teórico, hipótesis, variables e indicadores",
+  "leccion": "Niveles de medición",
   "explicacion_manual": true
  },
  {
@@ -5366,7 +5366,7 @@
   "fuente": "Guía EXANI-III 2025, temario de Metodología (págs. 9-10) · redacción propia, no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Hipótesis, valor p y tipos de relación",
+  "leccion": "Cómo elegir una prueba estadística",
   "explicacion_manual": true
  },
  {
@@ -6903,7 +6903,7 @@
   "fuente": "COMPRENSIÓN LECTORA Sección Transversal.pdf, pregunta 13, pág. 7 · clave propuesta por Claude (el PDF no trae claves); no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Información explícita, inferencias y conclusiones"
+  "leccion": "Idea principal, tema y estructura del texto"
  },
  {
   "id": "lec-14",
@@ -7068,7 +7068,7 @@
  {
   "id": "lec-24",
   "area": "lectora",
-  "subarea": "Ámbito literario",
+  "subarea": "Ámbito de estudio",
   "tema": "Interpretación",
   "enunciado": "De acuerdo con lo que le pasa a la niña, ¿cuál es el tema del cuento?",
   "opciones": {
@@ -7082,7 +7082,7 @@
   "fuente": "COMPRENSIÓN LECTORA Sección Transversal.pdf, pregunta 24, pág. 14 · clave propuesta por Claude (el PDF no trae claves); no oficial",
   "origen": "generada",
   "dificultad": "intermedia",
-  "leccion": "Información explícita, inferencias y conclusiones",
+  "leccion": "Idea principal, tema y estructura del texto",
   "explicacion_manual": true
  },
  {
@@ -9414,8 +9414,8 @@
  {
   "id": "sim1-099",
   "area": "metodologia",
-  "subarea": "Proceso de la investigación",
-  "tema": "Planteamiento del problema",
+  "subarea": "Fundamentos de la investigación",
+  "tema": "Construcción del conocimiento científico",
   "enunciado": "Ordene las etapas de una investigación científica. 1. Comprobación 2. Hipótesis 3. Teoría 4. Problema",
   "opciones": {
    "A": "1, 3, 2, 4",
@@ -9429,7 +9429,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Marco teórico, hipótesis, variables e indicadores"
+  "leccion": "Conocimiento, ciencia y método científico"
  },
  {
   "id": "sim1-100",
@@ -11686,7 +11686,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Información explícita, inferencias y conclusiones"
+  "leccion": "Propósito, intención y postura del autor"
  },
  {
   "id": "sim2-087",
@@ -20423,7 +20423,7 @@
   "id": "bco-met-12",
   "area": "metodologia",
   "subarea": "Proceso de la investigación",
-  "tema": "Planteamiento del problema",
+  "tema": "Método",
   "enunciado": "Identifique el ejemplo que presenta una investigación aplicada.",
   "opciones": {
    "A": "Se ha demostrado una relación causal entre los efectos del estrés postpandemia y un alto nivel de ansiedad en universitarios. Con el propósito de verificar la hipótesis, se determinará cómo el estrés provoca trastornos de alimentación en mujeres universitarias para descubrir otras formas de manifestación de la ansiedad.",
@@ -20436,7 +20436,7 @@
   "origen": "material",
   "dificultad": "intermedia",
   "explicacion_manual": true,
-  "leccion": "Problema, pregunta, objetivos y justificación"
+  "leccion": "Tipos de estudio: exploratorio, descriptivo, correlacional y explicativo"
  },
  {
   "id": "bco-met-13",
@@ -40832,7 +40832,7 @@
   "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
   "origen": "generada",
   "dificultad": "avanzada",
-  "leccion": "Enfoques cuantitativo, cualitativo y mixto"
+  "leccion": "Población, muestra y tipos de muestreo"
  },
  {
   "id": "gen-met-077",
@@ -48992,7 +48992,7 @@
   "id": "anki-213",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Cálculo",
   "enunciado": "¿Qué caracteriza al movimiento rectilíneo uniforme?",
   "opciones": {
    "A": "Trayectoria curva recorrida con rapidez constante",
@@ -49004,7 +49004,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
  },
  {
   "id": "anki-214",
@@ -49028,7 +49028,7 @@
   "id": "anki-215",
   "area": "matematico",
   "subarea": "Comprensión de lo matemático",
-  "tema": "Aritmética",
+  "tema": "Cálculo",
   "enunciado": "Una persona camina 3 m al este y regresa 3 m al oeste. ¿Cuáles son la distancia recorrida y el desplazamiento?",
   "opciones": {
    "A": "6 m y 6 m",
@@ -49040,7 +49040,7 @@
   "fuente": "Mazo de Anki CENEVAL del usuario · revisado y convertido a opción múltiple; clave no oficial",
   "origen": "material",
   "dificultad": "intermedia",
-  "leccion": "Razones, tasas y proporcionalidad"
+  "leccion": "Derivadas: tasa de cambio y reglas básicas"
  },
  {
   "id": "anki-216",

@@ -258,7 +258,7 @@ function paintExam() {
   const q = sec.preguntas[Math.min(sess.qIdx, sec.preguntas.length - 1)];
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
-  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del ${sess.tema.leccion ? 'subtema' : 'tema'}: ${sess.tema.leccion || sess.tema.tema}` : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
     sess.extra ? h('p', { class: 'aviso', role: 'status' }, `Segunda ronda: ${sess.extra} preguntas más sobre lo que quedó en duda.`) : null,
     h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
@@ -327,7 +327,7 @@ async function finishExam() {
   await A.store.put('sesiones', 'actual', sess);
   await cargaAprobados();
   const falladas = exam.secciones.flatMap((s) => s.preguntas).filter((q) => sess.resp[q.id] && sess.resp[q.id] !== q.clave);
-  page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? (sess.tema.diag ? 'Resultado del diagnóstico: ' : sess.tema.leccion ? 'Resultado del subtema: ' : 'Resultado del tema: ') + (sess.tema.leccion || sess.tema.tema) : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
+  page('#/simulacro', h('h1', {}, sess.parte ? 'Resultado: diagnóstico de ' + PARTES.find((p) => p.id === sess.parte).nombre : sess.diag ? 'Resultado del diagnóstico' : sess.tema ? (sess.tema.leccion ? `Resultado · ${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : (sess.tema.diag ? 'Resultado del diagnóstico: ' : 'Resultado del tema: ') + sess.tema.tema) : sess.solo ? 'Resultado: ' + AREA_NOMBRE[sess.solo] : 'Resultado del simulacro'),
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       Object.entries(g.porArea).map(([a, r]) => h('tr', {}, h('td', {}, AREA_NOMBRE[a] + (a === 'ingles' ? ' (no entra al global)' : '')), h('td', {}, `${r.aciertos} / ${r.total}`))),
       sess.solo || sess.tema || sess.diag ? null : h('tr', {}, h('td', {}, h('b', {}, 'Global (4 áreas)')), h('td', {}, h('b', {}, `${g.global.aciertos} / ${g.global.total}`)))),
