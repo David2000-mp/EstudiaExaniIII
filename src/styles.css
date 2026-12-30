@@ -478,6 +478,7 @@ mark.nota{background:#bae6fd}mark.duda{background:#fecaca}
 /* ---- celular: barra de cinco, menos texto antes del contenido, controles al alcance ---- */
 .solo-movil{display:none}
 .pasar{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:721px){.pasar,.pasar+.row{display:inline-flex;margin-right:8px}}   /* en computadora, todos los botones en un renglón */
 details.ayuda>summary{color:var(--muted);font-size:.93rem;padding:6px 0}
 details.ayuda>summary::after{content:none}
 @media(min-width:721px){details.ayuda[open]>summary{display:none}}   /* cerrada (p. ej. al girar el celular) se puede abrir */
