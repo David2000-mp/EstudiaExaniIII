@@ -579,7 +579,9 @@ test('reportar_una_pregunta_la_guarda_la_lista_no_muestra_la_clave_y_no_toca_el_
   await render('#/reportes');
   const q = A('A.bank.find((x) => x.id === Object.keys(A.reportes)[0])');
   assert.ok(textOf(app).includes(q.enunciado));
-  assert.ok(!textOf(app).includes(q.opciones[q.clave]), 'la lista no debe revelar la respuesta');
+  // La tarjeta solo lleva enunciado, motivo y «Quitar»: ni opciones ni clave. (Buscar el texto de la respuesta fallaba cuando ya venía en el enunciado.)
+  const tarjeta = findAll(app, (x) => x.className === 'reporte')[0];
+  assert.equal(textOf(tarjeta).replace(/\s+/g, ''), (q.enunciado + 'La respuesta está mal · ' + q.tema + ' · ' + A(`ORIGEN_ETIQUETA[${JSON.stringify(q.origen)}]`) + 'Quitar').replace(/\s+/g, ''), 'la lista no debe revelar la respuesta');
   findAll(app, (x) => x.tag === 'button' && textOf(x) === 'Quitar')[0].click();
   await tick();
   assert.equal(Object.keys(A('A.reportes')).length, 0);
