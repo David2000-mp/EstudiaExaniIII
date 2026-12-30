@@ -759,6 +759,12 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   // Aprobado y sin una sola práctica: ya está listo (no pide además 4 de 5).
   assert.equal(paso(), 'listo | Todos sus subtemas vistos');
   A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);
+     A.state = { intentos: {}, log: __qs.map((q, i) => ({ id: q.id, correcta: i < 3, now: i })) }`);
+  assert.equal(paso(), 'Subir nota | Examen aprobado · tu nota es 6, necesitas 8', 'con 6 no puede salir listo');
+  // La nota mira las últimas 10: 8 de 10 basta aunque en las últimas 5 haya solo 3.
+  A(`A.state = { intentos: {}, log: A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 10).map((q, i) => ({ id: q.id, correcta: i < 8, now: i })) }`);
+  assert.equal(paso().split(' | ')[0], 'listo');
+  A(`globalThis.__qs = __qs;
      A.state = { intentos: { [__qs[0].id]: { errores: 1, aciertos: 0, proximoRepaso: 1, nivel: 0 } }, log: [] }`);
   // Un error pendiente no quita el «Listo»: sale como aviso, con su botón.
   assert.equal(paso(), 'listo | 1 error por repasar');

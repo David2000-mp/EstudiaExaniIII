@@ -10,9 +10,9 @@ function logOf(state, bank, filtro) {
 }
 
 // Las respuestas más recientes a preguntas distintas (las que cuentan para el dominio y la prioridad).
-function ultimasDistintas(log) {
+function ultimasDistintas(log, n = DOMINIO_MIN_RESPUESTAS) {
   const vistos = new Set(), out = [];
-  for (let i = log.length - 1; i >= 0 && out.length < DOMINIO_MIN_RESPUESTAS; i--) {
+  for (let i = log.length - 1; i >= 0 && out.length < n; i--) {
     if (vistos.has(log[i].id)) continue;
     vistos.add(log[i].id);
     out.push(log[i]);
@@ -240,10 +240,12 @@ export function aciertosRecientes(state, bank, area, tema) {
   return { aciertos: ult.filter((e) => e.correcta).length, n: ult.length };
 }
 
-// Calificación de la app (1 a 10) con las últimas 5 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.
+// Calificación de la app (1 a 10) con las últimas 10 preguntas distintas; null si hay menos de «minimo». No es de Ceneval.
+// Se redondea hacia abajo: un 8 siempre es al menos 80 %.
+export const NOTA_VENTANA = 10;
 export function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTAS) {
-  const ult = ultimasDistintas(logOf(state, bank, filtro));
-  return ult.length < minimo ? null : Math.max(1, Math.round(ult.filter((e) => e.correcta).length / ult.length * 10));
+  const ult = ultimasDistintas(logOf(state, bank, filtro), NOTA_VENTANA);
+  return ult.length < minimo ? null : Math.max(1, Math.floor(ult.filter((e) => e.correcta).length * 10 / ult.length));
 }
 export const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
 
