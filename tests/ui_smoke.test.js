@@ -35,7 +35,10 @@ async function boot({ navigator, body, globals } = {}) {
   const app = new Node_('div');
   const win = { addEventListener() {} };
   const location = { hash: '' };
-  const ctx = vm.createContext({ window: win, document: { createElement: (t) => new Node_(t), getElementById: () => app, body }, navigator,
+  const oyentes = {};
+  const document = { createElement: (t) => new Node_(t), getElementById: () => app, body, visibilityState: 'visible', addEventListener: (t, f) => { (oyentes[t] ||= []).push(f); } };
+  const pestana = (estado) => { document.visibilityState = estado; (oyentes.visibilitychange || []).forEach((f) => f()); };
+  const ctx = vm.createContext({ window: win, document, navigator,
     location, setInterval: () => 1, clearInterval() {}, setTimeout, clearTimeout, Blob: class { constructor(p) { this.p = p; } },
     URL: { createObjectURL: () => 'blob:x' }, confirm: () => true, console, Date, JSON, Math, Promise, ...globals });
   win.window = win;
@@ -43,7 +46,7 @@ async function boot({ navigator, body, globals } = {}) {
   vm.runInContext(code, ctx);
   await tick();
   const render = async (hash) => { location.hash = hash; vm.runInContext('render()', ctx); await tick(); };
-  return { app, ctx, render, A: (e) => vm.runInContext(e, ctx) };
+  return { app, ctx, render, pestana, A: (e) => vm.runInContext(e, ctx) };
 }
 
 test('every_route_renders_with_its_heading', async () => {
@@ -1332,4 +1335,21 @@ test('el_examen_guarda_el_tiempo_de_cada_pregunta_tambien_las_omitidas', async (
   assert.ok(!log.some((e) => e.id === ids[0]), 'omitir no cuenta como intento');
   const reg = await A("A.store.get('sesiones', 'hist-' + A.sesion.id)");
   assert.equal(reg.tiempos[ids[0]], tiempos[ids[0]]);
+});
+
+// Reloj que la prueba adelanta a mano: así «una hora oculta» dura un instante.
+function relojFalso() {
+  let ahora = Date.parse('2027-03-01T10:00:00');
+  const Falso = class extends Date { constructor(...a) { super(...(a.length ? a : [ahora])); } static now() { return ahora; } };
+  return { Date: Falso, avanza: (ms) => { ahora += ms; } };
+}
+
+test('la_practica_no_cuenta_el_tiempo_con_la_pestana_oculta', async () => {
+  const reloj = relojFalso();
+  const { app, render, A, pestana } = await boot({ globals: { Date: reloj.Date } });
+  await render('#/practica');
+  boton(app, 'Empezar').click(); await tick();
+  reloj.avanza(20000); pestana('hidden'); reloj.avanza(3600000); pestana('visible'); reloj.avanza(10000);
+  findAll(app, (n) => n.className === 'op')[0].click(); await tick();
+  assert.equal(A('A.state.log[0].ms'), 30000);
 });

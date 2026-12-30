@@ -2509,15 +2509,23 @@ async function viewProgreso() {
 
 ;
 // Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
+// Reloj que no avanza con la pestaña oculta (main.js le avisa): así no cuenta como tiempo de estudio.
+let ocultaDesde = null, tiempoOculto = 0;
+const relojVisible = () => (ocultaDesde ?? Date.now()) - tiempoOculto;
+function marcaPestana(visible) {
+  if (!visible) ocultaDesde ??= Date.now();
+  else if (ocultaDesde !== null) { tiempoOculto += Date.now() - ocultaDesde; ocultaDesde = null; }
+}
+
 // sinAyuda (mini examen): no hay retroalimentación hasta el final. Cuenta igual para el dominio.
 function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, seccion = '#/practica', texto = null }) {
   let i = 0;
   let sel = null;
-  let t0 = Date.now();
+  let t0 = relojVisible();
   let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
-  const aciertos = [], elegidas = [], intento = t0;
+  const aciertos = [], elegidas = [], intento = Date.now();
   const registra = async (q) => {
-    const elegida = sel, ms = Date.now() - t0, fecha = await A.store.get('config', 'fechaExamen');
+    const elegida = sel, ms = relojVisible() - t0, fecha = await A.store.get('config', 'fechaExamen');
     A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: elegida === q.clave, ms, now: Date.now(), ex: sinAyuda && intento, fecha });
     aciertos.push(elegida === q.clave); elegidas.push(elegida);
     await persist();
@@ -2548,7 +2556,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
         if (pasando) return;
         pasando = true;
         if (sinAyuda) await registra(q);
-        i += 1; sel = null; t0 = Date.now(); paint(); pasando = false;
+        i += 1; sel = null; t0 = relojVisible(); paint(); pasando = false;
       } }, i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null,
       h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y → para seguir.')));
     if (caja) caja.scrollTop = pos;
@@ -4941,7 +4949,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'b699963de2';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '89ef69f409';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
@@ -5026,7 +5034,7 @@ async function boot() {
   // Entrar con otra cuenta en una pestaña cambia la base de datos de todas.
   window.addEventListener('storage', (e) => { if (e.key === 'exani-sync' && !A.pausada && baseLocal() !== A.base) { A.pausada = true; location.reload(); } });
   if (document.addEventListener) document.addEventListener('keydown', (e) => atajoDeTeclado(e));
-  if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sigueTiempo(); sincronizar(); } else pausaTiempo(); });
+  if (document.addEventListener) document.addEventListener('visibilitychange', () => { const visible = document.visibilityState === 'visible'; marcaPestana(visible); if (visible) { sigueTiempo(); sincronizar(); } else pausaTiempo(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', () => { if (location.hash !== '#/simulacro') pausaTiempo(true); });
   window.addEventListener('hashchange', render);

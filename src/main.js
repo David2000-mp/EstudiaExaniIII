@@ -113,7 +113,7 @@ async function boot() {
   // Entrar con otra cuenta en una pestaña cambia la base de datos de todas.
   window.addEventListener('storage', (e) => { if (e.key === 'exani-sync' && !A.pausada && baseLocal() !== A.base) { A.pausada = true; location.reload(); } });
   if (document.addEventListener) document.addEventListener('keydown', (e) => atajoDeTeclado(e));
-  if (document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sigueTiempo(); sincronizar(); } else pausaTiempo(); });
+  if (document.addEventListener) document.addEventListener('visibilitychange', () => { const visible = document.visibilityState === 'visible'; marcaPestana(visible); if (visible) { sigueTiempo(); sincronizar(); } else pausaTiempo(); });
   (await recogeSesionOAuth()) || sincronizar();
   window.addEventListener('hashchange', () => { if (location.hash !== '#/simulacro') pausaTiempo(true); });
   window.addEventListener('hashchange', render);

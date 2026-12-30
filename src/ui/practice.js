@@ -1,13 +1,21 @@
 // Práctica por área/tema + laboratorio de errores. runPractice() es compartido con el Aula (comprobar).
+// Reloj que no avanza con la pestaña oculta (main.js le avisa): así no cuenta como tiempo de estudio.
+let ocultaDesde = null, tiempoOculto = 0;
+const relojVisible = () => (ocultaDesde ?? Date.now()) - tiempoOculto;
+function marcaPestana(visible) {
+  if (!visible) ocultaDesde ??= Date.now();
+  else if (ocultaDesde !== null) { tiempoOculto += Date.now() - ocultaDesde; ocultaDesde = null; }
+}
+
 // sinAyuda (mini examen): no hay retroalimentación hasta el final. Cuenta igual para el dominio.
 function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, seccion = '#/practica', texto = null }) {
   let i = 0;
   let sel = null;
-  let t0 = Date.now();
+  let t0 = relojVisible();
   let pasando = false;   // dos pulsaciones seguidas no deben registrar ni saltar dos veces
-  const aciertos = [], elegidas = [], intento = t0;
+  const aciertos = [], elegidas = [], intento = Date.now();
   const registra = async (q) => {
-    const elegida = sel, ms = Date.now() - t0, fecha = await A.store.get('config', 'fechaExamen');
+    const elegida = sel, ms = relojVisible() - t0, fecha = await A.store.get('config', 'fechaExamen');
     A.state = recordAttempt(A.state, { preguntaId: q.id, correcta: elegida === q.clave, ms, now: Date.now(), ex: sinAyuda && intento, fecha });
     aciertos.push(elegida === q.clave); elegidas.push(elegida);
     await persist();
@@ -38,7 +46,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
         if (pasando) return;
         pasando = true;
         if (sinAyuda) await registra(q);
-        i += 1; sel = null; t0 = Date.now(); paint(); pasando = false;
+        i += 1; sel = null; t0 = relojVisible(); paint(); pasando = false;
       } }, i + 1 < preguntas.length ? 'Siguiente' : 'Ver resultado')) : null,
       h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y → para seguir.')));
     if (caja) caja.scrollTop = pos;
