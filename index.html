@@ -252,6 +252,7 @@ details>summary{transition:background .2s,color .2s}
 details>summary:hover{background:color-mix(in srgb,var(--primary) 6%,transparent)}
 details.tema>summary::after,details.grupo>summary::after,details.mas>summary::after,.doccard>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s ease;margin-left:auto;flex:none}
 details[open]>summary::after{transform:rotate(-135deg)}
+details.mas>summary::after{content:none}   /* ya trae su triángulo: sin esto salía una rayita suelta */
 .bar i{display:block;transform-origin:left;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:crece .7s cubic-bezier(.2,.8,.2,1) both}
 .btn,nav a,.chip,.op,.qn,.areacard,.arearow,.prow,.tile{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,transform .18s}
 .btn:hover,.areacard:hover,.arearow:hover,.prow:hover{transform:translateY(-2px)}
@@ -4043,7 +4044,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '87f9bd3813';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'eac16c6b2d';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
