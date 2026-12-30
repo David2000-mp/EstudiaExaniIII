@@ -4,7 +4,10 @@ import { probabilidadSubtemas, mediana } from './ritmo.js';
 import { DAY_MS } from './srs.js';
 
 export const PESOS = { error: 0.375, historico: 0.1875, reciente: 0.1875, recurrente: 0.125, repaso: 0.125 };
-const MIN_EVIDENCIA = 5, DIAS_REPASO = 30, MIN_POR_TEMA = 3;   // con menos de 3 por tema, un solo acierto lo aprobaría
+const MIN_EVIDENCIA = 5, DIAS_REPASO = 30;
+export const MIN_POR_TEMA = 3;   // con menos de 3 preguntas, un solo acierto aprobaría el tema
+// Ejercicios nuevos que cada subtema guarda para los siguientes finales antes de dar preguntas extra: así uno pequeño no se agota en tres.
+const RESERVA = 12;
 
 // Map 'área|lección' -> { necesidad 0..1, n, aciertos y de (últimas 10), recurrentes, dias }. Sin 5 respuestas no hay entrada.
 export function necesidadSubtemas({ log, bank, now }) {
@@ -62,10 +65,12 @@ export function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], p
       (grupos.get(k) || grupos.set(k, { k, sub, tema: q.tema, qs: [], toma: 0 }).get(k)).qs.push({ q, o: orden(q) });
     }
     const unidades = [...grupos.values()], subs = unidades.filter((u) => u.sub), porTema = new Map(), lista = [];
-    for (const u of unidades) u.qs.sort((a, b) => (antes(a.o, b.o) ? -1 : 1));
+    const cupo = Math.max(4, Math.ceil(n / (subs.length || 1)) + 1);   // tope normal por subtema; los muy grandes aguantan más
     const nueva = ({ q }) => !enFinal.has(q.id) && !moldeEnFinal.has(molde(q)) && !elegidos.has(molde(q));
-    const toma = (u) => {
-      const i = u.qs.findIndex(({ q }) => !elegidos.has(molde(q)));
+    for (const u of unidades) { u.qs.sort((a, b) => (antes(a.o, b.o) ? -1 : 1)); u.libres = new Set(u.qs.filter(nueva).map(({ q }) => molde(q))).size;
+      u.tope = Math.max(cupo, Math.ceil(new Set(u.qs.map(({ q }) => molde(q))).size / RESERVA)); }
+    const toma = (u, i = u.qs.findIndex(({ q }) => !elegidos.has(molde(q)))) => {
+      if (nueva(u.qs[Math.max(0, i)])) u.libres -= 1;
       const [{ q }] = u.qs.splice(Math.max(0, i), 1), m = molde(q);
       lista.push(q.id); elegidos.add(m); u.toma += 1; porTema.set(q.tema, (porTema.get(q.tema) || 0) + 1);
       novedad.total += 1;
@@ -74,16 +79,31 @@ export function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], p
       else if (vistas.has(q.id)) novedad.conocidas += 1;
       else novedad.nuevas += 1;
     };
-    const cupo = Math.max(4, Math.ceil(n / (subs.length || 1)) + 1);
+    const peso = (u) => (u.sub ? 1 + 2 * (necesidad.get(u.k)?.necesidad ?? 0.5) : 0.5);
+    // Primero con reserva de sobra lo que más necesitas; sin ella, donde queden más.
+    const valor = (u) => (u.libres > RESERVA ? [0, -peso(u) / (u.toma + 1), 0] : [1, -u.libres, u.toma]);
     for (const u of subs) if (omitidos.has(u.k) && lista.length < n) toma(u);
     if (subs.length <= n) for (const u of subs) if (!u.toma && lista.length < n) toma(u);   // si caben todos, ninguno queda fuera
-    // El resto: sin repetir, dentro del tope, completando cada tema y, al final, lo que más se necesita.
-    const peso = (u) => (u.sub ? 1 + 2 * (necesidad.get(u.k)?.necesidad ?? 0.5) : 0.5);
+    // Cada tema sale, y llega a 3 preguntas mientras le quede reserva. El tema es el de la pregunta: un subtema puede tocar varios.
+    const nuevasTema = new Map();
+    for (const u of unidades) for (const x of u.qs) nuevasTema.set(x.q.tema, (nuevasTema.get(x.q.tema) || new Set()).add(nueva(x) ? molde(x.q) : null));
+    for (let ronda = 1; ronda <= MIN_POR_TEMA; ronda++) for (const [tema, libres] of nuevasTema) {
+      if ((porTema.get(tema) || 0) >= ronda || (ronda > 1 && libres.size < RESERVA) || lista.length >= n) continue;
+      let mejor = null, clave = null;
+      for (const u of unidades) {
+        const i = u.qs.findIndex((x) => x.q.tema === tema && !elegidos.has(molde(x.q)));
+        if (i < 0) continue;
+        const c = [nueva(u.qs[i]) ? 0 : 1, u.toma < u.tope ? 0 : 1, ...valor(u), rand()];
+        if (!clave || antes(c, clave)) { mejor = [u, i]; clave = c; }
+      }
+      if (mejor) toma(...mejor);
+    }
+    // El resto: sin repetir, dentro del tope y, al final, lo que más se necesita.
     while (lista.length < n) {
       let mejor = null, clave = null;
       for (const u of unidades) {
         if (!u.qs.length) continue;
-        const c = [u.qs.some(nueva) ? 0 : 1, u.toma < cupo ? 0 : 1, (porTema.get(u.tema) || 0) < MIN_POR_TEMA ? 0 : 1, -peso(u) / (u.toma + 1), rand()];
+        const [sinReserva, a, b] = valor(u), c = [u.qs.some(nueva) ? 0 : 1, sinReserva, u.toma < u.tope ? 0 : 1, a, b, rand()];
         if (!clave || antes(c, clave)) { mejor = u; clave = c; }
       }
       if (!mejor) break;

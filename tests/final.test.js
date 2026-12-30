@@ -36,10 +36,10 @@ test('lo que quedo fuera el examen anterior entra en el siguiente', () => {
 });
 
 test('el subtema debil recibe mas preguntas, pero solo mientras le queden ejercicios nuevos', () => {
-  const bank = banco(4, 10);
+  const bank = banco(4, 30);
   const necesidad = new Map([['m|S1', { necesidad: 1 }], ['m|S2', { necesidad: 0 }], ['m|S3', { necesidad: 0 }], ['m|S4', { necesidad: 0 }]]);
   assert.equal(porSub(arma(bank, 16, { necesidad }).ids.m).s1, 5, 'todo lo que sobra del mínimo por tema, hasta el tope');
-  const usadas = bank.filter((q) => q.leccion === 'S1').slice(0, 9).map((q) => q.id);
+  const usadas = bank.filter((q) => q.leccion === 'S1').slice(0, 29).map((q) => q.id);
   const r = arma(bank, 16, { necesidad, usos: [{ t: 1, final: true, ids: usadas }] });
   assert.equal(porSub(r.ids.m).s1, 1, 'una nueva; sin repetir para reforzar');
   assert.equal(r.novedad.repetidas, 0);
@@ -54,7 +54,7 @@ test('con el banco agotado completa el examen con lo usado hace mas tiempo', () 
 });
 
 test('cada tema conserva al menos 3 preguntas, para no aprobarlo con una sola', () => {
-  const bank = [...banco(6, 10, 6), ...banco(1, 10).map((q) => ({ ...q, id: 'x-' + q.id, tema: 'Solo', leccion: 'Unico' }))];
+  const bank = [...banco(6, 20, 6), ...banco(1, 20).map((q) => ({ ...q, id: 'x-' + q.id, tema: 'Solo', leccion: 'Unico', enunciado: 'Otra ' + q.enunciado }))];
   assert.equal(arma(bank, 9).ids.m.filter((id) => id.startsWith('x-')).length, 3);
 });
 
