@@ -76,7 +76,8 @@ function enlazaPestanas() {
 async function boot() {
   const D = window.__DATA__ || {};
   A.bank = D.preguntas || []; A.temario = D.temario || []; A.lecciones = D.lecciones || {};
-  A.tarjetas = (D.tarjetas || []).concat(D.tarjetas_imagen || []); A.biblioteca = D.biblioteca || []; A.videos = D.videos || [];
+  A.tarjetas = (D.tarjetas || []).concat(D.tarjetas_imagen || []); A.biblioteca = D.biblioteca || [];
+  A.videos = unirSubtemas({ lecciones: A.lecciones, preguntas: A.bank, tarjetas: A.tarjetas, videos: D.videos || [] });
   A.base = baseLocal();
   try { A.store = await createIdbStore(A.base); }
   catch (e) {

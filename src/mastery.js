@@ -1,4 +1,5 @@
 import { dueQuestions, DAY_MS } from './srs.js';
+import { UNIDOS } from './unidos.js';
 export const DOMINIO_MIN_RESPUESTAS = 5;
 export const DOMINIO_UMBRAL = 0.8;
 const MIN_PARA_RECOMENDAR = 5;
@@ -56,12 +57,12 @@ export function subtemasVistos(hist, log, bank, lecciones = {}) {
   for (const r of respuestas.filter((r) => r.now < UN_SOLO_EXAMEN).sort((a, b) => a.now - b.now)) {
     const q = byId.get(r.id);
     if (!q || !q.leccion) continue;
-    const k = q.area + '|' + q.leccion, m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
+    const k = q.area + '|' + (q.antes || q.leccion), m = ultimas.get(k) || ultimas.set(k, new Map()).get(k);
     m.delete(r.id); m.set(r.id, r.ok);
     if (!vistos.has(k) && m.size >= SUBTEMA_MIN && [...m.values()].slice(-SUBTEMA_MIN).filter(Boolean).length >= SUBTEMA_BIEN) vistos.set(k, r.now);
   }
   for (const v of hist.filter((x) => x.tema && x.tema.marca)) {
-    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: q.leccion }));
+    const qs = v.tema.ids.map((id) => byId.get(id)).filter(Boolean).map((q) => ({ ...q, tema: !v.tema.unidos && q.antes || q.leccion }));
     for (const f of resumenDiagnostico(qs, v.resp || {})) {
       const k = f.area + '|' + f.tema;
       if (diagnosticoDomina(f.aciertos, f.total) && !(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
@@ -69,7 +70,10 @@ export function subtemasVistos(hist, log, bank, lecciones = {}) {
   }
   // Solo las lecciones de ese tema: hay preguntas suyas que apuntan a lecciones de otro.
   for (const v of hist.filter(examenDeTemaAprobado)) {
-    for (const p of (lecciones[v.tema.area + '|' + v.tema.tema] || {}).profundizacion || []) {
+    const delTema = v.tema.area + '|' + v.tema.tema;
+    // «unidos»: hecho ya con los subtemas unidos; los anteriores también contaban para los que desaparecieron.
+    const viejos = !v.tema.unidos ? Object.keys(UNIDOS).filter((u) => u.startsWith(delTema + '|')).map((u) => ({ titulo: u.split('|')[2] })) : [];
+    for (const p of [...(lecciones[delTema] || {}).profundizacion || [], ...viejos]) {
       const k = v.tema.area + '|' + p.titulo;
       if (!(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
     }
@@ -77,6 +81,12 @@ export function subtemasVistos(hist, log, bank, lecciones = {}) {
   for (const v of hist.filter(examenDeSubtemaAprobado)) {
     const k = v.tema.area + '|' + v.tema.leccion;
     if (!(vistos.get(k) <= v.fecha)) vistos.set(k, v.fecha);
+  }
+  for (const [u, { marca: nuevos }] of Object.entries(UNIDOS)) {
+    const [area, , viejo] = u.split('|'), fecha = vistos.get(area + '|' + viejo);
+    if (fecha === undefined) continue;
+    vistos.delete(area + '|' + viejo);
+    for (const t of nuevos) if (!(vistos.get(area + '|' + t) <= fecha)) vistos.set(area + '|' + t, fecha);
   }
   return vistos;
 }

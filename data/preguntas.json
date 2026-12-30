@@ -49635,5 +49635,221 @@
   "origen": "generada",
   "dificultad": "avanzada",
   "leccion": "Consentimiento, confidencialidad, riesgo y protección de datos"
+ },
+ {
+  "id": "gen-mat-399",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Qué valor positivo de k hace que x² + kx + 36 sea un trinomio cuadrado perfecto?",
+  "opciones": {
+   "A": "6",
+   "B": "18",
+   "C": "12"
+  },
+  "clave": "C",
+  "explicacion": "Un trinomio cuadrado perfecto es (x + a)² = x² + 2ax + a². Como a² = 36, a = 6 y k = 2 · 6 = 12. A da solo la raíz de 36 sin duplicarla y B toma la mitad de 36 en lugar de sacar su raíz.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Factorización de trinomios y método de “tijera”"
+ },
+ {
+  "id": "gen-mat-400",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuál de estos binomios es factor de 4x² − 4x − 15?",
+  "opciones": {
+   "A": "(2x − 5)",
+   "B": "(2x − 3)",
+   "C": "(4x + 5)"
+  },
+  "clave": "A",
+  "explicacion": "Por el método de tijera, 4x² − 4x − 15 = (2x − 5)(2x + 3): los productos cruzados 6x y −10x suman −4x. B tiene los signos cambiados, pues (2x − 3)(2x + 5) da +4x; C no sirve porque (4x + 5)(x − 3) da −7x.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Factorización de trinomios y método de “tijera”"
+ },
+ {
+  "id": "gen-mat-401",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Álgebra",
+  "enunciado": "¿Cuántos números enteros cumplen −3 < 2x + 1 ≤ 7?",
+  "opciones": {
+   "A": "4",
+   "B": "5",
+   "C": "6"
+  },
+  "clave": "B",
+  "explicacion": "Se resta 1 en las tres partes (−4 < 2x ≤ 6) y se divide entre 2: −2 < x ≤ 3. Los enteros son −1, 0, 1, 2 y 3: cinco. A deja fuera el 3, que sí entra por el ≤; C incluye el −2, que no entra por el signo estricto.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Desigualdades e intervalos"
+ },
+ {
+  "id": "gen-mat-402",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Geometría",
+  "enunciado": "Un cono tiene radio de 3 cm y altura de 8 cm. ¿Cuál es su volumen?",
+  "opciones": {
+   "A": "72π cm³",
+   "B": "24π cm³",
+   "C": "8π cm³"
+  },
+  "clave": "B",
+  "explicacion": "El volumen del cono es πr²h/3 = π · 9 · 8 / 3 = 24π cm³. A es el volumen del cilindro, sin dividir entre 3; C usa el radio sin elevarlo al cuadrado.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Volumen y área superficial de sólidos"
+ },
+ {
+  "id": "gen-mat-403",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "La ganancia por vender x piezas es G(x) = −2x² + 40x − 50. ¿Con cuántas piezas la ganancia es máxima?",
+  "opciones": {
+   "A": "10",
+   "B": "20",
+   "C": "150"
+  },
+  "clave": "A",
+  "explicacion": "Se deriva y se iguala a cero: G′(x) = −4x + 40 = 0, así que x = 10. B divide 40 entre 2 pero no toma en cuenta que la derivada de −2x² es −4x; C es el valor de la ganancia máxima, G(10) = 150, no el número de piezas.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Máximos, mínimos y puntos críticos"
+ },
+ {
+  "id": "gen-mat-404",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "Si F′(x) = 2x + 3 y F(0) = 5, ¿cuál es F(x)?",
+  "opciones": {
+   "A": "x² + 3x",
+   "B": "2x² + 3x + 5",
+   "C": "x² + 3x + 5"
+  },
+  "clave": "C",
+  "explicacion": "Al integrar, F(x) = x² + 3x + C, y como F(0) = 5 entonces C = 5. A olvida la constante que fija F(0) = 5; B no divide entre 2 al integrar 2x, y su derivada sería 4x + 3.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Integrales inmediatas y área bajo la curva"
+ },
+ {
+  "id": "gen-mat-405",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "La velocidad de un móvil es v(t) = 6t m/s. ¿Qué distancia recorre entre t = 1 s y t = 3 s?",
+  "opciones": {
+   "A": "12 m",
+   "B": "24 m",
+   "C": "27 m"
+  },
+  "clave": "B",
+  "explicacion": "La distancia es la integral de la velocidad: 3t² evaluada de 1 a 3, es decir 27 − 3 = 24 m. A resta las velocidades (18 − 6), que es el cambio de velocidad; C evalúa solo en t = 3 y olvida restar el límite inferior.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Integrales inmediatas y área bajo la curva"
+ },
+ {
+  "id": "gen-mat-406",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "Para hallar el área entre y = x² y y = x + 6, ¿qué límites de integración se usan?",
+  "opciones": {
+   "A": "x = −3 y x = 2",
+   "B": "x = 0 y x = 6",
+   "C": "x = −2 y x = 3"
+  },
+  "clave": "C",
+  "explicacion": "Las curvas se cortan donde x² = x + 6, o sea x² − x − 6 = (x − 3)(x + 2) = 0: x = −2 y x = 3. A tiene los signos invertidos; B toma números de la recta sin resolver la igualdad.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Área entre curvas"
+ },
+ {
+  "id": "gen-mat-407",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Cálculo",
+  "enunciado": "¿Cuál es el área entre la curva y = 3x² y el eje x, desde x = −1 hasta x = 2?",
+  "opciones": {
+   "A": "9",
+   "B": "7",
+   "C": "12"
+  },
+  "clave": "A",
+  "explicacion": "La integral de 3x² es x³; de −1 a 2 queda 8 − (−1) = 9. B resta 8 − 1 y pierde el signo de (−1)³; C es la altura de la curva en x = 2, no un área.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Área entre curvas"
+ },
+ {
+  "id": "gen-mat-408",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "Las 50 personas de un grupo leen periódico, revista o libro. De ellas, 8 leen exactamente dos de esas cosas y 2 leen las tres. ¿Cuántas leen solo una?",
+  "opciones": {
+   "A": "42",
+   "B": "40",
+   "C": "36"
+  },
+  "clave": "B",
+  "explicacion": "Cada persona está en una sola categoría: solo una, exactamente dos o las tres. Entonces solo una = 50 − 8 − 2 = 40. A olvida restar a quienes leen las tres; C las resta tres veces, como si fueran personas distintas.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Diagramas de venn de tres conjuntos"
+ },
+ {
+  "id": "gen-mat-409",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "En un diagrama de Venn de tres conjuntos que se cruzan, ¿cuántas regiones distintas hay, contando la de fuera?",
+  "opciones": {
+   "A": "6",
+   "B": "7",
+   "C": "8"
+  },
+  "clave": "C",
+  "explicacion": "Cada elemento está o no está en cada uno de los tres conjuntos: 2 · 2 · 2 = 8 regiones. A cuenta solo las regiones de uno o dos conjuntos; B olvida la región de fuera, la de quienes no están en ninguno.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Diagramas de venn de tres conjuntos"
+ },
+ {
+  "id": "gen-mat-410",
+  "area": "matematico",
+  "subarea": "Comprensión de lo matemático",
+  "tema": "Conjuntos y conteo",
+  "enunciado": "En tres conjuntos, A∩B = 12, A∩C = 9 y B∩C = 7, y los tres comparten 4 elementos. ¿Cuántos están en exactamente dos conjuntos?",
+  "opciones": {
+   "A": "16",
+   "B": "24",
+   "C": "28"
+  },
+  "clave": "A",
+  "explicacion": "A cada intersección se le quitan los 4 que están en los tres: (12 − 4) + (9 − 4) + (7 − 4) = 16. B resta los 4 una sola vez al total de 28; C suma las intersecciones sin quitar a quienes están en los tres.",
+  "fuente": "Redacción propia sobre los temas de la guía EXANI-III · generada, no oficial y sin revisión de experto",
+  "origen": "generada",
+  "dificultad": "avanzada",
+  "leccion": "Diagramas de venn de tres conjuntos"
  }
 ]
