@@ -1,6 +1,7 @@
 // Modelos que aprenden del estudio de cada quien. Corren en la sombra: solo se muestran mientras aciertan más que «tu último promedio».
 // Se reentrenan y se vuelven a examinar cada vez con lo guardado, así que no hay nada nuevo que almacenar ni sincronizar.
 import { logistica } from './ritmo.js';
+import { OFFICIAL_BLUEPRINT } from './engine.js';
 import { limpiaDatos } from './calidad.js';
 
 const MIN_ENTRENA = 200, MIN_EVALUA = 100, MIN_BLOQUES = 3, MAX_BLOQUES = 8;
@@ -120,4 +121,33 @@ export function entrenaModelos({ log, bank, repasos, now }) {
     if (vistas.length) tarjetas.recuerdo = vistas.reduce((s, c) => s + predice(rasgosTarjeta(c.intervalo, c.lapsos, diasEntre(c.t, now))), 0) / vistas.length;
   }
   return { respuestas, tarjetas };
+}
+
+export const MIN_ESTIMA = 20;   // preguntas nuevas contestadas de un área para estimarla
+const RECIENTES = 100, Z80 = 1.2816;
+
+// Aciertos que se esperan hoy en un examen con la forma del oficial. Solo cuenta la primera vez que contestaste cada pregunta:
+// repetirla con la clave vista no mide lo que sabes.
+export function aciertosEstimados({ log, bank, now }) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set(), porArea = new Map(), subtemas = new Set();
+  for (const r of limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t)) {
+    const q = preg.get(r.id);
+    if (!q || vistas.has(r.id)) continue;
+    vistas.add(r.id);
+    subtemas.add(q.area + '|' + q.leccion);
+    (porArea.get(q.area) || porArea.set(q.area, []).get(q.area)).push(r.correcta ? 1 : 0);
+  }
+  const filas = OFFICIAL_BLUEPRINT.map(({ area, n: de }) => {
+    const todas = porArea.get(area) || [], ultimas = todas.slice(-RECIENTES), n = ultimas.length;
+    const p = (ultimas.reduce((s, x) => s + x, 0) + 1) / (n + 2);
+    return { area, de, n, p, esperados: n < MIN_ESTIMA ? null : de * p };
+  });
+  const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
+  const de = suman.reduce((s, f) => s + f.de, 0);
+  const sinVer = new Set(bank.filter((q) => filas.some((f) => f.area === q.area)).map((q) => q.area + '|' + q.leccion).filter((k) => !subtemas.has(k))).size;
+  if (faltan.length) return { areas: filas, faltan, de, sinVer, esperados: null, bajo: null, alto: null };
+  const esperados = suman.reduce((s, f) => s + f.esperados, 0);
+  // Margen de 8 de cada 10: la suerte de qué preguntas salen más lo poco que se sabe con pocas respuestas.
+  const margen = Z80 * Math.sqrt(suman.reduce((s, f) => s + f.p * (1 - f.p) * (f.de + f.de * f.de / (f.n + 2)), 0));
+  return { areas: filas, faltan, de, sinVer, esperados, bajo: Math.max(0, esperados - margen), alto: Math.min(de, esperados + margen) };
 }

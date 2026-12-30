@@ -1785,11 +1785,8 @@ const lectura = (q) => (q.contexto || '').length > 200;
 
 ;
 // Revisión de calidad de lo registrado, para los modelos que vengan. Solo lee: nunca cambia ni borra lo guardado. Lo no medido queda en null.
-
-
 const DESDE_VALIDO = new Date(2026, 0, 1).getTime(), MARGEN_RELOJ = 86400000, SESION_MAX = 4 * 3600000;
-const ESTADOS_SESION = ['terminada', 'abandonada', 'interrumpida'];
-function limpiaDatos({ log = [], repasos = {}, actividad = {} }, now) {
+const ESTADOS_SESION = ['terminada', 'abandonada', 'interrumpida'];function limpiaDatos({ log = [], repasos = {}, actividad = {} }, now) {
   const fechaValida = (t) => Number.isFinite(t) && t >= DESDE_VALIDO && t <= now + MARGEN_RELOJ;
   const descartados = { duplicadas: 0, fechaInvalida: 0, incompletas: 0 };
   const aparta = (motivo) => { descartados[motivo]++; return []; };
@@ -1817,8 +1814,7 @@ function limpiaDatos({ log = [], repasos = {}, actividad = {} }, now) {
   return { respuestas, repasos: tarjetas, sesiones, descartados };
 }
 
-// Una fila por día con algo registrado, del más antiguo al más nuevo. null = ese día no hay registro de ese tipo (no es cero).
-function resumenDiario({ respuestas, repasos, sesiones }) {
+// Una fila por día con algo registrado, del más antiguo al más nuevo. null = ese día no hay registro de ese tipo (no es cero).function resumenDiario({ respuestas, repasos, sesiones }) {
   const dias = new Map();
   const del = (t) => { const k = new Date(t).toDateString();
     if (!dias.has(k)) dias.set(k, { t, dia: k, resp: [], rep: [], ses: [] });
@@ -1838,8 +1834,6 @@ function resumenDiario({ respuestas, repasos, sesiones }) {
 ;
 // Modelos que aprenden del estudio de cada quien. Corren en la sombra: solo se muestran mientras aciertan más que «tu último promedio».
 // Se reentrenan y se vuelven a examinar cada vez con lo guardado, así que no hay nada nuevo que almacenar ni sincronizar.
-
-
 const MIN_ENTRENA = 200, MIN_EVALUA = 100, MIN_BLOQUES = 3, MAX_BLOQUES = 8;
 const MEJORA = 0.01;          // debe equivocarse al menos 1 % menos que el promedio
 const PROMEDIO_DE = 200;      // respuestas del «último promedio»
@@ -1873,8 +1867,7 @@ function recorreRespuestas(respuestas, bank, now = 0) {
     }
   }
   return { muestras, subs };
-}
-const muestrasRespuestas = (respuestas, bank, now) => recorreRespuestas(respuestas, bank, now).muestras;
+}const muestrasRespuestas = (respuestas, bank, now) => recorreRespuestas(respuestas, bank, now).muestras;
 
 const rasgosTarjeta = (intervalo, lapsos, dias) => ({ base: 1, intervalo: Math.log1p(intervalo) / 5, lapsos: Math.min(lapsos, 10) / 5, dias: Math.log1p(dias) / 5 });
 function recorreTarjetas(repasos) {
@@ -1929,8 +1922,7 @@ function evaluaModelo(muestras, candidatos) {
   return res;
 }
 
-const CANDIDATOS = { historial: (m) => m.x, sencillo: (m) => m.simple };
-function entrenaModelos({ log, bank, repasos, now }) {
+const CANDIDATOS = { historial: (m) => m.x, sencillo: (m) => m.simple };function entrenaModelos({ log, bank, repasos, now }) {
   const limpio = limpiaDatos({ log, repasos }, now);
 
   const { muestras, subs } = recorreRespuestas(limpio.respuestas, bank, now);
@@ -1956,6 +1948,32 @@ function entrenaModelos({ log, bank, repasos, now }) {
     if (vistas.length) tarjetas.recuerdo = vistas.reduce((s, c) => s + predice(rasgosTarjeta(c.intervalo, c.lapsos, diasEntre(c.t, now))), 0) / vistas.length;
   }
   return { respuestas, tarjetas };
+}const MIN_ESTIMA = 20;   // preguntas nuevas contestadas de un área para estimarla
+const RECIENTES = 100, Z80 = 1.2816;
+
+// Aciertos que se esperan hoy en un examen con la forma del oficial. Solo cuenta la primera vez que contestaste cada pregunta:
+// repetirla con la clave vista no mide lo que sabes.function aciertosEstimados({ log, bank, now }) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set(), porArea = new Map(), subtemas = new Set();
+  for (const r of limpiaDatos({ log }, now).respuestas.sort((a, b) => a.t - b.t)) {
+    const q = preg.get(r.id);
+    if (!q || vistas.has(r.id)) continue;
+    vistas.add(r.id);
+    subtemas.add(q.area + '|' + q.leccion);
+    (porArea.get(q.area) || porArea.set(q.area, []).get(q.area)).push(r.correcta ? 1 : 0);
+  }
+  const filas = OFFICIAL_BLUEPRINT.map(({ area, n: de }) => {
+    const todas = porArea.get(area) || [], ultimas = todas.slice(-RECIENTES), n = ultimas.length;
+    const p = (ultimas.reduce((s, x) => s + x, 0) + 1) / (n + 2);
+    return { area, de, n, p, esperados: n < MIN_ESTIMA ? null : de * p };
+  });
+  const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
+  const de = suman.reduce((s, f) => s + f.de, 0);
+  const sinVer = new Set(bank.filter((q) => filas.some((f) => f.area === q.area)).map((q) => q.area + '|' + q.leccion).filter((k) => !subtemas.has(k))).size;
+  if (faltan.length) return { areas: filas, faltan, de, sinVer, esperados: null, bajo: null, alto: null };
+  const esperados = suman.reduce((s, f) => s + f.esperados, 0);
+  // Margen de 8 de cada 10: la suerte de qué preguntas salen más lo poco que se sabe con pocas respuestas.
+  const margen = Z80 * Math.sqrt(suman.reduce((s, f) => s + f.p * (1 - f.p) * (f.de + f.de * f.de / (f.n + 2)), 0));
+  return { areas: filas, faltan, de, sinVer, esperados, bajo: Math.max(0, esperados - margen), alto: Math.min(de, esperados + margen) };
 }
 
 ;
@@ -2797,6 +2815,21 @@ function cajaModelos(m) {
         h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
+// Cuántos aciertos se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
+function cajaEstimado() {
+  const e = aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now() });
+  return h('div', { class: 'graf' }, h('h2', {}, 'Aciertos estimados en tu examen'),
+    e.esperados === null
+      ? h('p', {}, `Faltan datos para darte el total: contesta ${e.faltan.map((f) => `${f.faltan} preguntas nuevas de ${AREA_NOMBRE[f.area]}`).join(', ')}.`)
+      : h('p', {}, h('b', {}, `Si presentaras hoy: cerca de ${Math.round(e.esperados)} de ${e.de} (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)),
+    h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
+      e.areas.map((f) => h('tr', {}, h('td', {}, AREA_NOMBRE[f.area] + (f.area === 'ingles' ? ' · no suma' : '')),
+        h('td', { style: 'white-space:nowrap' }, f.esperados === null ? 'faltan datos' : `${Math.round(f.esperados)} de ${f.de}`)))),
+    h('p', { class: 'muted' }, 'Calculado con tus últimas preguntas nuevas de cada área.'
+      + (e.sinVer ? ` No has contestado nada de ${plural(e.sinVer, 'subtema', 'subtemas')}: al verlos, el número puede cambiar.` : '')
+      + ' Son preguntas de la app, no es una calificación de Ceneval.'));
+}
+
 // Modelos en la sombra: se entrenan y se examinan al abrir esta caja; solo predicen si le ganan a tu promedio reciente.
 function cajaAprendizaje() {
   const cuerpo = h('div', {}, h('p', { class: 'muted' }, 'Calculando con tu estudio…'));
@@ -2938,7 +2971,7 @@ async function viewEstadisticas(cual) {
         graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
         graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo)), cajaAprendizaje()];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
-  else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
+  else cuerpo = [cajaEstimado(), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
     h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
 }
@@ -5518,7 +5551,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '623c15d8ec';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'ade9e171a3';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
