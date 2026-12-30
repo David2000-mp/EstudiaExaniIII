@@ -1742,3 +1742,19 @@ test('la calificación estimada se ve en Inicio y en Estadísticas, y es provisi
   assert.match(texto, /provisional/i);
   assert.match(texto, /3 de 4 áreas/);
 });
+
+test('el panel COLMEX separa las etapas y no inventa la probabilidad de admisión', async () => {
+  const { app, ctx, render, A } = await boot();
+  await render('#/estadisticas/colmex');
+  assert.match(textOf(app), /Faltan datos/);
+  assert.match(textOf(app), /Probabilidad de admisión no calibrada: faltan datos verificables/);
+  ctx.__log = respuestasNuevas(A, 40, 3);
+  A('A.state.log = __log');
+  await render('#/estadisticas/colmex');
+  const texto = textOf(app);
+  for (const t of [/EXANI-III/, /Examen interno/, /Entrevista/, /Muy competitivo/, /11 al 16 de enero/, /no son cortes oficiales/i]) assert.match(texto, t);
+  assert.match(texto, /aciertos · faltan \d+/, 'cada escenario dice cuánto falta');
+  assert.doesNotMatch(texto, /\b100 %|(^|[^<>\d])0 %/, 'nunca una certeza');
+  await render('#/');
+  assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/estadisticas/colmex').length, 'se llega desde Inicio');
+});
