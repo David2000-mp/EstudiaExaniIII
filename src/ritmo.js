@@ -1,6 +1,7 @@
 // Ritmo de estudio y proyección hasta el examen. Todo sale de la actividad guardada.
 // Unidad: subtema (lección). «Dominado» = demostrado en exámenes. «Estudiado» = abriste la lección o contestaste preguntas suyas.
-const DIA = 86400000, PAUSA = 30 * 60000, TOPE_PREGUNTA = 5 * 60000;
+const DIA = 86400000, PAUSA = 30 * 60000;
+export const TOPE_PREGUNTA = 5 * 60000;
 export const DATOS_MIN = 3;   // días con actividad para opinar sobre el ritmo
 export const ESCENARIOS = [['conservador', 0.7], ['realista', 1], ['optimista', 1.3]];
 const diaTexto = (t) => new Date(t).toDateString();

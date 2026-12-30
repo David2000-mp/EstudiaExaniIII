@@ -1418,7 +1418,7 @@ const claveDia = (t) => { const d = new Date(t); return d.getFullYear() + '-' + 
 ;
 // Ritmo de estudio y proyección hasta el examen. Todo sale de la actividad guardada.
 // Unidad: subtema (lección). «Dominado» = demostrado en exámenes. «Estudiado» = abriste la lección o contestaste preguntas suyas.
-const DIA = 86400000, PAUSA = 30 * 60000, TOPE_PREGUNTA = 5 * 60000;const DATOS_MIN = 3;   // días con actividad para opinar sobre el ritmoconst ESCENARIOS = [['conservador', 0.7], ['realista', 1], ['optimista', 1.3]];
+const DIA = 86400000, PAUSA = 30 * 60000;const TOPE_PREGUNTA = 5 * 60000;const DATOS_MIN = 3;   // días con actividad para opinar sobre el ritmoconst ESCENARIOS = [['conservador', 0.7], ['realista', 1], ['optimista', 1.3]];
 const diaTexto = (t) => new Date(t).toDateString();
 const unicos = (a) => new Set(a).size;
 const suma = (a) => a.reduce((s, x) => s + x, 0);const mediana = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -1641,15 +1641,12 @@ const diaRelativo = (t, now) => Math.round((new Date(t).setHours(12, 0, 0, 0) - 
 }
 
 ;
-// Examen final inteligente: cuánto necesita cada subtema, cuáles entran y con qué preguntas. Lógica pura.
-const PESOS = { error: 0.375, historico: 0.1875, reciente: 0.1875, recurrente: 0.125, repaso: 0.125 };
-const MIN_EVIDENCIA = 5, DIAS_REPASO = 30;
-const MIN_POR_TEMA = 3;   // con menos de 3 preguntas, un solo acierto aprobaría el tema
+// Examen final inteligente: cuánto necesita cada subtema, cuáles entran y con qué preguntas. Lógica pura.const PESOS = { error: 0.375, historico: 0.1875, reciente: 0.1875, recurrente: 0.125, repaso: 0.125 };
+const MIN_EVIDENCIA = 5, DIAS_REPASO = 30;const MIN_POR_TEMA = 3;   // con menos de 3 preguntas, un solo acierto aprobaría el tema
 // Ejercicios nuevos que cada subtema guarda para los siguientes finales antes de dar preguntas extra: así uno pequeño no se agota en tres.
 const RESERVA = 12;
 
-// Map 'área|lección' -> { necesidad 0..1, n, aciertos y de (últimas 10), recurrentes, dias }. Sin 5 respuestas no hay entrada.
-function necesidadSubtemas({ log, bank, now }) {
+// Map 'área|lección' -> { necesidad 0..1, n, aciertos y de (últimas 10), recurrentes, dias }. Sin 5 respuestas no hay entrada.function necesidadSubtemas({ log, bank, now }) {
   const preg = new Map(bank.map((q) => [q.id, q])), grupos = new Map();
   for (const e of [...log].sort((a, b) => a.now - b.now)) {
     const q = preg.get(e.id);
@@ -1677,8 +1674,7 @@ function necesidadSubtemas({ log, bank, now }) {
 const antes = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
 const lectura = (q) => (q.contexto || '').length > 200;
 
-// usos: [{ t, final, ids }] de exámenes anteriores, terminados o no. practicadas: ids contestados. omitidos: subtemas fuera del último final.
-function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], practicadas = new Set(), necesidad = new Map(), omitidos = new Set(), seed = 1 }) {
+// usos: [{ t, final, ids }] de exámenes anteriores, terminados o no. practicadas: ids contestados. omitidos: subtemas fuera del último final.function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], practicadas = new Set(), necesidad = new Map(), omitidos = new Set(), seed = 1 }) {
   const rand = rng(seed), preg = new Map(bank.map((q) => [q.id, q]));
   const enFinal = new Map(), moldeEnFinal = new Map(), vistas = new Set(practicadas), lecturas = new Set();
   const anota = (m, k, t) => { const v = m.get(k) || { veces: 0, t: 0 }; m.set(k, { veces: v.veces + 1, t: Math.max(v.t, t) }); };
@@ -1754,8 +1750,7 @@ function armaExamenFinal({ bank, blueprint, temas, subtemas, usos = [], practica
   return { ids, novedad: { ...novedad, subtemas: cubiertos.length, de: cubiertos.length + fuera.length, fuera: fuera.map((k) => k.slice(k.indexOf('|') + 1)) } };
 }
 
-// Contra tu propio tiempo típico en la misma área y dificultad (con 10 respuestas o más), solo con lo anterior a este examen.
-function velocidad({ qs, resp, tiempos, log, bank, antes: corte }) {
+// Contra tu propio tiempo típico en la misma área y dificultad (con 10 respuestas o más), solo con lo anterior a este examen.function velocidad({ qs, resp, tiempos, log, bank, antes: corte }) {
   const preg = new Map(bank.map((q) => [q.id, q])), grupo = (q) => q.area + '|' + q.dificultad, previos = new Map();
   for (const e of log) {
     const q = preg.get(e.id);
@@ -1774,27 +1769,71 @@ function velocidad({ qs, resp, tiempos, log, bank, antes: corte }) {
 }
 
 ;
-// Sesiones de estudio: cuánto tiempo de verdad duró cada actividad. Nada por pregunta. Lógica pura; lo de pantalla está en ui/actividad.js.
-const TRAMO_MS = 30000;       // lo más que suma un latido: una suspensión del equipo no cuenta
-const INACTIVO_MS = 120000;   // tras este rato sin tocar nada deja de contar
-function abreSesion({ id, tipo, area = null, tema = null, sub = null }, now) {
+// Sesiones de estudio: cuánto tiempo de verdad duró cada actividad. Nada por pregunta. Lógica pura; lo de pantalla está en ui/actividad.js.const TRAMO_MS = 30000;       // lo más que suma un latido: una suspensión del equipo no cuentaconst INACTIVO_MS = 120000;   // tras este rato sin tocar nada deja de contarfunction abreSesion({ id, tipo, area = null, tema = null, sub = null }, now) {
   return { id, tipo, area, tema, sub, ini: now, visto: now, activoMs: 0, tz: new Date(now).getTimezoneOffset() };
 }
-// Suma el tramo desde el latido anterior solo si se estaba estudiando.
-function latido(s, now, activo) {
+// Suma el tramo desde el latido anterior solo si se estaba estudiando.function latido(s, now, activo) {
   if (activo) s.activoMs += Math.max(0, Math.min(now - s.visto, TRAMO_MS));
   s.visto = now;
   return s;
-}
-const cierraSesion = ({ visto, clave, cerrando, ...s }, estado) => ({ ...s, fin: visto, estado });
+}const cierraSesion = ({ visto, clave, cerrando, ...s }, estado) => ({ ...s, fin: visto, estado });
 
-// Los historiales solo crecen y la copia en la nube tiene límite de tamaño: suben los más recientes, el equipo conserva todo.
-function masRecientes(mapa, max, hora) {
+// Los historiales solo crecen y la copia en la nube tiene límite de tamaño: suben los más recientes, el equipo conserva todo.function masRecientes(mapa, max, hora) {
   const e = Object.entries(mapa || {});
   return e.length <= max ? mapa : Object.fromEntries(e.sort((a, b) => hora(...b) - hora(...a)).slice(0, max));
+}const horaRepaso = (k) => Number(k.slice(k.lastIndexOf('|') + 1));const horaActividad = (k, v) => v.ini;
+
+;
+// Revisión de calidad de lo registrado, para los modelos que vengan. Solo lee: nunca cambia ni borra lo guardado. Lo no medido queda en null.
+
+
+const DESDE_VALIDO = new Date(2026, 0, 1).getTime(), MARGEN_RELOJ = 86400000, SESION_MAX = 4 * 3600000;
+const ESTADOS_SESION = ['terminada', 'abandonada', 'interrumpida'];
+function limpiaDatos({ log = [], repasos = {}, actividad = {} }, now) {
+  const fechaValida = (t) => Number.isFinite(t) && t >= DESDE_VALIDO && t <= now + MARGEN_RELOJ;
+  const descartados = { duplicadas: 0, fechaInvalida: 0, incompletas: 0 };
+  const aparta = (motivo) => { descartados[motivo]++; return []; };
+  const vistas = new Set();
+  const respuestas = log.flatMap((e) => {
+    if (!e.id || typeof e.correcta !== 'boolean') return aparta('incompletas');
+    if (!fechaValida(e.now)) return aparta('fechaInvalida');
+    const k = e.id + '|' + e.now;
+    if (vistas.has(k)) return aparta('duplicadas');
+    vistas.add(k);
+    return [{ id: e.id, correcta: e.correcta, t: e.now, ms: e.ms > 0 && e.ms <= TOPE_PREGUNTA ? e.ms : null, examen: e.ex ?? null }];
+  });
+  const tarjetas = Object.entries(repasos).flatMap(([k, v]) => {
+    const t = horaRepaso(k);
+    if (!fechaValida(t)) return aparta('fechaInvalida');
+    if (!Array.isArray(v) || ![1, 2, 3, 4].includes(v[0])) return aparta('incompletas');
+    return [{ tarjeta: k.slice(0, k.lastIndexOf('|')), t, calificacion: v[0], antes: v[1] ?? null, despues: v[2] ?? null, lapsos: v[3] ?? null }];
+  });
+  const sesiones = Object.values(actividad).flatMap((s) => {
+    if (!fechaValida(s.ini) || !fechaValida(s.fin) || s.fin < s.ini) return aparta('fechaInvalida');
+    const medido = s.activoMs > 0 && s.activoMs <= Math.min(s.fin - s.ini, SESION_MAX);
+    return [{ id: s.id, tipo: s.tipo, area: s.area ?? null, tema: s.tema ?? null, sub: s.sub ?? null, ini: s.ini, fin: s.fin,
+      activoMs: medido ? s.activoMs : null, estado: ESTADOS_SESION.includes(s.estado) ? s.estado : null, tz: s.tz ?? null }];
+  });
+  return { respuestas, repasos: tarjetas, sesiones, descartados };
 }
-const horaRepaso = (k) => Number(k.slice(k.lastIndexOf('|') + 1));
-const horaActividad = (k, v) => v.ini;
+
+// Una fila por día con algo registrado, del más antiguo al más nuevo. null = ese día no hay registro de ese tipo (no es cero).
+function resumenDiario({ respuestas, repasos, sesiones }) {
+  const dias = new Map();
+  const del = (t) => { const k = new Date(t).toDateString();
+    if (!dias.has(k)) dias.set(k, { t, dia: k, resp: [], rep: [], ses: [] });
+    return dias.get(k); };
+  respuestas.forEach((x) => del(x.t).resp.push(x));
+  repasos.forEach((x) => del(x.t).rep.push(x));
+  sesiones.forEach((x) => del(x.ini).ses.push(x));
+  return [...dias.values()].sort((a, b) => a.t - b.t).map(({ dia, resp, rep, ses }) => {
+    const ms = resp.map((x) => x.ms).filter((v) => v !== null), activo = ses.map((s) => s.activoMs).filter((v) => v !== null);
+    return { dia, respuestas: resp.length || null, aciertos: resp.length ? resp.filter((x) => x.correcta).length : null,
+      segundosMedianos: ms.length ? mediana(ms) / 1000 : null,
+      repasos: rep.length || null, recordadas: rep.length ? rep.filter((x) => x.calificacion > 1).length : null,
+      minutosActivos: activo.length ? activo.reduce((a, b) => a + b, 0) / 60000 : null };
+  });
+}
 
 ;
 // Calculadora científica: analiza la expresión a mano (sin eval). Trigonometría en grados.
@@ -5325,7 +5364,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '553af68fa0';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'b63ce7d692';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
