@@ -62,6 +62,19 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .area-matematico{--c:var(--matematico)}.area-ingles{--c:var(--ingles)}.area-extra{--c:var(--extra)}
 /* Gráficas de Progreso */
 .graf{margin:22px 0}
+.lineas{background:var(--card);border-radius:var(--r);padding:26px 14px 8px;box-shadow:var(--shadow)}
+.plano{position:relative;height:190px;margin:0 8px 0 38px}
+.lienzo,.lienzo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lineas line,.lineas polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lineas .guia{stroke:var(--line);stroke-width:1}.lineas .hoy{stroke:var(--muted);stroke-dasharray:2 4}
+.lineas .punto{stroke:var(--primary);stroke-width:8;opacity:.45}
+.lineas .real{stroke:var(--primary);stroke-width:3}.lineas .sigue{stroke:var(--primary);stroke-width:2;stroke-dasharray:7 6}.lineas .otro{stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:3 4}
+.eje-y,.marca{position:absolute;font-size:.72rem;white-space:nowrap;transform:translateY(-50%)}
+.eje-y{margin-left:-38px;color:var(--muted)}
+.marca{transform:translate(-50%,-135%);font-weight:700;background:var(--card);padding:0 4px;border-radius:4px}
+.marca.fin{transform:translate(-100%,-135%)}
+.eje-x{display:flex;justify-content:space-between;margin:8px 8px 0 38px;font-size:.72rem;color:var(--muted)}
+.leyenda i.l-real,.leyenda i.l-sigue,.leyenda i.l-otro{width:22px;vertical-align:middle}.leyenda i.l-real{background:var(--primary);height:3px}.leyenda i.l-sigue{background:repeating-linear-gradient(90deg,var(--primary) 0 4px,transparent 4px 7px);height:3px}.leyenda i.l-otro{background:repeating-linear-gradient(90deg,#94a3b8 0 2px,transparent 2px 5px);height:3px}
 .e-listo{background:#15803d;color:#fff}.e-progreso{background:var(--warn);color:#1f2937}.e-corregir{background:var(--bad);color:#fff}.e-nuevo{background:var(--line);color:var(--titulo)}
 .pila{display:flex;gap:2px;height:28px}.pila span{min-width:26px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-weight:700;font-size:.9rem}
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0}
