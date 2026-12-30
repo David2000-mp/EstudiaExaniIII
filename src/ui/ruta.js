@@ -183,7 +183,7 @@ async function viewRuta() {
   page('#/ruta', h('h1', {}, 'Mi ruta de estudio'),
     h('section', { class: 'siguiente plan' }, h('div', {},
       h('div', { class: 'muted' }, 'Hoy te toca'), h('b', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), hoy.boton(), completarDiagnostico(), estudiarIgual(hoy))),
-    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
+    h('section', { class: 'hero' }, cajaMeta(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo y proyección')), h('div', {}, 'Fecha de tu examen: ', inp),
       plan.dias !== null && plan.dias >= 0 ? h('p', {}, `Faltan ${plan.dias} ${plan.dias === 1 ? 'día' : 'días'}.`) : null),
     h('p', { class: 'muted' }, (tieneAvance() ? '' : 'Ruta provisional: haz el diagnóstico para ajustarla. ') + `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} Los temas van por lo que pesan en el examen (aproximado).`),
     h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 5 preguntas: ',

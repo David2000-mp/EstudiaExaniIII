@@ -21,6 +21,7 @@ const RUTAS = [
   [/^#\/sync$/, () => viewSync()],
   [/^#\/cuenta$/, () => viewCuenta()],
   [/^#\/progreso$/, () => viewProgreso()],
+  [/^#\/estadisticas(?:\/([a-z]+))?$/, (m) => viewEstadisticas(m[1])],
   [/^#?\/?$/, () => viewDashboard()],
 ];
 

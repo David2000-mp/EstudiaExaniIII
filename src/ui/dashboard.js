@@ -27,7 +27,7 @@ async function viewDashboard() {
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('p', { class: 'muted' }, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())),
       hoy.boton(), completarDiagnostico(), estudiarIgual(hoy),
-      indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/progreso' }, 'Ver mi ritmo de estudio'))),
+      indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo de estudio'))),
     h('div', { class: 'grid' },
       h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
       h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
@@ -154,7 +154,7 @@ function graficaExamenes(hist) {
   if (ult.length < 2) return null;
   return h('div', { class: 'graf' }, h('h2', {}, 'Tus exámenes'),
     columnas(ult, (e) => Math.round(e.aciertos / e.total * 100), 100, (v) => v + ' %', true),
-    h('p', { class: 'muted' }, `Tus últimos ${ult.length}, del más viejo al más nuevo (abajo, el día). La raya punteada es 80 %. No todos son igual de largos ni de difíciles; abajo ves cuál fue cada uno.`));
+    h('p', { class: 'muted' }, `Tus últimos ${ult.length}, del más viejo al más nuevo (abajo, el día). La raya punteada es 80 %. No todos son igual de largos ni de difíciles. `, h('a', { href: '#/progreso' }, 'Ver cuál fue cada uno')));
 }
 
 function graficaTiempo() {
@@ -194,7 +194,8 @@ function mapaTemas(paso) {
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
     h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 5 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
-      return h('section', {}, h('h3', {}, AREA_NOMBRE[a] + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos en total` : '')),
+      const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
+      return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
         h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
           suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
@@ -203,9 +204,27 @@ function mapaTemas(paso) {
               h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
-async function viewProgreso() {
-  const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
+// Lo guardado de cada examen presentado, del más nuevo al más viejo.
+const examenesGuardados = async () => Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
+
+// Puras estadísticas, en cuatro pestañas cortas.
+const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
+async function viewEstadisticas(cual) {
+  const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
+  let cuerpo;
+  if (tab === 'mejora') cuerpo = [graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
+  else if (tab === 'ritmo') {
+    const ritmo = await miRitmo((await A.store.get('config', 'fechaExamen')) || '');
+    cuerpo = [h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo), graficaTiempo(), graficaRepasos(),
+      h('details', { class: 'temario' }, h('summary', {}, 'Ver avance, hábitos y proyección'), detalleRitmo(ritmo))];
+  } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
+  else cuerpo = [graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
+  page('#/estadisticas', h('h1', {}, 'Estadísticas'),
+    h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
+}
+
+async function viewProgreso() {
   const fileIn = h('input', { type: 'file', accept: '.json', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
     if (!confirm('Importar reemplaza TODO el progreso de este dispositivo por el del archivo. ¿Continuar?')) { e.target.value = ''; return; }
@@ -215,16 +234,17 @@ async function viewProgreso() {
     location.reload();   // la memoria (lecciones leídas, tarjetas, ediciones) debe volver a leerse del disco
   } });
   const msg = h('p', {}, '');
-  const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
-  page('#/progreso', h('h1', {}, 'Estadísticas y respaldo'), h('h2', {}, 'Tu meta para el examen'), cajaMeta(ritmo),
-    graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaDias(), graficaExamenes(hist), graficaPrioridad(deRuta, paso), graficaTiempo(), graficaRepasos(), mapaTemas(paso), detalleRitmo(ritmo), tuAvance(),
-    h('h2', {}, 'Simulacros presentados'),
-    hist.length ? h('div', { class: 'simhist' }, hist.map(([k, v]) => {
+  const hist = await examenesGuardados();
+  const fila = ([k, v]) => {
       const m = marcaDe(v), area = v.solo || (v.tema && v.tema.area) || null, pa = m.total ? m.aciertos / m.total : 0;
       return h('div', { class: 'simrow' }, h('div', { class: 'nm' }, h('b', {}, v.final ? `Examen final · vuelta ${v.ronda}` : v.diag ? 'Diagnóstico por temas' : v.tema ? (v.tema.diag ? 'Diagnóstico: ' : 'Tema: ') + v.tema.tema : area ? 'Solo ' + AREA_NOMBRE[area] : 'Examen global'), h('small', {}, new Date(v.fecha).toLocaleString())),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(pa * 100)}%` })), h('span', { class: 'pct' }, `${m.aciertos}/${m.total}`),
         v.resp ? h('a', { class: 'btn alt', href: '#/simulacro/revision/' + k.slice(5) }, 'Revisar') : h('span', { class: 'muted' }, 'sin revisión'));
-    })) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
+  };
+  page('#/progreso', h('h1', {}, 'Exámenes y respaldo'), h('p', {}, h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Ver mis estadísticas')),
+    h('h2', {}, 'Simulacros presentados'),
+    hist.length ? h('div', { class: 'simhist' }, hist.slice(0, 10).map(fila)) : h('p', { class: 'muted' }, 'Ninguno todavía.'),
+    hist.length > 10 ? h('details', {}, h('summary', {}, `Ver ${hist.length - 10} más antiguos`), h('div', { class: 'simhist' }, hist.slice(10).map(fila))) : null,
     h('h2', {}, 'Respaldo'),
     h('button', { class: 'btn', onclick: async () => {
       const blob = new Blob([await exportBackup(A.store)], { type: 'application/json' });
