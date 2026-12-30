@@ -821,7 +821,7 @@ test('a_subtopic_exam_uses_only_its_questions_and_marks_only_that_subtopic', asy
     await render('#/simulacro');
     assert.equal(A('A.sesion.tema.ids.length'), 10);
     assert.ok(A(`A.sesion.tema.ids.every((id) => A.bank.find((q) => q.id === id).leccion === ${JSON.stringify(dos)})`), 'puras preguntas del subtema');
-    assert.ok(textOf(app).includes('Examen del subtema: ' + dos));
+    assert.ok(textOf(app).includes('Aritmética · Subtema: ' + dos));
     A(`for (const q of A.bank.filter((x) => A.sesion.tema.ids.includes(x.id))) A.sesion.resp[q.id] = ${bien} ? q.clave : Object.keys(q.opciones).find((l) => l !== q.clave);`);
     A('EX.sess.secIdx = EX.exam.secciones.length; finishExam()'); await tick(); await tick();
   };
