@@ -63,7 +63,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false, leccion = null
   if (!ids.length) return;
   const b = OFFICIAL_BLUEPRINT.find((x) => x.area === area);
   const minutos = { [area]: Math.max(5, Math.ceil(ids.length * (b ? b.minutos / b.n : 1.5))) };
-  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids, ...(leccion ? { leccion } : {}), ...(diag ? { diag: true, marca: true } : {}) }, ...(diag ? { adaptable: true } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids, unidos: true, ...(leccion ? { leccion } : {}), ...(diag ? { diag: true, marca: true } : {}) }, ...(diag ? { adaptable: true } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
   if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';

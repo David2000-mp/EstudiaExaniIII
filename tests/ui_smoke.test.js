@@ -160,7 +160,7 @@ test('aula_plan_shows_the_single_action_of_today_and_aprender_is_one_lesson_at_a
   const grupos = async (area) => { await render('#/aula/aprender/' + area); return findAll(temario(), (n) => n.tag === 'details' && n.className.includes('grupo')).map((n) => n.children[0].attrs['data-tema']); };
   const filas = () => findAll(temario(), (n) => n.tag === 'a' && n.attrs['data-fino']).length;
   assert.deepEqual(await grupos('matematico'), ['Aritmética', 'Álgebra', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Cálculo']);
-  assert.ok(filas() >= 45, 'el temario lista las lecciones: ' + filas());
+  assert.ok(filas() >= 36, 'el temario lista las lecciones: ' + filas());
   assert.equal(temario().attrs.open, undefined, 'el temario llega cerrado');
   assert.equal(findAll(app, (n) => n.className.includes('leccion-actual')).length, 1);
   assert.deepEqual(await grupos('lectora'), ['Identificación de información', 'Interpretación', 'Evaluación de la forma y el contenido']);
@@ -672,12 +672,11 @@ test('specific_videos_stay_in_their_lesson_and_a_topic_video_covers_all_of_it', 
   const { A } = await boot();
   const ids = (area, tema) => A(`filasDeTema('${area}', '${tema}').map((f) => f.titulo + '=' + videosDe('${area}', '${tema}', f).map((v) => v.id).join('+'))`);
   const conVideo = (lista) => [...lista].filter((x) => !x.endsWith('=')).join();
-  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Información explícita, inferencias y conclusiones=7Oe2gfWBODA,Inferencia y conclusión=7Oe2gfWBODA');
+  assert.equal(conVideo(ids('lectora', 'Interpretación').filter((x) => !x.startsWith('Resumen'))), 'Información explícita, inferencias y conclusiones=7Oe2gfWBODA');
   assert.equal(conVideo(ids('redaccion', 'Gramatical y semántica').filter((x) => !x.startsWith('Resumen'))), 'Dequeísmo y queísmo=deeiwBdJfEc');
   assert.deepEqual([...ids('redaccion', 'Ortográfica')], [
     'Ortografía: b/v, g/j, c/s/z y h=r86WYlxbQqQ+hpWbnzxENHQ+C24GoR-H7CM+EDIvi3qJeJs',   // un video por cada grupo de letras
-    'Acentuación y puntuación=kOvp9hW3SYE',
-    'Puntuación, acentuación y ortografía=kOvp9hW3SYE']);
+    'Acentuación y puntuación=kOvp9hW3SYE']);
   assert.equal(A('new Set(A.videos.map((v) => v.id + v.tema + v.leccion)).size === A.videos.length'), true);
 });
 
@@ -755,7 +754,7 @@ test('my_route_says_what_each_topic_still_needs_with_one_button', async () => {
   const { app, render, A } = await boot();
   const paso = () => A(`(() => { const p = pasosDeTema()('redaccion', 'Ortográfica'); return [p.boton || 'listo', p.texto].join(' | '); })()`);
   await render('#/ruta');
-  assert.ok(paso().startsWith('Estudiar | Te faltan 3 de 3'), paso());
+  assert.ok(paso().startsWith('Estudiar | Te faltan 2 de 2'), paso());
   A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
   assert.equal(paso(), 'Practicar para completarlo | Llevas 0 de 0; necesitas 4 de 5');
   A(`globalThis.__qs = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica').slice(0, 5);

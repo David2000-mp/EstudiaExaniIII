@@ -151,6 +151,9 @@ function viewAprender(areaPedida, tema, leccion) {
   const paso = siguientePaso();
   const area = areaValida(areaPedida, paso && paso[0]);
   const ruta = rutaPlana(area);
+  // Un enlace guardado a un subtema que se unió abre el que lo absorbió.
+  const unido = UNIDOS[`${area}|${tema}|${leccion}`];
+  if (unido) { leccion = unido.marca[0]; tema = ruta.find((x) => filasDeTema(area, x).some((f) => f.titulo === leccion)); }
   const t = ruta.includes(tema) ? tema : primerPendiente(area);
   A.leidos = A.leidos || {};
   const filas = filasDeTema(area, t);
