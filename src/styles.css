@@ -749,3 +749,24 @@ details.reportar>summary{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--flota:#fff;--noche:#16324f}}
 @media(max-width:720px){.actualiza{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media print{body::before{display:none}}
+
+/* Inicio en una pantalla: dos paneles lisos en vez de tarjetas sueltas */
+.hero:has(+.resumen.cuatro) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero a.chip{text-decoration:none}
+.grid.resumen.cuatro,.areas.inicio{background:var(--card);border:1px solid var(--filo);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid.resumen.cuatro{grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 10px}
+.grid.resumen.cuatro .tile{background:none;border:0;box-shadow:none;padding:12px 16px}
+.areas.inicio{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 0 4px;padding:4px}
+.areas.inicio .areacard{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:baseline;column-gap:6px;background:none;border:0;box-shadow:none;padding:10px 12px}
+.areas.inicio .areacard:hover{background:var(--suave);transform:none}
+.areas.inicio .n{margin:0}.areas.inicio .bar{grid-column:1/-1;height:4px;margin:6px 0 0}
+@media(min-width:721px){main:has(>.resumen.cuatro){padding-bottom:24px}.hero:has(+.resumen.cuatro){padding:22px 24px;margin-bottom:12px}}
+@media(max-width:720px){
+  main:has(>.resumen.cuatro){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .hero:has(+.resumen.cuatro){padding:16px;margin-bottom:10px}.hero:has(+.resumen.cuatro)>p{margin:0 0 10px}
+  .hero:has(+.resumen.cuatro) .acciones>.btn{width:auto}
+  .hero:has(+.resumen.cuatro) .hero-pie{margin-top:6px;padding-top:6px}
+  .grid.resumen.cuatro{grid-template-columns:repeat(4,1fr);gap:0}.grid.resumen.cuatro .tile:last-child{grid-column:auto}
+  .grid.resumen.cuatro .tile{padding:10px 4px;text-align:center}.resumen.cuatro .de-total{display:none}
+  .areas.inicio{grid-template-columns:1fr 1fr}.areas.inicio .areacard{padding:9px 10px}
+}
