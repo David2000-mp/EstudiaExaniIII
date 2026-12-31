@@ -131,7 +131,7 @@ const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(wind
 function nav(active) {
   const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
-  return h('nav', {}, h('b', {}, 'Estudia Exani III'),
+  return h('nav', {},
     items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', href === '#/mas' || mio.includes(href) ? '' : 'solo-pc',
       href === '#/mas' && !mio.includes(active) && MENU.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
 }
@@ -170,7 +170,7 @@ function buscadorTemas() {
 
 function page(active, ...body) {
   siguePantalla();
-  mount(h('header', { class: 'barra' }, nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
 // Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
