@@ -81,3 +81,40 @@ test('compara tus aciertos en oficiales y adaptadas con el resto, área por áre
   const solas = comparaOrigen({ log: areas.flatMap((a) => contesta(a, 30, 20)), bank: conOrigen, now: AHORA });
   assert.deepEqual([solas.n, solas.faltan, solas.oficiales, solas.alerta], [90, 0, null, false], 'sin respuestas en el resto no hay con qué comparar');
 });
+
+// Un examen guardado de 4 × 30 donde en matemático solo se contestaron «mate».
+const examen = (fecha, mate = 15, otras = 30) => {
+  const porArea = {}, resp = {};
+  for (const a of AREAS_META) {
+    porArea[a] = { aciertos: 0, total: 30 };
+    for (let i = 0; i < (a === 'matematico' ? mate : otras); i++) resp[a + i] = 'A';
+  }
+  return { fecha, resultado: { porArea, global: { aciertos: 60, total: 120 } }, resp };
+};
+
+test('los reactivos en blanco de tus exámenes cuentan como no acertados', () => {
+  const log = todas(40, 30), datos = { log, bank: banco, now: AHORA };
+  const sin = pronosticoMeta(datos), con = pronosticoMeta({ ...datos, examenes: [examen(AHORA - DIA)] });
+  assert.ok(Math.abs(sin.esperados - 30 * 31 / 42 * 4) < 1e-9);
+  assert.ok(Math.abs(con.esperados - 30 * 31 / 42 * 3.5) < 1e-9, 'matemático se queda a la mitad');
+  assert.deepEqual(con.estimacion.blancos, { blancos: 15, total: 120 });
+  assert.ok(con.estimacion.calificacion < sin.estimacion.calificacion);
+  assert.ok(Math.abs(suma(con.rangos.map((r) => r.caer)) - 1) < 1e-9);
+});
+
+test('no cuentan los exámenes apenas empezados, los de preguntas que ya no existen ni los de después', () => {
+  const datos = { log: todas(40, 30), bank: banco, now: AHORA };
+  const raro = examen(AHORA - DIA);
+  raro.resp['ya-no-existe'] = 'A';
+  const e = pronosticoMeta({ ...datos, examenes: [examen(AHORA - DIA, 5, 5), raro, examen(AHORA + DIA), { fecha: AHORA - DIA, resultado: raro.resultado }] });
+  assert.deepEqual(e.estimacion.blancos, { blancos: 0, total: 0 });
+});
+
+test('el pronóstico previo a un examen no usa los blancos de ese mismo examen', () => {
+  const log = todas(40, 30), x = examen(AHORA);
+  const p = pruebaMeta({ examenes: [x], log, bank: banco });
+  assert.equal(Math.round(p.filas[0].previsto), 89);
+  // Una repetición hoy crea el punto de hoy sin cambiar las primeras respuestas.
+  const h = historiaMeta({ log: [...log, { id: 'lectora0', correcta: true, ms: 1, now: AHORA }], bank: banco, now: AHORA, examenes: [examen(AHORA)] });
+  assert.deepEqual(h.map((d) => Math.round(d.esperados)), [89, 78], 'el examen de hoy no cambia el punto de ayer');
+});

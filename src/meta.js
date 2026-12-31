@@ -25,10 +25,10 @@ const juntaAreas = (x, y) => {
 const sumaDe = (dist, desde, hasta) => dist.slice(desde, hasta + 1).reduce((s, p) => s + p, 0);
 const percentil = (dist, q) => { let s = 0; return dist.findIndex((p) => (s += p) >= q); };
 
-export function pronosticoMeta({ log, bank, now }) {
-  const estimacion = aciertosEstimados({ log, bank, now });
+export function pronosticoMeta({ log, bank, now, examenes }) {
+  const estimacion = aciertosEstimados({ log, bank, now, examenes });
   if (estimacion.esperados === null) return { estimacion, esperados: null, rangos: null, actual: null, siguiente: null, bajo: null, alto: null };
-  const dist = estimacion.areas.filter((f) => f.area !== 'ingles').map((f) => betaBinomial(f.de, f.bien + 1, f.n - f.bien + 1)).reduce(juntaAreas);
+  const dist = estimacion.areas.filter((f) => f.area !== 'ingles').map((f) => betaBinomial(f.de, f.p * (f.n + 2), (1 - f.p) * (f.n + 2))).reduce(juntaAreas);
   const rangos = RANGOS_META.map(([desde, nombre], i) => {
     const hasta = i + 1 < RANGOS_META.length ? RANGOS_META[i + 1][0] - 1 : DE_META;
     return { desde, hasta, nombre, caer: sumaDe(dist, desde, hasta), llegar: sumaDe(dist, desde, DE_META) };
@@ -39,10 +39,10 @@ export function pronosticoMeta({ log, bank, now }) {
 }
 
 // El pronóstico de cada uno de tus últimos 14 días de estudio, calculado solo con lo contestado hasta ese día.
-export function historiaMeta({ log, bank, now }) {
+export function historiaMeta({ log, bank, now, examenes }) {
   const dias = [...new Set(log.filter((e) => e.now <= now).map((e) => new Date(e.now).setHours(23, 59, 59, 999)))].sort((a, b) => a - b).slice(-14);
   return dias.flatMap((fin) => {
-    const t = Math.min(fin, now), e = aciertosEstimados({ log: log.filter((x) => x.now <= t), bank, now: t });
+    const t = Math.min(fin, now), e = aciertosEstimados({ log: log.filter((x) => x.now <= t), bank, now: t, examenes });
     return e.esperados === null ? [] : [{ t, esperados: e.esperados }];
   });
 }
@@ -53,7 +53,7 @@ export function pruebaMeta({ examenes, log, bank }) {
   const filas = examenes.flatMap((x) => {
     const g = x.resultado && x.resultado.global;
     if (!g || g.total < EXAMEN_GRANDE) return [];
-    const e = aciertosEstimados({ log: log.filter((r) => r.now < x.fecha - 60000), bank, now: x.fecha });
+    const e = aciertosEstimados({ log: log.filter((r) => r.now < x.fecha - 60000), bank, now: x.fecha, examenes: examenes.filter((y) => y.fecha < x.fecha) });
     return e.esperados === null ? [] : [{ fecha: x.fecha, previsto: e.esperados, real: Math.round(g.aciertos / g.total * DE_META) }];
   }).sort((a, b) => a.fecha - b.fecha);
   return { filas, error: filas.length ? filas.reduce((s, f) => s + Math.abs(f.previsto - f.real), 0) / filas.length : null };
