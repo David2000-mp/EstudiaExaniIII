@@ -283,7 +283,7 @@ const textoFase = () => (reloj.pomodoro ? `${FASES_RELOJ[reloj.fase][1]} · pomo
 function pintaReloj() {
   if (!HERR.caja) return;
   const abrir = HERR.caja.children[1], panel = HERR.caja.children[2];
-  abrir.querySelector('.icono').textContent = reloj.fin ? '⏱ ' + textoReloj() : '✎';
+  abrir.querySelector('.icono').textContent = reloj.fin ? textoReloj() : '';   // el lápiz y el reloj los dibuja el CSS
   const pon = (sel, texto) => { const el = panel.querySelector(sel); if (el) el.textContent = texto; };
   pon('.reloj', textoReloj()); pon('.fase', textoFase()); pon('.pest-reloj', reloj.fin ? textoReloj() : 'Reloj');
 }
@@ -356,7 +356,7 @@ function pintaPanel() {
 
 function creaHerramientas() {
   const opciones = h('button', { class: 'btn subrayar', onpointerdown: (ev) => ev.preventDefault(), onclick: () => { const r = opciones.getBoundingClientRect(); menuSeleccion(r.left, r.top - 200); opciones.hidden = true; } }, 'Opciones');
-  const abrir = h('button', { class: 'btn abrir', title: 'Arrastra para mover', onclick: () => { HERR.abierto = !HERR.abierto; pintaPanel(); } }, h('span', { class: 'icono' }, '✎'), h('span', { class: 'texto' }, ' Herramientas'));
+  const abrir = h('button', { class: 'btn abrir', title: 'Arrastra para mover', onclick: () => { HERR.abierto = !HERR.abierto; pintaPanel(); } }, h('span', { class: 'icono', 'aria-hidden': 'true' }), h('span', { class: 'texto' }, ' Herramientas'));
   const panel = h('div', { class: 'panel', role: 'region', 'aria-label': 'Herramientas de estudio', onkeydown: (ev) => { if (ev.key === 'Escape') { HERR.abierto = false; pintaPanel(); abrir.focus(); } } });
   HERR.menu = h('div', { class: 'menu', role: 'menu', onkeydown: (ev) => { if (ev.key === 'Escape') cierraMenu(); } });
   HERR.caja = h('div', { class: 'herramientas' }, opciones, abrir, panel, HERR.menu);

@@ -28,7 +28,21 @@ function mount(...nodes) {
   app.replaceChildren(...nodes.filter(Boolean));
   if (antes) devuelveFoco(app, antes);
   refrescaHerramientas();
-  if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; }
+  if (A.ruta !== ruta) { A.ruta = ruta; app.className = ''; void app.offsetWidth; app.className = 'enter'; cuentaCifras(app); }
+}
+// Al entrar en una pantalla las cifras grandes suben hasta su valor; al final queda exactamente el texto que traían.
+function cuentaCifras(app) {
+  if (!window.requestAnimationFrame || !app.querySelectorAll || (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+  const cifras = [...app.querySelectorAll('.tile big')].map((el) => [el, el.textContent]).filter(([, t]) => /^\d+(?![\d.])/.test(t));
+  if (!cifras.length) return;
+  let inicio = null;
+  const paso = (t) => {
+    inicio ??= t;
+    const f = Math.min(1, (t - inicio) / 500), e = 1 - (1 - f) ** 3;
+    for (const [el, texto] of cifras) el.textContent = texto.replace(/^\d+/, (n) => Math.round(n * e));
+    if (f < 1) window.requestAnimationFrame(paso);
+  };
+  window.requestAnimationFrame(paso);
 }
 // Redibujar borra el control enfocado: el teclado sigue en su gemelo; si quedó desactivado (ya respondiste), en el paso siguiente.
 function devuelveFoco(app, antes) {

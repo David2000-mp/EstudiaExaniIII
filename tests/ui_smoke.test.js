@@ -1884,3 +1884,21 @@ test('escape_cierra_el_desplegable_que_tiene_el_foco', async () => {
   A('atajoDeTeclado')({ key: 'Escape', preventDefault() {} }, {});
   assert.equal(soltado, 1);
 });
+
+test('las_cifras_grandes_suben_hasta_su_valor_y_quedan_igual_que_antes', async () => {
+  const { A, ctx } = await boot();
+  const cuadros = [];
+  ctx.window.requestAnimationFrame = (f) => cuadros.push(f);
+  const entero = { textContent: '724' }, decimal = { textContent: '5.3 h' }, sinDato = { textContent: '—' };
+  const app = { querySelectorAll: () => [entero, decimal, sinDato] };
+  A('cuentaCifras')(app);
+  cuadros.shift()(1000);
+  assert.equal(entero.textContent, '0');
+  cuadros.shift()(1200);
+  assert.ok(Number(entero.textContent) > 0 && Number(entero.textContent) < 724);
+  cuadros.shift()(1600);
+  assert.deepEqual([entero.textContent, decimal.textContent, sinDato.textContent, cuadros.length], ['724', '5.3 h', '—', 0]);
+  ctx.window.matchMedia = () => ({ matches: true });   // movimiento reducido: no se anima
+  A('cuentaCifras')(app);
+  assert.equal(cuadros.length, 0);
+});
