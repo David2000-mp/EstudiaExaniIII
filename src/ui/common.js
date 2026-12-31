@@ -194,7 +194,7 @@ function nav(active) {
 }
 function viewMas() {
   const mio = miMenu();
-  page('#/mas', h('h1', {}, 'Más herramientas'),
+  page('#/mas', h('h1', { class: 'titulo-nav' }, 'Más herramientas'),
     editorMenu(),
     h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href) || !MENU_PC.includes(href)).map(([href, t, d]) => h('a', { href,
       class: ['mascard', mio.includes(href) ? 'solo-pc' : '', MENU_PC.includes(href) ? 'solo-movil' : ''].filter(Boolean).join(' ') }, h('b', {}, t), h('span', {}, d))),

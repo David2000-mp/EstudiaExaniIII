@@ -2012,3 +2012,26 @@ test('estudiar_queda_en_renglones_y_con_poco_texto', async () => {
   await render('#/aula/mapa');
   assert.doesNotMatch(pantalla(), /Todo el temario en un árbol/);
 });
+
+test('en_celular_simulacros_pone_primero_empezar_y_los_titulos_no_estorban', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  await render('#/simulacro');
+  const orden = [];
+  findAll(app, (n) => { if (n.tag === 'button' && textOf(n) === 'Iniciar simulacro') orden.push('empezar'); if (n.tag === 'table') orden.push('secciones'); return false; });
+  assert.deepEqual(orden, ['empezar', 'secciones']);
+  const plegables = findAll(app, (n) => n.tag === 'details' && n.className.includes('ayuda'));
+  assert.ok(plegables.some((d) => findAll(d, (n) => n.tag === 'table').length), 'las secciones y minutos se pueden plegar');
+  for (const t of [/2 preguntas de cada tema/, /150 reactivos repartidos/, /El difícil toma/, /cronometrado de un solo tema/, /Mezcla de origen/]) assert.ok(plegables.some((d) => t.test(textOf(d))), 'plegable: ' + t);
+  assert.ok(!plegables.some((d) => /Llevas \d+ de \d+ partes/.test(textOf(d))), 'el avance del diagnóstico queda a la vista');
+
+  // Las pantallas del menú de abajo no repiten su nombre en el celular.
+  for (const ruta of ['#/ruta', '#/simulacro', '#/mas']) {
+    await render(ruta);
+    assert.match(findAll(app, (n) => n.tag === 'h1')[0].className, /titulo-nav/, ruta);
+  }
+  await render('#/aula');
+  A("runPractice(A.bank.slice(0, 2), { titulo: 'Práctica: prueba', volver: '#/aula' })");
+  await tick();
+  assert.match(findAll(app, (n) => n.tag === 'h1')[0].className, /titulo-q/);
+});

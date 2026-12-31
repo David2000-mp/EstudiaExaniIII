@@ -249,30 +249,35 @@ async function viewSimulacro() {
     resumeExam(sess);
   };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
-  page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
+  page('#/simulacro', h('h1', { class: 'titulo-nav' }, 'Simulacro EXANI-III'),
     pendiente ? h('div', { class: 'aviso' }, h('p', {}, h('b', {}, 'Tienes un examen sin terminar: '), `${tituloExamen(pendiente)}, ${plural(Object.keys(pendiente.resp).length, 'pregunta contestada', 'preguntas contestadas')}. Si empiezas otro, este se descarta.`),
       h('button', { class: 'btn', onclick: () => abreExamen(pendiente) }, 'Continuar examen')) : null,
+    Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
+      '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
+    h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
     ayuda('¿Cómo es el simulacro?', h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
-      + 'Puedes presentar el examen global o una sola sección.')),
+      + 'Puedes presentar el examen global o una sola sección.'),
+    h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · '))),
+    ayuda('Una sola sección y minutos',
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
       probe.secciones.map((s) => { inputs[s.area] = h('input', { 'aria-label': 'Minutos de ' + AREA_NOMBRE[s.area], type: 'number', min: 1, max: 180, value: minutos[s.area] || s.minutos });
         return h('tr', {}, h('td', {}, AREA_NOMBRE[s.area]), h('td', { 'data-l': 'Preguntas' }, `${s.preguntas.length} de 30` + (probe.faltantes[s.area] ? ` (faltan ${probe.faltantes[s.area]})` : '')), h('td', { 'data-l': 'Minutos' }, inputs[s.area]),
-          h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); })),
-    Object.keys(probe.faltantes).length ? h('p', { class: 'aviso' }, 'El banco no alcanza para un simulacro completo en: ' + Object.keys(probe.faltantes).map((a) => AREA_NOMBRE[a]).join(', ') +
-      '. Se presentará con las preguntas que hay; no equivale a la estructura oficial.') : null,
-    h('p', { class: 'muted' }, 'Mezcla de origen en un simulacro: ' + Object.entries(probe.mezcla).map(([o, n]) => `${ORIGEN_ETIQUETA[o]} ${n}`).join(' · ')),
-    h('button', { class: 'btn', onclick: () => iniciar(null) }, 'Iniciar simulacro'),
+          h('td', {}, h('button', { class: 'btn alt', onclick: () => iniciar(s.area) }, 'Solo esta sección'))); }))),
     h('h2', {}, 'Diagnóstico por temas'),
-    h('p', {}, `2 preguntas de cada tema y 2 más donde falles, en partes cortas y sin reloj: puedes salir y continuar después. Al terminar cada parte se ajusta tu ruta. Llevas ${partesHechas()} de ${partesObligatorias().length} partes.`),
+    h('p', { class: 'muted' }, `Llevas ${partesHechas()} de ${partesObligatorias().length} partes.`),
     h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, siguienteParte() ? 'Iniciar diagnóstico' : 'Repetir diagnóstico'),
+    ayuda('¿Qué es el diagnóstico?',
+    h('p', {}, `2 preguntas de cada tema y 2 más donde falles, en partes cortas y sin reloj: puedes salir y continuar después. Al terminar cada parte se ajusta tu ruta.`)),
     h('h2', {}, 'Examen final'),
-    h('p', {}, '150 reactivos repartidos entre los subtemas de tu ruta: entran más de los que te cuestan, lo que quede fuera sale en el siguiente y no se repiten ejercicios mientras haya nuevos. Necesitas 80 % o más en cada tema; los que no apruebes quedan marcados en Mi ruta y puedes repetir solo esos, con preguntas distintas mientras el banco alcance.'),
     h('div', { class: 'row' }, botonSegundaVuelta(), h('button', { class: 'btn' + (A.reprobados && A.reprobados.size ? ' alt' : ''), 'data-final': 'si', onclick: () => examenFinal() }, 'Iniciar examen final'),
       h('button', { class: 'btn alt', onclick: () => examenFinal(false, true) }, 'Examen final difícil')),
-    h('p', { class: 'muted' }, 'El difícil toma primero las preguntas de nivel avanzado. Aprueba o reprueba temas igual que el normal y, como cuesta más, puede bajar tu pronóstico.'),
+    ayuda('¿Cómo funciona el examen final?',
+    h('p', {}, '150 reactivos repartidos entre los subtemas de tu ruta: entran más de los que te cuestan, lo que quede fuera sale en el siguiente y no se repiten ejercicios mientras haya nuevos. Necesitas 80 % o más en cada tema; los que no apruebes quedan marcados en Mi ruta y puedes repetir solo esos, con preguntas distintas mientras el banco alcance.'),
+    h('p', { class: 'muted' }, 'El difícil toma primero las preguntas de nivel avanzado. Aprueba o reprueba temas igual que el normal y, como cuesta más, puede bajar tu pronóstico.')),
     h('h2', {}, 'Examen por tema'),
-    h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
-    selectorExamenTema());
+    selectorExamenTema(),
+    ayuda('¿Cómo es este examen?',
+    h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.')));
 }
 
 function resumeExam(sess) {
