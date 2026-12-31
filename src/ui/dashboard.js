@@ -20,34 +20,39 @@ async function viewDashboard() {
   const ritmo = await miRitmo(fecha || '');
   const inp = campoFecha(fecha || '', viewDashboard);
 
-  const hora = new Date().getHours();
-  const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
+  // Inicio cabe en una pantalla: lo de hoy, cuatro cifras y las materias. Lo demás queda en «Más detalles».
+  const dato = (grande, texto, ...mas) => h('div', { class: 'tile' }, h('big', {}, grande), texto, ...mas);
+  const [ritmoNombre, ritmoColor] = RITMO_TXT[ritmo.estado];
+  const areas = ORDEN_AREAS.filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas));
+  const c = syncCfg();
+  const sesion = h('p', {}, h('a', { href: '#/cuenta' }, c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: solo en este dispositivo'));
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
-      h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'intento', 'intentos')}.` : 'Empecemos por saber dónde estás.'}`),
-      total ? lineaCalificacion(await registrosExamen()) : null,
-      h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
+      h('p', {}, total ? lineaCalificacion(await registrosExamen()) : null,
+        h('a', { href: '#/estadisticas/ritmo', class: 'chip ' + ritmoColor, title: 'Ver mi ritmo de estudio' }, ritmoNombre)),
+      h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo),
       h('div', { class: 'acciones' },
-        hoy.tipo === 'diagnostico' ? hoy.boton() : [h('a', { class: 'btn', href: '#/sesion' }, 'Sesión de hoy (≈20 min)'), h('span', { class: 'secundaria' }, hoy.boton())],
-        estudiarIgual(hoy)), completarDiagnostico(),
-      h('div', { class: 'hero-pie' }, indicadorRitmo(ritmo), h('p', {}, h('a', { href: '#/estadisticas/ritmo' }, 'Ver mi ritmo de estudio')),
-        h('p', {}, h('a', { href: '#/cuenta' }, (() => { const c = syncCfg(); return c && c.modo === 'cuenta' ? 'Sesión: ' + c.email : c ? 'Sincronizado con código' : 'Sin sesión: tu progreso solo está en este dispositivo'; })())))),
-    h('div', { class: 'grid resumen' },
-      h('div', { class: 'tile' }, h('big', {}, listos + ' / ' + temas.length), 'temas listos'),
-      h('div', { class: 'tile' }, h('big', {}, total ? pct(aciertos / total) : '—'), 'aciertos'),
-      h('div', { class: 'tile' }, h('big', {}, dias === null ? '—' : dias), 'días para el examen', h('div', {}, inp)),
-      h('div', { class: 'tile' }, h('big', {}, distintas), `preguntas distintas de ${A.bank.length}`),
-      h('div', { class: 'tile' }, h('big', {}, total), 'intentos (incluye repeticiones)'),
-      h('div', { class: 'tile' }, h('big', {}, horas.toFixed(1) + ' h'), 'tiempo respondiendo')),
-    h('h2', {}, 'Tu avance por área'),
-    h('div', { class: 'areas' }, ORDEN_AREAS.filter((a) => a !== 'extra' || (stats.extra && stats.extra.respondidas)).map((a) => {
+        hoy.tipo === 'diagnostico' ? hoy.boton() : [h('a', { class: 'btn', href: '#/sesion' }, 'Sesión de hoy'), h('span', { class: 'secundaria' }, hoy.boton())]), completarDiagnostico(),
+      c ? null : h('div', { class: 'hero-pie' }, sesion)),
+    h('div', { class: 'grid resumen cuatro' },
+      dato(listos + ' / ' + temas.length, 'temas listos'),
+      dato(total ? pct(aciertos / total) : '—', 'aciertos'),
+      dato(dias === null ? '—' : dias, 'días para el examen', dias === null ? h('div', {}, inp) : null),
+      dato(distintas, 'preguntas distintas', h('span', { class: 'de-total' }, ` de ${A.bank.length}`))),
+    h('div', { class: 'areas inicio', 'aria-label': 'Tu avance por área' }, areas.map((a) => {
       const s = stats[a] || { respondidas: 0, precision: 0 };
       const delArea = A.bank.filter((q) => q.area === a), unicas = delArea.filter((q) => A.state.intentos[q.id]).length;
-      return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, style: 'text-decoration:none;color:inherit' },
-        h('div', { class: 't' }, h('span', { class: 'em' }, AREA_ICON[a]), AREA_NOMBRE[a]),
-        h('div', { class: 'n' }, s.respondidas ? `${plural(s.respondidas, 'intento', 'intentos')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar'),
+      const detalle = s.respondidas ? `${plural(s.respondidas, 'intento', 'intentos')} · ${unicas} de ${delArea.length} preguntas distintas · ${pct(s.precision)} de aciertos` : 'Aún sin practicar';
+      return h('a', { class: 'areacard area-' + a, href: '#/aula/aprender/' + a, title: AREA_NOMBRE[a] + ': ' + detalle, style: 'text-decoration:none;color:inherit' },
+        h('div', { class: 't' }, AREA_CHIP[a]),
+        h('div', { class: 'n' }, s.respondidas ? pct(s.precision) : '—'),
         h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(s.precision * 100)}%` })));
     })),
-    h('p', { class: 'muted' }, LISTO_TXT + ' Son los mismos temas que cuenta Mi ruta.'));
+    h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Más detalles'),
+      h('p', {}, h('a', { href: '#/estadisticas' }, 'Ver detalle de la calificación'), ' · ', h('a', { href: '#/estadisticas/colmex' }, 'Meta COLMEX'), ' · ', h('a', { href: '#/estadisticas/ritmo' }, 'Mi ritmo de estudio')),
+      h('div', { class: 'grid resumen' }, dato(total, 'intentos (incluye repeticiones)'), dato(horas.toFixed(1) + ' h', 'tiempo respondiendo')),
+      c ? sesion : null,
+      dias === null ? null : h('div', {}, h('b', {}, 'Fecha de tu examen'), inp),
+      h('p', { class: 'muted' }, LISTO_TXT + ' Son los mismos temas que cuenta Mi ruta.')));
 }
 
 const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -236,9 +241,8 @@ const provisional = (e) => (e.faltan.length ? ` (provisional: con ${e.conDatos} 
 // Renglón de Inicio: la calificación estimada a la vista.
 function lineaCalificacion(examenes) {
   const e = estimaHoy(examenes);
-  return h('p', {}, h('b', {}, 'Calificación estimada en la app: '),
-    e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `,
-    h('a', { href: '#/estadisticas' }, 'Ver detalle'), ' · ', h('a', { href: '#/estadisticas/colmex' }, 'Meta COLMEX'));
+  return [h('b', {}, 'Calificación estimada en la app: '),
+    e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `];
 }
 
 // La calificación y los aciertos que se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.

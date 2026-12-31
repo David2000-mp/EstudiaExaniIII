@@ -1902,3 +1902,61 @@ test('las_cifras_grandes_suben_hasta_su_valor_y_quedan_igual_que_antes', async (
   A('cuentaCifras')(app);
   assert.equal(cuadros.length, 0);
 });
+
+test('estudiar_muestra_primero_lo_que_hay_que_hacer_y_pliega_lo_demas', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  const plegadas = () => findAll(app, (n) => n.tag === 'details' && n.attrs.open === undefined).map(textOf).join(' ');
+  await render('#/aula');
+  const orden = [];
+  findAll(app, (n) => { if (n.className.includes('siguiente plan')) orden.push('paso'); if (n.className === 'repasobanner') orden.push('tarjetas'); return false; });
+  assert.deepEqual(orden, ['paso', 'tarjetas'], 'primero lo que toca hoy');
+  assert.ok(plegadas().includes('Un tema está listo cuando'), 'la regla llega cerrada en el plan');
+  const filas = findAll(app, (n) => n.className.startsWith('arearow'));
+  assert.ok(filas.length >= 5);
+  for (const fila of filas) {
+    const enlaces = findAll(fila, (n) => n.tag === 'a');
+    assert.equal(enlaces.length, 1, 'un solo botón por materia');
+    assert.match(enlaces[0].attrs.href, /^#\/aula\/aprender\//);
+  }
+  await render('#/aula/practicar');
+  assert.ok(plegadas().includes('Un tema está listo cuando'), 'la regla llega cerrada en Por tema');
+  await render('#/aula/aprender/lectora');
+  assert.ok(plegadas().includes('Objetivo y requisitos'), 'objetivo y requisitos plegados');
+  assert.ok(plegadas().includes('Video externo'), 'el video llega cerrado');
+  assert.ok(textOf(app).includes('Material complementario') && !plegadas().includes('Material complementario'), 'el aviso de no oficial sigue a la vista');
+  assert.ok(!textOf(app).includes('Hoy: 1 lección'), 'encabezado corto');
+  const materias = findAll(findAll(app, (n) => n.className.includes('chips'))[0], (n) => n.tag === 'a').map(textOf);
+  assert.ok(materias.length >= 5 && materias.every((m) => m.length <= 12), 'nombres cortos: ' + materias);
+});
+
+test('el_inicio_es_minimalista_y_lo_secundario_llega_plegado', async () => {
+  const { app, ctx, render, A } = await boot();
+  ctx.__log = respuestasNuevas(A, 40, 3);
+  A('A.state.log = __log');
+  await A("guardaFecha('2027-01-16')");
+  await render('#/');
+  const plegados = findAll(app, (n) => n.tag === 'details' && n.attrs.open === undefined);
+  const plegado = plegados.map(textOf).join(' ');
+  for (const t of [/tiempo respondiendo/, /intentos \(incluye repeticiones\)/, /Un tema está listo cuando/]) assert.match(plegado, t);
+  assert.doesNotMatch(textOf(app), /Buenos días|Buenas tardes|Buenas noches/, 'sin saludo');
+  assert.ok(!textOf(app).includes(A('accionHoy(Date.now()).motivo')), 'sin explicación larga de lo de hoy');
+  const dentro = plegados.flatMap((d) => findAll(d, (n) => n.className === 'tile'));
+  assert.equal(findAll(app, (n) => n.className === 'tile').length - dentro.length, 4, 'solo cuatro cifras a la vista');
+  assert.ok(plegados.some((d) => findAll(d, (n) => n.tag === 'input' && n.attrs.type === 'date').length), 'con fecha puesta, cambiarla llega plegado');
+  const aLaVista = (n) => (n.nodeType === 3 ? n.text : n.tag === 'details' && n.attrs.open === undefined ? '' : n.children.map(aLaVista).join(' '));
+  assert.match(aLaVista(app), /Calificación estimada en la app/);
+  assert.match(aLaVista(app), /Sin sesión/, 'sin cuenta, el aviso se queda a la vista');
+  const portada = findAll(app, (n) => n.tag === 'main')[0];
+  assert.doesNotMatch(aLaVista(portada), /Ver detalle|Meta COLMEX|Mi ritmo|20 min/, 'sin enlaces ni datos de más');
+  assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/estadisticas/ritmo' && n.className.startsWith('chip')).length, 'el semáforo del ritmo sigue a la vista');
+  const ls = new Map([['exani-sync', JSON.stringify({ modo: 'cuenta', email: 'ana@ejemplo.test', id: 'd', access: 't', expira: Date.now() + 3600000 })]]);
+  const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (n) => [...ls.keys()][n] ?? null, get length() { return ls.size; } };
+  const conCuenta = await boot({ navigator: { userAgent: 'x' }, globals: { localStorage, fetch: async () => { throw new Error('sin red'); }, setTimeout: (f, ms) => (ms < 1000 ? setTimeout(f, ms) : 0) } });   // sin temporizadores largos
+  await conCuenta.render('#/');
+  assert.doesNotMatch(aLaVista(conCuenta.app), /ana@ejemplo/, 'con cuenta no hace falta decirlo arriba');
+  assert.match(textOf(conCuenta.app), /ana@ejemplo/, 'pero sigue en Más detalles');
+  const areas = findAll(app, (n) => n.className.startsWith('areacard'));
+  assert.ok(areas.length >= 5);
+  for (const a of areas) assert.ok(textOf(a).length <= 40, 'área en pocas palabras: ' + textOf(a));
+});
