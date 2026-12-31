@@ -2103,3 +2103,13 @@ test('estadisticas_muestra_la_mejora_frente_a_los_errores', async () => {
   assert.match(textOf(app), /Tu mejora frente a los errores/);
   assert.match(textOf(app), /Corregiste 1 de 3 preguntas que habías fallado \(33 %\)\.\s+Hace una semana: 50 %/);
 });
+
+test('la_prediccion_dice_cuando_termina_cada_escenario', async () => {
+  const { A } = await boot();
+  // Los tres llegan a 100 % al examen: lo que los distingue es el día en que terminan.
+  const t = textOf(A(`graficaProyeccion({ avance: { total: 10, dominados: 5 }, ritmo: 1, logrados: [Date.now() - 86400000],
+    escenarios: [['conservador', 9], ['realista', 6], ['optimista', 4]].map(([nombre, d]) => ({ nombre, porSemana: 7, termina: new Date(2027, 0, d).getTime(), cubre: 1 })) }, '2027-01-16')`));
+  assert.match(t, /Terminas/);
+  assert.match(t, /Conservador\s+50 %\s+100 %\s+9 ene/);
+  assert.match(t, /Optimista\s+50 %\s+100 %\s+4 ene/);
+});

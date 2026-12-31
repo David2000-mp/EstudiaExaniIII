@@ -353,8 +353,10 @@ function graficaProyeccion(r, fecha) {
       pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)] }),
     h('ul', { class: 'leyenda' }, [['real', 'Lo que llevas'], ['sigue', 'Si sigues a tu ritmo'], ['otro', 'Con 30 % menos o más']].map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
     h('p', { class: 'muted' }, 'Es una estimación de la app sobre subtemas dominados. No es una calificación de Ceneval ni la probabilidad de aprobar.'),
-    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Hoy'), h('th', {}, diaCorto(c.fin))),
-      c.escenarios.map((e) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', {}, por(dominados) + ' %'), h('td', {}, por(final(e)) + ' %'))))));
+    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Hoy'), h('th', {}, diaCorto(c.fin)), h('th', {}, 'Terminas')),
+      // Cuando los tres llegan al 100 %, el día en que terminan es lo único que los distingue.
+      c.escenarios.map((e, i) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', {}, por(dominados) + ' %'), h('td', {}, por(final(e)) + ' %'),
+        h('td', {}, r.escenarios[i].termina ? diaCorto(r.escenarios[i].termina) : '—'))))));
 }
 
 function graficaTiempo(pred = {}) {
