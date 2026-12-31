@@ -1856,7 +1856,7 @@ test('la_tecla_diagonal_lleva_al_buscador_salvo_si_estas_escribiendo', async () 
 test('las_opciones_del_menu_despliegan_sus_partes', async () => {
   const { app, render } = await boot();
   await render('#/');
-  const grupos = findAll(app, (n) => n.className === 'grupo');
+  const grupos = findAll(app, (n) => n.className === 'menu-grupo');
   const partes = Object.fromEntries(grupos.map((g) => [g.children[0].attrs.href, findAll(g, (n) => n.className === 'sub-a').map((a) => a.attrs.href)]));
   assert.deepEqual(Object.keys(partes), ['#/aula', '#/simulacro', '#/estadisticas', '#/mas']);
   assert.deepEqual(partes['#/aula'], ['#/aula', '#/aula/aprender', '#/aula/practicar', '#/aula/repaso', '#/aula/mapa']);
@@ -1880,7 +1880,7 @@ test('en_computadora_tocar_mas_abre_la_lista_y_en_el_celular_lleva_a_su_pagina',
 test('escape_cierra_el_desplegable_que_tiene_el_foco', async () => {
   const { ctx, A } = await boot();
   let soltado = 0;
-  ctx.document.activeElement = { closest: (sel) => sel === '.grupo', blur: () => soltado++ };
+  ctx.document.activeElement = { closest: (sel) => sel === '.menu-grupo', blur: () => soltado++ };
   A('atajoDeTeclado')({ key: 'Escape', preventDefault() {} }, {});
   assert.equal(soltado, 1);
 });
