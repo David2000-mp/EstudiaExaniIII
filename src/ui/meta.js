@@ -12,6 +12,7 @@ async function viewMeta() {
   const m = pronosticoMeta(datos), e = m.estimacion;
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
   const prueba = pruebaMeta({ examenes: (await examenesGuardados()).map(([, v]) => v), log: A.state.log, bank: A.bank });
+  const origen = comparaOrigen(datos);
   const historia = historiaMeta(datos), tiempos = tiemposMeta(datos).filter((t) => t.lento);
   const tendencia = analizaRendimiento({ log: primerasVeces(A.state.log, A.bank, now).filter((r) => r.q.area !== 'ingles' && r.q.area !== 'extra'), bank: A.bank, fecha, now });
   const g = tendencia.general, menos = Math.min(...e.areas.filter((f) => f.area !== 'ingles').map((f) => f.n));
@@ -28,6 +29,13 @@ async function viewMeta() {
       ? h('p', {}, `Faltan datos: contesta ${faltanTxt(e)}.`)
       : h('div', {}, h('p', {}, h('b', {}, `Cerca de ${Math.round(m.esperados)} de 120 aciertos `), chipRango(m.actual)),
         h('p', {}, `En 8 de cada 10 casos saldría entre ${m.bajo} y ${m.alto}.` + (m.siguiente ? ` Para «${m.siguiente.nombre}» (${m.siguiente.desde}) te faltan ${plural(m.siguiente.faltan, 'acierto', 'aciertos')}.` : ''))),
+
+    h('p', {}, origen.faltan
+      ? `Para saber si las preguntas de la app te salen más fáciles que las publicadas faltan ${origen.faltan} oficiales o adaptadas contestadas por primera vez (llevas ${origen.n}).`
+      : origen.oficiales === null ? 'Todavía no hay con qué comparar las preguntas oficiales o adaptadas: contesta otras de esas mismas áreas.'
+      : `En ${origen.n} preguntas oficiales o adaptadas aciertas ${Math.round(origen.oficiales * 100)} %; en el resto de las mismas áreas, ${Math.round(origen.resto * 100)} %. `
+        + (origen.alerta ? '' : 'Con estos datos no se ve que las oficiales o adaptadas te cuesten claramente más.')),
+    origen.alerta && m.esperados !== null ? h('p', {}, h('b', {}, `Pronóstico más prudente: cerca de ${Math.round(m.esperados + origen.ajuste)} de 120 aciertos. `), 'En las oficiales o adaptadas te va peor, así que el de arriba puede estar inflado. Son pocas: tómalo como alerta, no como corrección exacta.') : null,
 
     m.rangos ? h('div', { class: 'graf' }, h('h2', {}, 'Si presentaras hoy'),
       h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Rango'), h('th', {}, 'Caer ahí'), h('th', {}, 'Llegar o pasar')),

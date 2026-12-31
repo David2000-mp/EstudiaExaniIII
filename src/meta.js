@@ -1,6 +1,6 @@
 // Meta de ingreso (COLMEX, Sociología): con qué probabilidad caes en cada rango de aciertos.
 // Solo calcula lo que sale de tus respuestas. La admisión no se calcula: no hay corte, lugares ni resultados publicados.
-import { aciertosEstimados, primerasVeces } from './modelos.js';
+import { aciertosEstimados, primerasVeces, MIN_ESTIMA } from './modelos.js';
 import { mediana } from './ritmo.js';
 import { OFFICIAL_BLUEPRINT } from './engine.js';
 
@@ -74,4 +74,28 @@ export function tiemposMeta({ log, bank, now }) {
 export function confianzaMeta(menos, { filas, error }) {
   if (menos < 60) return 'muy baja';
   return filas.length >= 2 && error <= 6 ? 'media' : 'baja';   // 6 = el ancho de un rango
+}
+
+// Las oficiales y adaptadas salieron de exámenes publicados; si ahí te va peor, el pronóstico está inflado.
+// shortcut: son pocas y no se controla la fecha ni la dificultad, así que solo avisa; afinar cuando haya más.
+export function comparaOrigen({ log, bank, now }) {
+  const nuevas = primerasVeces(log, bank, now), global = OFFICIAL_BLUEPRINT.filter((s) => s.area !== 'ingles');
+  let publicadas = 0, n = 0, resto = 0, bien = 0, dif = 0, varianza = 0;
+  for (const { area } of global) {
+    const grupo = (publicada) => {
+      const r = nuevas.filter((x) => x.q.area === area && ['oficial', 'adaptada'].includes(x.q.origen) === publicada);
+      const aciertos = r.filter((x) => x.correcta).length, p = (aciertos + 1) / (r.length + 2);
+      return { n: r.length, aciertos, v: p * (1 - p) / (r.length || 1) };
+    };
+    const a = grupo(true), b = grupo(false);
+    publicadas += a.n;
+    if (!a.n || !b.n) continue;   // sin con qué comparar en esa área
+    n += a.n; resto += b.n; bien += a.aciertos;
+    dif += a.aciertos - a.n * (b.aciertos / b.n);   // misma mezcla de áreas en los dos lados
+    varianza += a.n * a.n * (a.v + b.v);
+  }
+  if (n < MIN_ESTIMA) return { n: publicadas, faltan: Math.max(0, MIN_ESTIMA - publicadas), oficiales: null, alerta: false, ajuste: 0 };
+  dif /= n;
+  const alerta = dif <= -0.05 && dif < -1.2816 * Math.sqrt(varianza) / n;   // 5 puntos y más que el azar (80 %)
+  return { n, faltan: 0, oficiales: bien / n, resto: bien / n - dif, alerta, ajuste: alerta ? dif * 120 * resto / (n + resto) : 0 };
 }
