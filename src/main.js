@@ -34,6 +34,7 @@ function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
   if (A.pausada) return;
   const hash = location.hash || '#/';
+  if (hash !== '#/simulacro') A.abierto = null;   // al volver a Simulacros se muestra el menú
   if (requiereLogin()) return viewEntrar();   // sin sesión: pantalla de inicio de sesión, sea cual sea el enlace
   if (document.querySelectorAll) document.querySelectorAll('.popup-ruta').forEach((e) => e.remove());   // las ventanas de ruta no sobreviven al cambio de pantalla
   if (hash === '#/') popupDiagnostico();   // al abrir la app sin avance: ofrece el diagnóstico (una vez por sesión)
@@ -96,6 +97,7 @@ async function boot() {
   A.temaEnCurso = (await A.store.get('config', 'temaEnCurso')) || null;
   A.diagPartes = (await A.store.get('config', 'diagPartes')) || {};
   A.sesion = (await A.store.get('sesiones', 'actual')) || null;
+  if (A.sesion && location.hash === '#/simulacro') A.abierto = A.sesion.id;   // recargar a media prueba la reanuda
   A.leidosTs = (await A.store.get('config', 'leidosTs')) || {};   // cuándo se marcó o desmarcó cada lección (para sincronizar)
   await cargaAprobados();
   A.apuntes = (await A.store.get('config', 'apuntes')) || {};

@@ -52,7 +52,7 @@ export function historiaMeta({ log, bank, now, examenes }) {
 export function pruebaMeta({ examenes, log, bank }) {
   const filas = examenes.flatMap((x) => {
     const g = x.resultado && x.resultado.global;
-    if (!g || g.total < EXAMEN_GRANDE) return [];
+    if (!g || g.total < EXAMEN_GRANDE || x.dificil) return [];   // uno difícil no es el examen que se pronostica
     const e = aciertosEstimados({ log: log.filter((r) => r.now < x.fecha - 60000), bank, now: x.fecha, examenes: examenes.filter((y) => y.fecha < x.fecha) });
     return e.esperados === null ? [] : [{ fecha: x.fecha, previsto: e.esperados, real: Math.round(g.aciertos / g.total * DE_META) }];
   }).sort((a, b) => a.fecha - b.fecha);
