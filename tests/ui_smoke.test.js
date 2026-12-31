@@ -1816,3 +1816,38 @@ test('el examen final difícil toma sobre todo preguntas avanzadas', async () =>
   assert.ok(qs.filter((q) => q.dificultad === 'avanzada').length >= 120, 'al menos 8 de cada 10');
   assert.equal(new Set(qs.map((q) => q.id)).size, 150);
 });
+
+test('en_computadora_la_barra_deja_seis_y_lo_demas_vive_en_mas', async () => {
+  const { app, render } = await boot();
+  const nav = () => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a');
+  const mas = () => nav().find((a) => a.attrs.href === '#/mas').className;
+  await render('#/formulas');
+  assert.deepEqual(nav().filter((a) => !a.className.includes('solo-cel')).map((a) => a.attrs.href), ['#/', '#/aula', '#/ruta', '#/simulacro', '#/estadisticas', '#/mas']);
+  assert.match(mas(), /on-pc/, 'en una pantalla que vive en Más, se marca Más');
+  await render('#/estadisticas');
+  assert.doesNotMatch(mas(), /on-pc/);
+  await render('#/mas');
+  const tarjetas = findAll(app, (n) => n.tag === 'a' && String(n.className).includes('mascard') && !String(n.className).includes('solo-movil')).map((a) => a.attrs.href);
+  for (const ruta of ['#/practica', '#/lectura', '#/formulas', '#/videos', '#/notas']) assert.ok(tarjetas.includes(ruta), 'en Más falta ' + ruta);
+});
+
+test('la_barra_dice_cuantos_dias_faltan_solo_si_hay_fecha', async () => {
+  const { app, render, A } = await boot();
+  const dias = () => textOf(findAll(app, (n) => n.className === 'dias')[0]).trim();
+  const fecha = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString('sv');
+  await render('#/aula'); await pausa();
+  assert.equal(dias(), '');
+  for (const [n, texto] of [[5, '5 días'], [1, '1 día'], [0, 'Hoy'], [-3, '']]) {
+    await A(`guardaFecha('${fecha(n)}')`); await render('#/aula'); await pausa();
+    assert.equal(dias(), texto);
+  }
+});
+
+test('la_tecla_diagonal_lleva_al_buscador_salvo_si_estas_escribiendo', async () => {
+  const { ctx, A } = await boot();
+  let foco = 0, evitado = 0;
+  ctx.document.querySelector = (sel) => (sel === '.buscador input' ? { focus: () => foco++ } : null);
+  A('atajoDeTeclado')({ key: '/', preventDefault: () => evitado++ }, {});
+  A('atajoDeTeclado')({ key: '/', target: { closest: () => true }, preventDefault: () => evitado++ }, {});
+  assert.deepEqual([foco, evitado], [1, 1]);
+});

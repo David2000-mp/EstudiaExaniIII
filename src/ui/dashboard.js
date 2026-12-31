@@ -16,7 +16,7 @@ async function viewDashboard() {
   const hoy = accionHoy(now);
   const listos = temasListos(temas).length;
   const fecha = await A.store.get('config', 'fechaExamen');
-  const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
+  const dias = diasPara(fecha, now);
   const ritmo = await miRitmo(fecha || '');
   const inp = campoFecha(fecha || '', viewDashboard);
 

@@ -49,6 +49,11 @@ function modal(capa, cierra) {
 function atajoDeTeclado(e, raiz = document.getElementById('app')) {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.herramientas,[role=dialog]'))) return;
   if (document.querySelector && document.querySelector('.popup-fondo')) return;
+  if (e.key === '/') {
+    const caja = document.querySelector && document.querySelector('.buscador input');
+    if (caja) { e.preventDefault(); caja.focus(); }
+    return;
+  }
   let boton = null;
   if (/^[a-e]$/i.test(e.key)) {
     const q = raiz.querySelectorAll('.q');
@@ -104,6 +109,19 @@ const MENU = [['#/', 'Inicio', 'Tu preparación de hoy.'], ['#/aula', 'Estudiar'
   ['#/lectura', 'Lectura', 'Textos con sus preguntas.'], ['#/formulas', 'Fórmulas', 'Todas las fórmulas, por tema.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'],
   ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/notas', 'Mis notas', 'Tus notas, dudas y subrayados.']];
 const MENU_LS = 'exani-menu', MENU_BASE = ['#/', '#/aula', '#/ruta', '#/simulacro'], MENU_MAX = 4;
+// En computadora la barra es fija y corta; lo demás se abre desde «Más».
+const MENU_PC = ['#/', '#/aula', '#/ruta', '#/simulacro', '#/estadisticas'];
+const diasPara = (fecha, ahora = Date.now()) => (fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - ahora) / 86400000) : null);
+function diasExamen() {
+  const el = h('span', { class: 'dias' });
+  A.store.get('config', 'fechaExamen').then((fecha) => {
+    const n = diasPara(fecha);
+    if (n === null || !(n >= 0)) return;
+    el.title = n ? `Faltan ${plural(n, 'día', 'días')} para tu examen` : 'Tu examen es hoy';
+    el.replaceChildren(n ? plural(n, 'día', 'días') : 'Hoy');
+  });
+  return el;
+}
 function miMenu() {
   try {
     const guardado = JSON.parse(localStorage.getItem(MENU_LS)), mio = MENU.map(([href]) => href).filter((href) => guardado.includes(href)).slice(0, MENU_MAX);
@@ -131,15 +149,18 @@ const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(wind
 function nav(active) {
   const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
+  const enMenu = MENU.some(([x]) => x === active);
   return h('nav', {},
-    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', href === '#/mas' || mio.includes(href) ? '' : 'solo-pc',
-      href === '#/mas' && !mio.includes(active) && MENU.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
+    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '',
+      href === '#/mas' || mio.includes(href) ? '' : 'solo-pc', href === '#/mas' || MENU_PC.includes(href) ? '' : 'solo-cel',
+      href === '#/mas' && enMenu && !mio.includes(active) ? 'on-movil' : '', href === '#/mas' && enMenu && !MENU_PC.includes(active) ? 'on-pc' : ''].filter(Boolean).join(' ') }, t)));
 }
 function viewMas() {
   const mio = miMenu();
   page('#/mas', h('h1', {}, 'Más herramientas'),
     editorMenu(),
-    h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href)).map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
+    h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href) || !MENU_PC.includes(href)).map(([href, t, d]) => h('a', { href,
+      class: ['mascard', mio.includes(href) ? 'solo-pc' : '', MENU_PC.includes(href) ? 'solo-movil' : ''].filter(Boolean).join(' ') }, h('b', {}, t), h('span', {}, d))),
       MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
 const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -164,13 +185,13 @@ function buscadorTemas() {
       : halladas.length > BUSCA_MAX ? `Se muestran ${BUSCA_MAX} de ${halladas.length}: escribe algo más.` : '');
   };
   return h('div', { class: 'buscador', role: 'search' },
-    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
+    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
     h('div', { class: 'hallazgos' }, lista, aviso));
 }
 
 function page(active, ...body) {
   siguePantalla();
-  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), h('div', { class: 'barra-fin' }, diasExamen(), buscadorTemas())), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
 // Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
