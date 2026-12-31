@@ -804,3 +804,7 @@ main>h1:has(+.tabs.bloques){position:absolute;width:1px;height:1px;overflow:hidd
   .grid-q{margin:2px -4px}.q{padding:12px;margin:8px 0}.q .ops{gap:8px;margin-top:8px}.q .op{padding:11px 14px}
   .ruta-lado .hero{padding:12px 16px;margin-bottom:6px}.ruta-lado .hero p{margin:0 0 4px;font-size:var(--chico)}.ruta-lado .hero .hero-pie{margin-top:4px;padding-top:4px}
 }
+
+/* Errores: barras apiladas, corregidas abajo y pendientes arriba */
+.cols.errores{height:170px}.cols.errores .col i{border-radius:0}.cols.errores .col em+i{border-radius:4px 4px 0 0}
+.cols.errores .col i.e-listo{background:#15803d}.cols.errores .col i.e-corregir{background:var(--bad);margin-bottom:2px}

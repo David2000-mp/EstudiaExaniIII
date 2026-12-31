@@ -130,6 +130,25 @@ function columnas(dias, valor, tope, texto, meta, todas) {
 const diaCorto = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
 const POCAS = 5;   // con menos respuestas, el porcentaje de un día engaña
 
+// Mejora frente a los errores: de lo que fallaste, qué parte ya contestas bien, semana a semana.
+function graficaErrores() {
+  const semanas = erroresPorSemana(A.state.log, Date.now());
+  if (!semanas.length) return null;
+  const total = (s) => s.corregidas + s.pendientes, parte = (s) => pct(s.corregidas / total(s));
+  const hoy = semanas[semanas.length - 1], antes = semanas[semanas.length - 2], tope = Math.max(...semanas.map(total));
+  const tramo = (n, cls) => n ? h('i', { class: cls, style: `height:${n / tope * 80}%` }) : null;
+  const detalle = (s) => `${diaCorto(s.fecha)}: ${s.corregidas} corregidas, ${s.pendientes} pendientes`;
+  return h('div', { class: 'graf' }, h('h2', {}, 'Tu mejora frente a los errores'),
+    h('p', {}, h('b', {}, `Corregiste ${hoy.corregidas} de ${total(hoy)} preguntas que habías fallado (${parte(hoy)}).`), antes ? ` Hace una semana: ${parte(antes)}.` : ''),
+    h('div', { class: 'cols errores', role: 'img', 'aria-label': semanas.map(detalle).join('; ') },
+      semanas.map((s) => h('div', { class: 'col', title: detalle(s) }, h('div', { class: 'pl' }, h('em', {}, parte(s)), tramo(s.pendientes, 'e-corregir'), tramo(s.corregidas, 'e-listo')),
+        h('small', {}, new Date(s.fecha).getDate())))),
+    h('ul', { class: 'leyenda' }, h('li', {}, h('i', { class: 'e-listo' }), 'Ya las contestas bien'), h('li', {}, h('i', { class: 'e-corregir' }), 'Pendientes')),
+    h('p', { class: 'muted' }, 'Cada columna es una semana; abajo, el día en que termina. Pendiente: tu última respuesta a esa pregunta fue incorrecta.'),
+    h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Semana al'), h('th', {}, 'Corregidas'), h('th', {}, 'Pendientes')),
+      semanas.map((s) => h('tr', {}, h('td', {}, diaCorto(s.fecha)), h('td', {}, s.corregidas), h('td', {}, s.pendientes))))));
+}
+
 function graficaDias() {
   if (!A.state.log.length) return h('div', { class: 'graf' }, h('h2', {}, '¿Estás mejorando?'), h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus gráficas cuando practiques.'));
   const dias = porDia(A.state.log, Date.now()), tope = Math.max(1, ...dias.map((d) => d.n));
@@ -396,7 +415,7 @@ async function viewEstadisticas(cual) {
   const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
   let cuerpo;
-  if (tab === 'mejora') cuerpo = [graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
+  if (tab === 'mejora') cuerpo = [graficaErrores(), graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
   else if (tab === 'ritmo') {
     const fecha = (await A.store.get('config', 'fechaExamen')) || '', ritmo = await miRitmo(fecha);
     const modelos = analizaRendimiento({ log: A.state.log, bank: A.bank, fecha, now: Date.now() });

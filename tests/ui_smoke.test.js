@@ -2086,3 +2086,20 @@ test('la_nota_de_la_materia_es_el_promedio_de_sus_temas', async () => {
   await render('#/estadisticas/temas');
   assert.equal(chips(findAll(app, (n) => n.tag === 'summary' && textOf(n).includes('Redacción indirecta'))[0]), '9', 'Estadísticas');
 });
+
+test('estadisticas_muestra_la_mejora_frente_a_los_errores', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  A(`globalThis.__r = (i, correcta, dias) => ({ id: A.bank[i].id, correcta, ms: 1, now: Date.now() - dias * 86400000 - 1000 })`);
+  // Solo aciertos: no hay errores que seguir.
+  A('A.state = { intentos: {}, log: [__r(3, true, 1)] }');
+  await render('#/estadisticas/mejora');
+  assert.doesNotMatch(textOf(app), /frente a los errores/);
+  // 0: fallada hace 20 días y corregida hace 10. 1: fallada hace 20. 2: fallada hoy. 3: siempre bien (no cuenta).
+  A('A.state = { intentos: {}, log: [__r(0, false, 20), __r(1, false, 20), __r(0, true, 10), __r(3, true, 5), __r(2, false, 0)] }');
+  assert.equal(A('JSON.stringify(erroresPorSemana(A.state.log, Date.now()).map((s) => [s.corregidas, s.pendientes]))'), '[[0,2],[1,1],[1,2]]',
+    'sin columnas en las semanas sin datos');
+  await render('#/estadisticas/mejora');
+  assert.match(textOf(app), /Tu mejora frente a los errores/);
+  assert.match(textOf(app), /Corregiste 1 de 3 preguntas que habías fallado \(33 %\)\.\s+Hace una semana: 50 %/);
+});

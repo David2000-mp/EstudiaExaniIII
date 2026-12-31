@@ -250,6 +250,18 @@ export function calificacion(state, bank, filtro, minimo = DOMINIO_MIN_RESPUESTA
 }
 export const colorNota = (n) => (n >= 8 ? 'bien' : n >= 6 ? 'apenas' : 'mal');
 
+// Qué pasó con lo que has fallado: al cierre de cada semana, cuántas de esas preguntas ya contestas bien (tu última respuesta) y cuántas no.
+export function erroresPorSemana(log, now, semanas = 8) {
+  const orden = [...log].sort((x, y) => x.now - y.now), ultima = new Map(), falladas = new Set();
+  let i = 0;
+  return Array.from({ length: semanas }, (_, k) => {
+    const fecha = now - (semanas - 1 - k) * 7 * DAY_MS;
+    for (; i < orden.length && orden[i].now <= fecha; i++) { ultima.set(orden[i].id, orden[i].correcta); if (!orden[i].correcta) falladas.add(orden[i].id); }
+    const corregidas = [...falladas].filter((id) => ultima.get(id)).length;
+    return { fecha, corregidas, pendientes: falladas.size - corregidas };
+  }).filter((s) => s.corregidas + s.pendientes);   // antes del primer error no hay dato: sin columna
+}
+
 // Respuestas por día (hora local) de los últimos n días, del más viejo a hoy.
 export function porDia(log, now, n = 14) {
   const hoy = new Date(now);
