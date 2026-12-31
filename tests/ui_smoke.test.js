@@ -2067,3 +2067,22 @@ test('la_nota_del_tema_es_el_promedio_de_sus_subtemas', async () => {
     assert.equal(textOf(findAll(fila, (n) => /^nota /.test(n.className || ''))[0]), '7', ruta);
   }
 });
+
+test('la_nota_de_la_materia_es_el_promedio_de_sus_temas', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  assert.equal(A('notaMateria("redaccion").nota'), null, 'sin respuestas no hay nota');
+  // Primer tema en 8, segundo en 10, tercero sin contestar: la materia va en 9, con 2 temas.
+  A(`const log = rutaPlana('redaccion').slice(0, 2).flatMap((t, k) => A.bank.filter((q) => q.area === 'redaccion' && q.leccion === filasDeTema('redaccion', t)[0].titulo).slice(0, 10)
+       .map((q, i) => ({ id: q.id, correcta: i < [8, 10][k], ms: 1 })));
+     A.state = { intentos: {}, log: log.map((e, i) => ({ ...e, now: i + 1 })) }`);
+  assert.equal(A('notaMateria("redaccion").nota + " " + notaMateria("redaccion").con'), '9 2');
+  const chips = (el) => findAll(el, (n) => /^nota /.test(n.className || '')).map(textOf).join();
+  await render('#/ruta');
+  assert.equal(chips(findAll(app, (n) => n.className === 'ruta-tit' && textOf(n).includes('Redacción'))[0]), '9', 'Mi ruta');
+  assert.match(textOf(findAll(app, (n) => n.attrs['data-area'] === 'redaccion')[0]), /nota con 2 temas/);
+  await render('#/aula');
+  assert.equal(chips(findAll(app, (n) => n.className.startsWith('arearow') && textOf(n).includes('Redacción'))[0]), '9', 'Plan');
+  await render('#/estadisticas/temas');
+  assert.equal(chips(findAll(app, (n) => n.tag === 'summary' && textOf(n).includes('Redacción indirecta'))[0]), '9', 'Estadísticas');
+});
