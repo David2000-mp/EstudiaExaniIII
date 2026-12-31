@@ -49,6 +49,11 @@ function modal(capa, cierra) {
 function atajoDeTeclado(e, raiz = document.getElementById('app')) {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.herramientas,[role=dialog]'))) return;
   if (document.querySelector && document.querySelector('.popup-fondo')) return;
+  if (e.key === 'Escape') {   // cierra el desplegable del menú abierto con el teclado
+    const foco = document.activeElement;
+    if (foco && foco.closest && foco.closest('.grupo')) foco.blur();
+    return;
+  }
   if (e.key === '/') {
     const caja = document.querySelector && document.querySelector('.buscador input');
     if (caja) { e.preventDefault(); caja.focus(); }
@@ -146,14 +151,32 @@ function editorMenu() {
 }
 // Explicación larga: en el celular queda plegada; en pantalla ancha se ve siempre.
 const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(window.matchMedia && window.matchMedia('(max-width:720px)').matches) }, h('summary', {}, titulo), ...cuerpo);
+// En computadora, estas opciones despliegan sus partes al pasar el cursor o al llegar con el teclado.
+const submenus = () => ({
+  '#/aula': BLOQUES.map(([, href, t]) => [href, t]),
+  '#/simulacro': [['#/simulacro', 'Nuevo examen'], ['#/progreso', 'Exámenes presentados'], ['#/errores', 'Errores']],
+  '#/estadisticas': [...PESTANAS_EST.map(([k, t]) => ['#/estadisticas/' + k, t]), ['#/estadisticas/colmex', 'Meta COLMEX']],
+  '#/mas': [...MENU.filter(([href]) => !MENU_PC.includes(href)), ...MAS],
+});
+// «Más» abre su lista en pantalla ancha; las demás llevan a su página. Se suelta el foco para que la lista no se quede abierta.
+function eligeOpcion(e, href) {
+  if (href === '#/mas' && window.matchMedia && window.matchMedia('(min-width:721px)').matches) { e.preventDefault(); e.currentTarget.focus(); }
+  else e.currentTarget.blur();
+}
 function nav(active) {
   const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
   const enMenu = MENU.some(([x]) => x === active);
+  const sub = submenus(), suelta = (e) => e.currentTarget.blur();
   return h('nav', {},
-    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '',
+    items.map(([href, t]) => {
+      const opcion = h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '',
       href === '#/mas' || mio.includes(href) ? '' : 'solo-pc', href === '#/mas' || MENU_PC.includes(href) ? '' : 'solo-cel',
-      href === '#/mas' && enMenu && !mio.includes(active) ? 'on-movil' : '', href === '#/mas' && enMenu && !MENU_PC.includes(active) ? 'on-pc' : ''].filter(Boolean).join(' ') }, t)));
+      href === '#/mas' && enMenu && !mio.includes(active) ? 'on-movil' : '', href === '#/mas' && enMenu && !MENU_PC.includes(active) ? 'on-pc' : ''].filter(Boolean).join(' ') }, t);
+      if (!sub[href]) return opcion;
+      opcion.addEventListener('click', (e) => eligeOpcion(e, href));
+      return h('div', { class: 'grupo' }, opcion, h('div', { class: 'sub' }, sub[href].map(([x, texto]) => h('a', { class: 'sub-a', href: x, onclick: suelta }, texto))));
+    }));
 }
 function viewMas() {
   const mio = miMenu();

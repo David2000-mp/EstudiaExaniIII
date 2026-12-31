@@ -360,7 +360,7 @@ test('reading_section_groups_every_question_under_its_text_without_repeats', asy
   const txt = textOf(app);
   for (const s of ['Comprensión lectora', 'El mal fotógrafo', 'vacunación', 'Sin leer', 'Fragmentos cortos']) assert.ok(txt.includes(s), s);
   assert.equal(findAll(app, (n) => n.className.includes('texto-card')).length, 18);
-  assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/lectura' && textOf(n) === 'Lectura').length === 1, 'está en el menú');
+  assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/lectura' && n.className !== 'sub-a' && textOf(n) === 'Lectura').length === 1, 'está en el menú');
 });
 
 test('a_text_is_shown_once_while_answering_all_its_questions', async () => {
@@ -434,6 +434,7 @@ test('exam_by_topic_offers_only_topics_of_the_route', async () => {
   assert.ok(!textOf(temaSel).includes('Práctica mixta'));
 });
 
+const opciones = (app) => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a' && n.className !== 'sub-a');
 const boton = (app, inicio) => findAll(app, (n) => n.tag === 'button' && textOf(n).startsWith(inicio))[0];
 const pausa = async () => { await tick(); await tick(); };
 
@@ -547,7 +548,7 @@ test('atajos_de_teclado_contestan_y_no_estorban_al_escribir', async () => {
 test('en_el_celular_la_barra_deja_cinco_y_mas_lleva_a_lo_demas', async () => {
   const { app, render } = await boot();
   await render('#/mas');
-  const enlaces = findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a');
+  const enlaces = opciones(app);
   const fuera = enlaces.filter((a) => a.className.includes('solo-pc'));
   assert.deepEqual(enlaces.filter((a) => !fuera.includes(a)).map((a) => a.attrs.href), ['#/', '#/aula', '#/ruta', '#/simulacro', '#/mas']);
   const tarjetas = findAll(app, (n) => n.tag === 'a' && String(n.className).includes('mascard')).map((a) => a.attrs.href);
@@ -559,7 +560,7 @@ test('en_el_celular_puedes_elegir_los_botones_de_la_barra', async () => {
   const localStorage = { getItem: (k) => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
   const { app, render } = await boot({ globals: { localStorage } });
   await render('#/mas');
-  const barra = () => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a' && !n.className.includes('solo-pc')).map((a) => a.attrs.href);
+  const barra = () => opciones(app).filter((n) => !n.className.includes('solo-pc')).map((a) => a.attrs.href);
   assert.deepEqual(barra(), ['#/', '#/notas', '#/mas']);
   findAll(app, (n) => n.tag === 'input' && n.attrs['data-menu'] === '#/videos')[0].listeners.change[0]({ target: { checked: true } });
   assert.deepEqual(barra(), ['#/', '#/videos', '#/notas', '#/mas']);
@@ -1819,7 +1820,7 @@ test('el examen final difícil toma sobre todo preguntas avanzadas', async () =>
 
 test('en_computadora_la_barra_deja_seis_y_lo_demas_vive_en_mas', async () => {
   const { app, render } = await boot();
-  const nav = () => findAll(findAll(app, (n) => n.tag === 'nav')[0], (n) => n.tag === 'a');
+  const nav = () => opciones(app);
   const mas = () => nav().find((a) => a.attrs.href === '#/mas').className;
   await render('#/formulas');
   assert.deepEqual(nav().filter((a) => !a.className.includes('solo-cel')).map((a) => a.attrs.href), ['#/', '#/aula', '#/ruta', '#/simulacro', '#/estadisticas', '#/mas']);
@@ -1850,4 +1851,36 @@ test('la_tecla_diagonal_lleva_al_buscador_salvo_si_estas_escribiendo', async () 
   A('atajoDeTeclado')({ key: '/', preventDefault: () => evitado++ }, {});
   A('atajoDeTeclado')({ key: '/', target: { closest: () => true }, preventDefault: () => evitado++ }, {});
   assert.deepEqual([foco, evitado], [1, 1]);
+});
+
+test('las_opciones_del_menu_despliegan_sus_partes', async () => {
+  const { app, render } = await boot();
+  await render('#/');
+  const grupos = findAll(app, (n) => n.className === 'grupo');
+  const partes = Object.fromEntries(grupos.map((g) => [g.children[0].attrs.href, findAll(g, (n) => n.className === 'sub-a').map((a) => a.attrs.href)]));
+  assert.deepEqual(Object.keys(partes), ['#/aula', '#/simulacro', '#/estadisticas', '#/mas']);
+  assert.deepEqual(partes['#/aula'], ['#/aula', '#/aula/aprender', '#/aula/practicar', '#/aula/repaso', '#/aula/mapa']);
+  assert.deepEqual(partes['#/simulacro'], ['#/simulacro', '#/progreso', '#/errores']);
+  assert.deepEqual(partes['#/estadisticas'], ['#/estadisticas/resumen', '#/estadisticas/mejora', '#/estadisticas/ritmo', '#/estadisticas/temas', '#/estadisticas/colmex']);
+  for (const ruta of ['#/practica', '#/lectura', '#/formulas', '#/videos', '#/notas', '#/cuenta', '#/anki', '#/biblioteca', '#/reportes', '#/sync', '#/errores', '#/progreso']) assert.ok(partes['#/mas'].includes(ruta), 'en Más falta ' + ruta);
+});
+
+test('en_computadora_tocar_mas_abre_la_lista_y_en_el_celular_lleva_a_su_pagina', async () => {
+  for (const [ancha, esperado] of [[true, [1, 1, 0]], [false, [0, 0, 1]]]) {
+    const { app, render, ctx } = await boot();
+    ctx.window.matchMedia = () => ({ matches: ancha });
+    await render('#/');
+    let evitado = 0, foco = 0, soltado = 0;
+    const mas = opciones(app).find((a) => a.attrs.href === '#/mas');
+    mas.listeners.click[0]({ preventDefault: () => evitado++, currentTarget: { focus: () => foco++, blur: () => soltado++ } });
+    assert.deepEqual([evitado, foco, soltado], esperado, ancha ? 'pantalla ancha' : 'celular');
+  }
+});
+
+test('escape_cierra_el_desplegable_que_tiene_el_foco', async () => {
+  const { ctx, A } = await boot();
+  let soltado = 0;
+  ctx.document.activeElement = { closest: (sel) => sel === '.grupo', blur: () => soltado++ };
+  A('atajoDeTeclado')({ key: 'Escape', preventDefault() {} }, {});
+  assert.equal(soltado, 1);
 });
