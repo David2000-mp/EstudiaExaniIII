@@ -1754,6 +1754,7 @@ test('el panel COLMEX separa las etapas y no inventa la probabilidad de admisió
   const texto = textOf(app);
   for (const t of [/EXANI-III/, /Examen interno/, /Entrevista/, /Muy competitivo/, /11 al 16 de enero/, /no son cortes oficiales/i]) assert.match(texto, t);
   assert.match(texto, /aciertos · faltan \d+/, 'cada escenario dice cuánto falta');
+  assert.match(texto, /oficiales o adaptadas/, 'avisa si las preguntas fáciles inflan el pronóstico');
   assert.doesNotMatch(texto, /\b100 %|(^|[^<>\d])0 %/, 'nunca una certeza');
   await render('#/');
   assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/estadisticas/colmex').length, 'se llega desde Inicio');
