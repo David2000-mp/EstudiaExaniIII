@@ -2035,3 +2035,35 @@ test('en_celular_simulacros_pone_primero_empezar_y_los_titulos_no_estorban', asy
   await tick();
   assert.match(findAll(app, (n) => n.tag === 'h1')[0].className, /titulo-q/);
 });
+
+test('la_nota_del_tema_es_el_promedio_de_sus_subtemas', async () => {
+  const { app, render, A } = await boot();
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  A(`globalThis.__sub = filasDeTema('redaccion', 'Ortográfica').map((f) => A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica' && q.leccion === f.titulo).slice(0, 10));
+     globalThis.__responde = (orden) => { const log = orden.flatMap(([k, bien]) => __sub[k].map((q, i) => ({ id: q.id, correcta: i < bien, ms: 1 }))); A.state = { intentos: {}, log: log.map((e, i) => ({ ...e, now: i + 1 })) }; };
+     runPractice = (qs) => { globalThis.__usadas = qs.map((q) => q.leccion); };
+     globalThis.__paso = () => pasosDeTema()('redaccion', 'Ortográfica')`);
+  assert.equal(A('__sub.length'), 2);
+  assert.ok(A('__sub.every((s) => s.length === 10)'));
+
+  // Lo último contestado salió 7, pero el promedio (10 y 7) es 8: listo.
+  A('__responde([[0, 10], [1, 7]])');
+  assert.equal(A('notaTema("redaccion", "Ortográfica")'), 8);
+  assert.equal(A('!!__paso().listo'), true);
+
+  // Lo último contestado salió 10, pero el otro subtema va en 4: promedio 7, no está listo.
+  A('__responde([[1, 4], [0, 10]])');
+  assert.equal(A('notaTema("redaccion", "Ortográfica")'), 7);
+  assert.equal(A('__paso().boton + " | " + __paso().texto.split(" · ")[1]'), 'Subir nota | tu nota es 7, necesitas 8');
+  A('__paso().onclick()');
+  assert.equal(new Set([...A('__usadas')]).size, 1, 'practica solo el subtema flojo');
+  assert.equal(A('__usadas[0]'), A('__sub[1][0].leccion'));
+
+  // La misma nota en Mi ruta y en Estadísticas.
+  A('A.aviso = ""');
+  for (const ruta of ['#/ruta', '#/estadisticas/temas']) {
+    await render(ruta);
+    const fila = findAll(app, (n) => (n.className === 'fila-tema' || n.tag === 'tr') && textOf(n).includes('Ortográfica'))[0];
+    assert.equal(textOf(findAll(fila, (n) => /^nota /.test(n.className || ''))[0]), '7', ruta);
+  }
+});
