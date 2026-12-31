@@ -91,9 +91,9 @@ function viewPlan() {
     h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), hoy.tipo === 'diagnostico' ? h('p', { class: 'muted' }, hoy.motivo) : null, pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), listos = temasListos(ts.map((t) => [a, t])).length;
-    const of = A.temario.find((x) => x.area === a);
+    const of = A.temario.find((x) => x.area === a), { nota } = notaMateria(a);
     return h('a', { class: 'arearow area-' + a, href: `#/aula/aprender/${a}`, title: AREA_NOMBRE[a] + (of ? ` · ${of.reactivos} reactivos en el examen` : '') },
-      h('b', {}, AREA_CHIP[a]), h('span', { class: 'n' }, `${listos} de ${ts.length} temas listos`),
+      h('b', {}, nota === null ? null : notaChip(nota), nota === null ? null : ' ', AREA_CHIP[a]), h('span', { class: 'n' }, `${listos} de ${ts.length} temas listos`),
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })));
   });
   paginaEstudio('plan', tarjeta, bannerRepaso(null), temasAReforzar(), h('h2', {}, 'Tu avance por área'),

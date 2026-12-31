@@ -3291,10 +3291,10 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, el promedio de sus subtemas): rojo reprobado, amarillo pasando apenas, verde bien.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación (1 a 10) de cada tema, promedio de sus subtemas, y de cada materia, promedio de sus temas: rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
-      const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
-      return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
+      const listos = suyos.filter(([, t]) => paso(a, t).listo).length, { nota: deMateria } = notaMateria(a);
+      return h('details', { class: 'temario' }, h('summary', {}, deMateria === null ? null : notaChip(deMateria), deMateria === null ? null : ' ', AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
         h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
           suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = notaTema(a, t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
@@ -4442,9 +4442,9 @@ function viewPlan() {
     h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), hoy.tipo === 'diagnostico' ? h('p', { class: 'muted' }, hoy.motivo) : null, pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), listos = temasListos(ts.map((t) => [a, t])).length;
-    const of = A.temario.find((x) => x.area === a);
+    const of = A.temario.find((x) => x.area === a), { nota } = notaMateria(a);
     return h('a', { class: 'arearow area-' + a, href: `#/aula/aprender/${a}`, title: AREA_NOMBRE[a] + (of ? ` · ${of.reactivos} reactivos en el examen` : '') },
-      h('b', {}, AREA_CHIP[a]), h('span', { class: 'n' }, `${listos} de ${ts.length} temas listos`),
+      h('b', {}, nota === null ? null : notaChip(nota), nota === null ? null : ' ', AREA_CHIP[a]), h('span', { class: 'n' }, `${listos} de ${ts.length} temas listos`),
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })));
   });
   paginaEstudio('plan', tarjeta, bannerRepaso(null), temasAReforzar(), h('h2', {}, 'Tu avance por área'),
@@ -4930,6 +4930,12 @@ function notaTema(a, t) {
   return notas.length ? Math.floor(notas.reduce((s, n) => s + n, 0) / notas.length) : ultimas;
 }
 
+// La de la materia es el promedio de sus temas con nota, hacia abajo; «con» dice cuántos temas entran.
+function notaMateria(a) {
+  const notas = rutaPlana(a).map((t) => notaTema(a, t)).filter((n) => n !== null);
+  return { nota: notas.length ? Math.floor(notas.reduce((s, n) => s + n, 0) / notas.length) : null, con: notas.length };
+}
+
 // Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
 // Los errores vencidos se calculan una vez para toda la pantalla.
 function pasosDeTema(volver = '#/ruta') {
@@ -5067,16 +5073,16 @@ async function viewRuta() {
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
   const estacion = (a, i) => {
-    const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
+    const materia = notaMateria(a.area), lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     const panel = h('div', { class: 'panel-ruta' },
       h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))));
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
       h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,.temas-ruta,details'))) location.hash = dondeVoy(a.area); } },
-        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'ruta-der' }, h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado]),
+        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'ruta-der' }, materia.nota === null ? null : notaChip(materia.nota), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado]),
             flecha(a.area, true, panel, 'los temas de ' + AREA_NOMBRE[a.area]))),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
-        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
+        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos` + (materia.con && materia.con < a.total ? ` · nota con ${plural(materia.con, 'tema', 'temas')}` : '')),
         panel));
   };
   page('#/ruta', h('h1', { class: 'titulo-nav' }, 'Mi ruta de estudio'),
@@ -5093,7 +5099,7 @@ async function viewRuta() {
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
     h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Cómo leer tu ruta'),
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
-    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10): cada subtema con sus últimas 10 preguntas y cada tema con el promedio de sus subtemas. ',
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10): cada subtema con sus últimas 10 preguntas y cada tema con el promedio de sus subtemas y cada materia con el promedio de sus temas. ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('p', { class: 'muted' }, 'Toca un subtema para ver su examen, su lección y su video. Los videos son externos de YouTube, no oficiales, y necesitan internet.'))),
     h('div', { class: 'ruta-col' },
@@ -6034,7 +6040,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '64c3d71bba';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '6342043984';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

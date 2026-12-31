@@ -75,6 +75,12 @@ function notaTema(a, t) {
   return notas.length ? Math.floor(notas.reduce((s, n) => s + n, 0) / notas.length) : ultimas;
 }
 
+// La de la materia es el promedio de sus temas con nota, hacia abajo; «con» dice cuántos temas entran.
+function notaMateria(a) {
+  const notas = rutaPlana(a).map((t) => notaTema(a, t)).filter((n) => n !== null);
+  return { nota: notas.length ? Math.floor(notas.reduce((s, n) => s + n, 0) / notas.length) : null, con: notas.length };
+}
+
 // Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
 // Los errores vencidos se calculan una vez para toda la pantalla.
 function pasosDeTema(volver = '#/ruta') {
@@ -212,16 +218,16 @@ async function viewRuta() {
     return f ? enlaceLecc(a, t, f.titulo) : enlaceTema(a, t);
   };
   const estacion = (a, i) => {
-    const lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
+    const materia = notaMateria(a.area), lado = i % 2 ? 'der' : 'izq', pctDom = a.total ? Math.round(a.dominados / a.total * 100) : 0;
     const panel = h('div', { class: 'panel-ruta' },
       h('ul', { class: 'temas-ruta' }, temasDe(a.area).map((t) => temaDeRuta(a.area, t, paso(a.area, t)))));
     return h('li', { class: `estacion ${lado} st-${a.estado} ar-${a.area}`, 'data-area': a.area },
       h('span', { class: 'nodo' }, a.estado === 'completa' ? '✓' : AREA_ICON[a.area]),
       h('div', { class: 'tarjeta-ruta abre', onclick: (e) => { if (!(e.target.closest && e.target.closest('a,button,.temas-ruta,details'))) location.hash = dondeVoy(a.area); } },
-        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'ruta-der' }, h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado]),
+        h('div', { class: 'ruta-tit' }, h('a', { class: 'ir-area', href: dondeVoy(a.area) }, h('b', {}, AREA_NOMBRE[a.area] + ' →')), h('span', { class: 'ruta-der' }, materia.nota === null ? null : notaChip(materia.nota), h('span', { class: 'chip ' + (a.estado === 'completa' ? 'dominado' : a.estado === 'actual' ? 'en-progreso' : 'sin-iniciar') }, RUTA_HOY[a.estado]),
             flecha(a.area, true, panel, 'los temas de ' + AREA_NOMBRE[a.area]))),
         h('div', { class: 'bar' }, h('i', { style: `width:${pctDom}%` })),
-        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos`),
+        h('div', { class: 'muted' }, `${a.dominados} de ${a.total} temas listos` + (materia.con && materia.con < a.total ? ` · nota con ${plural(materia.con, 'tema', 'temas')}` : '')),
         panel));
   };
   page('#/ruta', h('h1', { class: 'titulo-nav' }, 'Mi ruta de estudio'),
@@ -238,7 +244,7 @@ async function viewRuta() {
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
     h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Cómo leer tu ruta'),
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
-    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10): cada subtema con sus últimas 10 preguntas y cada tema con el promedio de sus subtemas. ',
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10): cada subtema con sus últimas 10 preguntas y cada tema con el promedio de sus subtemas y cada materia con el promedio de sus temas. ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('p', { class: 'muted' }, 'Toca un subtema para ver su examen, su lección y su video. Los videos son externos de YouTube, no oficiales, y necesitan internet.'))),
     h('div', { class: 'ruta-col' },
