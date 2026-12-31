@@ -58,7 +58,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false, leccion = null
   const actual = await A.store.get('sesiones', 'actual');
   if (actual && !actual.fin) {
     const t = actual.tema;
-    if (diag && t && t.diag && t.area === area && t.tema === tema) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
+    if (diag && t && t.diag && t.area === area && t.tema === tema) { abreExamen(actual); return; }
     if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
   }
   const ids = diag ? idsDiagTema(area, tema) : (leccion ? deExamen(pool, n) : repartido(pool, n)).map((q) => q.id);
@@ -68,7 +68,7 @@ async function examenTema(area, tema, n = TEMA_MAX, diag = false, leccion = null
   const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos, solo: null, tema: { area, tema, ids, unidos: true, ...(leccion ? { leccion } : {}), ...(diag ? { diag: true, marca: true } : {}) }, ...(diag ? { adaptable: true } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
-  if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
+  abreExamen(sess);
 }
 
 // Diagnóstico por temas en partes cortas: 2 preguntas por tema (y 2 más donde falles), sin reloj (se puede pausar) y con resultado al terminar cada parte.
@@ -90,7 +90,7 @@ const diagPendiente = () => !!(A.sesion && !A.sesion.fin && A.sesion.diag);
 async function diagnosticoTemas(area = null) {
   const actual = await A.store.get('sesiones', 'actual');
   if (actual && !actual.fin) {
-    if (actual.diag) { if (location.hash === '#/simulacro') resumeExam(actual); else location.hash = '#/simulacro'; return; }
+    if (actual.diag) { abreExamen(actual); return; }
     if (!confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
   }
   if (area && !PARTES.some((p) => p.area === area)) return;   // «Práctica extra» no se diagnostica
@@ -106,7 +106,7 @@ async function diagnosticoTemas(area = null) {
   const sess = { id: Date.now(), seed, minutos: { [parte.area]: Math.ceil(d.total * 1.5) }, solo: null, diag: d.ids, parte: parte.id, adaptable: true, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
-  if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
+  abreExamen(sess);
 }
 
 // Examen final: los 30 reactivos de cada área repartidos entre los temas de la ruta. Se aprueba tema por tema (80 %).
@@ -114,7 +114,8 @@ async function diagnosticoTemas(area = null) {
 // Orden en que se reparten los reactivos sobrantes del examen final (independiente del orden de estudio).
 const REPARTO = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Geometría analítica y funciones', 'Conjuntos y conteo', 'Probabilidad y estadística', 'Cálculo',
   'Redacción de reportes y ensayos', 'Leer en busca de información y argumento', 'Leer para orientarse', 'Escritura creativa'];
-function armaFinal(usados = new Set(), soloTemas = null) {
+function armaFinal(usados = new Set(), soloTemas = null, dificil = false) {
+  const niveles = dificil ? ['avanzada', 'intermedia', 'basica'] : [null];
   const out = {};
   for (const b of OFFICIAL_BLUEPRINT) {
     const pools = [...rutaPlana(b.area)].sort((x, y) => REPARTO.indexOf(x) - REPARTO.indexOf(y)).map((t) => [t, A.bank.filter((q) => q.area === b.area && q.tema === t)]).filter(([, p]) => p.length);
@@ -122,8 +123,11 @@ function armaFinal(usados = new Set(), soloTemas = null) {
     for (let n = 0, i = 0; n < b.n && pools.some(([, p], k) => cuota[k] < p.length); i = (i + 1) % pools.length) if (cuota[i] < pools[i][1].length) { cuota[i]++; n++; }
     const ids = pools.flatMap(([t, p], k) => {
       if (soloTemas && !soloTemas.has(b.area + '|' + t)) return [];
-      const nuevas = deExamen(p.filter((q) => !usados.has(q.id)), cuota[k]);
-      return [...nuevas, ...deExamen(p.filter((q) => usados.has(q.id)), cuota[k] - nuevas.length, nuevas)].map((q) => q.id);
+      const sale = [];   // primero por dificultad (si se pide) y, dentro de cada nivel, las que no te han salido
+      for (const nivel of niveles) for (const vista of [false, true]) if (sale.length < cuota[k]) {
+        sale.push(...deExamen(p.filter((q) => (!nivel || q.dificultad === nivel) && usados.has(q.id) === vista), cuota[k] - sale.length, sale));
+      }
+      return sale.map((q) => q.id);
     });
     if (ids.length) out[b.area] = ids;
   }
@@ -146,19 +150,21 @@ function finalInteligente(hist, seed) {
     necesidad: necesidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() }), omitidos: new Set(ultimo ? [...subtemas].filter((k) => !salieron.has(k)) : []) });
 }
 
-async function examenFinal(segundaVuelta = false) {
+async function examenFinal(segundaVuelta = false, dificil = false) {
   const actual = await A.store.get('sesiones', 'actual');
   if (actual && !actual.fin && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
   const hist = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).map(([, v]) => v), seed = Date.now() % 1000003;
   const previos = hist.filter((v) => v.final);
-  const { ids: final, novedad } = segundaVuelta ? { ids: armaFinal(new Set(usosDe(hist).flatMap((u) => u.ids)), A.reprobados) } : finalInteligente(hist, seed);
+  const yaSalieron = usosDe(hist).flatMap((u) => u.ids);
+  const { ids: final, novedad } = segundaVuelta ? { ids: armaFinal(new Set(yaSalieron), A.reprobados) }
+    : dificil ? { ids: armaFinal(new Set([...yaSalieron, ...Object.keys(A.state.intentos)]), null, true) } : finalInteligente(hist, seed);
   if (!Object.keys(final).length) return;
   const minutos = Object.fromEntries(Object.entries(final).map(([a, ids]) => { const b = OFFICIAL_BLUEPRINT.find((x) => x.area === a); return [a, Math.max(5, Math.ceil(ids.length * b.minutos / b.n))]; }));
   const ronda = segundaVuelta ? Math.max(1, ...previos.map((v) => v.ronda || 1)) + 1 : 1;
-  const sess = { id: Date.now(), seed, minutos, solo: null, final, ronda, ...(novedad ? { novedad } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
+  const sess = { id: Date.now(), seed, minutos, solo: null, final, ronda, ...(dificil ? { dificil } : {}), ...(novedad ? { novedad } : {}), secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
   A.sesion = sess;
   await A.store.put('sesiones', 'actual', sess);
-  if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
+  abreExamen(sess);
 }
 
 const botonSegundaVuelta = () => (A.reprobados && A.reprobados.size ? h('button', { class: 'btn', onclick: () => examenFinal(true) }, `Segunda vuelta: ${plural(A.reprobados.size, 'tema no aprobado', 'temas no aprobados')}`) : null);
@@ -205,12 +211,31 @@ function selectorExamenTema() {
   return h('div', { class: 'form' }, areaSel, temaSel, h('button', { class: 'btn', onclick: () => examenTema(areaSel.value, temaSel.value) }, 'Iniciar examen del tema'), info);
 }
 
+// Solo se entra directo a un examen que abriste ahora (o al recargar); si no, Simulacros muestra el menú.
+function abreExamen(sess) {
+  A.abierto = sess.id;
+  if (location.hash === '#/simulacro') resumeExam(sess); else location.hash = '#/simulacro';
+}
+
+async function salirExamen() {
+  clearInterval(EX.timer);
+  await saveSess();
+  A.abierto = null;
+  pausaTiempo(true);
+  viewSimulacro();
+}
+
+const tituloExamen = (s) => (s.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === s.parte).nombre}` : s.tema ? `${s.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${s.tema.leccion || s.tema.tema}`
+  : s.final ? (s.dificil ? 'Examen final difícil' : 'Examen final') : s.solo ? 'Solo ' + AREA_NOMBRE[s.solo] : 'Simulacro completo');
+
 async function viewSimulacro() {
   const actual = await A.store.get('sesiones', 'actual');
-  if (actual && !actual.fin) return resumeExam(actual);
+  const pendiente = actual && !actual.fin ? actual : null;
+  if (pendiente && A.abierto === pendiente.id) return resumeExam(pendiente);
   const minutos = (await A.store.get('config', 'minutos')) || {};
   const inputs = {};
   const iniciar = async (solo) => {
+    if (pendiente && !confirm('Tienes un examen en curso. ¿Descartarlo y empezar este?')) return;
     const m = {}; for (const [a, el] of Object.entries(inputs)) m[a] = Math.max(1, Number(el.value) || 30);
     await A.store.put('config', 'minutos', m);
     const sess = { id: Date.now(), seed: Date.now() % 1000003, minutos: m, solo, secIdx: 0, secStart: Date.now(), resp: {}, marc: {}, qIdx: 0, fin: false };
@@ -225,6 +250,8 @@ async function viewSimulacro() {
   };
   const probe = buildExam(A.bank, OFFICIAL_BLUEPRINT, 1);
   page('#/simulacro', h('h1', {}, 'Simulacro EXANI-III'),
+    pendiente ? h('div', { class: 'aviso' }, h('p', {}, h('b', {}, 'Tienes un examen sin terminar: '), `${tituloExamen(pendiente)}, ${plural(Object.keys(pendiente.resp).length, 'pregunta contestada', 'preguntas contestadas')}. Si empiezas otro, este se descarta.`),
+      h('button', { class: 'btn', onclick: () => abreExamen(pendiente) }, 'Continuar examen')) : null,
     ayuda('¿Cómo es el simulacro?', h('p', {}, '150 reactivos: 4 áreas que puntúan (30 cada una) más inglés diagnóstico (30). El tiempo por sección es editable porque la guía no lo fija, y es una referencia: si te pasas, el reloj se pone en rojo (+mm:ss) y puedes seguir contestando hasta que tú termines la sección. '
       + 'Puedes presentar el examen global o una sola sección.')),
     h('table', { class: 'apila' }, h('tr', {}, h('th', {}, 'Sección'), h('th', {}, 'Preguntas disponibles'), h('th', {}, 'Minutos'), h('th', {}, 'Por separado')),
@@ -240,13 +267,16 @@ async function viewSimulacro() {
     h('button', { class: 'btn', onclick: () => diagnosticoTemas() }, siguienteParte() ? 'Iniciar diagnóstico' : 'Repetir diagnóstico'),
     h('h2', {}, 'Examen final'),
     h('p', {}, '150 reactivos repartidos entre los subtemas de tu ruta: entran más de los que te cuestan, lo que quede fuera sale en el siguiente y no se repiten ejercicios mientras haya nuevos. Necesitas 80 % o más en cada tema; los que no apruebes quedan marcados en Mi ruta y puedes repetir solo esos, con preguntas distintas mientras el banco alcance.'),
-    h('div', { class: 'row' }, botonSegundaVuelta(), h('button', { class: 'btn' + (A.reprobados && A.reprobados.size ? ' alt' : ''), 'data-final': 'si', onclick: () => examenFinal() }, 'Iniciar examen final')),
+    h('div', { class: 'row' }, botonSegundaVuelta(), h('button', { class: 'btn' + (A.reprobados && A.reprobados.size ? ' alt' : ''), 'data-final': 'si', onclick: () => examenFinal() }, 'Iniciar examen final'),
+      h('button', { class: 'btn alt', onclick: () => examenFinal(false, true) }, 'Examen final difícil')),
+    h('p', { class: 'muted' }, 'El difícil toma primero las preguntas de nivel avanzado. Aprueba o reprueba temas igual que el normal y, como cuesta más, puede bajar tu pronóstico.'),
     h('h2', {}, 'Examen por tema'),
     h('p', {}, 'Un examen cronometrado de un solo tema (hasta 20 preguntas), sin ayuda hasta el final. Al terminar ves tu resultado y puedes revisarlo.'),
     selectorExamenTema());
 }
 
 function resumeExam(sess) {
+  A.abierto = sess.id;
   EX = { sess, exam: buildFromSess(sess), timer: null };
   if (!sess.tema && !sess.diag && !sess.final && !sess.ids) { sess.ids = Object.fromEntries(EX.exam.secciones.map((s) => [s.area, s.preguntas.map((q) => q.id)])); saveSess(); }
   paintExam();
@@ -283,7 +313,7 @@ function sigueTiempo() { if (mirando && !mirando.desde) mirando.desde = Date.now
 // El mismo examen abierto en otra pestaña: se redibuja con lo último, para no guardar encima respuestas viejas.
 function sigueExamen(s) {
   A.sesion = s || null;
-  if (!EX || EX.sess.fin || location.hash !== '#/simulacro') return;
+  if (!EX || EX.sess.fin || !A.abierto || location.hash !== '#/simulacro') return;
   clearInterval(EX.timer);
   if (!s || s.fin) { EX = null; return render(); }
   if (s.secIdx < buildFromSess(s).secciones.length) resumeExam(s);   // sin secciones pendientes: se está terminando allá
@@ -304,7 +334,7 @@ function paintExam() {
   estudiando(actividadExamen(sess));
   const clock = h('span', { class: 'clock' + (left() < 0 ? ' over' : left() < 60000 ? ' warn' : '') }, fmtTime(left()));
   const respondidas = sec.preguntas.filter((x) => sess.resp[x.id]).length;
-  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `Examen final · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
+  page('#/simulacro', h('div', { class: 'examhead' }, h('b', {}, sess.parte ? `Diagnóstico · ${PARTES.find((p) => p.id === sess.parte).nombre}` : sess.tema ? (sess.tema.leccion ? `${sess.tema.tema} · Subtema: ${sess.tema.leccion}` : `${sess.tema.diag ? 'Diagnóstico' : 'Examen'} del tema: ${sess.tema.tema}`) : sess.final ? `${tituloExamen(sess)} · vuelta ${sess.ronda} · ${AREA_NOMBRE[sec.area]}` : `${AREA_NOMBRE[sec.area]} · sección ${sess.secIdx + 1} de ${exam.secciones.length}`), sess.parte || (sess.tema && sess.tema.diag) ? null : clock),
     h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(respondidas / sec.preguntas.length * 100)}%` })),
     sess.extra ? h('p', { class: 'aviso', role: 'status' }, `Segunda ronda: ${sess.extra} preguntas más sobre lo que quedó en duda.`) : null,
     h('div', { class: 'grid-q' }, sec.preguntas.map((x, k) => h('button', {
@@ -316,7 +346,8 @@ function paintExam() {
       h('button', { class: 'btn alt', 'data-tecla': 'ArrowRight', disabled: sess.qIdx >= sec.preguntas.length - 1 ? true : null, onclick: () => { sess.qIdx += 1; saveSess(); paintExam(); } }, 'Siguiente')),
     h('div', { class: 'row' },
       h('button', { class: 'btn alt', onclick: () => { sess.marc[q.id] = !sess.marc[q.id]; saveSess(); paintExam(); } }, sess.marc[q.id] ? 'Quitar marca' : 'Marcar para revisar'),
-      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección')),
+      h('button', { class: 'btn', onclick: () => { if (confirm('¿Terminar esta sección?')) nextSection(); } }, 'Terminar sección'),
+      h('button', { class: 'btn alt', onclick: salirExamen }, 'Salir (se guarda)')),
     h('p', { class: 'atajos muted' }, 'Teclado: la letra de la opción para contestar y ← → para cambiar de pregunta.'));
   const actual = document.querySelector && document.querySelector('.qn.cur');   // en el celular la tira de números se desliza hasta la actual
   if (actual && actual.parentNode) actual.parentNode.scrollLeft = actual.offsetLeft - actual.parentNode.offsetLeft - actual.parentNode.clientWidth / 2 + 22;
@@ -423,7 +454,7 @@ async function finishExam() {
     .filter((f) => f.total >= MIN_POR_TEMA).map((f) => [f.area + '|' + f.tema, { aciertos: f.aciertos, total: f.total, aprobado: f.aciertos / f.total >= DOMINIO_UMBRAL }])) : null;
   const previos = Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-') && k !== 'hist-' + sess.id).map(([, v]) => v);
   const primera = sess.adaptable ? exam.secciones[0].preguntas.slice(0, exam.secciones[0].preguntas.length - (sess.extra || 0)) : null;
-  const registro = { ...(sess.novedad ? { novedad: sess.novedad } : {}), ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
+  const registro = { ...(sess.novedad ? { novedad: sess.novedad } : {}), ...(primera ? { base: { aciertos: primera.filter((q) => sess.resp[q.id] === q.clave).length, total: primera.length } } : {}), final: sess.final || null, ronda: sess.ronda || null, ...(sess.dificil ? { dificil: true } : {}), temas, fecha: Date.now(), resultado: g, faltantes: exam.faltantes, mezcla: exam.mezcla,
     solo: sess.solo || null, tema: sess.tema || null, diag: sess.diag || null, ids: sess.ids || null, seed: sess.seed, minutos: sess.minutos, resp: sess.resp, marc: sess.marc, tiempos };  // lo necesario para revisarlo después
   await A.store.put('sesiones', 'hist-' + sess.id, registro);
   if ((A.expuestas || {})[sess.id]) { delete A.expuestas[sess.id]; await A.store.put('config', 'expuestas', A.expuestas); }

@@ -648,6 +648,7 @@ test('progress_saved_by_the_previous_version_still_renders_and_resumes', async (
     await render(h);
     assert.ok(!/\bnull\b|\bundefined\b|\[object/.test(textOf(app)), h);
   }
+  boton(app, 'Continuar examen').click(); await pausa();
   assert.ok(textOf(app).includes('sección 1 de 1'));
 });
 
@@ -1034,6 +1035,7 @@ test('two_tabs_share_the_progress_and_neither_overwrites_the_other', async () =>
   // El mismo examen en las dos: la otra ve la respuesta y, al terminarlo, no se cuenta dos veces.
   await uno.A("examenTema('metodologia', 'Método')"); await espera();
   await uno.render('#/simulacro'); await dos.render('#/simulacro'); await espera();
+  boton(dos.app, 'Continuar examen').click(); await espera();
   uno.A("EX.sess.resp[EX.sess.tema.ids[0]] = 'A'; saveSess()"); await espera();
   assert.equal(dos.A('EX.sess.resp[EX.sess.tema.ids[0]]'), 'A');
   uno.A('nextSection()'); await espera(); await espera();
@@ -1781,4 +1783,36 @@ test('las preguntas en blanco de un examen guardado bajan el pronóstico en toda
   assert.match(textOf(app), /Dejaste en blanco 15 de 120/);
   await render('#/estadisticas');
   assert.match(textOf(app), /Dejaste en blanco 15 de 120/);
+});
+
+test('al volver a Simulacros ves el menú con los tipos de examen y puedes continuar el pendiente', async () => {
+  const { app, ctx, render, A } = await boot();
+  await render('#/simulacro');
+  boton(app, 'Iniciar simulacro').click(); await pausa();
+  const id = await A('A.store.get("sesiones", "actual").then((s) => s.id)');
+  assert.match(textOf(app), /sección 1 de/);
+  await render('#/');
+  await render('#/simulacro');
+  for (const t of [/Iniciar simulacro/, /Iniciar examen final/, /Examen por tema/, /Tienes un examen sin terminar/]) assert.match(textOf(app), t);
+  ctx.confirm = () => false;
+  boton(app, 'Iniciar simulacro').click(); await pausa();
+  assert.equal(await A('A.store.get("sesiones", "actual").then((s) => s.id)'), id, 'no se descarta sin permiso');
+  boton(app, 'Continuar examen').click(); await pausa();
+  assert.match(textOf(app), /sección 1 de/);
+  boton(app, 'Salir (se guarda)').click(); await pausa();
+  assert.match(textOf(app), /Tienes un examen sin terminar/);
+  assert.equal(await A('A.store.get("sesiones", "actual").then((s) => s.fin)'), false);
+});
+
+test('el examen final difícil toma sobre todo preguntas avanzadas', async () => {
+  const { app, render, A } = await boot();
+  await render('#/simulacro');
+  boton(app, 'Examen final difícil').click(); await pausa();
+  const sess = await A('A.store.get("sesiones", "actual")');
+  assert.equal(sess.dificil, true);
+  const porId = new Map(A('A.bank').map((q) => [q.id, q]));
+  const qs = Object.values(sess.final).flat().map((id) => porId.get(id));
+  assert.equal(qs.length, 150);
+  assert.ok(qs.filter((q) => q.dificultad === 'avanzada').length >= 120, 'al menos 8 de cada 10');
+  assert.equal(new Set(qs.map((q) => q.id)).size, 150);
 });

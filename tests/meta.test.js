@@ -118,3 +118,8 @@ test('el pronóstico previo a un examen no usa los blancos de ese mismo examen',
   const h = historiaMeta({ log: [...log, { id: 'lectora0', correcta: true, ms: 1, now: AHORA }], bank: banco, now: AHORA, examenes: [examen(AHORA)] });
   assert.deepEqual(h.map((d) => Math.round(d.esperados)), [89, 78], 'el examen de hoy no cambia el punto de ayer');
 });
+
+test('un examen difícil no sirve para comprobar el pronóstico', () => {
+  const p = pruebaMeta({ examenes: [{ ...examen(AHORA), dificil: true }], log: todas(40, 30), bank: banco });
+  assert.equal(p.filas.length, 0);
+});
