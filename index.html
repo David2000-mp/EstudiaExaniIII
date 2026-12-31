@@ -619,7 +619,9 @@ details.reportar>summary::after{content:none}
 /* ---- fórmulas ---- */
 /* buscador de temas, siempre en el menú de arriba */
 .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:var(--titulo)}
-.buscador{position:relative;flex:0 1 210px;min-width:130px;margin-right:12px}
+.barra-fin{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.dias{color:#cbd5e1;font-size:var(--chico);white-space:nowrap}
+.buscador{position:relative;flex:1;min-width:0}
 .buscador .busca-formula{margin:0;width:100%;box-sizing:border-box;min-height:40px;padding:6px 14px 6px 40px;color:#fff;color-scheme:dark;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 14px center/16px no-repeat}
 .buscador .busca-formula::placeholder{color:#cbd5e1}.buscador .busca-formula:hover{border-color:rgba(255,255,255,.45)}
 .buscador .busca-formula:focus{color:var(--ink);color-scheme:light;border-color:#fff;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b82' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}.buscador .busca-formula:focus::placeholder{color:var(--muted)}
@@ -630,8 +632,10 @@ details.reportar>summary::after{content:none}
 .resultados a{display:block;min-height:44px;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none}.resultados small{display:block;color:var(--muted)}
 @media(max-width:720px){
   .barra{padding:8px 10px}
-  .barra>b{display:none}
-  .buscador{flex:1;margin:0 52px 0 0}
+  .barra>b,.dias{display:none}
+  .barra-fin{flex:1}
+  .buscador{margin:0 52px 0 0}
+  .mascard.solo-pc{display:none}
   .tabs,.examhead{top:54px}
 }
 .busca-formula{display:block;box-sizing:border-box;width:100%;max-width:480px;min-height:44px;margin:0 0 12px;padding:0 14px;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px}
@@ -642,31 +646,23 @@ details.formulas>summary small{color:var(--muted);font-weight:400}
 .formula .expresion{margin:4px 0;font-size:1.15rem;color:var(--primary-d);overflow-wrap:anywhere}
 .formula .muted{margin:4px 0 0;font-size:var(--chico)}
 
-/* ---- menú de arriba en pantalla ancha: centrado y en tres grupos; desde 1600 px, todo en una fila ---- */
+/* ---- menú de arriba en pantalla ancha: un renglón, centrado y sin adornos ---- */
 @media(min-width:721px){
-  .barra{display:grid;grid-template-columns:1fr auto;grid-template-areas:"marca busca" "menu menu";gap:8px 16px;padding:10px 24px}
-  .barra>b{grid-area:marca;justify-self:start}
-  .barra nav{grid-area:menu;position:static;justify-content:center;gap:4px;min-width:0;padding:0;border:0}
-  .buscador{grid-area:busca;justify-self:end;width:320px;max-width:100%;margin:0}
-  nav a{padding:8px 14px;white-space:nowrap;position:relative}
-  nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:18px}
-  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{content:"";position:absolute;left:-11px;top:22%;height:56%;width:1px;background:rgba(255,255,255,.25)}
-  .tabs{top:108px}.con-texto .texto-fijo{top:116px}.con-texto .texto-fijo .ctx{max-height:calc(100vh - 156px)}
+  .barra{gap:16px;padding:8px 24px}
+  .barra nav{position:static;flex:1;justify-content:center;gap:4px;min-width:0;padding:0;border:0;background:none}
+  .barra nav a{padding:8px 12px;white-space:nowrap}
+  .barra nav a.on,.barra nav a.on-pc{background:none;color:#fff;border-radius:0;box-shadow:inset 0 -2px 0 #60a5fa}
+  nav a.solo-cel{display:none}
+  .buscador{flex:0 1 150px;transition:flex-basis .2s}.buscador:focus-within{flex-basis:260px}
 }
-@media(min-width:721px) and (max-width:1199px){
-  nav a{padding:7px 9px;font-size:var(--chico)}
+@media(min-width:721px) and (max-width:1049px){
+  .barra{gap:8px;padding:8px 10px}
+  .barra>b{display:none}
+  .barra nav a{padding:8px 7px;font-size:var(--chico)}
 }
-@media(min-width:721px) and (max-width:900px){
-  .barra{padding:8px 6px}
-  .barra nav{gap:0}
-  nav a{padding:8px 3px}
-  nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:7px}
-  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{left:-6px}
-}
-@media(min-width:1600px){
-  .barra{grid-template-columns:1fr auto 1fr;grid-template-areas:"marca menu busca";padding:12px 24px}
-  .buscador{width:100%;max-width:280px}
-  .tabs{top:64px}.con-texto .texto-fijo{top:76px}.con-texto .texto-fijo .ctx{max-height:calc(100vh - 116px)}
+@media(min-width:900px){
+  .barra{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .barra>b{justify-self:start}.barra nav{grid-column:2}.barra-fin{grid-column:3}
 }
 
 /* monitores grandes: las tarjetas usan el ancho; el texto corrido sigue angosto */
@@ -2416,6 +2412,11 @@ function modal(capa, cierra) {
 function atajoDeTeclado(e, raiz = document.getElementById('app')) {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.herramientas,[role=dialog]'))) return;
   if (document.querySelector && document.querySelector('.popup-fondo')) return;
+  if (e.key === '/') {
+    const caja = document.querySelector && document.querySelector('.buscador input');
+    if (caja) { e.preventDefault(); caja.focus(); }
+    return;
+  }
   let boton = null;
   if (/^[a-e]$/i.test(e.key)) {
     const q = raiz.querySelectorAll('.q');
@@ -2471,6 +2472,19 @@ const MENU = [['#/', 'Inicio', 'Tu preparación de hoy.'], ['#/aula', 'Estudiar'
   ['#/lectura', 'Lectura', 'Textos con sus preguntas.'], ['#/formulas', 'Fórmulas', 'Todas las fórmulas, por tema.'], ['#/videos', 'Videos', 'Videos de apoyo por tema.'],
   ['#/estadisticas', 'Estadísticas', 'Gráficas de tu avance.'], ['#/notas', 'Mis notas', 'Tus notas, dudas y subrayados.']];
 const MENU_LS = 'exani-menu', MENU_BASE = ['#/', '#/aula', '#/ruta', '#/simulacro'], MENU_MAX = 4;
+// En computadora la barra es fija y corta; lo demás se abre desde «Más».
+const MENU_PC = ['#/', '#/aula', '#/ruta', '#/simulacro', '#/estadisticas'];
+const diasPara = (fecha, ahora = Date.now()) => (fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - ahora) / 86400000) : null);
+function diasExamen() {
+  const el = h('span', { class: 'dias' });
+  A.store.get('config', 'fechaExamen').then((fecha) => {
+    const n = diasPara(fecha);
+    if (n === null || !(n >= 0)) return;
+    el.title = n ? `Faltan ${plural(n, 'día', 'días')} para tu examen` : 'Tu examen es hoy';
+    el.replaceChildren(n ? plural(n, 'día', 'días') : 'Hoy');
+  });
+  return el;
+}
 function miMenu() {
   try {
     const guardado = JSON.parse(localStorage.getItem(MENU_LS)), mio = MENU.map(([href]) => href).filter((href) => guardado.includes(href)).slice(0, MENU_MAX);
@@ -2498,15 +2512,18 @@ const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(wind
 function nav(active) {
   const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
+  const enMenu = MENU.some(([x]) => x === active);
   return h('nav', {},
-    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', href === '#/mas' || mio.includes(href) ? '' : 'solo-pc',
-      href === '#/mas' && !mio.includes(active) && MENU.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
+    items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '',
+      href === '#/mas' || mio.includes(href) ? '' : 'solo-pc', href === '#/mas' || MENU_PC.includes(href) ? '' : 'solo-cel',
+      href === '#/mas' && enMenu && !mio.includes(active) ? 'on-movil' : '', href === '#/mas' && enMenu && !MENU_PC.includes(active) ? 'on-pc' : ''].filter(Boolean).join(' ') }, t)));
 }
 function viewMas() {
   const mio = miMenu();
   page('#/mas', h('h1', {}, 'Más herramientas'),
     editorMenu(),
-    h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href)).map(([href, t, d]) => h('a', { class: 'mascard solo-movil', href }, h('b', {}, t), h('span', {}, d))),
+    h('div', { class: 'masgrid' }, MENU.filter(([href]) => !mio.includes(href) || !MENU_PC.includes(href)).map(([href, t, d]) => h('a', { href,
+      class: ['mascard', mio.includes(href) ? 'solo-pc' : '', MENU_PC.includes(href) ? 'solo-movil' : ''].filter(Boolean).join(' ') }, h('b', {}, t), h('span', {}, d))),
       MAS.map(([href, t, d]) => h('a', { class: 'mascard', href }, h('b', {}, t), h('span', {}, d)))));
 }
 const sinAcentos = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -2531,13 +2548,13 @@ function buscadorTemas() {
       : halladas.length > BUSCA_MAX ? `Se muestran ${BUSCA_MAX} de ${halladas.length}: escribe algo más.` : '');
   };
   return h('div', { class: 'buscador', role: 'search' },
-    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar tema…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
+    h('input', { type: 'search', class: 'busca-formula', placeholder: 'Buscar…', 'aria-label': 'Buscar tema o subtema', oninput: busca }),
     h('div', { class: 'hallazgos' }, lista, aviso));
 }
 
 function page(active, ...body) {
   siguePantalla();
-  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), h('div', { class: 'barra-fin' }, diasExamen(), buscadorTemas())), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
 // Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
@@ -2736,7 +2753,7 @@ async function viewDashboard() {
   const hoy = accionHoy(now);
   const listos = temasListos(temas).length;
   const fecha = await A.store.get('config', 'fechaExamen');
-  const dias = fecha ? Math.ceil((new Date(fecha + 'T00:00:00').getTime() - now) / 86400000) : null;
+  const dias = diasPara(fecha, now);
   const ritmo = await miRitmo(fecha || '');
   const inp = campoFecha(fecha || '', viewDashboard);
 
@@ -5810,7 +5827,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'f1b9153f67';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '030c6aefee';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
