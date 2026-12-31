@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betaBinomial, pronosticoMeta, historiaMeta, pruebaMeta, tiemposMeta, confianzaMeta } from '../src/meta.js';
+import { betaBinomial, pronosticoMeta, historiaMeta, pruebaMeta, tiemposMeta, confianzaMeta, comparaOrigen } from '../src/meta.js';
 
 const DIA = 86400000, AHORA = new Date(2026, 11, 30, 18).getTime();
 const AREAS_META = ['metodologia', 'lectora', 'redaccion', 'matematico'];
@@ -65,4 +65,19 @@ test('la confianza baja si los pronósticos anteriores fallaron por más de un r
   assert.equal(confianzaMeta(100, prueba(null, 0)), 'baja');
   assert.equal(confianzaMeta(100, prueba(20)), 'baja');
   assert.equal(confianzaMeta(100, prueba(3)), 'media');
+});
+
+test('compara tus aciertos en oficiales y adaptadas con el resto, área por área', () => {
+  const areas = ['lectora', 'redaccion', 'matematico'];
+  const conOrigen = banco.map((q) => ({ ...q, origen: Number(q.id.replace(q.area, '')) < 40 ? 'adaptada' : 'generada' }));
+  const log = (bienOficial, bienResto) => areas.flatMap((a) => [...contesta(a, 30, bienOficial), ...contesta(a, 30, bienResto, AHORA - DIA, 40)]);
+  const peor = comparaOrigen({ log: log(15, 24), bank: conOrigen, now: AHORA });
+  assert.deepEqual([peor.n, Math.round(peor.oficiales * 100), Math.round(peor.resto * 100), peor.alerta], [90, 50, 80, true]);
+  assert.equal(Math.round(peor.ajuste), -18, 'solo se corrige la parte del pronóstico que no viene de oficiales');
+  const igual = comparaOrigen({ log: log(23, 24), bank: conOrigen, now: AHORA });
+  assert.deepEqual([igual.alerta, igual.ajuste], [false, 0]);
+  const pocas = comparaOrigen({ log: contesta('lectora', 8, 4), bank: conOrigen, now: AHORA });
+  assert.deepEqual([pocas.n, pocas.faltan, pocas.alerta], [8, 12, false]);
+  const solas = comparaOrigen({ log: areas.flatMap((a) => contesta(a, 30, 20)), bank: conOrigen, now: AHORA });
+  assert.deepEqual([solas.n, solas.faltan, solas.oficiales, solas.alerta], [90, 0, null, false], 'sin respuestas en el resto no hay con qué comparar');
 });
