@@ -85,7 +85,11 @@ function pasosDeTema(volver = '#/ruta') {
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: conErrores('Aprueba su examen con 80 %'), boton: 'Hacer examen', onclick: () => examenTema(a, t) };
     // La nota de color manda: con menos de 8 no hay «Listo» aunque el examen esté aprobado.
     const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
-    if (nota !== null && nota < 8) return { ...extra, baja: true, color: 'en-progreso', texto: conErrores(`Examen aprobado · tu nota es ${nota}, necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, sample(pool, 10)) };
+    if (nota !== null && nota < 8) {
+      // Un solo botón: hasta 5 errores vencidos y el resto de las menos contestadas (primero las que nunca has visto).
+      const fallos = sample(errores, 5), mezcla = [...fallos, ...sample(pool.filter((q) => !fallos.includes(q)), 10 - fallos.length)];
+      return { ...extra, corregir: null, baja: true, color: 'en-progreso', texto: conErrores(`Examen aprobado · tu nota es ${nota}, necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, mezcla) };
+    }
     // Los errores pendientes no quitan el «Listo»: salen como aviso, con su botón.
     return { ...extra, color: 'dominado', texto: n ? `${plural(n, 'error', 'errores')} por repasar` : filas.length ? 'Todos sus subtemas vistos' : 'Examen aprobado', listo: true };
   };
