@@ -137,9 +137,30 @@ export function primerasVeces(log, bank, now) {
 export const MIN_ESTIMA = 20;   // preguntas nuevas contestadas de un área para estimarla
 const RECIENTES = 100, Z80 = 1.2816;
 
+// Preguntas que dejaste en blanco, por área, en tus exámenes guardados más recientes (hasta RECIENTES por área).
+// shortcut: un examen contestado a menos de la mitad se ignora, porque suele ser uno que solo abriste.
+function blancosPorArea(examenes, bank, now) {
+  const areaDe = new Map(bank.map((q) => [q.id, q.area])), out = new Map();
+  for (const x of [...examenes].sort((a, b) => b.fecha - a.fecha)) {
+    const porArea = x.resultado && x.resultado.porArea;
+    if (!porArea || !x.resp || !(x.fecha <= now)) continue;
+    const ids = Object.keys(x.resp).filter((id) => x.resp[id]);
+    const total = Object.values(porArea).reduce((s, r) => s + r.total, 0);
+    // Con una pregunta que ya no está en el banco no se sabe su área: mejor no contar ese examen que inventar blancos.
+    if (ids.length * 2 < total || ids.some((id) => !areaDe.has(id))) continue;
+    for (const [area, r] of Object.entries(porArea)) {
+      const s = out.get(area) || { blancos: 0, total: 0 };
+      if (s.total >= RECIENTES) continue;
+      out.set(area, { blancos: s.blancos + Math.max(0, r.total - ids.filter((id) => areaDe.get(id) === area).length), total: s.total + r.total });
+    }
+  }
+  return out;
+}
+
 // Aciertos que se esperan hoy en un examen con la forma del oficial. Solo cuenta la primera vez que contestaste cada pregunta:
 // repetirla con la clave vista no mide lo que sabes.
-export function aciertosEstimados({ log, bank, now }) {
+export function aciertosEstimados({ log, bank, now, examenes = [] }) {
+  const blancos = blancosPorArea(examenes, bank, now);
   const porArea = new Map(), subtemas = new Set();
   for (const r of primerasVeces(log, bank, now)) {
     subtemas.add(r.q.area + '|' + r.q.leccion);
@@ -147,7 +168,8 @@ export function aciertosEstimados({ log, bank, now }) {
   }
   const filas = OFFICIAL_BLUEPRINT.map(({ area, n: de }) => {
     const todas = porArea.get(area) || [], ultimas = todas.slice(-RECIENTES), n = ultimas.length;
-    const bien = ultimas.reduce((s, x) => s + x, 0), p = (bien + 1) / (n + 2);
+    const bien = ultimas.reduce((s, x) => s + x, 0), b = blancos.get(area);
+    const p = (bien + 1) / (n + 2) * (b ? 1 - b.blancos / b.total : 1);   // lo que dejas en blanco no se acierta
     return { area, de, n, bien, p, esperados: n < MIN_ESTIMA ? null : de * p };
   });
   const suman = filas.filter((f) => f.area !== 'ingles'), faltan = suman.filter((f) => f.esperados === null).map((f) => ({ area: f.area, faltan: MIN_ESTIMA - f.n }));
@@ -156,7 +178,9 @@ export function aciertosEstimados({ log, bank, now }) {
   // De 0 a 10, con las áreas que ya tienen datos («conDatos» de ellas). No es la escala de Ceneval.
   const listas = suman.filter((f) => f.esperados !== null);
   const calificacion = listas.length ? listas.reduce((s, f) => s + f.p, 0) / listas.length * 10 : null;
-  const base = { areas: filas, faltan, de, sinVer, calificacion, conDatos: listas.length, deAreas: suman.length };
+  const enBlanco = suman.map((f) => blancos.get(f.area)).filter(Boolean)
+    .reduce((s, b) => ({ blancos: s.blancos + b.blancos, total: s.total + b.total }), { blancos: 0, total: 0 });
+  const base = { areas: filas, faltan, de, sinVer, blancos: enBlanco, calificacion, conDatos: listas.length, deAreas: suman.length };
   if (faltan.length) return { ...base, esperados: null, bajo: null, alto: null };
   const esperados = suman.reduce((s, f) => s + f.esperados, 0);
   // Margen de 8 de cada 10: la suerte de qué preguntas salen más lo poco que se sabe con pocas respuestas.

@@ -24,7 +24,7 @@ async function viewDashboard() {
   const saludo = hora < 12 ? '¡Buenos días!' : hora < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
   page('#/', h('section', { class: 'hero' }, h('h1', {}, 'Tu preparación'),
       h('p', {}, `${saludo} ${total ? `Llevas ${plural(total, 'intento', 'intentos')}.` : 'Empecemos por saber dónde estás.'}`),
-      total ? lineaCalificacion() : null,
+      total ? lineaCalificacion(await registrosExamen()) : null,
       h('p', {}, h('b', {}, 'Hoy: '), hoy.titulo + '. ' + hoy.motivo),
       h('div', { class: 'acciones' },
         hoy.tipo === 'diagnostico' ? hoy.boton() : [h('a', { class: 'btn', href: '#/sesion' }, 'Sesión de hoy (≈20 min)'), h('span', { class: 'secundaria' }, hoy.boton())],
@@ -224,27 +224,33 @@ function cajaModelos(m) {
         h('td', {}, a.fiable ? `${Math.round(a.bajo)} a ${Math.round(a.alto)} %` : '—')))));
 }
 
-const estimaHoy = () => aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now() });
+const registrosExamen = async () => (await examenesGuardados()).map(([, v]) => v);
+const estimaHoy = (examenes) => aciertosEstimados({ log: A.state.log, bank: A.bank, now: Date.now(), examenes });
+// Cuántos reactivos dejaste en blanco; el pronóstico ya los cuenta como no acertados.
+const blancosTxt = ({ blancos: b }) => (!b.total ? '' : b.blancos
+  ? `Dejaste en blanco ${b.blancos} de ${b.total} preguntas en tus exámenes recientes; ya cuentan como no acertadas.`
+  : `En tus exámenes recientes no dejaste preguntas en blanco (${b.total} revisadas).`);
 const faltanTxt = (e) => e.faltan.map((f) => `${f.faltan} preguntas nuevas de ${AREA_NOMBRE[f.area]}`).join(', ');
 const provisional = (e) => (e.faltan.length ? ` (provisional: con ${e.conDatos} de ${e.deAreas} áreas)` : '');
 
 // Renglón de Inicio: la calificación estimada a la vista.
-function lineaCalificacion() {
-  const e = estimaHoy();
+function lineaCalificacion(examenes) {
+  const e = estimaHoy(examenes);
   return h('p', {}, h('b', {}, 'Calificación estimada en la app: '),
     e.calificacion === null ? 'aún faltan datos. ' : `${e.calificacion.toFixed(1)} de 10${provisional(e)}. `,
     h('a', { href: '#/estadisticas' }, 'Ver detalle'), ' · ', h('a', { href: '#/estadisticas/colmex' }, 'Meta COLMEX'));
 }
 
 // La calificación y los aciertos que se esperan hoy en el examen, con tu porcentaje en preguntas nuevas de cada área.
-function cajaEstimado() {
-  const e = estimaHoy();
+function cajaEstimado(examenes) {
+  const e = estimaHoy(examenes);
   return h('div', { class: 'graf' }, h('h2', {}, 'Tu calificación estimada'),
     h('p', {}, h('a', { class: 'btn', href: '#/estadisticas/colmex' }, 'Meta COLMEX: rangos y etapas')),
     e.calificacion === null ? h('p', {}, `Faltan datos para calcularla: contesta ${faltanTxt(e)}.`)
       : h('p', {}, h('b', {}, `Hoy: ${e.calificacion.toFixed(1)} de 10${provisional(e)}.`)),
     e.esperados !== null ? h('p', {}, `En un examen serían cerca de ${Math.round(e.esperados)} de ${e.de} aciertos (entre ${Math.floor(e.bajo)} y ${Math.ceil(e.alto)}).`)
       : e.calificacion !== null ? h('p', {}, `Para la completa contesta ${faltanTxt(e)}.`) : null,
+    blancosTxt(e) ? h('p', {}, blancosTxt(e)) : null,
     h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Área'), h('th', {}, 'Aciertos')),
       e.areas.map((f) => h('tr', {}, h('td', {}, AREA_NOMBRE[f.area] + (f.area === 'ingles' ? ' · no suma' : '')),
         h('td', { style: 'white-space:nowrap' }, f.esperados === null ? 'faltan datos' : `${Math.round(f.esperados)} de ${f.de}`)))),
@@ -395,7 +401,7 @@ async function viewEstadisticas(cual) {
         graficaProbabilidad(probabilidadSubtemas({ log: A.state.log, bank: A.bank, now: Date.now() })), cajaModelos(modelos),
         graficaTiempo(modelos.tiempos), graficaRepasos(), detalleRitmo(ritmo)), cajaAprendizaje()];
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
-  else cuerpo = [cajaEstimado(), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
+  else cuerpo = [cajaEstimado(await registrosExamen()), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
     h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
 }

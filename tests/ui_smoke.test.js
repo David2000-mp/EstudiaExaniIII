@@ -1759,3 +1759,26 @@ test('el panel COLMEX separa las etapas y no inventa la probabilidad de admisió
   await render('#/');
   assert.ok(findAll(app, (n) => n.tag === 'a' && n.attrs.href === '#/estadisticas/colmex').length, 'se llega desde Inicio');
 });
+
+test('las preguntas en blanco de un examen guardado bajan el pronóstico en todas las pantallas', async () => {
+  const { app, ctx, render, A } = await boot();
+  ctx.__log = respuestasNuevas(A, 40, 3);
+  A('A.state.log = __log');
+  const cifra = async (ruta, re) => { await render(ruta); return Number(textOf(app).match(re)[1]); };
+  const enInicio = () => cifra('#/', /Calificación estimada en la app:\s*([\d.]+) de 10/);
+  const enPanel = () => cifra('#/estadisticas/colmex', /Cerca de (\d+) de 120/);
+  const antes = [await enInicio(), await enPanel()];
+  await A(`A.store.put('sesiones', 'hist-1', (() => {
+    const porArea = {}, resp = {};
+    for (const a of ['metodologia', 'lectora', 'redaccion', 'matematico']) {
+      porArea[a] = { aciertos: 0, total: 30 };
+      A.bank.filter((q) => q.area === a).slice(0, a === 'matematico' ? 15 : 30).forEach((q) => { resp[q.id] = q.clave; });
+    }
+    return { fecha: Date.now() - 1000, resultado: { porArea, global: { aciertos: 105, total: 120 } }, resp };
+  })())`);
+  assert.ok(await enInicio() < antes[0]);
+  assert.ok(await enPanel() < antes[1]);
+  assert.match(textOf(app), /Dejaste en blanco 15 de 120/);
+  await render('#/estadisticas');
+  assert.match(textOf(app), /Dejaste en blanco 15 de 120/);
+});

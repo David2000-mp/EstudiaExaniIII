@@ -8,10 +8,10 @@ const chipRango = (r) => h('span', { class: 'chip ' + (r.desde >= 90 ? 'dominado
 const fechaMeta = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
 
 async function viewMeta() {
-  const now = Date.now(), datos = { log: A.state.log, bank: A.bank, now };
+  const now = Date.now(), examenes = await registrosExamen(), datos = { log: A.state.log, bank: A.bank, now, examenes };
   const m = pronosticoMeta(datos), e = m.estimacion;
   const fecha = (await A.store.get('config', 'fechaExamen')) || '';
-  const prueba = pruebaMeta({ examenes: (await examenesGuardados()).map(([, v]) => v), log: A.state.log, bank: A.bank });
+  const prueba = pruebaMeta({ examenes, log: A.state.log, bank: A.bank });
   const origen = comparaOrigen(datos);
   const historia = historiaMeta(datos), tiempos = tiemposMeta(datos).filter((t) => t.lento);
   const tendencia = analizaRendimiento({ log: primerasVeces(A.state.log, A.bank, now).filter((r) => r.q.area !== 'ingles' && r.q.area !== 'extra'), bank: A.bank, fecha, now });
@@ -19,6 +19,7 @@ async function viewMeta() {
   const nivel = confianzaMeta(menos, prueba);
   const flojas = e.areas.filter((f) => f.area !== 'ingles' && f.esperados !== null).sort((a, b) => a.esperados - b.esperados).slice(0, 2);
   const enPct = (v) => v / 120 * 100;
+  const contesta = e.blancos.total ? 1 - e.blancos.blancos / e.blancos.total : 1;   // lo proyectado también descuenta los blancos
 
   page('#/estadisticas', h('h1', {}, 'Tu meta: COLMEX Sociología'),
     h('p', {}, h('a', { class: 'btn alt', href: '#/estadisticas' }, 'Volver a Estadísticas')),
@@ -29,6 +30,8 @@ async function viewMeta() {
       ? h('p', {}, `Faltan datos: contesta ${faltanTxt(e)}.`)
       : h('div', {}, h('p', {}, h('b', {}, `Cerca de ${Math.round(m.esperados)} de 120 aciertos `), chipRango(m.actual)),
         h('p', {}, `En 8 de cada 10 casos saldría entre ${m.bajo} y ${m.alto}.` + (m.siguiente ? ` Para «${m.siguiente.nombre}» (${m.siguiente.desde}) te faltan ${plural(m.siguiente.faltan, 'acierto', 'aciertos')}.` : ''))),
+
+    blancosTxt(e) ? h('p', {}, blancosTxt(e)) : null,
 
     h('p', {}, origen.faltan
       ? `Para saber si las preguntas de la app te salen más fáciles que las publicadas faltan ${origen.faltan} oficiales o adaptadas contestadas por primera vez (llevas ${origen.n}).`
@@ -45,7 +48,7 @@ async function viewMeta() {
 
     h('h2', {}, 'Rumbo al examen'),
     h('p', {}, g && g.fiable && tendencia.hayExamen
-      ? `Si sigues así, el día del examen rondarías entre ${Math.round(g.bajo * 1.2)} y ${Math.round(g.alto * 1.2)} aciertos.`
+      ? `Si sigues así, el día del examen rondarías entre ${Math.round(g.bajo * 1.2 * contesta)} y ${Math.round(g.alto * 1.2 * contesta)} aciertos.`
       : 'Todavía no se puede proyectar con confianza hacia la fecha del examen.'),
     historia.length > 1 ? h('p', { class: 'muted' }, 'Tu pronóstico día a día, en porcentaje de 120 aciertos:') : null,
     historia.length > 1 ? graficaLineas({ ini: historia[0].t, fin: historia[historia.length - 1].t, tope: 100, hoy: historia[historia.length - 1].t,
