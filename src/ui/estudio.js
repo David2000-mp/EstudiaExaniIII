@@ -21,8 +21,9 @@ function paginaEstudio(bloque, ...cuerpo) {
   if (activa && activa.parentNode) activa.parentNode.scrollLeft = activa.offsetLeft - activa.parentNode.offsetLeft - 14;
 }
 
+const AREA_CHIP = { lectora: 'Lectura', redaccion: 'Redacción', matematico: 'Matemáticas', metodologia: 'Metodología', ingles: 'Inglés', extra: 'Extra PAEP' };
 function chipsArea(bloque, area) {
-  return h('div', { class: 'row chips' }, areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: `#/aula/${bloque}/${a}` }, AREA_NOMBRE[a])));
+  return h('div', { class: 'row chips materias' }, areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: `#/aula/${bloque}/${a}` }, AREA_CHIP[a])));
 }
 
 function areaValida(area, preferida) {
@@ -70,6 +71,9 @@ function accionHoy(now) {
   return { ...r, titulo: `${r.tema} · ${AREA_NOMBRE[r.area]}`, motivo: r.tipo === 'debil' ? `Es tu tema con menos aciertos (${Math.round(r.precision * 100)} %).` : porPrioridad(r), boton: enlace(enlaceTema(r.area, r.tema), 'Estudiar este tema') };
 }
 
+// Las reglas llegan cerradas en cualquier pantalla: primero va lo que se hace.
+const reglaPlegada = (titulo, texto) => h('details', { class: 'ayuda siempre' }, h('summary', {}, titulo), h('p', { class: 'muted' }, texto));
+
 // Bloque 1: Plan. Un siguiente paso concreto (aprende → practica → comprueba) y el avance por área.
 function viewPlan() {
   const now = Date.now(), hoy = accionHoy(now);
@@ -77,10 +81,12 @@ function viewPlan() {
   let pasos = null;
   if (hoy.tema) {
     const [a, t] = [hoy.area, hoy.tema], pool = A.bank.filter((q) => q.area === a && q.tema === t);
-    pasos = [cajaPorQue(a, t), h('ol', { class: 'pasos' },
+    const porque = cajaPorQue(a, t);
+    pasos = [h('ol', { class: 'pasos' },
       h('li', {}, h('b', {}, 'Aprende: '), h('a', { href: enlaceTema(a, t) }, 'lee la siguiente lección de este tema')),
       h('li', {}, h('b', {}, 'Practica: '), pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, `${Math.min(10, pool.length)} preguntas`) : 'este tema aún no tiene preguntas'),
-      h('li', {}, h('b', {}, 'Examen: '), pool.length >= TEMA_MIN ? h('button', { class: 'btn', 'data-examen': t, onclick: () => examenTema(a, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : `se necesitan ${TEMA_MIN} preguntas y hay ${pool.length}`))];
+      h('li', {}, h('b', {}, 'Examen: '), pool.length >= TEMA_MIN ? h('button', { class: 'btn', 'data-examen': t, onclick: () => examenTema(a, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : `se necesitan ${TEMA_MIN} preguntas y hay ${pool.length}`)),
+      porque ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), porque) : null];
   }
   const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
     h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
@@ -90,10 +96,10 @@ function viewPlan() {
     return h('div', { class: 'arearow area-' + a }, h('span', { class: 'em' }, AREA_ICON[a]),
       h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${listos} de ${ts.length} temas listos` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
       h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })),
-      h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Aprender'), h('a', { class: 'btn alt', href: `#/aula/practicar/${a}` }, 'Por tema'));
+      h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Estudiar'));
   });
-  paginaEstudio('plan', bannerRepaso(null), ayuda('¿Cuándo queda listo un tema?', h('p', { class: 'muted' }, LISTO_TXT)),
-    tarjeta, temasAReforzar(), h('h2', {}, 'Tu avance por área'), ...filas);
+  paginaEstudio('plan', tarjeta, bannerRepaso(null), temasAReforzar(), h('h2', {}, 'Tu avance por área'),
+    reglaPlegada('¿Cuándo queda listo un tema?', LISTO_TXT), ...filas);
 }
 
 // Bloque 2: Aprender como recorrido: Área › Tema › Lección actual › practicar › siguiente. El temario completo queda plegado.
@@ -217,10 +223,11 @@ function viewAprender(areaPedida, tema, leccion) {
       h('span', { class: 'chip etiqueta' }, etiquetaLeccion(f)),
       h('h3', { class: 'tit' }, f.titulo),
       h('p', { class: 'muted' }, `Lección ${i + 1} de ${filas.length} · ${minutosDe(f.secciones)} min`),
-      f.objetivo ? h('p', {}, h('b', {}, 'Objetivo: '), f.objetivo) : null,
-      f.previos ? h('p', { class: 'muted' }, h('b', {}, 'Antes necesitas: '), f.previos) : null,
+      f.objetivo || f.previos ? h('details', { class: 'fuentes' }, h('summary', {}, 'Objetivo y requisitos'),
+        f.objetivo ? h('p', {}, h('b', {}, 'Objetivo: '), f.objetivo) : null,
+        f.previos ? h('p', { class: 'muted' }, h('b', {}, 'Antes necesitas: '), f.previos) : null) : null,
       f.prof && /MAESTRO|explicaciones_didacticas/.test(f.fuente || '') ? h('p', { class: 'aviso-compl' }, 'Material complementario: no es oficial de Ceneval y algunos contenidos amplían el temario.') : null,
-      cajaVideos(videosDe(area, t, f), true),
+      cajaVideos(videosDe(area, t, f)),
       bloques,
       h('details', { class: 'fuentes' }, h('summary', {}, 'Fuentes y origen'),
         h('p', {}, `Tipo: ${f.prof ? f.origen : 'resumen del tema'} · respalda: ${f.titulo}`),
@@ -240,12 +247,10 @@ function viewAprender(areaPedida, tema, leccion) {
       null);
   }
 
-  const restantes = ruta.flatMap((tm) => filasDeTema(area, tm).filter((x) => !leida(tm, x))).length;
   paginaEstudio('aprender', chipsArea('aprender', area),
     h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
-      h('div', { class: 'grow' }, h('small', { class: 'miga' }, AREA_NOMBRE[area] + ' ›'), h('h2', {}, t),
+      h('div', { class: 'grow' }, h('h2', {}, t),
         h('div', { class: 'indicadores' }, h('span', {}, `Subtemas vistos: ${vistas}/${filas.length}`), h('span', {}, `Práctica: ${practica}`)),
-        f ? h('p', { class: 'muted' }, `Hoy: 1 lección · ${minutosDe(f.secciones)} min · ${plural(Math.min(5, tarjetasLeccion(area, t, f).length), 'tarjeta', 'tarjetas')}`, h('small', {}, ` · quedan ${plural(restantes, 'lección', 'lecciones')} en el área`)) : null,
         h('button', { class: 'btn alt chico', onclick: () => popupRutaTema(area, t, true) }, 'Ver ruta del tema'), ' ', botonDiagTema(area, t))),
     temario, articulo, h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), cajaPorQue(area, t)));
   popupDiagnostico(area).then(() => popupRutaTema(area, t));
@@ -277,7 +282,7 @@ function viewPracticarTemas(areaPedida) {
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
     due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    ayuda('¿Cómo funciona?', h('p', { class: 'muted' }, 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT)), h('div', { class: 'filas' }, filas));
+    reglaPlegada('¿Cómo funciona?', 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT), h('div', { class: 'filas' }, filas));
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.
@@ -347,8 +352,7 @@ const cuentaCola = (area) => { const now = Date.now(), srs = A.tarjetaSrs || {};
 
 function bannerRepaso(area) {
   const c = cuentaCola(area);
-  return h('div', { class: 'repasobanner' }, h('div', {}, h('b', {}, 'Tarjetas de hoy (recordar contenido): '), `${c.vencidas} vencidas · ${Math.min(10, c.nuevas)} nuevas para hoy · ${c.nuevas} disponibles`,
-    h('small', {}, ' Lees una lección, estudias sus tarjetas y la app te las vuelve a mostrar justo antes de que las olvides.')),
+  return h('div', { class: 'repasobanner' }, h('div', {}, h('b', {}, 'Tarjetas de hoy (recordar contenido): '), `${c.vencidas} vencidas · ${Math.min(10, c.nuevas)} nuevas para hoy · ${c.nuevas} disponibles`),
     h('a', { class: 'btn', href: '#/aula/repaso' + (area ? '/' + area : '') }, c.vencidas + c.nuevas ? 'Repasar ahora' : 'Ver repaso'));
 }
 
@@ -407,8 +411,8 @@ function runRepaso(cola, { titulo, volver = '#/aula/repaso' }) {
 function viewRepaso(areaPedida) {
   const area = areasConRuta().includes(areaPedida) ? areaPedida : null;
   const c = cuentaCola(area), lista = (n) => colaTarjetas({ area, nuevas: n });
-  const chips = h('div', { class: 'row chips' }, h('a', { class: 'btn' + (area ? ' alt' : ''), href: '#/aula/repaso' }, 'Todas'),
-    areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: '#/aula/repaso/' + a }, AREA_NOMBRE[a])));
+  const chips = h('div', { class: 'row chips materias' }, h('a', { class: 'btn' + (area ? ' alt' : ''), href: '#/aula/repaso' }, 'Todas'),
+    areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: '#/aula/repaso/' + a }, AREA_CHIP[a])));
   paginaEstudio('repaso', chips,
     h('p', {}, 'Repaso espaciado, como en Anki: ves la pregunta, intentas recordar, muestras la respuesta y dices qué tan bien la sabías. Lo que fallas vuelve en minutos; lo que dominas, en días y luego semanas.'),
     h('div', { class: 'grid' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar hoy'), h('div', { class: 'tile' }, h('big', {}, Math.min(10, c.nuevas)), `nuevas para hoy · ${c.nuevas} disponibles`), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),

@@ -1902,3 +1902,30 @@ test('las_cifras_grandes_suben_hasta_su_valor_y_quedan_igual_que_antes', async (
   A('cuentaCifras')(app);
   assert.equal(cuadros.length, 0);
 });
+
+test('estudiar_muestra_primero_lo_que_hay_que_hacer_y_pliega_lo_demas', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  const plegadas = () => findAll(app, (n) => n.tag === 'details' && n.attrs.open === undefined).map(textOf).join(' ');
+  await render('#/aula');
+  const orden = [];
+  findAll(app, (n) => { if (n.className.includes('siguiente plan')) orden.push('paso'); if (n.className === 'repasobanner') orden.push('tarjetas'); return false; });
+  assert.deepEqual(orden, ['paso', 'tarjetas'], 'primero lo que toca hoy');
+  assert.ok(plegadas().includes('Un tema está listo cuando'), 'la regla llega cerrada en el plan');
+  const filas = findAll(app, (n) => n.className.startsWith('arearow'));
+  assert.ok(filas.length >= 5);
+  for (const fila of filas) {
+    const enlaces = findAll(fila, (n) => n.tag === 'a');
+    assert.equal(enlaces.length, 1, 'un solo botón por materia');
+    assert.match(enlaces[0].attrs.href, /^#\/aula\/aprender\//);
+  }
+  await render('#/aula/practicar');
+  assert.ok(plegadas().includes('Un tema está listo cuando'), 'la regla llega cerrada en Por tema');
+  await render('#/aula/aprender/lectora');
+  assert.ok(plegadas().includes('Objetivo y requisitos'), 'objetivo y requisitos plegados');
+  assert.ok(plegadas().includes('Video externo'), 'el video llega cerrado');
+  assert.ok(textOf(app).includes('Material complementario') && !plegadas().includes('Material complementario'), 'el aviso de no oficial sigue a la vista');
+  assert.ok(!textOf(app).includes('Hoy: 1 lección'), 'encabezado corto');
+  const materias = findAll(findAll(app, (n) => n.className.includes('chips'))[0], (n) => n.tag === 'a').map(textOf);
+  assert.ok(materias.length >= 5 && materias.every((m) => m.length <= 12), 'nombres cortos: ' + materias);
+});
