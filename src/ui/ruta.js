@@ -65,6 +65,16 @@ function viewVideos() {
     h('p', { class: 'muted' }, 'Elige materia y tema. Son videos externos de YouTube, no oficiales; necesitan internet y verlos no cambia tu dominio.'), grupos);
 }
 
+// La nota de un subtema: sus últimas 10 (con 3 ya cuenta).
+const notaSubtema = (a, titulo) => calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === titulo, 3);
+// La del tema es el promedio de sus subtemas con nota, hacia abajo; sin ninguno, la de sus últimas 10. null = aún pocas respuestas.
+function notaTema(a, t) {
+  const ultimas = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+  if (ultimas === null) return null;
+  const notas = filasDeTema(a, t).map((f) => notaSubtema(a, f.titulo)).filter((n) => n !== null);
+  return notas.length ? Math.floor(notas.reduce((s, n) => s + n, 0) / notas.length) : ultimas;
+}
+
 // Un solo estado por tema (Mi ruta y «Por tema»): qué le falta y el botón que lo resuelve. Sin botón = listo.
 // Los errores vencidos se calculan una vez para toda la pantalla.
 function pasosDeTema(volver = '#/ruta') {
@@ -84,10 +94,13 @@ function pasosDeTema(volver = '#/ruta') {
       texto: conErrores(filas.length ? `Te ${faltan.length === 1 ? 'falta' : 'faltan'} ${faltan.length} de ${plural(filas.length, 'subtema', 'subtemas')}` : 'Aún no lo empiezas') };
     if (!temaListo(a, t)) return { ...extra, color: 'en-progreso', texto: conErrores('Aprueba su examen con 80 %'), boton: 'Hacer examen', onclick: () => examenTema(a, t) };
     // La nota de color manda: con menos de 8 no hay «Listo» aunque el examen esté aprobado.
-    const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+    const nota = notaTema(a, t);
     if (nota !== null && nota < 8) {
       // Un solo botón: hasta 5 errores vencidos y el resto de las menos contestadas (primero las que nunca has visto).
-      const fallos = sample(errores, 5), mezcla = [...fallos, ...sample(pool.filter((q) => !fallos.includes(q)), 10 - fallos.length)];
+      // Sale de los subtemas con menos de 8, que son los que bajan el promedio.
+      const flojos = filas.map((f) => f.titulo).filter((s) => (notaSubtema(a, s) ?? 8) < 8);
+      const banco = flojos.length ? A.bank.filter((q) => q.area === a && flojos.includes(q.leccion)) : pool;
+      const fallos = sample(banco.filter((q) => vencidas.has(q.id)), 5), mezcla = [...fallos, ...sample(banco.filter((q) => !fallos.includes(q)), 10 - fallos.length)];
       return { ...extra, corregir: null, baja: true, color: 'en-progreso', texto: conErrores(`Examen aprobado · tu nota es ${nota}, necesitas 8`), boton: 'Subir nota', onclick: practica('Práctica: ' + t, mezcla) };
     }
     // Los errores pendientes no quitan el «Listo»: salen como aviso, con su botón.
@@ -103,7 +116,7 @@ function finDeTema(a, t) {
 const NOTA_TXT = { bien: 'bien', apenas: 'pasando apenas', mal: 'reprobado' };
 const notaChip = (n) => h('span', { class: 'nota ' + colorNota(n), title: `Calificación: ${n} de 10, ${NOTA_TXT[colorNota(n)]}`, 'aria-label': `Calificación ${n} de 10, ${NOTA_TXT[colorNota(n)]}` }, n);
 // «Listo» es la única medida de avance por tema en toda la app.
-const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos; y además su nota de color es 8 o más (con tus últimas 10 preguntas). Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
+const LISTO_TXT = 'Un tema está listo cuando apruebas su examen con 80 % o más (o los de todos sus subtemas), o cuando su diagnóstico sale bien en todos ellos; y además su nota de color es 8 o más (el promedio de sus subtemas, cada uno con sus últimas 10 preguntas). Los errores pendientes no le quitan el «Listo»: salen como aviso para repasarlos. Si lo repruebas en el examen final, vuelve a quedar pendiente.';
 function temasListos(temas) { const paso = pasosDeTema(); return temas.filter(([a, t]) => paso(a, t).listo); }
 const botonPaso = (p, t, cls) => p.href ? h('a', { class: cls, href: p.href, 'data-paso': t }, p.boton) : h('button', { class: cls, 'data-paso': t, onclick: p.onclick }, p.boton);
 // Cuando lo principal es otra cosa, los errores pendientes quedan a un toque.
@@ -135,12 +148,12 @@ function flecha(clave, porDefecto, panel, nombre) {
 function temaDeRuta(a, t, p) {
   const videos = (A.videos || []).filter((v) => v.area === a && v.tema === t), filas = filasDeTema(a, t);
   const nivel = (f) => A.porRepasar && A.porRepasar.get(a + '|' + f.titulo);
-  const nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+  const nota = notaTema(a, t);
   // Cada subtema es un renglón; su lección, examen y video salen al abrirlo.
   const panel = h('div', { class: 'panel-ruta' },
     h('div', { class: 'acciones-tema' }, h('a', { class: 'btn alt chico', href: enlaceTema(a, t) }, 'Abrir tema'), p.listo ? null : botonCorregir(p, 'btn alt chico'), botonDiagTema(a, t),
       videos.filter((v) => !v.leccion).map(enlaceVideo)),
-    filas.map((f) => { const leida = visto(a, f.titulo), suya = calificacion(A.state, A.bank, (q) => q.area === a && q.leccion === f.titulo, 3);
+    filas.map((f) => { const leida = visto(a, f.titulo), suya = notaSubtema(a, f.titulo);
       return h('details', { class: 'sub' },
         h('summary', {}, suya === null ? h('span', { class: 'ok' }, leida ? '✓' : '○') : notaChip(suya), h('span', { class: 'nm' }, f.titulo),
           nivel(f) ? h('span', { class: 'chip ' + (nivel(f) === 'reforzar' ? 'en-progreso' : 'por-reforzar') }, NIVEL_TXT[nivel(f)]) : null),
@@ -225,7 +238,7 @@ async function viewRuta() {
     tieneAvance() ? null : h('p', { class: 'muted' }, 'Ruta provisional: haz el diagnóstico para ajustarla.'),
     h('details', { class: 'ayuda siempre' }, h('summary', {}, 'Cómo leer tu ruta'),
     h('p', { class: 'muted' }, `En cada tema, el botón te lleva a lo que le falta. ${LISTO_TXT} En cada materia, los temas van en el orden en que conviene estudiarlos (lo básico primero; lo listo, al final). Las materias van por lo que más te conviene según su peso en el examen (aproximado).`),
-    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10) con tus últimas 10 preguntas: ',
+    h('p', { class: 'muted' }, 'Calificación de la app (1 a 10): cada subtema con sus últimas 10 preguntas y cada tema con el promedio de sus subtemas. ',
       h('span', { class: 'clave mal' }, 'Rojo, menos de 6: reprobado'), ' ', h('span', { class: 'clave apenas' }, 'Amarillo, 6 o 7: pasando apenas'), ' ', h('span', { class: 'clave bien' }, 'Verde, 8 o más: bien'), ' Sin número: aún faltan preguntas.'),
     h('p', { class: 'muted' }, 'Toca un subtema para ver su examen, su lección y su video. Los videos son externos de YouTube, no oficiales, y necesitan internet.'))),
     h('div', { class: 'ruta-col' },

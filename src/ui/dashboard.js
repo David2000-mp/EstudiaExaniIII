@@ -374,12 +374,12 @@ const medidor = (v, total, de, texto) => h('span', { class: 'medidor' }, h('span
 function mapaTemas(paso) {
   const temas = temasConPreguntas(true), stats = areaStats(A.state, A.bank);
   return h('div', { class: 'graf' }, h('h2', {}, 'Mapa de temas'),
-    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, con tus últimas 10 preguntas distintas): rojo reprobado, amarillo pasando apenas, verde bien.'),
+    h('p', { class: 'muted' }, 'Cuántos subtemas viste y la calificación de cada tema (1 a 10, el promedio de sus subtemas): rojo reprobado, amarillo pasando apenas, verde bien.'),
     ORDEN_AREAS.map((a) => { const suyos = temas.filter(([x]) => x === a); if (!suyos.length) return null;
       const listos = suyos.filter(([, t]) => paso(a, t).listo).length;
       return h('details', { class: 'temario' }, h('summary', {}, AREA_NOMBRE[a], h('small', { class: 'muted' }, `${listos} de ${suyos.length} listos` + (stats[a] && stats[a].respondidas ? ` · ${pct(stats[a].precision)} de aciertos` : ''))),
         h('table', { class: 'apila mapa' }, h('tr', {}, h('th', {}, 'Tema'), h('th', {}, 'Subtemas vistos'), h('th', {}, 'Calificación'), h('th', {}, 'Estado')),
-          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = calificacion(A.state, A.bank, (q) => q.area === a && q.tema === t);
+          suyos.map(([, t]) => { const filas = filasDeTema(a, t), vistos = filas.filter((f) => visto(a, f.titulo)).length, r = aciertosRecientes(A.state, A.bank, a, t), e = estadoGraf(paso(a, t)), nota = notaTema(a, t);
             return h('tr', {}, h('td', {}, rutaPlana(a).includes(t) ? h('a', { href: enlaceTema(a, t) }, t) : 'Transversal · ' + t),
               h('td', { 'data-l': 'Vistos' }, medidor(vistos, filas.length, filas.length, `${vistos} de ${filas.length}`)),
               h('td', { 'data-l': 'Nota' }, nota === null ? h('small', { class: 'muted' }, r.n ? `faltan ${DOMINIO_MIN_RESPUESTAS - r.n}` : '—') : notaChip(nota)),
