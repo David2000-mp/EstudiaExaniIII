@@ -26,7 +26,7 @@ small{font-size:max(var(--chico),.85em)}
 
 /* ---- navegación ---- */
 nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 22px;background:var(--titulo);border-bottom:1px solid var(--titulo)}
-nav b{margin-right:14px;font-size:1.05rem;color:#fff;letter-spacing:.02em}
+.barra>b{color:#fff;font-size:1.1rem;letter-spacing:.02em;white-space:nowrap}
 nav a{color:#cbd5e1;text-decoration:none;padding:7px 13px;border-radius:999px;font-size:.95rem;font-weight:600;transition:.15s}
 nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 nav a:focus-visible{outline-color:#fff!important}
@@ -291,7 +291,6 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   body{font-size:16px;line-height:1.55}
   nav{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:8px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   nav::-webkit-scrollbar{display:none}
-  nav b{display:none}
   nav a{flex:none;white-space:nowrap;padding:10px 15px;scroll-snap-align:start}
   main{padding:16px 14px 80px}
   h1{font-size:1.55rem}
@@ -621,22 +620,17 @@ details.reportar>summary::after{content:none}
 /* buscador de temas, siempre en el menú de arriba */
 .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:var(--titulo)}
 .buscador{position:relative;flex:0 1 210px;min-width:130px;margin-right:12px}
-.buscador .busca-formula{margin:0;width:100%;box-sizing:border-box;min-height:38px;padding:6px 12px}
+.buscador .busca-formula{margin:0;width:100%;box-sizing:border-box;min-height:40px;padding:6px 14px 6px 40px;color:#fff;color-scheme:dark;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 14px center/16px no-repeat}
+.buscador .busca-formula::placeholder{color:#cbd5e1}.buscador .busca-formula:hover{border-color:rgba(255,255,255,.45)}
+.buscador .busca-formula:focus{color:var(--ink);color-scheme:light;border-color:#fff;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b82' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}.buscador .busca-formula:focus::placeholder{color:var(--muted)}
 .hallazgos{position:absolute;right:0;top:calc(100% + 8px);width:min(420px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:0 10px 30px rgba(22,50,79,.25)}
 .buscador:not(:focus-within) .hallazgos{display:none}
 .hallazgos p{margin:0;padding:8px 14px}.hallazgos p:empty,.resultados:empty{display:none}
 .resultados{list-style:none;padding:0;margin:0}
 .resultados a{display:block;min-height:44px;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none}.resultados small{display:block;color:var(--muted)}
-@media(min-width:721px){.barra nav{position:static;flex:1;min-width:0}}
-@media(min-width:721px) and (max-width:1199px){.buscador{flex-basis:150px;min-width:0;margin-right:8px}}
-/* ventana angosta o tableta vertical: el buscador va en su propio renglón para no partir el menú */
-@media(min-width:721px) and (max-width:900px){
-  .barra{flex-wrap:wrap}.barra nav{flex-basis:100%}
-  .buscador{flex:1;margin:0 10px 8px}
-  .tabs{top:104px}.con-texto .texto-fijo{top:112px}
-}
 @media(max-width:720px){
   .barra{padding:8px 10px}
+  .barra>b{display:none}
   .buscador{flex:1;margin:0 52px 0 0}
   .tabs,.examhead{top:54px}
 }
@@ -648,22 +642,31 @@ details.formulas>summary small{color:var(--muted);font-weight:400}
 .formula .expresion{margin:4px 0;font-size:1.15rem;color:var(--primary-d);overflow-wrap:anywhere}
 .formula .muted{margin:4px 0 0;font-size:var(--chico)}
 
-/* ---- menú de arriba: una sola fila y tres grupos ---- */
+/* ---- menú de arriba en pantalla ancha: centrado y en tres grupos; desde 1600 px, todo en una fila ---- */
 @media(min-width:721px){
-  nav{gap:2px}
-  nav a{padding:7px 10px;white-space:nowrap;position:relative}
-  nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:13px}
-  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{content:"";position:absolute;left:-8px;top:22%;height:56%;width:1px;background:rgba(255,255,255,.28)}
+  .barra{display:grid;grid-template-columns:1fr auto;grid-template-areas:"marca busca" "menu menu";gap:8px 16px;padding:10px 24px}
+  .barra>b{grid-area:marca;justify-self:start}
+  .barra nav{grid-area:menu;position:static;justify-content:center;gap:4px;min-width:0;padding:0;border:0}
+  .buscador{grid-area:busca;justify-self:end;width:320px;max-width:100%;margin:0}
+  nav a{padding:8px 14px;white-space:nowrap;position:relative}
+  nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:18px}
+  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{content:"";position:absolute;left:-11px;top:22%;height:56%;width:1px;background:rgba(255,255,255,.25)}
+  .tabs{top:108px}.con-texto .texto-fijo{top:116px}.con-texto .texto-fijo .ctx{max-height:calc(100vh - 156px)}
 }
 @media(min-width:721px) and (max-width:1199px){
-  nav{padding-left:8px!important;padding-right:8px!important;justify-content:center}
-  nav b{display:none}
-  nav a{padding:7px 7px;font-size:var(--chico)}
+  nav a{padding:7px 9px;font-size:var(--chico)}
 }
 @media(min-width:721px) and (max-width:900px){
-  nav a{padding:8px 4px;font-size:var(--chico)}
+  .barra{padding:8px 6px}
+  .barra nav{gap:0}
+  nav a{padding:8px 3px}
   nav a[href="#/lectura"],nav a[href="#/estadisticas"],nav a[href="#/mas"]{margin-left:7px}
-  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{left:-4px}
+  nav a[href="#/lectura"]::before,nav a[href="#/estadisticas"]::before,nav a[href="#/mas"]::before{left:-6px}
+}
+@media(min-width:1600px){
+  .barra{grid-template-columns:1fr auto 1fr;grid-template-areas:"marca menu busca";padding:12px 24px}
+  .buscador{width:100%;max-width:280px}
+  .tabs{top:64px}.con-texto .texto-fijo{top:76px}.con-texto .texto-fijo .ctx{max-height:calc(100vh - 116px)}
 }
 
 /* monitores grandes: las tarjetas usan el ancho; el texto corrido sigue angosto */
@@ -2495,7 +2498,7 @@ const ayuda = (titulo, ...cuerpo) => h('details', { class: 'ayuda', open: !(wind
 function nav(active) {
   const mio = miMenu(), items = [...MENU, ['#/mas', 'Más']];
   const enMas = active === '#/mas' || MAS.some(([href]) => href === active);   // Errores, Anki, Biblioteca y Progreso cuelgan de «Más»
-  return h('nav', {}, h('b', {}, 'Estudia Exani III'),
+  return h('nav', {},
     items.map(([href, t]) => h('a', { href, class: [(href === '#/mas' ? enMas : active === href) ? 'on' : '', href === '#/mas' || mio.includes(href) ? '' : 'solo-pc',
       href === '#/mas' && !mio.includes(active) && MENU.some(([x]) => x === active) ? 'on-movil' : ''].filter(Boolean).join(' ') }, t)));
 }
@@ -2534,7 +2537,7 @@ function buscadorTemas() {
 
 function page(active, ...body) {
   siguePantalla();
-  mount(h('header', { class: 'barra' }, nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
+  mount(h('header', { class: 'barra' }, h('b', {}, 'Estudia Exani III'), nav(active), buscadorTemas()), A.aviso ? h('div', { class: 'aviso' }, A.aviso) : null, h('main', {}, ...body));
 }
 
 // Lección donde repasar una pregunta: la etiquetada (q.leccion) o, si no, el tema oficial si tiene lección.
@@ -5807,7 +5810,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = 'decc711327';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = 'f1b9153f67';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }
