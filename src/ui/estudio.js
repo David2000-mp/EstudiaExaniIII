@@ -35,9 +35,8 @@ function temasAReforzar() {
   const orden = miOrden().map((f) => f.area + '|' + f.tema), pos = (x) => orden.indexOf(x.area + '|' + x.tema);
   const d = temasDebiles(A.state, A.bank).sort((x, y) => pos(x) - pos(y)).slice(0, 5);
   if (!d.length) return A.state.log.length ? '' : h('p', { class: 'muted' }, 'Para saber en qué temas estudiar más, haz el ', h('a', { href: '#/simulacro' }, 'diagnóstico por temas'), '.');
-  return h('section', {}, h('h2', {}, 'Temas a reforzar'),
-    h('p', { class: 'muted' }, 'Según tus últimas respuestas. Cuando mejores, el tema sale de aquí.'),
-    h('ul', {}, d.map((x) => h('li', {}, h('b', {}, x.tema), ` · ${AREA_NOMBRE[x.area]} · ${Math.round(x.precision * 100)} % en lo reciente `, h('a', { class: 'btn alt', href: enlaceTema(x.area, x.tema) }, 'Estudiar')))));
+  return h('section', {}, h('h2', {}, 'Temas a reforzar'), h('div', { class: 'lista-lisa' }, d.map((x) => h('a', { class: 'fila-liga', href: enlaceTema(x.area, x.tema), title: AREA_NOMBRE[x.area] },
+    h('b', {}, x.tema), h('span', { class: 'n' }, `${Math.round(x.precision * 100)} %`)))));
 }
 
 function porPrioridad({ area, tema }) {
@@ -86,20 +85,19 @@ function viewPlan() {
       h('li', {}, h('b', {}, 'Aprende: '), h('a', { href: enlaceTema(a, t) }, 'lee la siguiente lección de este tema')),
       h('li', {}, h('b', {}, 'Practica: '), pool.length ? h('button', { class: 'btn alt', onclick: () => runPractice(sample(pool, 10), { titulo: 'Práctica: ' + t, volver }) }, `${Math.min(10, pool.length)} preguntas`) : 'este tema aún no tiene preguntas'),
       h('li', {}, h('b', {}, 'Examen: '), pool.length >= TEMA_MIN ? h('button', { class: 'btn', 'data-examen': t, onclick: () => examenTema(a, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : `se necesitan ${TEMA_MIN} preguntas y hay ${pool.length}`)),
-      porque ? h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), porque) : null];
+      h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), h('p', { class: 'muted' }, hoy.motivo), porque)];
   }
-  const tarjeta = h('section', { class: 'siguiente plan' }, h('span', { class: 'em' }, 'Hoy'), h('div', {},
-    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), h('p', { class: 'muted' }, hoy.motivo), pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
+  const tarjeta = h('section', { class: 'siguiente plan' }, h('div', {},
+    h('b', {}, 'Tu siguiente paso'), h('div', {}, hoy.titulo), hoy.tipo === 'diagnostico' ? h('p', { class: 'muted' }, hoy.motivo) : null, pasos || hoy.boton(), completarDiagnostico(), estudiarIgual(hoy)));
   const filas = areasConRuta().map((a) => {
     const ts = rutaPlana(a), listos = temasListos(ts.map((t) => [a, t])).length;
     const of = A.temario.find((x) => x.area === a);
-    return h('div', { class: 'arearow area-' + a }, h('span', { class: 'em' }, AREA_ICON[a]),
-      h('div', { class: 'nm' }, h('b', {}, AREA_NOMBRE[a]), h('small', {}, `${listos} de ${ts.length} temas listos` + (of ? ` · ${of.reactivos} reactivos en el examen` : ''))),
-      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })),
-      h('a', { class: 'btn alt', href: `#/aula/aprender/${a}` }, 'Estudiar'));
+    return h('a', { class: 'arearow area-' + a, href: `#/aula/aprender/${a}`, title: AREA_NOMBRE[a] + (of ? ` · ${of.reactivos} reactivos en el examen` : '') },
+      h('b', {}, AREA_CHIP[a]), h('span', { class: 'n' }, `${listos} de ${ts.length} temas listos`),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(listos / ts.length * 100)}%` })));
   });
   paginaEstudio('plan', tarjeta, bannerRepaso(null), temasAReforzar(), h('h2', {}, 'Tu avance por área'),
-    reglaPlegada('¿Cuándo queda listo un tema?', LISTO_TXT), ...filas);
+    h('div', { class: 'lista-lisa' }, filas), reglaPlegada('¿Cuándo queda listo un tema?', LISTO_TXT));
 }
 
 // Bloque 2: Aprender como recorrido: Área › Tema › Lección actual › practicar › siguiente. El temario completo queda plegado.
@@ -123,12 +121,12 @@ function leccionActual(area, t) {
   const filas = filasDeTema(area, t), ultima = (A.ultima || {})[area + '|' + t];
   return filas.find((f) => f.titulo === ultima) || filas.find((f) => !visto(area, f.titulo)) || filas[0];
 }
-function subtemas(area, t) {
-  const filas = filasDeTema(area, t), aqui = leccionActual(area, t);
-  return filas.length ? h('details', { class: 'mas subtemas' }, h('summary', {}, `Subtemas (${filas.length}) · vas en: ${aqui.titulo}`),
-    h('div', {}, filas.map((f) => h('a', { class: 'lec-link' + (f === aqui || f.titulo === aqui.titulo ? ' actual' : ''), href: enlaceLecc(area, t, f.titulo) },
+function subtemas(area, t, extra) {
+  const filas = filasDeTema(area, t), aqui = filas.length ? leccionActual(area, t) : null;
+  return h('details', { class: 'mas subtemas' }, h('summary', {}, filas.length ? `${plural(filas.length, 'subtema', 'subtemas')} y opciones` : 'Opciones'), extra,
+    filas.length ? h('div', {}, filas.map((f) => h('a', { class: 'lec-link' + (f.titulo === aqui.titulo ? ' actual' : ''), href: enlaceLecc(area, t, f.titulo) },
       h('span', { class: 'ok' }, visto(area, f.titulo) ? '✓' : '○'), h('span', { class: 'nm' }, f.titulo),
-      f.titulo === aqui.titulo ? h('span', { class: 'chip en-progreso' }, 'Vas aquí') : null)))) : null;
+      f.titulo === aqui.titulo ? h('span', { class: 'chip en-progreso' }, 'Vas aquí') : null))) : null);
 }
 
 // Agrupa las lecciones de profundización por su campo «grupo» (si lo tienen), respetando el orden.
@@ -175,7 +173,9 @@ function viewAprender(areaPedida, tema, leccion) {
   }
   estudiando(f ? { clave: `leccion|${area}|${t}|${f.titulo}`, tipo: 'leccion', area, tema: t, sub: f.titulo } : null);
   const m = estadoTema(area, t);
-  const temario = h('details', { class: 'temario' }, h('summary', {}, 'Ver temario'),
+  const temario = h('details', { class: 'temario' }, h('summary', {}, 'Temario y opciones'),
+    h('p', { class: 'muted' }, 'Práctica: ' + (!m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${temasListos([[area, t]]).length ? 'listo' : 'aún no está listo'}`)),
+    h('div', { class: 'row opciones-tema' }, h('button', { class: 'btn alt chico', onclick: () => popupRutaTema(area, t, true) }, 'Ver ruta del tema'), botonDiagTema(area, t)),
     rutaArea(area).map(([nombre, temas], k) => h('div', {}, h('div', { class: 'etapa' }, `Etapa ${k + 1} · ${nombre}`),
       temas.map((tm) => {
         const fs = filasDeTema(area, tm), n = fs.filter((x) => leida(tm, x)).length;
@@ -191,7 +191,6 @@ function viewAprender(areaPedida, tema, leccion) {
           fs.length ? null : h('a', { class: 'lec-link', href: enlaceTema(area, tm) }, h('span', { class: 'nm' }, 'Sin lección escrita: estudia en la Biblioteca y practica')));
       }))));
 
-  const practica = !m.respondidas ? 'sin intentos' : `${plural(m.respondidas, 'intento', 'intentos')} · ${temasListos([[area, t]]).length ? 'listo' : 'aún no está listo'}`;
   const vistas = filas.filter((x) => leida(t, x)).length;
   const nTema = nPreguntas(area, t);
   const examenBoton = (cls) => nTema >= TEMA_MIN ? h('button', { class: cls, 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, nTema)})`) : null;
@@ -248,10 +247,7 @@ function viewAprender(areaPedida, tema, leccion) {
   }
 
   paginaEstudio('aprender', chipsArea('aprender', area),
-    h('div', { class: 'leccionhead area-' + area }, h('span', { class: 'em' }, AREA_ICON[area]),
-      h('div', { class: 'grow' }, h('h2', {}, t),
-        h('div', { class: 'indicadores' }, h('span', {}, `Subtemas vistos: ${vistas}/${filas.length}`), h('span', {}, `Práctica: ${practica}`)),
-        h('button', { class: 'btn alt chico', onclick: () => popupRutaTema(area, t, true) }, 'Ver ruta del tema'), ' ', botonDiagTema(area, t))),
+    h('div', { class: 'tema-cab' }, h('h2', {}, t), h('span', { class: 'n' }, `Subtemas vistos: ${vistas}/${filas.length}`)),
     temario, articulo, h('details', { class: 'fuentes' }, h('summary', {}, '¿Por qué este tema?'), cajaPorQue(area, t)));
   popupDiagnostico(area).then(() => popupRutaTema(area, t));
 }
@@ -275,14 +271,14 @@ function viewPracticarTemas(areaPedida) {
         : p.boton !== 'Hacer examen' ? h('button', { class: 'btn alt', 'data-examen': t, onclick: () => examenTema(area, t) }, `Examen del tema (${Math.min(TEMA_MAX, pool.length)})`) : null,
       h('a', { class: 'btn alt', href: enlaceTema(area, t) }, 'Abrir tema')];
     return h('div', { class: 'prow' },
-      h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, h('b', {}, p.texto)), h('small', {}, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`)),
+      h('div', { class: 'nm' }, h('b', {}, t), h('small', {}, p.texto)),
       p.listo ? h('span', { class: 'chip dominado' }, '✓ Listo') : null,
-      h('div', { class: 'row' }, principal, h('details', { class: 'mas' }, h('summary', {}, 'Más opciones'), h('div', { class: 'row' }, otras))),
-      subtemas(area, t));
+      h('div', { class: 'principal' }, principal),
+      subtemas(area, t, [h('p', { class: 'muted' }, `${plural(pool.length, 'pregunta disponible', 'preguntas disponibles')} · ${plural(m.respondidas, 'intento', 'intentos')}`), h('div', { class: 'row' }, otras)]));
   });
   paginaEstudio('practicar', chipsArea('practicar', area),
-    due.length ? h('p', { class: 'aviso-rec' }, `Tienes ${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir. `, h('a', { class: 'btn alt', href: '#/errores' }, 'Ir al laboratorio de errores')) : null,
-    reglaPlegada('¿Cómo funciona?', 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT), h('div', { class: 'filas' }, filas));
+    due.length ? h('p', { class: 'aviso-fino' }, h('a', { href: '#/errores' }, `${plural(due.length, 'pregunta fallada', 'preguntas falladas')} por corregir`)) : null,
+    h('div', { class: 'filas' }, filas), reglaPlegada('¿Cómo funciona?', 'Practicar te corrige en cada pregunta; el examen del tema no te ayuda hasta el final y, con 80 % o más, marca el tema como visto; el diagnóstico del tema marca los subtemas que ya sabes. ' + LISTO_TXT));
 }
 
 // Mapa: el temario como árbol Área › Tema › Subtema/lección, con lecciones, preguntas, tarjetas y aciertos en cada rama.
@@ -327,7 +323,7 @@ function viewMapa() {
     return h('details', { class: 'mnodo', open: a === (areasConRuta()[0]) },
       h('summary', {}, fila(1, AREA_NOMBRE[a], { lec: temas.reduce((n, t) => { const l = A.lecciones[a + '|' + t] || {}; return n + (l.profundizacion || []).length; }, 0), preg: pa, tarj: ta.length, enlace: `#/aula/aprender/${a}` })), ...ramas, filaMixta);
   });
-  paginaEstudio('mapa', h('p', { class: 'muted' }, 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
+  paginaEstudio('mapa', reglaPlegada('¿Cómo leer el mapa?', 'Todo el temario en un árbol. Columnas: lecciones · preguntas · tarjetas de Anki · preguntas ya contestadas. Toca un nombre para abrir su lección; Practicar toma 10 preguntas de esa rama.'),
     h('div', { class: 'mhead' }, h('span', {}), h('span', {}, 'Lec.'), h('span', {}, 'Preg.'), h('span', {}, 'Tarj.'), h('span', {}, 'Hechas'), h('span', {})), h('div', { class: 'mapa' }, arbol));
 }
 
@@ -352,8 +348,8 @@ const cuentaCola = (area) => { const now = Date.now(), srs = A.tarjetaSrs || {};
 
 function bannerRepaso(area) {
   const c = cuentaCola(area);
-  return h('div', { class: 'repasobanner' }, h('div', {}, h('b', {}, 'Tarjetas de hoy (recordar contenido): '), `${c.vencidas} vencidas · ${Math.min(10, c.nuevas)} nuevas para hoy · ${c.nuevas} disponibles`),
-    h('a', { class: 'btn', href: '#/aula/repaso' + (area ? '/' + area : '') }, c.vencidas + c.nuevas ? 'Repasar ahora' : 'Ver repaso'));
+  return h('div', { class: 'repasobanner' }, h('div', {}, h('b', {}, 'Tarjetas de hoy: '), (c.vencidas ? `${c.vencidas} vencidas · ` : '') + `${Math.min(10, c.nuevas)} nuevas`),
+    h('a', { class: 'btn alt', href: '#/aula/repaso' + (area ? '/' + area : '') }, c.vencidas + c.nuevas ? 'Repasar' : 'Ver repaso'));
 }
 
 // Por qué este tema va aquí en la ruta, y de cuál viene.
@@ -414,10 +410,11 @@ function viewRepaso(areaPedida) {
   const chips = h('div', { class: 'row chips materias' }, h('a', { class: 'btn' + (area ? ' alt' : ''), href: '#/aula/repaso' }, 'Todas'),
     areasConRuta().map((a) => h('a', { class: 'btn' + (a === area ? '' : ' alt'), href: '#/aula/repaso/' + a }, AREA_CHIP[a])));
   paginaEstudio('repaso', chips,
-    h('p', {}, 'Repaso espaciado, como en Anki: ves la pregunta, intentas recordar, muestras la respuesta y dices qué tan bien la sabías. Lo que fallas vuelve en minutos; lo que dominas, en días y luego semanas.'),
-    h('div', { class: 'grid' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar hoy'), h('div', { class: 'tile' }, h('big', {}, Math.min(10, c.nuevas)), `nuevas para hoy · ${c.nuevas} disponibles`), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),
+    h('div', { class: 'grid resumen tres' }, h('div', { class: 'tile' }, h('big', {}, c.vencidas), 'por repasar'), h('div', { class: 'tile' }, h('big', {}, Math.min(10, c.nuevas)), 'nuevas hoy'), h('div', { class: 'tile' }, h('big', {}, c.total - c.nuevas), 'ya vistas')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => runRepaso(lista(10), { titulo: 'Repaso' + (area ? ': ' + AREA_NOMBRE[area] : '') }) }, 'Empezar (repasos + 10 nuevas)'),
       h('button', { class: 'btn alt', onclick: () => runRepaso(lista(0), { titulo: 'Solo repasos' }) }, 'Solo repasos vencidos'),
       h('button', { class: 'btn alt', onclick: () => runRepaso(colaImagen(area), { titulo: 'Tarjetas con imagen' }) }, 'Tarjetas con imagen')),
-    h('p', { class: 'muted' }, 'Las nuevas siguen el orden de la ruta de estudio, para que veas primero teoría y después tips, problemas y fórmulas de cada tema.'));
+    h('details', { class: 'ayuda siempre' }, h('summary', {}, '¿Cómo funciona?'),
+      h('p', { class: 'muted' }, 'Repaso espaciado, como en Anki: ves la pregunta, intentas recordar, muestras la respuesta y dices qué tan bien la sabías. Lo que fallas vuelve en minutos; lo que dominas, en días y luego semanas.'),
+      h('p', { class: 'muted' }, `Hay ${c.nuevas} tarjetas nuevas disponibles. Siguen el orden de la ruta de estudio, para que veas primero teoría y después tips, problemas y fórmulas de cada tema.`)));
 }

@@ -1979,3 +1979,36 @@ test('subir_nota_mezcla_hasta_5_errores_con_preguntas_sin_contestar_y_es_el_unic
   assert.equal(usadas.filter((id) => falladas.includes(id)).length, 5, 'hasta 5 errores');
   assert.equal(usadas.filter((id) => !contestadas.includes(id)).length, 5, 'el resto, sin contestar');
 });
+
+test('estudiar_queda_en_renglones_y_con_poco_texto', async () => {
+  const { app, render, A } = await boot();
+  A('A.aviso = ""');
+  const aLaVista = (n) => (n.nodeType === 3 ? n.text : n.tag === 'details' && n.attrs.open === undefined ? '' : n.children.map(aLaVista).join(' '));
+  const pantalla = () => aLaVista(findAll(app, (n) => n.tag === 'main')[0]);
+  const plegado = () => findAll(app, (n) => n.tag === 'details' && n.attrs.open === undefined);
+  // Seis fallos en un tema: hay errores vencidos y un tema a reforzar.
+  A(`globalThis.__m = A.bank.filter((q) => q.area === 'metodologia').slice(0, 6);
+     A.state = { intentos: Object.fromEntries(__m.map((q) => [q.id, { aciertos: 0, errores: 1, proximoRepaso: 1, nivel: 0 }])),
+       log: __m.map((q, i) => ({ id: q.id, correcta: false, ms: 1, now: i + 1 })) }`);
+  await render('#/aula');
+  assert.doesNotMatch(pantalla(), /Ya vencieron|disponibles|Según tus últimas respuestas/, 'Plan sin explicaciones');
+  const renglones = findAll(app, (n) => n.className.startsWith('arearow') || n.className === 'fila-liga');
+  assert.ok(renglones.length >= 6, 'materias y temas a reforzar en renglones');
+  for (const r of renglones) { assert.equal(r.tag, 'a', 'se toca el renglón'); assert.equal(findAll(r, (n) => n.className.startsWith('btn')).length, 0, 'sin botones dentro'); }
+
+  await render('#/aula/aprender/matematico');
+  assert.doesNotMatch(pantalla(), /Práctica: \d|Ver ruta del tema|Diagnóstico/, 'las opciones del tema llegan cerradas');
+  const temario = plegado().find((d) => d.className === 'temario');
+  assert.ok(findAll(temario, (n) => n.attrs['data-diagtema']).length, 'el diagnóstico está en las opciones');
+
+  await render('#/aula/practicar/matematico');
+  assert.doesNotMatch(pantalla(), /preguntas disponibles|Más opciones|Examen del tema/, 'cada tema: nombre, estado y un botón');
+  for (const fila of findAll(app, (n) => n.className === 'prow')) assert.equal(fila.children.filter((c) => c.tag === 'details').length, 1, 'un solo desplegable');
+
+  await render('#/aula/repaso');
+  assert.doesNotMatch(pantalla(), /como en Anki/);
+  assert.match(plegado().map(textOf).join(' '), /como en Anki/);
+
+  await render('#/aula/mapa');
+  assert.doesNotMatch(pantalla(), /Todo el temario en un árbol/);
+});
