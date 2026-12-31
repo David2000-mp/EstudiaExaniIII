@@ -51,7 +51,7 @@ function atajoDeTeclado(e, raiz = document.getElementById('app')) {
   if (document.querySelector && document.querySelector('.popup-fondo')) return;
   if (e.key === 'Escape') {   // cierra el desplegable del menú abierto con el teclado
     const foco = document.activeElement;
-    if (foco && foco.closest && foco.closest('.grupo')) foco.blur();
+    if (foco && foco.closest && foco.closest('.menu-grupo')) foco.blur();
     return;
   }
   if (e.key === '/') {
@@ -175,7 +175,7 @@ function nav(active) {
       href === '#/mas' && enMenu && !mio.includes(active) ? 'on-movil' : '', href === '#/mas' && enMenu && !MENU_PC.includes(active) ? 'on-pc' : ''].filter(Boolean).join(' ') }, t);
       if (!sub[href]) return opcion;
       opcion.addEventListener('click', (e) => eligeOpcion(e, href));
-      return h('div', { class: 'grupo' }, opcion, h('div', { class: 'sub' }, sub[href].map(([x, texto]) => h('a', { class: 'sub-a', href: x, onclick: suelta }, texto))));
+      return h('div', { class: 'menu-grupo' }, opcion, h('div', { class: 'menu-lista' }, sub[href].map(([x, texto]) => h('a', { class: 'sub-a', href: x, onclick: suelta }, texto))));
     }));
 }
 function viewMas() {
