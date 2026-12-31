@@ -1960,3 +1960,22 @@ test('el_inicio_es_minimalista_y_lo_secundario_llega_plegado', async () => {
   assert.ok(areas.length >= 5);
   for (const a of areas) assert.ok(textOf(a).length <= 40, 'área en pocas palabras: ' + textOf(a));
 });
+
+test('subir_nota_mezcla_hasta_5_errores_con_preguntas_sin_contestar_y_es_el_unico_boton', async () => {
+  const { A } = await boot();
+  A(`filasDeTema('redaccion', 'Ortográfica').forEach((f) => A.vistos.set('redaccion|' + f.titulo, 1)); A.aprobados.add('redaccion|Ortográfica'); fijaAprobados(A.aprobados)`);
+  // 3 de 10 bien: nota 3 y 7 errores vencidos.
+  A(`globalThis.__pool = A.bank.filter((q) => q.area === 'redaccion' && q.tema === 'Ortográfica');
+     A.state = { intentos: Object.fromEntries(__pool.slice(0, 10).map((q, i) => [q.id, { aciertos: i < 3 ? 1 : 0, errores: i < 3 ? 0 : 1, proximoRepaso: i < 3 ? null : 1, nivel: 0 }])),
+       log: __pool.slice(0, 10).map((q, i) => ({ id: q.id, correcta: i < 3, ms: 1, now: i + 1 })) };
+     runPractice = (qs) => { globalThis.__usadas = qs.map((q) => q.id); };
+     globalThis.__paso = pasosDeTema()('redaccion', 'Ortográfica')`);
+  assert.ok(A('__pool.length') >= 15, 'hay preguntas sin contestar de sobra');
+  assert.equal(A('__paso.boton'), 'Subir nota');
+  assert.equal(A('botonCorregir(__paso, "btn")'), null, 'un solo botón');
+  A('__paso.onclick()');
+  const usadas = [...A('__usadas')], contestadas = [...A('__pool.slice(0, 10).map((q) => q.id)')], falladas = contestadas.slice(3);
+  assert.equal(new Set(usadas).size, 10);
+  assert.equal(usadas.filter((id) => falladas.includes(id)).length, 5, 'hasta 5 errores');
+  assert.equal(usadas.filter((id) => !contestadas.includes(id)).length, 5, 'el resto, sin contestar');
+});
