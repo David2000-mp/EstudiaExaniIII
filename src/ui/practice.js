@@ -36,7 +36,7 @@ function runPractice(preguntas, { titulo, volver, alTerminar, sinAyuda = false, 
     }
     const q = preguntas[i];
     const caja = texto && texto.children[0], pos = caja ? caja.scrollTop : 0;   // el pasaje no pierde el sitio al redibujar
-    page(seccion, h('h1', {}, titulo), ...conTexto(h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
+    page(seccion, h('h1', { class: 'titulo-q' }, titulo), ...conTexto(h('p', { class: 'muted' }, `Pregunta ${i + 1} de ${preguntas.length}`),
       questionView(q, { seleccion: sel, sinTexto: !!texto, revelar: !sinAyuda && sel !== null, onSelect: async (l) => {
         if (!sinAyuda && sel !== null) return;
         sel = l;
