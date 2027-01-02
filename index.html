@@ -89,6 +89,9 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .marca{transform:translate(-50%,-135%);font-weight:700;background:var(--card);padding:0 4px;border-radius:4px}
 .marca.fin{transform:translate(-100%,-135%)}
 .eje-x{display:flex;justify-content:space-between;margin:8px 8px 0 38px;font-size:var(--chico);color:var(--muted)}
+/* Elegir un día: raya sobre la gráfica, lo que dice ese día y el control para moverse. */
+.lineas .plano{touch-action:pan-y;cursor:crosshair}.regla{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--primary);opacity:.35;pointer-events:none}
+.leido{display:block;margin:12px 8px 4px;font-weight:700;min-height:2.8em;text-wrap:balance}.lineas input[type=range]{display:block;width:calc(100% - 46px);margin:0 8px 6px 38px;min-height:32px;accent-color:var(--primary)}
 .leyenda i.l-real,.leyenda i.l-sigue,.leyenda i.l-otro{width:22px;vertical-align:middle}.leyenda i.l-real{background:var(--primary);height:3px}.leyenda i.l-sigue{background:repeating-linear-gradient(90deg,var(--primary) 0 4px,transparent 4px 7px);height:3px}.leyenda i.l-otro{background:repeating-linear-gradient(90deg,#94a3b8 0 2px,transparent 2px 5px);height:3px}
 .e-listo{background:#15803d;color:#fff}.e-progreso{background:var(--warn);color:#1f2937}.e-corregir{background:var(--bad);color:#fff}.e-nuevo{background:var(--line);color:var(--titulo)}
 .pila{display:flex;gap:2px;height:28px}.pila span{min-width:26px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-weight:700;font-size:.9rem}
@@ -106,7 +109,7 @@ select:focus,input:focus{outline:3px solid var(--primary-soft);border-color:var(
 .hbar small{display:block;color:var(--muted)}.hbar em{font-style:normal;font-weight:700;text-align:right}
 .hbar .bar{position:relative}.hbar .bar b{position:absolute;top:0;bottom:0;width:2px;margin-left:-2px;background:var(--titulo)}.hbar .bar.lento i{background:var(--bad)}
 details.temario>summary small{display:block;font-weight:500}
-.tabs.cuatro{display:grid;width:auto;grid-template-columns:repeat(4,1fr);gap:6px}.tabs.cuatro .btn{justify-content:center;padding-left:4px;padding-right:4px}
+.tabs.cinco{display:grid;width:auto;grid-template-columns:repeat(5,1fr);gap:6px}.tabs.cinco .btn{justify-content:center;padding-left:4px;padding-right:4px}
 .medidor{display:inline-flex;align-items:center;gap:8px}.medidor .bar{width:110px;position:relative}.medidor em{font-style:normal;font-size:var(--chico);white-space:nowrap}
 table.mapa{width:100%}.mapa th:first-child{width:40%}.mapa th:nth-child(2),.mapa th:nth-child(3){width:22%}
 .nota{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;font-weight:750;font-size:.9rem}
@@ -532,6 +535,7 @@ details.ayuda>summary::after{content:none}
   h2{margin:1.2em 0 .5em}
   /* Aula: las cinco pestañas caben y el título repetido no ocupa sitio */
   .tabs.bloques{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;overflow:visible;margin:0 0 8px}
+  .tabs.cinco{gap:2px}.tabs.cinco .btn{padding-left:2px;padding-right:2px;font-size:var(--chico)}
   .tabs.bloques .btn{justify-content:center;padding:6px 2px;font-size:var(--chico)}
   .tabs.bloques .btn:not(.alt){box-shadow:none}
   main>h1:has(+.tabs.bloques){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -728,6 +732,7 @@ a[href="#/estadisticas/resumen"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http:
 a[href="#/estadisticas/mejora"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
 a[href="#/estadisticas/ritmo"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l3-8 4 16 3-8h4'/%3E%3C/svg%3E")}
 a[href="#/estadisticas/temas"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6v.01M4 12v.01M4 18v.01'/%3E%3C/svg%3E")}
+a[href="#/estadisticas/datos"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/%3E%3C/svg%3E")}
 a[href="#/estadisticas/colmex"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4h13l-2.5 4.5L18 13H5'/%3E%3C/svg%3E")}
 a[href="#/practica"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h4l8 10h4M4 17h4l8-10h4M18 4l3 3-3 3M18 14l3 3-3 3'/%3E%3C/svg%3E")}
 a[href="#/lectura"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6C10 4.5 7 4 4 4.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6v14'/%3E%3C/svg%3E")}
@@ -1795,6 +1800,42 @@ const diaRelativo = (t, now) => Math.round((new Date(t).setHours(12, 0, 0, 0) - 
     return { nombre: e.nombre, puntos: lleno < fin ? [[now, dominados], [lleno, total], [fin, total]] : [[now, dominados], [fin, alFinal]] };
   });
   return { ini, fin, hayExamen, real, escenarios };
+}
+
+// Lo dominado día por día: lo que llevabas al terminar cada día y, desde hoy, lo que llevarías en cada escenario de la curva.function diaPorDia(r, c, now) {
+  const mediodia = (t) => new Date(t).setHours(12, 0, 0, 0), filas = [];
+  for (let t = mediodia(c.ini); t < mediodia(now); t += DIA) {
+    const n = r.logrados.filter((x) => x < new Date(t).setHours(24, 0, 0, 0)).length;
+    filas.push({ t, n: [n, n, n], futuro: false });
+  }
+  const en = (puntos, t) => {
+    const i = puntos.findIndex(([x]) => x >= t);
+    if (i <= 0) return puntos[i ? puntos.length - 1 : 0][1];
+    const [x0, y0] = puntos[i - 1], [x1, y1] = puntos[i];
+    return y0 + (y1 - y0) * (t - x0) / (x1 - x0);
+  };
+  for (let i = 0; i <= Math.ceil((c.fin - now) / DIA); i++) {
+    const t = Math.min(c.fin, now + i * DIA);
+    filas.push({ t, n: c.escenarios.map((e) => en(e.puntos, t)), futuro: i > 0 });
+  }
+  return filas;
+}
+
+const HORAS = [['Madrugada', 6], ['Mañana', 12], ['Tarde', 19], ['Noche', 24]];
+const NIVELES = [['basica', 'Básica'], ['intermedia', 'Intermedia'], ['avanzada', 'Avanzada']];
+// Cuentas sobre lo que ya está guardado de cada respuesta: cuándo, cuánto tardaste y si la acertaste.function resumenDatos({ log, bank }) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set();
+  const filas = [...log].sort((a, b) => a.now - b.now).map((e) => { const nueva = !vistas.has(e.id); vistas.add(e.id); return { ...e, nueva }; });
+  const cuenta = (nombre, es) => ({ nombre, n: es.length, ok: es.filter((e) => e.correcta).length });
+  const grupos = (nombres, de) => nombres.map(([k, nombre]) => cuenta(nombre, filas.filter((e) => de(e) === k))).filter((g) => g.n);
+  const tiempo = (e) => Math.min(e.ms || 0, TOPE_PREGUNTA);
+  const segundos = (ok) => { const t = filas.filter((e) => e.correcta === ok && e.ms > 0).map(tiempo); return t.length ? Math.round(mediana(t) / 1000) : null; };
+  return { total: filas.length, distintas: vistas.size, horas: suma(filas.map(tiempo)) / 3600000,
+    dias: [...agrupa(filas, (e) => diaTexto(e.now)).values()].map((es) => ({ t: es[0].now, ...cuenta('', es), ms: suma(es.map(tiempo)) })),
+    franjas: grupos(HORAS.map(([n]) => [n, n]), (e) => HORAS.find(([, h]) => new Date(e.now).getHours() < h)[0]),
+    dificultad: grupos(NIVELES, (e) => (preg.get(e.id) || {}).dificultad),
+    vez: grupos([[true, 'Primera vez que la ves'], [false, 'Ya la habías visto']], (e) => e.nueva),
+    segBien: segundos(true), segMal: segundos(false) };
 }
 
 ;
@@ -3117,19 +3158,34 @@ function graficaExamenes(hist) {
 }
 
 // Líneas en SVG: x entre ini y fin, y de 0 a tope (se rotula en %). Solo entran números calculados.
-function graficaLineas({ ini, fin, tope, hoy, series, puntos = [], marcas, pie, aria }) {
+// «dias»: [[momento, texto]] para leer cualquier día con el control de abajo o pasando el dedo por la gráfica.
+function graficaLineas({ ini, fin, tope, hoy, series, puntos = [], marcas, pie, aria, dias = [], inicial = 0 }) {
   const x = (t) => ((t - ini) / (fin - ini) * 100).toFixed(2), y = (n) => (100 - n / tope * 100).toFixed(2);
   const dibujo = h('div', { class: 'lienzo' });
   dibujo.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
     + [0, 50, 100].map((g) => `<line class="guia" x1="0" x2="100" y1="${g}" y2="${g}"/>`).join('')
     + `<line class="guia hoy" x1="${x(hoy)}" x2="${x(hoy)}" y1="0" y2="100"/>`
-    + puntos.map(([t, n]) => `<line class="punto" x1="${x(t)}" x2="${x(t)}" y1="${y(n)}" y2="${y(n)}"/>`).join('')
-    + series.map(([cls, p]) => `<polyline class="${cls}" points="${p.map(([t, n]) => `${x(t)},${y(n)}`).join(' ')}"/>`).join('') + '</svg>';
+    + series.map(([cls, p]) => `<polyline class="${cls}" points="${p.map(([t, n]) => `${x(t)},${y(n)}`).join(' ')}"/>`).join('')
+    + puntos.map(([t, n]) => `<line class="punto" x1="${x(t)}" x2="${x(t)}" y1="${y(n)}" y2="${y(n)}"/>`).join('') + '</svg>';
   const etiqueta = (cls, left, top, texto) => h('span', { class: cls, style: `left:${left}%;top:${top}%` }, texto);
-  return h('div', { class: 'lineas', role: 'img', 'aria-label': aria },
-    h('div', { class: 'plano' }, dibujo, [100, 50, 0].map((n) => etiqueta('eje-y', 0, 100 - n, n + ' %')),
-      marcas.filter(Boolean).map(([cls, t, n, texto]) => etiqueta(cls, x(t), y(n), texto))),
-    h('div', { class: 'eje-x' }, pie.map((t) => h('span', {}, t))));
+  const plano = h('div', { class: 'plano', role: 'img', 'aria-label': aria }, dibujo, [100, 50, 0].map((n) => etiqueta('eje-y', 0, 100 - n, n + ' %')),
+    marcas.filter(Boolean).map(([cls, t, n, texto]) => etiqueta(cls, x(t), y(n), texto)));
+  const caja = h('div', { class: 'lineas' }, plano, h('div', { class: 'eje-x' }, pie.map((t) => h('span', {}, t))));
+  if (dias.length < 2) return caja;
+  const regla = h('span', { class: 'regla' }), leido = h('output', { class: 'leido' });
+  const ver = (i) => { const [t, texto] = dias[Math.max(0, Math.min(dias.length - 1, i))]; regla.setAttribute('style', `left:${x(t)}%`); leido.replaceChildren(texto); };
+  const barra = h('input', { type: 'range', min: 0, max: dias.length - 1, value: inicial, 'aria-label': 'Elegir el día', oninput: (e) => ver(Number(e.target.value)) });
+  const apunta = (e) => {
+    const r = plano.getBoundingClientRect(), t = ini + (e.clientX - r.left) / r.width * (fin - ini);
+    const i = dias.reduce((m, d, j) => (Math.abs(d[0] - t) < Math.abs(dias[m][0] - t) ? j : m), 0);
+    barra.value = i; ver(i);
+  };
+  plano.addEventListener('pointermove', apunta);
+  plano.addEventListener('pointerdown', apunta);
+  plano.append(regla);
+  caja.append(leido, barra);
+  ver(inicial);
+  return caja;
 }
 
 const puntosSem = (v) => Math.abs(v) < 1 ? 'se mantienen' : `${v > 0 ? 'suben' : 'bajan'} ${Math.round(Math.abs(v))} puntos por semana`;
@@ -3149,15 +3205,20 @@ function graficaAciertos(m, fecha) {
   const frase = g.fiable
     ? `${cuando} acertarías cerca de ${Math.round(g.al)} % de las preguntas de la app (entre ${Math.round(g.bajo)} % y ${Math.round(g.alto)} %). ${cambio}`
     : `Todavía no se puede pronosticar cuánto acertarás: con tus datos, cualquier número sería poco confiable. ${cambio}`;
-  // Sin pronóstico solo se ven tus días (y la recta si la tendencia es clara).
-  const series = g.fiable ? [['otro', linea(0, m.hasta, -1)], ['otro', linea(0, m.hasta, 1)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]]
-    : g.claro ? [['real', linea(primero, 0, 0)]] : [];
+  // Tus días van unidos. La tendencia (punteada) solo sale si es clara o si alcanza para pronosticar.
+  const puntos = m.dias.map((d) => [en(d.x), d.pct]);
+  const series = [...(g.fiable ? [['otro', linea(0, m.hasta, -1)], ['otro', linea(0, m.hasta, 1)], ['sigue', linea(primero, m.hasta, 0)]]
+    : g.claro ? [['sigue', linea(primero, 0, 0)]] : []), ['real', puntos]];
+  const dias = m.dias.map((d) => [en(d.x), `${diaCorto(en(d.x))}: ${Math.round(d.pct)} % de aciertos (${Math.round(d.pct * d.n / 100)} de ${d.n}).`])
+    .concat(g.fiable ? linea(1, m.hasta, 0).map(([t, v], i) => [t, `${diaCorto(t)}: acertarías cerca de ${Math.round(v)} % (entre ${Math.round(linea(i + 1, i + 1, -1)[0][1])} y ${Math.round(linea(i + 1, i + 1, 1)[0][1])} %).`]) : []);
   return h('div', { class: 'graf' }, titulo, h('p', {}, h('b', {}, frase)),
     graficaLineas({ ini: en(primero), fin: en(g.fiable ? m.hasta : 0), tope: 100, hoy: en(0), aria: frase, series,
-      puntos: m.dias.map((d) => [en(d.x), d.pct]),
+      puntos, dias, inicial: m.dias.length - 1,
       marcas: g.fiable ? [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]] : [],
       pie: [diaCorto(en(primero)), g.fiable ? (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta)) : 'Hoy'] }),
-    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días.`
+    h('ul', { class: 'leyenda' }, [['real', 'Tus días'], g.fiable || g.claro ? ['sigue', 'Tendencia'] : null, g.fiable ? ['otro', 'Margen'] : null]
+      .filter(Boolean).map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
+    h('p', { class: 'muted' }, `Cada punto es un día con 5 respuestas o más. Regresión lineal con ${g.recta.n} días.`
       + (g.fiable ? ' El rango supone que sigues al mismo ritmo y contiene tu nivel real unas 8 de cada 10 veces.' : '')
       + ' Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.'));
 }
@@ -3267,7 +3328,7 @@ function graficaProyeccion(r, fecha) {
   if (!total) return null;
   const titulo = h('h2', {}, 'Tu predicción');
   if (!dominados) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, 'Aquí verás la gráfica cuando domines tu primer subtema: aprueba un examen o haz un diagnóstico.'));
-  const c = curvaRitmo(r, fecha, Date.now()), [bajo, medio, alto] = c.escenarios, hoy = c.real[c.real.length - 1][0];
+  const ahora = Date.now(), c = curvaRitmo(r, fecha, ahora), [bajo, medio, alto] = c.escenarios, hoy = c.real[c.real.length - 1][0];
   const por = (n) => Math.round(n / total * 100);
   const final = (e) => e.puntos[e.puntos.length - 1][1];
   const dia = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
@@ -3277,18 +3338,26 @@ function graficaProyeccion(r, fecha) {
     : `${cuando} tendrás cerca de ${por(final(medio))} % del temario dominado (${Math.round(final(medio))} de ${total} subtemas) si sigues a tu ritmo.`
       + (por(final(bajo)) === por(final(alto)) ? '' : ` Entre ${por(final(bajo))} % y ${por(final(alto))} % si bajas o subes 30 %.`)
       + (c.hayExamen && termina && termina < c.fin ? ` Terminarías el ${dia(termina)}.` : '');
+  const filas = diaPorDia(r, c, ahora), iHoy = filas.filter((f) => f.t < ahora).length;
+  const de = (n) => `${por(n)} % (${Math.round(n)} de ${total} subtemas)`;
+  const lee = (f, i) => i === iHoy ? `Hoy, ${diaCorto(f.t)}: llevas ${de(f.n[1])}.`
+    : !f.futuro ? `${diaCorto(f.t)}: llevabas ${de(f.n[1])}.`
+      : `${diaCorto(f.t)}: llevarías ${de(f.n[1])}` + (por(f.n[0]) === por(f.n[2]) ? '.' : `, entre ${por(f.n[0])} % y ${por(f.n[2])} %.`);
   return h('div', { class: 'graf' }, titulo,
     h('p', {}, h('b', {}, frase)),
     graficaLineas({ ini: c.ini, fin: c.fin, tope: total, hoy, aria: `Hoy ${por(dominados)} % del temario dominado. ${frase}`,
       series: [['otro', bajo.puntos], ['otro', alto.puntos], ['sigue', medio.puntos], ['real', c.real]],
       marcas: [['marca', hoy, dominados, `Hoy ${por(dominados)} %`], r.ritmo ? ['marca fin', c.fin, final(medio), `${por(final(medio))} %`] : null],
-      pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)] }),
+      pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)],
+      dias: filas.map((f, i) => [f.t, lee(f, i)]), inicial: iHoy }),
     h('ul', { class: 'leyenda' }, [['real', 'Lo que llevas'], ['sigue', 'Si sigues a tu ritmo'], ['otro', 'Con 30 % menos o más']].map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
     h('p', { class: 'muted' }, 'Es una estimación de la app sobre subtemas dominados. No es una calificación de Ceneval ni la probabilidad de aprobar.'),
     h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Hoy'), h('th', {}, diaCorto(c.fin)), h('th', {}, 'Terminas')),
       // Cuando los tres llegan al 100 %, el día en que terminan es lo único que los distingue.
       c.escenarios.map((e, i) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', {}, por(dominados) + ' %'), h('td', {}, por(final(e)) + ' %'),
-        h('td', {}, r.escenarios[i].termina ? diaCorto(r.escenarios[i].termina) : '—'))))));
+        h('td', {}, r.escenarios[i].termina ? diaCorto(r.escenarios[i].termina) : '—'))))),
+    h('details', {}, h('summary', {}, 'Día por día'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'A tu ritmo'), h('th', {}, '30 % menos'), h('th', {}, '30 % más')),
+      filas.slice(iHoy).map((f) => h('tr', {}, h('td', {}, diaCorto(f.t)), [1, 0, 2].map((k) => h('td', {}, por(f.n[k]) + ' %')))))));
 }
 
 function graficaTiempo(pred = {}) {
@@ -3339,17 +3408,40 @@ function mapaTemas(paso) {
               h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
+// Todo lo que la app ha ido guardando de tu estudio, contado. No registra nada nuevo.
+async function verDatos() {
+  const d = resumenDatos({ log: A.state.log, bank: A.bank });
+  const titulo = h('h2', {}, 'Lo que la app guarda de tu estudio');
+  if (!d.total) return [titulo, h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus datos cuando practiques.')];
+  const leidas = Object.entries(A.leidos).filter(([k, v]) => v && !k.endsWith('|@paso')).length;
+  const tile = (n, texto) => h('div', { class: 'tile' }, h('big', {}, n), texto);
+  const barras = (nombre, filas, nota) => h('div', { class: 'graf' }, h('h2', {}, nombre),
+    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, f.nombre, h('small', {}, plural(f.n, 'respuesta', 'respuestas') + (f.n < POCAS ? ' (pocas)' : ''))),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f.ok / f.n * 100)}%` })), h('em', {}, pct(f.ok / f.n)))),
+    nota ? h('p', { class: 'muted' }, nota) : null);
+  return [titulo,
+    h('div', { class: 'grid resumen' }, tile(d.total, 'preguntas contestadas'), tile(d.distintas, 'preguntas distintas'), tile(d.horas.toFixed(1) + ' h', 'respondiendo'),
+      tile(d.dias.length, 'días con estudio'), tile(rachaDias(A.state.log, Date.now()), 'días seguidos'), tile((await examenesGuardados()).length, 'exámenes guardados'),
+      tile(Object.keys(await A.store.all('tarjetas')).length, 'repasos de tarjetas'), tile(leidas, 'lecciones leídas')),
+    barras('A qué hora contestas mejor', d.franjas, 'Madrugada: 0 a 6 h. Mañana: 6 a 12. Tarde: 12 a 19. Noche: 19 a 24.'),
+    barras('Según la dificultad', d.dificultad),
+    barras('Nuevas y repetidas', d.vez, d.segBien === null || d.segMal === null ? null : `Sueles tardar ${d.segBien} s cuando aciertas y ${d.segMal} s cuando fallas.`),
+    h('details', { class: 'temario' }, h('summary', {}, 'Día por día'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos'), h('th', {}, 'Minutos')),
+      [...d.dias].reverse().map((x) => h('tr', {}, h('td', {}, diaCorto(x.t)), h('td', {}, x.n), h('td', {}, pct(x.ok / x.n)), h('td', {}, Math.round(x.ms / 60000))))))];
+}
+
 // Lo guardado de cada examen presentado, del más nuevo al más viejo.
 const examenesGuardados = async () => Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
 
-// Puras estadísticas, en cuatro pestañas cortas.
-const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
+// Puras estadísticas, en cinco pestañas cortas.
+const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas'], ['datos', 'Datos']];
 async function viewEstadisticas(cual) {
   if (cual === 'colmex') return viewMeta();
   const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
   let cuerpo;
   if (tab === 'mejora') cuerpo = [graficaErrores(), graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
+  else if (tab === 'datos') cuerpo = await verDatos();
   else if (tab === 'ritmo') {
     const fecha = (await A.store.get('config', 'fechaExamen')) || '', ritmo = await miRitmo(fecha);
     const modelos = analizaRendimiento({ log: A.state.log, bank: A.bank, fecha, now: Date.now() });
@@ -3360,7 +3452,7 @@ async function viewEstadisticas(cual) {
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
   else cuerpo = [cajaEstimado(await registrosExamen()), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
-    h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
+    h('div', { class: 'tabs cinco' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
 }
 
 async function viewProgreso() {
@@ -6076,7 +6168,7 @@ const RUTAS = [
   [/^#?\/?$/, () => viewDashboard()],
 ];
 
-const BUILD_ID = '07a7e39915';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
+const BUILD_ID = '63013f3c74';   // build.js lo reemplaza por el hash de esta versión (el mismo que usa el service worker)
 
 function render() {
   if (EX && EX.timer) { clearInterval(EX.timer); }

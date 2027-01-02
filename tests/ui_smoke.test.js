@@ -1861,7 +1861,7 @@ test('las_opciones_del_menu_despliegan_sus_partes', async () => {
   assert.deepEqual(Object.keys(partes), ['#/aula', '#/simulacro', '#/estadisticas', '#/mas']);
   assert.deepEqual(partes['#/aula'], ['#/aula', '#/aula/aprender', '#/aula/practicar', '#/aula/repaso', '#/aula/mapa']);
   assert.deepEqual(partes['#/simulacro'], ['#/simulacro', '#/progreso', '#/errores']);
-  assert.deepEqual(partes['#/estadisticas'], ['#/estadisticas/resumen', '#/estadisticas/mejora', '#/estadisticas/ritmo', '#/estadisticas/temas', '#/estadisticas/colmex']);
+  assert.deepEqual(partes['#/estadisticas'], ['#/estadisticas/resumen', '#/estadisticas/mejora', '#/estadisticas/ritmo', '#/estadisticas/temas', '#/estadisticas/datos', '#/estadisticas/colmex']);
   for (const ruta of ['#/practica', '#/lectura', '#/formulas', '#/videos', '#/notas', '#/cuenta', '#/anki', '#/biblioteca', '#/reportes', '#/sync', '#/errores', '#/progreso']) assert.ok(partes['#/mas'].includes(ruta), 'en Más falta ' + ruta);
 });
 
@@ -2112,4 +2112,42 @@ test('la_prediccion_dice_cuando_termina_cada_escenario', async () => {
   assert.match(t, /Terminas/);
   assert.match(t, /Conservador\s+50 %\s+100 %\s+9 ene/);
   assert.match(t, /Optimista\s+50 %\s+100 %\s+4 ene/);
+});
+
+const mueve = (n, i) => findAll(n, (c) => c.tag === 'input' && c.attrs.type === 'range')[0].listeners.input[0]({ target: { value: String(i) } });
+const leido = (n) => textOf(findAll(n, (c) => c.tag === 'output')[0]);
+
+test('en_la_prediccion_se_elige_un_dia_y_dice_cuanto_llevarias', async () => {
+  const { A } = await boot();
+  const g = A(`(() => { const d = 86400000, n = Date.now(), examen = new Date(n + 10 * d); examen.setHours(0, 0, 0, 0);
+    const r = { avance: { total: 10, dominados: 5 }, ritmo: 0.5, logrados: [n - 2 * d],
+      escenarios: [0.7, 1, 1.3].map((f, i) => ({ nombre: ['conservador', 'realista', 'optimista'][i], porSemana: 0.5 * f * 7, termina: n + Math.ceil(5 / (0.5 * f)) * d, cubre: Math.min(1, (5 + 0.5 * f * 10) / 10) })) };
+    const p = (x) => String(x).padStart(2, '0');
+    return graficaProyeccion(r, examen.getFullYear() + '-' + p(examen.getMonth() + 1) + '-' + p(examen.getDate())); })()`);
+  assert.match(leido(g), /Hoy.*50 %.*5 de 10/);
+  mueve(g, 99);
+  assert.match(leido(g), /100 %.*10 de 10.*entre 85 % y 100 %/);
+  mueve(g, 0);
+  assert.match(leido(g), /0 %.*0 de 10/);
+  assert.match(textOf(g), /Día por día/);
+});
+
+test('los_puntos_de_aciertos_van_unidos_y_cada_dia_se_puede_leer', async () => {
+  const { A } = await boot();
+  // Sin pronóstico fiable: aun así los días van unidos con una línea.
+  const g = A(`graficaAciertos({ general: { fiable: false, claro: false, porSemana: 0, recta: { n: 3, predice: () => 70 }, margen: () => 0 },
+    dias: [{ x: -4, n: 10, pct: 60 }, { x: -2, n: 20, pct: 75 }, { x: 0, n: 5, pct: 80 }], hasta: 10, hayExamen: true }, '')`);
+  const lienzo = findAll(g, (c) => c.className === 'lienzo')[0];
+  assert.equal((lienzo.innerHTML.match(/<polyline class="real" points="([^"]+)"/)[1].split(' ')).length, 3);
+  assert.match(leido(g), /80 %.*4 de 5/);
+  mueve(g, 0);
+  assert.match(leido(g), /60 %.*6 de 10/);
+});
+
+test('la_pestana_datos_muestra_lo_que_la_app_guarda', async () => {
+  const { app, render, A } = await boot();
+  A('A.state = { intentos: {}, log: [{ id: A.bank[0].id, correcta: true, ms: 30000, now: Date.now() - 1000 }] }');
+  await render('#/estadisticas/datos');
+  const t = textOf(app);
+  for (const r of [/Lo que la app guarda/, /preguntas contestadas/, /A qué hora/, /Según la dificultad/, /Nuevas y repetidas/, /Día por día/]) assert.match(t, r);
 });

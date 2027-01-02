@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analizaRitmo, curvaRitmo, regresion, analizaRendimiento, logistica, probabilidadSubtemas } from '../src/ritmo.js';
+import { analizaRitmo, curvaRitmo, regresion, analizaRendimiento, logistica, probabilidadSubtemas, diaPorDia, resumenDatos } from '../src/ritmo.js';
 
 const DIA = 86400000, now = new Date(2027, 0, 29, 12).getTime();
 const temas = [{ id: 't1', subtemas: ['a|1', 'a|2'] }, { id: 't2', subtemas: ['a|3', 'a|4', 'a|5', 'a|6', 'a|7', 'a|8', 'a|9', 'a|10'] }];
@@ -154,4 +154,31 @@ test('unos_dias_iguales_por_suerte_no_dan_un_margen_engañosamente_angosto', () 
     if (m.fiable) { anunciadas++; dentro += m.bajo <= 65 && 65 <= m.alto; }
   }
   assert.ok(!anunciadas || dentro / anunciadas > 0.74, `anunciadas: ${dentro} de ${anunciadas}`);
+});
+
+test('dia_por_dia_dice_cuanto_llevabas_y_cuanto_llevaras', () => {
+  const vistos = new Map([['a|1', now - 6 * DIA], ['a|2', now - 3 * DIA], ['a|3', now - DIA]]);
+  const r = analizaRitmo({ ...base, vistos, log: [respuesta(0, 13)] }), c = curvaRitmo(r, base.fecha, now), d = diaPorDia(r, c, now);
+  assert.equal(new Set(d.map((x) => new Date(x.t).toDateString())).size, d.length, 'una fila por día');
+  const de = (dias) => d.find((x) => new Date(x.t).toDateString() === new Date(now + dias * DIA).toDateString());
+  assert.deepEqual(de(-4).n, [1, 1, 1]);
+  assert.deepEqual(de(-3).n, [2, 2, 2]);
+  assert.deepEqual(de(0).n, [3, 3, 3]);
+  assert.ok(!de(0).futuro && de(1).futuro);
+  const ultimo = d[d.length - 1];
+  assert.equal(ultimo.t, c.fin);
+  assert.deepEqual(ultimo.n, c.escenarios.map((e) => e.puntos[e.puntos.length - 1][1]));
+  assert.ok(de(5).n[0] <= de(5).n[1] && de(5).n[1] <= de(5).n[2]);
+});
+
+test('resumen_de_datos_cuenta_por_hora_dificultad_y_preguntas_nuevas', () => {
+  const b = [{ id: 'x', dificultad: 'basica' }, { id: 'y', dificultad: 'avanzada' }];
+  const a = (id, hora, correcta, ms, dia = 20) => ({ id, correcta, ms, now: new Date(2027, 0, dia, hora).getTime() });
+  const d = resumenDatos({ bank: b, log: [a('x', 8, false, 40000, 19), a('x', 9, true, 10000), a('y', 22, true, 20000), a('y', 23, true, null), a('borrada', 14, true, 5000)] });
+  assert.deepEqual([d.total, d.distintas, d.dias.length, d.horas * 3600], [5, 3, 2, 75]);
+  assert.deepEqual(d.franjas.map((f) => [f.nombre, f.ok, f.n]), [['Mañana', 1, 2], ['Tarde', 1, 1], ['Noche', 2, 2]]);
+  assert.deepEqual(d.dificultad.map((f) => [f.nombre, f.ok, f.n]), [['Básica', 1, 2], ['Avanzada', 2, 2]]);
+  assert.deepEqual(d.vez.map((f) => [f.nombre, f.ok, f.n]), [['Primera vez que la ves', 2, 3], ['Ya la habías visto', 2, 2]]);
+  assert.deepEqual([d.segBien, d.segMal], [10, 40]);
+  assert.deepEqual(d.dias.map((x) => [x.n, x.ok, Math.round(x.ms / 1000)]), [[1, 0, 40], [4, 4, 35]]);
 });

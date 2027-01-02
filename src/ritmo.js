@@ -235,3 +235,41 @@ export function curvaRitmo(r, fecha, now) {
   });
   return { ini, fin, hayExamen, real, escenarios };
 }
+
+// Lo dominado día por día: lo que llevabas al terminar cada día y, desde hoy, lo que llevarías en cada escenario de la curva.
+export function diaPorDia(r, c, now) {
+  const mediodia = (t) => new Date(t).setHours(12, 0, 0, 0), filas = [];
+  for (let t = mediodia(c.ini); t < mediodia(now); t += DIA) {
+    const n = r.logrados.filter((x) => x < new Date(t).setHours(24, 0, 0, 0)).length;
+    filas.push({ t, n: [n, n, n], futuro: false });
+  }
+  const en = (puntos, t) => {
+    const i = puntos.findIndex(([x]) => x >= t);
+    if (i <= 0) return puntos[i ? puntos.length - 1 : 0][1];
+    const [x0, y0] = puntos[i - 1], [x1, y1] = puntos[i];
+    return y0 + (y1 - y0) * (t - x0) / (x1 - x0);
+  };
+  for (let i = 0; i <= Math.ceil((c.fin - now) / DIA); i++) {
+    const t = Math.min(c.fin, now + i * DIA);
+    filas.push({ t, n: c.escenarios.map((e) => en(e.puntos, t)), futuro: i > 0 });
+  }
+  return filas;
+}
+
+const HORAS = [['Madrugada', 6], ['Mañana', 12], ['Tarde', 19], ['Noche', 24]];
+const NIVELES = [['basica', 'Básica'], ['intermedia', 'Intermedia'], ['avanzada', 'Avanzada']];
+// Cuentas sobre lo que ya está guardado de cada respuesta: cuándo, cuánto tardaste y si la acertaste.
+export function resumenDatos({ log, bank }) {
+  const preg = new Map(bank.map((q) => [q.id, q])), vistas = new Set();
+  const filas = [...log].sort((a, b) => a.now - b.now).map((e) => { const nueva = !vistas.has(e.id); vistas.add(e.id); return { ...e, nueva }; });
+  const cuenta = (nombre, es) => ({ nombre, n: es.length, ok: es.filter((e) => e.correcta).length });
+  const grupos = (nombres, de) => nombres.map(([k, nombre]) => cuenta(nombre, filas.filter((e) => de(e) === k))).filter((g) => g.n);
+  const tiempo = (e) => Math.min(e.ms || 0, TOPE_PREGUNTA);
+  const segundos = (ok) => { const t = filas.filter((e) => e.correcta === ok && e.ms > 0).map(tiempo); return t.length ? Math.round(mediana(t) / 1000) : null; };
+  return { total: filas.length, distintas: vistas.size, horas: suma(filas.map(tiempo)) / 3600000,
+    dias: [...agrupa(filas, (e) => diaTexto(e.now)).values()].map((es) => ({ t: es[0].now, ...cuenta('', es), ms: suma(es.map(tiempo)) })),
+    franjas: grupos(HORAS.map(([n]) => [n, n]), (e) => HORAS.find(([, h]) => new Date(e.now).getHours() < h)[0]),
+    dificultad: grupos(NIVELES, (e) => (preg.get(e.id) || {}).dificultad),
+    vez: grupos([[true, 'Primera vez que la ves'], [false, 'Ya la habías visto']], (e) => e.nueva),
+    segBien: segundos(true), segMal: segundos(false) };
+}
