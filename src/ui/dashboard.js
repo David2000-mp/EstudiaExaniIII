@@ -185,19 +185,34 @@ function graficaExamenes(hist) {
 }
 
 // Líneas en SVG: x entre ini y fin, y de 0 a tope (se rotula en %). Solo entran números calculados.
-function graficaLineas({ ini, fin, tope, hoy, series, puntos = [], marcas, pie, aria }) {
+// «dias»: [[momento, texto]] para leer cualquier día con el control de abajo o pasando el dedo por la gráfica.
+function graficaLineas({ ini, fin, tope, hoy, series, puntos = [], marcas, pie, aria, dias = [], inicial = 0 }) {
   const x = (t) => ((t - ini) / (fin - ini) * 100).toFixed(2), y = (n) => (100 - n / tope * 100).toFixed(2);
   const dibujo = h('div', { class: 'lienzo' });
   dibujo.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
     + [0, 50, 100].map((g) => `<line class="guia" x1="0" x2="100" y1="${g}" y2="${g}"/>`).join('')
     + `<line class="guia hoy" x1="${x(hoy)}" x2="${x(hoy)}" y1="0" y2="100"/>`
-    + puntos.map(([t, n]) => `<line class="punto" x1="${x(t)}" x2="${x(t)}" y1="${y(n)}" y2="${y(n)}"/>`).join('')
-    + series.map(([cls, p]) => `<polyline class="${cls}" points="${p.map(([t, n]) => `${x(t)},${y(n)}`).join(' ')}"/>`).join('') + '</svg>';
+    + series.map(([cls, p]) => `<polyline class="${cls}" points="${p.map(([t, n]) => `${x(t)},${y(n)}`).join(' ')}"/>`).join('')
+    + puntos.map(([t, n]) => `<line class="punto" x1="${x(t)}" x2="${x(t)}" y1="${y(n)}" y2="${y(n)}"/>`).join('') + '</svg>';
   const etiqueta = (cls, left, top, texto) => h('span', { class: cls, style: `left:${left}%;top:${top}%` }, texto);
-  return h('div', { class: 'lineas', role: 'img', 'aria-label': aria },
-    h('div', { class: 'plano' }, dibujo, [100, 50, 0].map((n) => etiqueta('eje-y', 0, 100 - n, n + ' %')),
-      marcas.filter(Boolean).map(([cls, t, n, texto]) => etiqueta(cls, x(t), y(n), texto))),
-    h('div', { class: 'eje-x' }, pie.map((t) => h('span', {}, t))));
+  const plano = h('div', { class: 'plano', role: 'img', 'aria-label': aria }, dibujo, [100, 50, 0].map((n) => etiqueta('eje-y', 0, 100 - n, n + ' %')),
+    marcas.filter(Boolean).map(([cls, t, n, texto]) => etiqueta(cls, x(t), y(n), texto)));
+  const caja = h('div', { class: 'lineas' }, plano, h('div', { class: 'eje-x' }, pie.map((t) => h('span', {}, t))));
+  if (dias.length < 2) return caja;
+  const regla = h('span', { class: 'regla' }), leido = h('output', { class: 'leido' });
+  const ver = (i) => { const [t, texto] = dias[Math.max(0, Math.min(dias.length - 1, i))]; regla.setAttribute('style', `left:${x(t)}%`); leido.replaceChildren(texto); };
+  const barra = h('input', { type: 'range', min: 0, max: dias.length - 1, value: inicial, 'aria-label': 'Elegir el día', oninput: (e) => ver(Number(e.target.value)) });
+  const apunta = (e) => {
+    const r = plano.getBoundingClientRect(), t = ini + (e.clientX - r.left) / r.width * (fin - ini);
+    const i = dias.reduce((m, d, j) => (Math.abs(d[0] - t) < Math.abs(dias[m][0] - t) ? j : m), 0);
+    barra.value = i; ver(i);
+  };
+  plano.addEventListener('pointermove', apunta);
+  plano.addEventListener('pointerdown', apunta);
+  plano.append(regla);
+  caja.append(leido, barra);
+  ver(inicial);
+  return caja;
 }
 
 const puntosSem = (v) => Math.abs(v) < 1 ? 'se mantienen' : `${v > 0 ? 'suben' : 'bajan'} ${Math.round(Math.abs(v))} puntos por semana`;
@@ -217,15 +232,20 @@ function graficaAciertos(m, fecha) {
   const frase = g.fiable
     ? `${cuando} acertarías cerca de ${Math.round(g.al)} % de las preguntas de la app (entre ${Math.round(g.bajo)} % y ${Math.round(g.alto)} %). ${cambio}`
     : `Todavía no se puede pronosticar cuánto acertarás: con tus datos, cualquier número sería poco confiable. ${cambio}`;
-  // Sin pronóstico solo se ven tus días (y la recta si la tendencia es clara).
-  const series = g.fiable ? [['otro', linea(0, m.hasta, -1)], ['otro', linea(0, m.hasta, 1)], ['sigue', linea(0, m.hasta, 0)], ['real', linea(primero, 0, 0)]]
-    : g.claro ? [['real', linea(primero, 0, 0)]] : [];
+  // Tus días van unidos. La tendencia (punteada) solo sale si es clara o si alcanza para pronosticar.
+  const puntos = m.dias.map((d) => [en(d.x), d.pct]);
+  const series = [...(g.fiable ? [['otro', linea(0, m.hasta, -1)], ['otro', linea(0, m.hasta, 1)], ['sigue', linea(primero, m.hasta, 0)]]
+    : g.claro ? [['sigue', linea(primero, 0, 0)]] : []), ['real', puntos]];
+  const dias = m.dias.map((d) => [en(d.x), `${diaCorto(en(d.x))}: ${Math.round(d.pct)} % de aciertos (${Math.round(d.pct * d.n / 100)} de ${d.n}).`])
+    .concat(g.fiable ? linea(1, m.hasta, 0).map(([t, v], i) => [t, `${diaCorto(t)}: acertarías cerca de ${Math.round(v)} % (entre ${Math.round(linea(i + 1, i + 1, -1)[0][1])} y ${Math.round(linea(i + 1, i + 1, 1)[0][1])} %).`]) : []);
   return h('div', { class: 'graf' }, titulo, h('p', {}, h('b', {}, frase)),
     graficaLineas({ ini: en(primero), fin: en(g.fiable ? m.hasta : 0), tope: 100, hoy: en(0), aria: frase, series,
-      puntos: m.dias.map((d) => [en(d.x), d.pct]),
+      puntos, dias, inicial: m.dias.length - 1,
       marcas: g.fiable ? [['marca fin', en(m.hasta), g.al, `${Math.round(g.al)} %`]] : [],
       pie: [diaCorto(en(primero)), g.fiable ? (m.hayExamen ? 'Examen ' : '') + diaCorto(en(m.hasta)) : 'Hoy'] }),
-    h('p', { class: 'muted' }, `Cada punto es un día. Regresión lineal con ${g.recta.n} días.`
+    h('ul', { class: 'leyenda' }, [['real', 'Tus días'], g.fiable || g.claro ? ['sigue', 'Tendencia'] : null, g.fiable ? ['otro', 'Margen'] : null]
+      .filter(Boolean).map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
+    h('p', { class: 'muted' }, `Cada punto es un día con 5 respuestas o más. Regresión lineal con ${g.recta.n} días.`
       + (g.fiable ? ' El rango supone que sigues al mismo ritmo y contiene tu nivel real unas 8 de cada 10 veces.' : '')
       + ' Son aciertos en la app (práctica y exámenes), no una calificación de Ceneval.'));
 }
@@ -335,7 +355,7 @@ function graficaProyeccion(r, fecha) {
   if (!total) return null;
   const titulo = h('h2', {}, 'Tu predicción');
   if (!dominados) return h('div', { class: 'graf' }, titulo, h('p', { class: 'muted' }, 'Aquí verás la gráfica cuando domines tu primer subtema: aprueba un examen o haz un diagnóstico.'));
-  const c = curvaRitmo(r, fecha, Date.now()), [bajo, medio, alto] = c.escenarios, hoy = c.real[c.real.length - 1][0];
+  const ahora = Date.now(), c = curvaRitmo(r, fecha, ahora), [bajo, medio, alto] = c.escenarios, hoy = c.real[c.real.length - 1][0];
   const por = (n) => Math.round(n / total * 100);
   const final = (e) => e.puntos[e.puntos.length - 1][1];
   const dia = (t) => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
@@ -345,18 +365,26 @@ function graficaProyeccion(r, fecha) {
     : `${cuando} tendrás cerca de ${por(final(medio))} % del temario dominado (${Math.round(final(medio))} de ${total} subtemas) si sigues a tu ritmo.`
       + (por(final(bajo)) === por(final(alto)) ? '' : ` Entre ${por(final(bajo))} % y ${por(final(alto))} % si bajas o subes 30 %.`)
       + (c.hayExamen && termina && termina < c.fin ? ` Terminarías el ${dia(termina)}.` : '');
+  const filas = diaPorDia(r, c, ahora), iHoy = filas.filter((f) => f.t < ahora).length;
+  const de = (n) => `${por(n)} % (${Math.round(n)} de ${total} subtemas)`;
+  const lee = (f, i) => i === iHoy ? `Hoy, ${diaCorto(f.t)}: llevas ${de(f.n[1])}.`
+    : !f.futuro ? `${diaCorto(f.t)}: llevabas ${de(f.n[1])}.`
+      : `${diaCorto(f.t)}: llevarías ${de(f.n[1])}` + (por(f.n[0]) === por(f.n[2]) ? '.' : `, entre ${por(f.n[0])} % y ${por(f.n[2])} %.`);
   return h('div', { class: 'graf' }, titulo,
     h('p', {}, h('b', {}, frase)),
     graficaLineas({ ini: c.ini, fin: c.fin, tope: total, hoy, aria: `Hoy ${por(dominados)} % del temario dominado. ${frase}`,
       series: [['otro', bajo.puntos], ['otro', alto.puntos], ['sigue', medio.puntos], ['real', c.real]],
       marcas: [['marca', hoy, dominados, `Hoy ${por(dominados)} %`], r.ritmo ? ['marca fin', c.fin, final(medio), `${por(final(medio))} %`] : null],
-      pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)] }),
+      pie: [diaCorto(c.ini), (c.hayExamen ? 'Examen ' : '') + diaCorto(c.fin)],
+      dias: filas.map((f, i) => [f.t, lee(f, i)]), inicial: iHoy }),
     h('ul', { class: 'leyenda' }, [['real', 'Lo que llevas'], ['sigue', 'Si sigues a tu ritmo'], ['otro', 'Con 30 % menos o más']].map(([k, t]) => h('li', {}, h('i', { class: 'l-' + k }), t))),
     h('p', { class: 'muted' }, 'Es una estimación de la app sobre subtemas dominados. No es una calificación de Ceneval ni la probabilidad de aprobar.'),
     h('details', {}, h('summary', {}, 'Ver los números'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Escenario'), h('th', {}, 'Hoy'), h('th', {}, diaCorto(c.fin)), h('th', {}, 'Terminas')),
       // Cuando los tres llegan al 100 %, el día en que terminan es lo único que los distingue.
       c.escenarios.map((e, i) => h('tr', {}, h('td', {}, e.nombre[0].toUpperCase() + e.nombre.slice(1)), h('td', {}, por(dominados) + ' %'), h('td', {}, por(final(e)) + ' %'),
-        h('td', {}, r.escenarios[i].termina ? diaCorto(r.escenarios[i].termina) : '—'))))));
+        h('td', {}, r.escenarios[i].termina ? diaCorto(r.escenarios[i].termina) : '—'))))),
+    h('details', {}, h('summary', {}, 'Día por día'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'A tu ritmo'), h('th', {}, '30 % menos'), h('th', {}, '30 % más')),
+      filas.slice(iHoy).map((f) => h('tr', {}, h('td', {}, diaCorto(f.t)), [1, 0, 2].map((k) => h('td', {}, por(f.n[k]) + ' %')))))));
 }
 
 function graficaTiempo(pred = {}) {
@@ -407,17 +435,40 @@ function mapaTemas(paso) {
               h('td', {}, h('span', { class: 'estado' }, h('i', { class: 'e-' + e }), e === 'listo' ? 'Listo' : ESTADOS_GRAF.find(([k]) => k === e)[1]))); }))); }));
 }
 
+// Todo lo que la app ha ido guardando de tu estudio, contado. No registra nada nuevo.
+async function verDatos() {
+  const d = resumenDatos({ log: A.state.log, bank: A.bank });
+  const titulo = h('h2', {}, 'Lo que la app guarda de tu estudio');
+  if (!d.total) return [titulo, h('p', { class: 'muted' }, 'Aún no hay respuestas: aquí verás tus datos cuando practiques.')];
+  const leidas = Object.entries(A.leidos).filter(([k, v]) => v && !k.endsWith('|@paso')).length;
+  const tile = (n, texto) => h('div', { class: 'tile' }, h('big', {}, n), texto);
+  const barras = (nombre, filas, nota) => h('div', { class: 'graf' }, h('h2', {}, nombre),
+    filas.map((f) => h('div', { class: 'hbar' }, h('span', {}, f.nombre, h('small', {}, plural(f.n, 'respuesta', 'respuestas') + (f.n < POCAS ? ' (pocas)' : ''))),
+      h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(f.ok / f.n * 100)}%` })), h('em', {}, pct(f.ok / f.n)))),
+    nota ? h('p', { class: 'muted' }, nota) : null);
+  return [titulo,
+    h('div', { class: 'grid resumen' }, tile(d.total, 'preguntas contestadas'), tile(d.distintas, 'preguntas distintas'), tile(d.horas.toFixed(1) + ' h', 'respondiendo'),
+      tile(d.dias.length, 'días con estudio'), tile(rachaDias(A.state.log, Date.now()), 'días seguidos'), tile((await examenesGuardados()).length, 'exámenes guardados'),
+      tile(Object.keys(await A.store.all('tarjetas')).length, 'repasos de tarjetas'), tile(leidas, 'lecciones leídas')),
+    barras('A qué hora contestas mejor', d.franjas, 'Madrugada: 0 a 6 h. Mañana: 6 a 12. Tarde: 12 a 19. Noche: 19 a 24.'),
+    barras('Según la dificultad', d.dificultad),
+    barras('Nuevas y repetidas', d.vez, d.segBien === null || d.segMal === null ? null : `Sueles tardar ${d.segBien} s cuando aciertas y ${d.segMal} s cuando fallas.`),
+    h('details', { class: 'temario' }, h('summary', {}, 'Día por día'), h('table', { class: 'ajusta' }, h('tr', {}, h('th', {}, 'Día'), h('th', {}, 'Preguntas'), h('th', {}, 'Aciertos'), h('th', {}, 'Minutos')),
+      [...d.dias].reverse().map((x) => h('tr', {}, h('td', {}, diaCorto(x.t)), h('td', {}, x.n), h('td', {}, pct(x.ok / x.n)), h('td', {}, Math.round(x.ms / 60000))))))];
+}
+
 // Lo guardado de cada examen presentado, del más nuevo al más viejo.
 const examenesGuardados = async () => Object.entries(await A.store.all('sesiones')).filter(([k]) => k.startsWith('hist-')).sort().reverse();
 
-// Puras estadísticas, en cuatro pestañas cortas.
-const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas']];
+// Puras estadísticas, en cinco pestañas cortas.
+const PESTANAS_EST = [['resumen', 'Resumen'], ['mejora', 'Mejora'], ['ritmo', 'Ritmo'], ['temas', 'Temas'], ['datos', 'Datos']];
 async function viewEstadisticas(cual) {
   if (cual === 'colmex') return viewMeta();
   const tab = PESTANAS_EST.some(([k]) => k === cual) ? cual : 'resumen';
   const paso = pasosDeTema(), deRuta = temasDeRuta();
   let cuerpo;
   if (tab === 'mejora') cuerpo = [graficaErrores(), graficaDias(), graficaExamenes(await examenesGuardados()), tuAvance()];
+  else if (tab === 'datos') cuerpo = await verDatos();
   else if (tab === 'ritmo') {
     const fecha = (await A.store.get('config', 'fechaExamen')) || '', ritmo = await miRitmo(fecha);
     const modelos = analizaRendimiento({ log: A.state.log, bank: A.bank, fecha, now: Date.now() });
@@ -428,7 +479,7 @@ async function viewEstadisticas(cual) {
   } else if (tab === 'temas') cuerpo = [mapaTemas(paso)];
   else cuerpo = [cajaEstimado(await registrosExamen()), graficaEstados(deRuta, paso), graficaTemario(deRuta), graficaPrioridad(deRuta, paso)];
   page('#/estadisticas', h('h1', {}, 'Estadísticas'),
-    h('div', { class: 'tabs cuatro' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
+    h('div', { class: 'tabs cinco' }, PESTANAS_EST.map(([k, txt]) => h('a', { class: 'btn' + (k === tab ? '' : ' alt'), href: '#/estadisticas/' + k }, txt))), ...cuerpo);
 }
 
 async function viewProgreso() {
